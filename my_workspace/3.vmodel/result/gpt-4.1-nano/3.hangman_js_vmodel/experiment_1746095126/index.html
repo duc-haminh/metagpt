@@ -1,0 +1,35 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h1>Hangman Game</h1>
+    <div id="game-container">
+        <div id="top-controls">
+            <div id="difficulty-selector"></div>
+            <button id="play-again">Play Again</button>
+        </div>
+        <div id="hangman-area">
+            <svg id="hangman-svg" width="200" height="250"></svg>
+        </div>
+        <div id="word-area">
+            <div id="word-display"></div>
+        </div>
+        <div id="incorrect-area">
+            <h3>Incorrect Letters:</h3>
+            <div id="incorrect-letters"></div>
+        </div>
+        <div id="status-message"></div>
+        <div id="score-area">
+            <h3>Score: <span id="score-display">0</span></h3>
+        </div>
+        <div id="letter-buttons"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Verify successful loading and preview of .xlsx and .xls files",
+      "steps": [
+        "Select one .xlsx file via file_browser",
+        "Click preview_button for selected file",
+        "Verify file content appears in preview_table",
+        "Repeat with .xls file"
+      ],
+      "expected_result": "Both file types display correctly in preview_table with headers and data"
+    },
+    {
+      "id": "TC-002",
+      "description": "Test null value handling integration",
+      "steps": [
+        "Load file containing null values",
+        "Select 'Replace with N/A' in null_handling_dropdown",
+        "Click process_nulls_button",
+        "Verify preview_table shows N/A in null cells",
+        "Repeat with 'Skip nulls' strategy"
+      ],
+      "expected_result": "Null values processed according to selected strategy in preview"
+    },
+    {
+      "id": "TC-003",
+      "description": "Verify file merging functionality",
+      "steps": [
+        "Load 2+ valid Excel files",
+        "Click merge_button",
+        "Verify status_bar shows merge success message",
+        "Preview merged data"
+      ],
+      "expected_result": "Merged data contains all rows from source files in preview_table"
+    },
+    {
+      "id": "TC-004",
+      "description": "Test error handling for invalid files",
+      "steps": [
+        "Attempt to load corrupted Excel file",
+        "Attempt to load non-Excel file",
+        "Verify status_bar displays appropriate error messages"
+      ],
+      "expected_result": "Application handles errors gracefully without crashing"
+    },
+    {
+      "id": "TC-005",
+      "description": "Verify UI state management during operations",
+      "steps": [
+        "Load multiple files",
+        "Preview different files",
+        "Apply null handling",
+        "Merge files",
+        "Verify UI components reflect correct states throughout"
+      ],
+      "expected_result": "UI state remains consistent with application state at all times"
+    },
+    {
+      "id": "TC-006",
+      "description": "Test end-to-end save operation",
+      "steps": [
+        "Load and merge multiple files",
+        "Click save_button",
+        "Select output location",
+        "Verify saved file contains merged data"
+      ],
+      "expected_result": "Saved file matches preview data in correct Excel format"
+    }
+  ],
+  "component_coverage": {
+    "ExcelFile": [
+      "TC-001",
+      "TC-004"
+    ],
+    "ExcelProcessor": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-006"
+    ],
+    "UI": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-004",
+      "TC-005",
+      "TC-006"
+    ],
+    "NullValueHandler": [
+      "TC-002"
+    ],
+    "DataMerger": [
+      "TC-003",
+      "TC-006"
+    ],
+    "ErrorHandler": [
+      "TC-004"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without system crashes",
+      "File operations complete within acceptable time limits",
+      "Data integrity maintained through all operations",
+      "UI updates correctly reflect system state"
+    ],
+    "non_functional": [
+      "Error messages are clear and helpful",
+      "Memory usage remains within expected bounds during large file operations",
+      "UI remains responsive during processing"
+    ]
+  },
+  "test_environment": {
+    "hardware": "Standard development machine with minimum 8GB RAM",
+    "software": [
+      "Windows 10/11 or macOS 10.15+",
+      "Python 3.8+",
+      "pandas 1.3+",
+      "PySimpleGUI",
+      "Excel 2016+ (for verification)"
+    ],
+    "test_data": "See test_data section"
+  },
+  "test_data": {
+    "valid_files": [
+      {
+        "type": ".xlsx",
+        "content": "Sample data with various data types and null values",
+        "size": "Small (10-100 rows), Medium (1000-5000 rows)"
+      },
+      {
+        "type": ".xls",
+        "content": "Sample data with various data types",
+        "size": "Small (10-100 rows)"
+      }
+    ],
+    "invalid_files": [
+      {
+        "type": "Corrupted Excel",
+        "description": "Intentionally damaged Excel files"
+      },
+      {
+        "type": "Non-Excel",
+        "description": "PDF, CSV, etc. with Excel-like extensions"
+      }
+    ],
+    "null_value_files": [
+      {
+        "description": "Files with empty cells in different columns",
+        "null_distribution": "Sparse and dense null patterns"
+      }
+    ]
+  }
+}

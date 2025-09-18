@@ -1,0 +1,60 @@
+{
+  "architecture_description": "The system follows a component-based architecture with vanilla JavaScript and HTML5 Canvas. Core components include: Game Manager (central coordination), Entity System (player/aliens/projectiles), Collision System (AABB detection), UI Controller (DOM manipulation), and Audio Manager (Web Audio API). All game entities inherit from a base GameObject class with position/velocity/render capabilities. The game loop uses requestAnimationFrame for smooth rendering.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        +canvas: HTMLCanvasElement\n        +ctx: CanvasRenderingContext2D\n        +gameLoop()\n        +startNewGame()\n        +endGame()\n    }\n    class Player {\n        -position: {x, y}\n        -speed: number\n        -lives: number\n        +moveLeft()\n        +moveRight()\n        +shoot()\n        +takeDamage()\n    }\n    class AlienSwarm {\n        -formation: Alien[][]\n        -direction: number\n        -speed: number\n        +updateFormation()\n        +dropDown()\n        +fireRandom()\n    }\n    class ProjectileManager {\n        -playerProjectiles: Projectile[]\n        -alienProjectiles: Projectile[]\n        +addProjectile()\n        +updateProjectiles()\n    }\n    class BarrierManager {\n        -barriers: Barrier[]\n        +regenerateBarriers()\n        +checkDamage()\n    }\n    class UIManager {\n        -scoreDisplay: HTMLElement\n        -livesDisplay: HTMLElement\n        +updateHUD()\n        +showScreen()\n    }\n    class SoundManager {\n        -sfx: Object\n        +playSound()\n        +loadAudio()\n    }\n    class CollisionSystem {\n        +checkCollisions()\n        +entityVsGrid()\n    }\n    class StateManager {\n        -currentState: string\n        +setState()\n        +getState()\n    }\n    GameManager -- Player\n    GameManager -- AlienSwarm\n    GameManager -- ProjectileManager\n    GameManager -- BarrierManager\n    GameManager -- UIManager\n    GameManager -- SoundManager\n    GameManager -- CollisionSystem\n    GameManager o-- StateManager",
+  "data_flow": "1. User input \u2192 InputHandler \u2192 GameManager \u2192 Player/AlienSwarm\n2. Player position \u2192 Canvas rendering system\n3. Projectile positions \u2192 CollisionSystem \u2192 ScoreManager\n4. Collision events \u2192 SoundManager \u2192 UIManager (score update)\n5. Alien formation updates \u2192 BarrierManager (damage check)\n6. Game state changes \u2192 StateManager \u2192 UIManager (screen transitions)\n7. Difficulty progression \u2192 AlienSwarm (speed/pattern updates)",
+  "ui_design": {
+    "canvas": "800x600 centered container with #000 background. Renders all game entities using immediate-mode drawing",
+    "hud": "Top-bar with score (left) and lives (right) using retro LCD font. Lives shown as ship icons",
+    "start_screen": "Vertical stack with game title (glowing text), controls diagram (arrow keys + space), and Start button (pixel-art style)",
+    "game_over_screen": "Semi-transparent overlay with 'GAME OVER' text, final score display, and Retry button",
+    "buttons": "All buttons have hover states (color shift + scale) and click animations (depression effect)",
+    "visual_effects": [
+      "CRT filter (scanlines + chromatic aberration via CSS)",
+      "Screen shake on player death",
+      "Barrier damage textures (progressive erosion)",
+      "Alien death particles (radial burst animation)"
+    ],
+    "background": "Animated starfield with parallax layers (CSS animations)"
+  },
+  "state_management": {
+    "states": {
+      "START": "Shows title screen, awaits spacebar/click",
+      "PLAY": "Active game loop with all systems running",
+      "GAME_OVER": "Freezes gameplay, shows score/retry options"
+    },
+    "transitions": {
+      "START \u2192 PLAY": "Spacebar/start button press",
+      "PLAY \u2192 GAME_OVER": "Player lives \u2264 0",
+      "GAME_OVER \u2192 START": "Retry button click"
+    },
+    "persistence": {
+      "score": "Reset on state transition to PLAY",
+      "high_score": "Persists in localStorage"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Player movement": "Player class + InputHandler",
+      "Shooting": "ProjectileManager.addProjectile()",
+      "Alien patterns": "AlienSwarm.updateFormation()",
+      "Score system": "UIManager.updateHUD()",
+      "3-life system": "Player.takeDamage()",
+      "Game states": "StateManager transitions",
+      "Collisions": "CollisionSystem.checkCollisions()"
+    },
+    "P1": {
+      "Barriers": "BarrierManager with erosion algorithm",
+      "Difficulty scaling": "AlienSwarm.speed multiplier",
+      "Sound effects": "SoundManager with Web Audio",
+      "Alien projectiles": "AlienSwarm.fireRandom()",
+      "Level transitions": "UIManager.showScreen('level-up')"
+    },
+    "P2": {
+      "Leaderboard": "LocalStorage integration",
+      "Particle effects": "Canvas particle system",
+      "Touch controls": "Hidden mobile UI (future)",
+      "UFO targets": "AlienSwarm.spawnUFO()",
+      "Power-ups": "ProjectileManager.powerProjectiles"
+    }
+  }
+}

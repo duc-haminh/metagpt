@@ -1,0 +1,223 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="app-title">
+                <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 6V18M9 15.182L9.879 15.841C11.05 16.72 12.949 16.72 14.121 15.841L15 15.182M21 12C21 16.971 16.971 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12ZM14 9C14 10.105 13.105 11 12 11C10.895 11 10 10.105 10 9C10 7.895 10.895 7 12 7C13.105 7 14 7.895 14 9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>Expense Tracker</h1>
+            </div>
+            <div class="header-actions">
+                <button id="exportBtn" class="btn">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 15V3M12 15L8 11M12 15L16 11M21 15V19C21 20.105 20.105 21 19 21H5C3.895 21 3 20.105 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Export
+                </button>
+                <button id="themeToggle" class="btn icon-btn">
+                    <svg id="lightIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 2V4M12 20V22M4 12H2M6.314 6.314L4.9 4.9M17.686 6.314L19.1 4.9M6.314 17.69L4.9 19.104M17.686 17.69L19.1 19.104M22 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg id="darkIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <path d="M12 3C12.5523 3 13 3.44772 13 4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4C11 3.44772 11.4477 3 12 3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 19C12.5523 19 13 19.4477 13 20C13 20.5523 12.5523 21 12 21C11.4477 21 11 20.5523 11 20C11 19.4477 11.4477 19 12 19Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.63599 5.63604C6.027 5.24502 6.027 4.61185 5.63599 4.22083C5.24497 3.82981 4.6118 3.82981 4.22078 4.22083C3.82976 4.61185 3.82976 5.24502 4.22078 5.63604C4.6118 6.02706 5.24497 6.02706 5.63599 5.63604Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19.778 19.778C20.169 19.387 20.169 18.7538 19.778 18.3628C19.387 17.9718 18.7538 17.9718 18.3628 18.3628C17.9718 18.7538 17.9718 19.387 18.3628 19.778C18.7538 20.169 19.387 20.169 19.778 19.778Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 12C3 11.4477 3.44772 11 4 11C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13C3.44772 13 3 12.5523 3 12Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 12C20 11.4477 20.4477 11 21 11C21.5523 11 22 11.4477 22 12C22 12.5523 21.5523 13 21 13C20.4477 13 20 12.5523 20 12Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.63599 18.364C5.24497 17.973 4.6118 17.973 4.22078 18.364C3.82976 18.755 3.82976 19.3882 4.22078 19.7792C4.6118 20.1702 5.24497 20.1702 5.63599 19.7792C6.027 19.3882 6.027 18.755 5.63599 18.364Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19.778 4.22205C19.387 3.83103 18.7538 3.83103 18.3628 4.22205C17.9718 4.61307 17.9718 5.24624 18.3628 5.63726C18.7538 6.02828 19.387 6.02828 19.778 5.63726C20.169 5.24624 20.169 4.61307 19.778 4.22205Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <section class="add-expense-form">
+                    <h2>Add New Expense</h2>
+                    <form id="expenseForm">
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <div class="input-with-symbol">
+                                <span class="symbol">$</span>
+                                <input type="number" id="amount" name="amount" min="0.01" step="0.01" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <div class="select-wrapper">
+                                <select id="category" name="category" required>
+                                    <option value="" disabled selected>Select a category</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Transportation">Transportation</option>
+                                    <option value="Housing">Housing</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description (optional)</label>
+                            <input type="text" id="description" name="description" maxlength="100" placeholder="Brief description">
+                        </div>
+                        <input type="hidden" id="expenseId">
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn primary-btn">Add Expense</button>
+                            <button type="button" id="cancelBtn" class="btn secondary-btn" style="display: none;">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="budget-section">
+                    <h2>Budget</h2>
+                    <div class="form-group">
+                        <label for="budgetAmount">Monthly Budget</label>
+                        <div class="input-with-symbol">
+                            <span class="symbol">$</span>
+                            <input type="number" id="budgetAmount" name="budgetAmount" min="0" step="1" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="budget-display">
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="budgetProgressFill"></div>
+                            </div>
+                            <div class="budget-stats">
+                                <span id="budgetSpent">$0</span>
+                                <span id="budgetRemaining">$0 remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <div class="content-area">
+                <section class="summary-cards">
+                    <div class="card total-spending">
+                        <h3>Total Spending</h3>
+                        <div class="card-content">
+                            <span class="amount" id="totalSpending">$0.00</span>
+                            <span class="trend" id="spendingTrend">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 15L12 10L7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                0%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card budget-progress">
+                        <h3>Budget Progress</h3>
+                        <div class="card-content">
+                            <span class="amount" id="budgetPercentage">0%</span>
+                            <span class="trend" id="budgetStatus">On track</span>
+                        </div>
+                    </div>
+                    <div class="card top-category">
+                        <h3>Top Category</h3>
+                        <div class="card-content">
+                            <span class="category" id="topCategory">-</span>
+                            <span class="amount" id="topCategoryAmount">$0.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="filter-controls">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Categories</label>
+                        <select id="categoryFilter" multiple>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Housing">Housing</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="dateFrom">Date Range</label>
+                        <div class="date-range">
+                            <input type="date" id="dateFrom" placeholder="From">
+                            <span>to</span>
+                            <input type="date" id="dateTo" placeholder="To">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label for="amountRange">Amount Range</label>
+                        <div class="range-slider">
+                            <input type="range" id="amountRangeMin" min="0" max="1000" value="0">
+                            <input type="range" id="amountRangeMax" min="0" max="1000" value="1000">
+                            <div class="range-values">
+                                <span id="amountMinValue">$0</span>
+                                <span id="amountMaxValue">$1000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="resetFilters" class="btn secondary-btn">Reset Filters</button>
+                </section>
+
+                <section class="view-tabs">
+                    <button class="tab-btn active" data-view="table">Table View</button>
+                    <button class="tab-btn" data-view="charts">Charts</button>
+                </section>
+
+                <section class="expense-table-section active" id="tableView">
+                    <div class="table-container">
+                        <table id="expenseTable">
+                            <thead>
+                                <tr>
+                                    <th data-sort="date">Date <span class="sort-icon"></span></th>
+                                    <th data-sort="category">Category <span class="sort-icon"></span></th>
+                                    <th data-sort="amount">Amount <span class="sort-icon"></span></th>
+                                    <th data-sort="description">Description <span class="sort-icon"></span></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseTableBody">
+                                <!-- Expenses will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <button id="prevPage" class="btn secondary-btn" disabled>Previous</button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button id="nextPage" class="btn secondary-btn" disabled>Next</button>
+                    </div>
+                </section>
+
+                <section class="chart-section" id="chartView">
+                    <div class="chart-type-selector">
+                        <button class="chart-type-btn active" data-type="pie">Pie</button>
+                        <button class="chart-type-btn" data-type="bar">Bar</button>
+                        <button class="chart-type-btn" data-type="line">Line</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

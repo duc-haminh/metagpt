@@ -1,0 +1,161 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify game initialization and canvas rendering",
+      "steps": [
+        "Initialize the Game class",
+        "Check if canvas element is created and accessible",
+        "Verify initial game state is 'start'",
+        "Check if canvas is cleared and ready for rendering"
+      ],
+      "expected_result": "Canvas is initialized, game state is 'start', and canvas is ready for rendering"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify snake movement and direction change",
+      "steps": [
+        "Start the game (transition to 'running' state)",
+        "Simulate keyboard input to change snake direction",
+        "Verify snake moves in the correct direction",
+        "Check for smooth movement without flickering"
+      ],
+      "expected_result": "Snake changes direction based on input and moves smoothly"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify food generation and collision with snake",
+      "steps": [
+        "Start the game",
+        "Simulate snake movement towards food",
+        "Verify snake collides with food",
+        "Check if new food is generated at a valid position",
+        "Verify snake grows after eating food"
+      ],
+      "expected_result": "Food is generated correctly, snake detects collision, grows, and new food appears"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify score increment and display",
+      "steps": [
+        "Start the game",
+        "Simulate snake eating food",
+        "Verify score increments correctly",
+        "Check if updated score is displayed on the UI"
+      ],
+      "expected_result": "Score increments and updates on the UI after eating food"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify collision detection with walls and self",
+      "steps": [
+        "Start the game",
+        "Simulate snake colliding with wall",
+        "Verify game state changes to 'gameOver'",
+        "Simulate snake colliding with itself",
+        "Verify game state changes to 'gameOver'"
+      ],
+      "expected_result": "Game detects collisions with walls and self, transitions to 'gameOver' state"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify game pause and resume functionality",
+      "steps": [
+        "Start the game",
+        "Simulate pause input (key or button)",
+        "Verify game state changes to 'paused' and snake stops moving",
+        "Simulate resume input",
+        "Verify game state changes back to 'running' and snake resumes movement"
+      ],
+      "expected_result": "Game pauses and resumes correctly, snake movement stops and starts accordingly"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify difficulty scaling based on score",
+      "steps": [
+        "Start the game",
+        "Simulate eating multiple food items to increase score",
+        "Verify snake speed increases as score reaches certain thresholds"
+      ],
+      "expected_result": "Snake speed increases as score increases, difficulty scales correctly"
+    },
+    {
+      "id": "IT-008",
+      "description": "Verify game over and restart functionality",
+      "steps": [
+        "Start the game",
+        "Simulate game over condition (collision)",
+        "Verify game state changes to 'gameOver'",
+        "Check if final score is displayed",
+        "Simulate restart input",
+        "Verify game state returns to 'start' and all components reset"
+      ],
+      "expected_result": "Game transitions to 'gameOver' state, displays final score, and resets correctly on restart"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007",
+      "IT-008"
+    ],
+    "Snake": [
+      "IT-002",
+      "IT-003",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "Food": [
+      "IT-003",
+      "IT-004"
+    ],
+    "Score": [
+      "IT-004",
+      "IT-007",
+      "IT-008"
+    ],
+    "Canvas": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-005",
+      "IT-006",
+      "IT-008"
+    ],
+    "UI": [
+      "IT-001",
+      "IT-004",
+      "IT-006",
+      "IT-008"
+    ]
+  },
+  "pass_criteria": {
+    "overall": "All test cases must pass with expected results",
+    "component_specific": {
+      "Game": "Must correctly manage game states and coordinate all components",
+      "Snake": "Must move, change direction, grow, and detect collisions correctly",
+      "Food": "Must generate valid positions and detect collisions with snake",
+      "Score": "Must increment and display correctly, trigger difficulty changes",
+      "Canvas": "Must render all game elements correctly without flickering",
+      "UI": "Must display all states and information correctly"
+    }
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard",
+    "software": "Modern web browser (Chrome, Firefox, Edge)",
+    "os": "Windows 10/11 or macOS 10.15+",
+    "resolution": "Minimum 1024x768 screen resolution"
+  },
+  "test_data": {
+    "snake_start_position": "Center of grid",
+    "food_positions": "Random valid grid coordinates",
+    "keyboard_inputs": "Arrow keys or WASD for direction changes, Space or P for pause",
+    "score_thresholds": "Predefined values for difficulty increases"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "architecture_description": "The Middle-earth Adventure game architecture is designed as a modular, event-driven system with a clear separation between the game logic, UI, and data management. The core structure is built around a central Game Manager that orchestrates the game state, handles user inputs, and manages transitions between different game scenes (e.g., exploration, combat, dialogue). The UI is divided into responsive components that adapt to both desktop and mobile views, with a focus on touch-friendly interactions for mobile devices. Game content (locations, characters, items) is structured as JSON data for easy modification and expansion. The architecture supports dynamic loading of game assets and progressive enhancement to ensure performance across devices.",
+  "component_diagram": "graph TD\n  A[Game Manager] --> B[UI Controller]\n  A --> C[State Manager]\n  A --> D[Event System]\n  B --> E[Scene Renderer]\n  B --> F[Dialog System]\n  B --> G[Inventory UI]\n  B --> H[Quest Log]\n  C --> I[Player State]\n  C --> J[Game Progress]\n  D --> K[Input Handler]\n  D --> L[Combat Engine]\n  E --> M[Location View]\n  E --> N[Character Sprites]\n  E --> O[Item Graphics]\n  K --> P[Keyboard/Mouse]\n  K --> Q[Touch Input]",
+  "data_flow": "1. User interactions are captured by the Input Handler and dispatched as events through the Event System.\n2. The Game Manager receives these events and updates the game state via the State Manager.\n3. State changes trigger updates in the UI Controller, which refreshes the appropriate UI components (Scene Renderer, Dialog System, etc.).\n4. The Scene Renderer fetches location, character, and item data from the game's content JSON files to display the current scene.\n5. During combat, the Combat Engine processes turn-based actions and updates the battle state, which is reflected in both the UI and the player's stats.\n6. Inventory and quest progress are managed by the State Manager and displayed through dedicated UI components.",
+  "ui_design": {
+    "main_view": {
+      "description": "Central container displaying the current game scene (location art, character sprites, or combat arena). Responsive sizing with fixed aspect ratio.",
+      "behavior": "Updates dynamically based on game state. Click/tap areas for interactive elements."
+    },
+    "sidebar": {
+      "description": "Collapsible panel containing inventory and quest log. Hidden by default on mobile, accessible via menu button.",
+      "behavior": "Inventory shows grid of items with tooltips on hover. Quest log displays active/completed quests with progress indicators."
+    },
+    "dialog_box": {
+      "description": "Fixed-position box at bottom of screen for character dialogues and player choices.",
+      "behavior": "Displays text sequentially with typewriter effect. Choice buttons appear at decision points. Auto-scales text for mobile."
+    },
+    "action_bar": {
+      "description": "Context-sensitive button row (explore, inventory, menu etc.). Bottom-centered on mobile, right-aligned on desktop.",
+      "behavior": "Buttons change based on game mode (e.g., combat actions during battles). Touch targets enlarged for mobile."
+    },
+    "hud": {
+      "description": "Minimal overlay showing health, current quest objective, and quick-access items.",
+      "behavior": "Health updates in real-time. Objective text truncates with ellipsis on small screens."
+    }
+  },
+  "state_management": {
+    "game_state": {
+      "description": "Tracks current mode (exploration, combat, dialogue etc.), visited locations, and global flags.",
+      "storage": "Persisted in sessionStorage with periodic autosaves."
+    },
+    "player_state": {
+      "description": "Manages health, inventory, equipped items, completed quests, and story decisions.",
+      "storage": "JSON structure with inventory as array of item IDs, quests as key-value pairs tracking progress."
+    },
+    "scene_state": {
+      "description": "Temporary state for current scene (NPCs present, interactive objects, dialogue progress).",
+      "storage": "Reset when changing locations, except for persistent scene changes (e.g., destroyed objects)."
+    },
+    "combat_state": {
+      "description": "Tracks turn order, enemy health, active effects during battles.",
+      "storage": "Temporary object created when combat initiates, discarded afterward."
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Interactive web-based UI": "Implemented through UI Controller and responsive components",
+      "Main storyline quests": "Managed by Quest System with state tracking",
+      "Character interaction system": "Handled by Dialog System and event-driven NPC behaviors",
+      "Basic inventory system": "Inventory UI with State Manager integration",
+      "Responsive design": "Adaptive layouts and input handling in all UI components"
+    },
+    "P1": {
+      "Combat system": "Combat Engine with turn-based state management",
+      "Side quests": "Extended Quest System with additional tracking",
+      "Decision points": "Dialog System branching with State Manager flags",
+      "Expanded inventory": "Enhanced Inventory UI with categorization"
+    },
+    "P2": {
+      "Advanced combat mechanics": "Combat Engine extensions with special move tracking",
+      "Multiple endings": "State Manager with ending condition checks",
+      "Mini-games": "Additional game modes managed by Game Manager",
+      "Social features": "External API integration points"
+    }
+  }
+}

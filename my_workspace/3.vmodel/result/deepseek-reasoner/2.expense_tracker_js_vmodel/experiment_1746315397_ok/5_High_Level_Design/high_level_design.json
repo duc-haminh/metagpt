@@ -1,0 +1,73 @@
+{
+  "component_diagram": "componentDiagram\n  UI Components {\n    [ExpenseFormUI]\n    [ExpenseListUI]\n    [SummaryPanel]\n  }\n  Core Components {\n    [ExpenseTracker]\n    [Expense Model]\n  }\n  Data Persistence {\n    [StorageService]\n  }\n  Utilities {\n    [StatsManager]\n  }\n  External Libraries {\n    [localStorage]\n    [Chart.js]\n  }\n\n  [ExpenseFormUI] --> [ExpenseTracker] : submitExpense()\n  [ExpenseListUI] --> [ExpenseTracker] : edit/delete events\n  [ExpenseTracker] --> [StorageService] : save/load/delete\n  [ExpenseTracker] --> [StatsManager] : calculateTotals()\n  [ExpenseTracker] --> [Expense Model] : create/update\n  [StatsManager] --> [Chart.js] : renderChart()\n  [StorageService] --> [localStorage] : read/write\n  [ExpenseListUI] <--> [ExpenseTracker] : data-binding\n  [SummaryPanel] <--> [StatsManager] : stats updates",
+  "component_interactions": {
+    "Form_Submission": "ExpenseFormUI validates inputs \u2192 dispatches custom event \u2192 ExpenseTracker processes \u2192 StorageService persists \u2192 UI components update",
+    "List_Operations": "ExpenseListUI handles edit/delete \u2192 ExpenseTracker updates model \u2192 StorageService syncs \u2192 StatsManager recalculates \u2192 DOM re-renders",
+    "Data_Synchronization": "StorageService triggers 'storage' event \u2192 ExpenseTracker reloads data \u2192 All dependent components refresh",
+    "Statistics_Update": "StatsManager observes expense array changes \u2192 recalculates totals \u2192 updates Chart.js visualization \u2192 SummaryPanel refreshes"
+  },
+  "data_flow": {
+    "Add_Expense": "User input \u2192 Form validation \u2192 Expense object creation \u2192 localStorage write \u2192 DOM list update + chart refresh",
+    "Edit_Expense": "Card edit click \u2192 Form population \u2192 Modified data validation \u2192 Array update \u2192 Selective DOM re-render",
+    "Delete_Expense": "Card delete \u2192 Array filter \u2192 Storage update \u2192 List re-render + stats recalc",
+    "Filter_Change": "Category selection \u2192 Array filter \u2192 List UI update (client-side only)",
+    "Persistence_Flow": "In-memory expenses array \u2194 JSON serialization \u2194 localStorage read/write \u2194 cross-tab sync"
+  },
+  "algorithms": {
+    "Add_Expense": "1. Validate required fields\n2. Generate UUID\n3. Create Expense instance\n4. Push to expenses array\n5. Save to localStorage\n6. Dispatch ADD event\n7. Update UI components",
+    "Update_Expense": "1. Find index by ID\n2. Merge new data with validation\n3. Update array item\n4. Save to storage\n5. Dispatch UPDATE event\n6. Refresh single list item",
+    "Delete_Expense": "1. Filter array by ID exclusion\n2. Update storage\n3. Dispatch DELETE event\n4. Remove DOM element",
+    "Calculate_Stats": "1. Group expenses by category\n2. Sum amounts per group\n3. Calculate percentages\n4. Sort by largest first\n5. Format for Chart.js",
+    "Render_List": "1. Apply category filter\n2. Sort by date\n3. Generate HTML template per expense\n4. Batch DOM update using DocumentFragment"
+  },
+  "interfaces": {
+    "ExpenseTracker": {
+      "methods": [
+        "addExpense(data)",
+        "updateExpense(id, data)",
+        "deleteExpense(id)",
+        "getFilteredExpenses()"
+      ],
+      "events": [
+        "EXPENSE_ADDED",
+        "EXPENSE_UPDATED",
+        "EXPENSE_DELETED"
+      ],
+      "data": "In-memory expenses array"
+    },
+    "StorageService": {
+      "methods": [
+        "save(expenses)",
+        "load()",
+        "delete(id)"
+      ],
+      "storage_key": "expense-tracker-data",
+      "data_format": "JSON array of Expense objects"
+    },
+    "ExpenseFormUI": {
+      "methods": [
+        "getFormData()",
+        "resetForm()",
+        "validateInputs()"
+      ],
+      "validation_rules": "Amount > 0, required fields, date \u2264 today"
+    },
+    "StatsManager": {
+      "methods": [
+        "calculateCategoryTotals()",
+        "renderChart()"
+      ],
+      "chart_config": "Pie chart with category colors, responsive sizing"
+    },
+    "Expense_Model": {
+      "properties": [
+        "id: string",
+        "amount: number",
+        "category: string",
+        "date: ISOString",
+        "description: string"
+      ],
+      "constructor": "Accepts data object with validation"
+    }
+  }
+}

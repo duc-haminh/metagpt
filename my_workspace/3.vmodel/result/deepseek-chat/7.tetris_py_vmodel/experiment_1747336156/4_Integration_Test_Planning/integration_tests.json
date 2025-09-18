@@ -1,0 +1,184 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Test Tetrimino generation and placement",
+      "steps": [
+        "Initialize GameEngine with TetriminoManager",
+        "Generate new Tetrimino",
+        "Verify Tetrimino appears at top-center of playfield",
+        "Verify next piece preview updates correctly"
+      ],
+      "expected_result": "New Tetrimino appears correctly at starting position and next piece preview updates"
+    },
+    {
+      "id": "IT-002",
+      "description": "Test Tetrimino movement and collision detection",
+      "steps": [
+        "Place Tetrimino near right wall",
+        "Attempt to move right",
+        "Verify collision prevents movement",
+        "Move left until left wall collision",
+        "Attempt rotation near wall"
+      ],
+      "expected_result": "Tetrimino stops at walls and rotation adjusts to prevent out-of-bounds"
+    },
+    {
+      "id": "IT-003",
+      "description": "Test line clearing and scoring integration",
+      "steps": [
+        "Manually fill all but one cell in a row",
+        "Place final piece to complete row",
+        "Verify row clears",
+        "Check score increases according to level",
+        "Verify grid shifts down correctly"
+      ],
+      "expected_result": "Completed lines clear, score updates appropriately, and grid adjusts"
+    },
+    {
+      "id": "IT-004",
+      "description": "Test level progression and speed increase",
+      "steps": [
+        "Simulate enough line clears to level up",
+        "Measure time between automatic drops",
+        "Verify speed increases according to level",
+        "Check level display updates"
+      ],
+      "expected_result": "Game speed increases and level display updates when threshold reached"
+    },
+    {
+      "id": "IT-005",
+      "description": "Test hold piece functionality",
+      "steps": [
+        "Store current piece in hold",
+        "Verify hold area displays piece",
+        "Generate new piece",
+        "Retrieve held piece",
+        "Verify piece swaps correctly"
+      ],
+      "expected_result": "Pieces swap between play and hold areas correctly with UI updates"
+    },
+    {
+      "id": "IT-006",
+      "description": "Test game state transitions",
+      "steps": [
+        "Start in START state",
+        "Transition to PLAYING",
+        "Pause game and verify PAUSED state",
+        "Resume to PLAYING",
+        "Force game over condition",
+        "Verify GAME_OVER state",
+        "Restart game"
+      ],
+      "expected_result": "All state transitions work with proper UI updates and game behavior"
+    },
+    {
+      "id": "IT-007",
+      "description": "Test rendering pipeline integration",
+      "steps": [
+        "Play game normally",
+        "Verify all UI elements update in real-time",
+        "Check piece colors match design",
+        "Verify score, level, and line displays update",
+        "Test pause and game over overlays"
+      ],
+      "expected_result": "All visual elements render correctly and update as game state changes"
+    },
+    {
+      "id": "IT-008",
+      "description": "Test input handling integration",
+      "steps": [
+        "Press all control keys",
+        "Verify corresponding game actions occur",
+        "Test input during pause and game over states",
+        "Verify menu navigation inputs"
+      ],
+      "expected_result": "All controls trigger correct game actions in appropriate states"
+    },
+    {
+      "id": "IT-009",
+      "description": "Test game over condition",
+      "steps": [
+        "Force pieces to stack to top",
+        "Verify game transitions to GAME_OVER",
+        "Check final score display",
+        "Verify input locks except for restart controls"
+      ],
+      "expected_result": "Game properly detects and handles game over condition"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-008",
+      "IT-009"
+    ],
+    "GameGrid": [
+      "IT-002",
+      "IT-003",
+      "IT-009"
+    ],
+    "Tetrimino": [
+      "IT-001",
+      "IT-002",
+      "IT-005"
+    ],
+    "TetriminoManager": [
+      "IT-001",
+      "IT-005"
+    ],
+    "ScoreSystem": [
+      "IT-003",
+      "IT-004"
+    ],
+    "LevelSystem": [
+      "IT-004"
+    ],
+    "UIManager": [
+      "IT-001",
+      "IT-005",
+      "IT-006",
+      "IT-007",
+      "IT-009"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "performance": "Game maintains consistent frame rate during all test scenarios",
+    "stability": "No crashes or memory leaks during extended test execution",
+    "integration": "All components interact correctly with proper data flow between systems",
+    "ui": "Visual elements update correctly and match expected behavior"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard input",
+    "software": "Python 3.x, Pygame library",
+    "display": "Minimum 800x600 resolution",
+    "controls": "Keyboard available for input testing",
+    "monitoring": "Performance profiling tools for frame rate measurement"
+  },
+  "test_data": {
+    "tetrimino_shapes": "All 7 standard Tetrimino shapes",
+    "grid_states": [
+      "Empty grid",
+      "Partially filled grid",
+      "Nearly complete rows",
+      "Stacked to top for game over"
+    ],
+    "score_values": [
+      "Single line clear",
+      "Multiple line clears",
+      "Level threshold values"
+    ],
+    "input_sequences": [
+      "Standard movement inputs",
+      "Rotation combinations",
+      "Hold piece sequences",
+      "State transition commands"
+    ]
+  }
+}

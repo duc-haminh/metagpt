@@ -1,0 +1,48 @@
+{
+  "architecture_description": "The Excel Processor system adopts a modular, layered architecture comprising the UI layer, the core processing layer, and the data management layer. The UI layer, built with PySimpleGUI, provides an intuitive interface with buttons, checkboxes, and a scrollable data display area, facilitating user interactions such as file selection, previewing, merging, and null handling. The core processing layer includes dedicated classes for reading Excel files (ExcelReader), merging multiple files (ExcelMerger), and handling null values (NullHandler). These classes encapsulate pandas-based operations, ensuring separation of concerns and reusability. The MainApp class orchestrates the overall workflow, managing event handling, state updates, and data flow between UI and processing components. Data flows from user actions (file selection) through the UI to the processing classes, with results displayed back in the UI. Error handling is integrated at each step to ensure robustness. The system is designed for easy deployment via packaging tools, supporting cross-platform distribution, with dependencies managed through requirements files or virtual environments.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": {
+        "read_file": "Loads an Excel file into a pandas DataFrame",
+        "get_sheet_names": "Returns list of sheet names in the Excel file",
+        "get_data": "Retrieves data from a specified sheet"
+      }
+    },
+    "ExcelMerger": {
+      "methods": {
+        "merge_files": "Merges multiple DataFrames into a single DataFrame",
+        "save_merged_file": "Saves the merged DataFrame to an Excel file"
+      }
+    },
+    "NullHandler": {
+      "methods": {
+        "replace_nulls": "Replaces null values with 'N/A'",
+        "skip_nulls": "Removes rows with null values"
+      }
+    },
+    "MainApp": {
+      "methods": {
+        "setup_ui": "Initializes the GUI components",
+        "bind_events": "Associates button clicks with handler functions",
+        "load_files": "Handles file selection and loading",
+        "preview_file": "Displays selected file content in the UI",
+        "merge_files": "Performs merging of selected files",
+        "handle_nulls": "Processes null values based on user choice",
+        "update_display": "Refreshes the data display area",
+        "run": "Starts the main event loop"
+      }
+    }
+  },
+  "data_flow": "User initiates file selection via the 'Select Files' button, triggering MainApp to open a file dialog. Selected files are passed to ExcelReader.read_file, which loads each into a pandas DataFrame. When 'Preview' is clicked, the selected DataFrame is sent to the UI for display in the scrollable table. If 'Handle Null Values' is checked, the corresponding method in NullHandler is invoked to process nulls in the DataFrame. When 'Merge Files' is clicked, all loaded DataFrames are passed to ExcelMerger.merge_files, resulting in a consolidated DataFrame, which can then be saved or previewed. Data flows between UI events, processing classes, and display components, with state maintained in the MainApp class, ensuring synchronization between user actions and data representations.",
+  "library_dependencies": [
+    "PySimpleGUI for GUI components and event handling",
+    "pandas for Excel file reading, merging, and data manipulation",
+    "openpyxl for supporting .xlsx files",
+    "xlrd for supporting .xls files"
+  ],
+  "main_loop": "The application enters a continuous event loop where it waits for user interactions. On 'Select Files', it opens a file dialog and loads selected files via ExcelReader. On 'Preview', it displays the current selected file's data. On 'Merge Files', it consolidates all loaded DataFrames and updates the display. If 'Handle Null Values' is toggled, the corresponding null handling method is invoked before display or merging. The loop handles exceptions gracefully, providing user feedback for errors, and updates the status bar accordingly. The loop terminates upon user closing the window.",
+  "state_management": "Application state is centrally managed within MainApp, which maintains variables such as loaded_files (list of DataFrames), current_file_index, merged_dataframe, and user options (null handling mode). State updates occur upon file loading, previewing, merging, and null handling actions. This ensures consistent data flow and UI synchronization. The state variables are encapsulated within MainApp to prevent external modification, and UI components are refreshed based on the current state.",
+  "requirements_mapping": "All product requirements are mapped as follows: Reading and displaying Excel files (P0) is handled by ExcelReader and UI preview functions; merging files (P1) is managed by ExcelMerger; support for both formats (P2) is achieved via pandas with openpyxl and xlrd; user-friendly UI is built with PySimpleGUI; full content display with scrollbars is implemented in the data display area; null value handling options are provided via NullHandler; the 'Preview' and 'Handle Null Values' buttons directly correspond to user stories; the system's modular design ensures extensibility and maintainability.",
+  "error_handling": "Robust error handling is integrated at each step: file loading errors (invalid format, corrupted files) are caught and reported; null handling errors are managed gracefully; merging errors (e.g., incompatible data) are caught with user notifications; UI exceptions are handled to prevent crashes. Error messages are displayed in the status bar or popup dialogs, guiding users to resolve issues. Logging can be added for debugging and audit purposes.",
+  "deployment_strategy": "The application will be packaged as a standalone executable using tools like PyInstaller or cx_Freeze, ensuring cross-platform compatibility. Dependencies are specified in a requirements.txt file or managed via virtual environments. The installer or executable can be distributed through internal networks, cloud storage, or app stores. Documentation and user guides accompany the deployment package. Updates are managed via versioning, with clear instructions for users to upgrade. The deployment process emphasizes ease of installation, minimal configuration, and reliable operation across target platforms."
+}

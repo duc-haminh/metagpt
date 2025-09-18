@@ -1,0 +1,110 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-EXPENSE-01",
+      "description": "Validate expense model rejects invalid amounts",
+      "component": "Expense",
+      "test_data": ["invalid_expense_negative", "invalid_expense_zero"]
+    },
+    {
+      "id": "TC-EXPENSE-02",
+      "description": "Validate expense model accepts valid ISO dates",
+      "component": "Expense",
+      "test_data": ["valid_expense_current_date", "invalid_expense_future_date"]
+    },
+    {
+      "id": "TC-FORM-01",
+      "description": "Form submission dispatches expense-submit event with valid data",
+      "component": "ExpenseFormUI",
+      "test_data": ["valid_form_input"]
+    },
+    {
+      "id": "TC-FORM-02",
+      "description": "Form shows error messages for invalid inputs",
+      "component": "ExpenseFormUI",
+      "test_data": ["invalid_form_missing_fields", "invalid_amount_format"]
+    },
+    {
+      "id": "TC-LIST-01",
+      "description": "Renders correct number of expense cards",
+      "component": "ExpenseListUI",
+      "test_data": ["empty_expenses", "three_expenses", "150_expenses"]
+    },
+    {
+      "id": "TC-LIST-02",
+      "description": "Edit button click returns correct expense ID",
+      "component": "ExpenseListUI",
+      "test_data": ["expense_with_known_id"]
+    },
+    {
+      "id": "TC-STORAGE-01",
+      "description": "Persists data with correct storage format",
+      "component": "StorageService",
+      "test_data": ["sample_expense_data"]
+    },
+    {
+      "id": "TC-STORAGE-02",
+      "description": "Handles localStorage quota exceeded error",
+      "component": "StorageService",
+      "test_data": ["large_dataset_1mb"]
+    },
+    {
+      "id": "TC-STATS-01",
+      "description": "Calculates category percentages correctly",
+      "component": "StatsManager",
+      "test_data": ["mixed_category_expenses"]
+    },
+    {
+      "id": "TC-STATS-02",
+      "description": "Chart updates only when data changes >20%",
+      "component": "StatsManager",
+      "test_data": ["small_data_change", "large_data_change"]
+    },
+    {
+      "id": "TC-CATEGORY-01",
+      "description": "Prevents duplicate category creation",
+      "component": "Category",
+      "test_data": ["duplicate_category_attempt"]
+    },
+    {
+      "id": "TC-CATEGORY-02",
+      "description": "Validates custom category name length",
+      "component": "Category",
+      "test_data": ["valid_custom_category", "long_category_name"]
+    }
+  ],
+  "component_coverage": {
+    "ExpenseFormUI": ["TC-FORM-01", "TC-FORM-02"],
+    "ExpenseListUI": ["TC-LIST-01", "TC-LIST-02"],
+    "StorageService": ["TC-STORAGE-01", "TC-STORAGE-02"],
+    "StatsManager": ["TC-STATS-01", "TC-STATS-02"],
+    "Expense": ["TC-EXPENSE-01", "TC-EXPENSE-02"],
+    "Category": ["TC-CATEGORY-01", "TC-CATEGORY-02"]
+  },
+  "pass_criteria": {
+    "all_tests_pass": true,
+    "coverage_threshold": "90% line coverage for component classes",
+    "validation_checks": "All specified validation rules enforced",
+    "event_handling": "Custom events dispatched with correct payloads",
+    "error_handling": "Graceful degradation for storage errors"
+  },
+  "test_environment": {
+    "runtime": "Node 18+ with JSDOM",
+    "dependencies": ["jest", "jest-localstorage-mock", "chart.js test utilities"],
+    "browser_apis": ["localStorage mock", "DOM elements mock"],
+    "test_framework": "Jest 29+",
+    "special_config": "CSS media query mocking for responsive tests"
+  },
+  "test_data": {
+    "invalid_expense_negative": {"amount": -50, "date": "2024-01-01"},
+    "valid_expense_current_date": {"amount": 100, "date": new Date().toISOString()},
+    "three_expenses": [{"id": "1"}, {"id": "2"}, {"id": "3"}],
+    "sample_expense_data": {"expenses": [], "meta": {"version": 1}},
+    "mixed_category_expenses": [
+      {"category": "Food", "amount": 50},
+      {"category": "Transport", "amount": 30}
+    ],
+    "duplicate_category_attempt": {"name": "Food", "color": "#000000"},
+    "long_category_name": "A very long category name that exceeds limits"
+  }
+}

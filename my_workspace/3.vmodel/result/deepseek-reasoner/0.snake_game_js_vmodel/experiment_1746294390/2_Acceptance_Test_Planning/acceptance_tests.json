@@ -1,0 +1,161 @@
+{
+  "test_cases": [
+    {
+      "id": "TC01",
+      "description": "Verify dual control schemes (arrow keys and WASD)",
+      "expected_result": "Snake responds to both arrow key and WASD inputs with correct directional movement"
+    },
+    {
+      "id": "TC02",
+      "description": "Test snake movement and growth mechanics",
+      "expected_result": "Snake moves continuously in set direction, grows by 1 segment when eating food, maintains body cohesion"
+    },
+    {
+      "id": "TC03",
+      "description": "Validate wall collision detection",
+      "expected_result": "Game over triggers immediately when snake head contacts wall boundaries"
+    },
+    {
+      "id": "TC04",
+      "description": "Check food spawning mechanism",
+      "expected_result": "New food spawns in random grid location not occupied by snake body after consumption"
+    },
+    {
+      "id": "TC05",
+      "description": "Verify self-collision detection",
+      "expected_result": "Game over triggers immediately when snake head contacts any body segment"
+    },
+    {
+      "id": "TC06",
+      "description": "Test score tracking system",
+      "expected_result": "Score increases by 10 points per food consumed, displays in top-left UI"
+    },
+    {
+      "id": "TC07",
+      "description": "Validate game loop performance",
+      "expected_result": "Consistent 60fps rendering with smooth animation across Chrome/Firefox/Safari"
+    },
+    {
+      "id": "TC08",
+      "description": "Verify game state management",
+      "expected_result": "Clear transitions between start screen, active game, pause state, and game over overlay"
+    },
+    {
+      "id": "TC09",
+      "description": "Test responsive canvas scaling",
+      "expected_result": "Game canvas maintains aspect ratio and scales between 400x400px (desktop) to 300x300px (mobile)"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify mobile touch controls",
+      "expected_result": "Directional touch buttons appear on mobile, provide equivalent control to keyboard inputs"
+    },
+    {
+      "id": "TC11",
+      "description": "Validate high score persistence",
+      "expected_result": "Highest score persists via local storage between sessions, displays in top-right UI"
+    },
+    {
+      "id": "TC12",
+      "description": "Test progressive difficulty scaling",
+      "expected_result": "Game speed increases by 5% for every 50 points scored"
+    },
+    {
+      "id": "TC13",
+      "description": "Check visual/audio feedback system",
+      "expected_result": "Food consumption triggers particle effect and sound, collisions play game over sound"
+    },
+    {
+      "id": "TC14",
+      "description": "Verify control customization",
+      "expected_result": "Settings menu allows switching between control schemes and adjusting audio levels"
+    },
+    {
+      "id": "TC15",
+      "description": "Test pause functionality",
+      "expected_result": "Spacebar pauses/resumes game, pause button toggles state, overlay displays correctly"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Snake movement system with direction controls": [
+        "TC01",
+        "TC02"
+      ],
+      "Food spawning mechanism with collision detection": [
+        "TC04"
+      ],
+      "Grid-based collision system (walls/self)": [
+        "TC03",
+        "TC05"
+      ],
+      "Score increment logic on food consumption": [
+        "TC06"
+      ],
+      "Basic game loop with render/update cycles": [
+        "TC07"
+      ]
+    },
+    "P1": {
+      "Score display UI element": [
+        "TC06"
+      ],
+      "Game state management (start/pause/over)": [
+        "TC08",
+        "TC15"
+      ],
+      "Responsive canvas scaling": [
+        "TC09"
+      ],
+      "Mobile-friendly touch controls": [
+        "TC10"
+      ],
+      "Local storage for high scores": [
+        "TC11"
+      ]
+    },
+    "P2": {
+      "Progressive speed increase based on score": [
+        "TC12"
+      ],
+      "Visual effects for food consumption": [
+        "TC13"
+      ],
+      "Audio feedback system": [
+        "TC13"
+      ],
+      "Settings menu for control customization": [
+        "TC14"
+      ],
+      "Pause game hotkey support": [
+        "TC15"
+      ]
+    }
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass 100%",
+    "conditional": {
+      "P1": "Minimum 90% pass rate (at least 5/6 P1 requirements)",
+      "P2": "Minimum 80% pass rate (at least 4/5 P2 requirements)"
+    }
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome 115+",
+      "Firefox 110+",
+      "Safari 16.4+"
+    ],
+    "devices": [
+      "Desktop (Windows/macOS)",
+      "Mobile (iOS/Android)"
+    ],
+    "screen_resolutions": [
+      "Desktop: 1920x1080",
+      "Mobile: 360x640"
+    ]
+  },
+  "test_data": {
+    "predefined_scores": "High score entry in localStorage: 250 points",
+    "test_inputs": "Predefined sequence of directional commands for reproducible movement tests"
+  }
+}

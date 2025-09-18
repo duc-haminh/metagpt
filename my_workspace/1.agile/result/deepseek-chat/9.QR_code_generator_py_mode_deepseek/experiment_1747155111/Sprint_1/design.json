@@ -1,0 +1,101 @@
+{
+  "architecture_description": "The QR Code Generator system architecture is designed to be modular, separating the core QR code generation functionality from the user interface. The system consists of a QRGenerator class that handles all QR code operations (generation, preview, saving), and a GUI interface built with Tkinter for user interaction. The architecture supports basic QR code generation from text input and saving in multiple formats, with clear separation between business logic and presentation layers.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Generates QR code from input text with optional parameters (size, color, error correction)",
+        "preview": "Displays generated QR code in the GUI preview area",
+        "save": "Saves QR code to specified file in supported formats (PNG, JPG, SVG)"
+      },
+      "properties": {
+        "qr_code": "Stores the generated QR code object",
+        "last_generated": "Timestamp of last generation"
+      }
+    },
+    "GUIInterface": {
+      "methods": {
+        "setup_ui": "Creates and arranges all GUI components",
+        "handle_generate": "Event handler for generate button",
+        "handle_save": "Event handler for save button",
+        "show_error": "Displays error messages to user"
+      },
+      "properties": {
+        "root_window": "Main application window",
+        "text_input": "Text input field component",
+        "preview_area": "QR code display component"
+      }
+    }
+  },
+  "data_flow": [
+    "User enters text in GUI input field",
+    "GUI passes text and parameters to QRGenerator.generate()",
+    "QRGenerator creates QR code using qrcode library",
+    "Generated QR code is stored in QRGenerator instance",
+    "QR code data is passed to GUI for preview display",
+    "When saving, GUI calls QRGenerator.save() with format and filename",
+    "QRGenerator uses Pillow library to save in requested format"
+  ],
+  "library_setup": {
+    "qrcode": {
+      "purpose": "Core QR code generation functionality",
+      "version": ">=7.0",
+      "key_features": [
+        "QRCode generation",
+        "Basic customization",
+        "Error correction levels"
+      ]
+    },
+    "Pillow": {
+      "purpose": "Image processing and format conversion",
+      "version": ">=8.0",
+      "key_features": [
+        "Image saving in multiple formats",
+        "Color manipulation",
+        "Image display"
+      ]
+    },
+    "tkinter": {
+      "purpose": "GUI interface components",
+      "version": "Included with Python",
+      "key_features": [
+        "Window management",
+        "Input components",
+        "Image display"
+      ]
+    }
+  },
+  "main_workflow": {
+    "input_processing": "Text is validated (non-empty, length check) before generation",
+    "generation": "QRGenerator creates QR code with default/specified parameters",
+    "preview": "Generated image is converted to Tkinter-compatible format and displayed",
+    "saving": "User selects format and location, image is saved using appropriate Pillow methods"
+  },
+  "error_handling": {
+    "input_errors": {
+      "empty_input": "Show 'Input cannot be empty' error",
+      "excessive_length": "Warn about possible QR code complexity"
+    },
+    "generation_errors": {
+      "data_too_large": "Handle cases where input exceeds QR code capacity"
+    },
+    "save_errors": {
+      "invalid_path": "Check write permissions and path validity",
+      "unsupported_format": "Validate format before saving attempt"
+    },
+    "display": "All errors are shown in GUI status area with clear messages"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Text input field": "Implemented in GUIInterface.text_input",
+      "Save functionality": "QRGenerator.save() with PNG support",
+      "Preview functionality": "GUIInterface.preview_area and QRGenerator.preview()",
+      "Error handling": "GUIInterface.show_error() and validation checks",
+      "Simple GUI interface": "GUIInterface.setup_ui() creates all components"
+    },
+    "P1": {
+      "Customization options": "QRGenerator.generate() accepts size/color parameters",
+      "Additional formats": "QRGenerator.save() extended with JPG support",
+      "Responsive design": "GUI components use Tkinter geometry managers"
+    }
+  }
+}

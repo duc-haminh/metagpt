@@ -1,0 +1,64 @@
+{
+  "component_diagram": "componentDiagram\n    GameEngine --> PhysicsEngine: collision data\n    GameEngine --> InputHandler: control signals\n    GameEngine --> SoundManager: event triggers\n    GameEngine --> GameStateManager: state changes\n    InputHandler --> Paddle: position updates\n    PhysicsEngine --> Ball: trajectory calculations\n    PhysicsEngine --> Paddle: collision detection\n    GameStateManager --> UIController: state notifications\n    UIController --> GameCanvas: render commands\n    SoundManager --> AudioSystem: playback commands\n    GameEngine --> UIController: score updates",
+  "component_interactions": {
+    "GameEngine": "Orchestrates frame updates, delegates physics calculations to PhysicsEngine, routes input signals to Paddle objects, and coordinates state transitions through GameStateManager",
+    "InputHandler": "Listens for keyboard events (W/S/Arrow keys), converts to normalized paddle movement values, and updates Paddle Y positions via moveUp()/moveDown() methods",
+    "PhysicsEngine": "Receives Ball/Paddle states from GameEngine, detects collisions using bounding box calculations, adjusts Ball trajectory via reflect() method, and triggers collision events to SoundManager",
+    "UIController": "Subscribes to GameStateManager changes, manages canvas rendering loop via requestAnimationFrame, updates DOM elements for scores/overlays, and handles UI event delegation",
+    "SoundManager": "Listens for collision/score events from PhysicsEngine and GameEngine, queues Web Audio API sound playback with priority-based scheduling",
+    "GameStateManager": "Maintains finite state machine (START/PLAYING/PAUSED/GAME_OVER), enforces valid state transitions, and notifies observers via publish-subscribe pattern"
+  },
+  "data_flow": {
+    "input_processing": "Raw keyboard events \u2192 InputHandler normalization \u2192 Paddle position deltas \u2192 GameEngine position validation",
+    "physics_pipeline": "Ball position/speed \u2192 PhysicsEngine collision detection \u2192 Trajectory adjustment \u2192 Updated position/speed \u2192 Game state delta",
+    "rendering_flow": "GameStateManager state \u2192 UIController DOM updates \u2192 Canvas context draw calls \u2192 Composite layer rendering",
+    "audio_flow": "Collision type detection \u2192 SoundManager event mapping \u2192 Audio buffer selection \u2192 Gain/pitch modulation \u2192 Web Audio output",
+    "state_synchronization": "Score changes/win conditions \u2192 GameEngine validation \u2192 GameStateManager persistence \u2192 UIController/SoundManager notifications"
+  },
+  "algorithms": {
+    "collision_detection": "1. Calculate ball's next position\n2. Check canvas boundaries for wall collisions\n3. Axis-Aligned Bounding Box (AABB) test between ball and paddles\n4. Determine collision side (top/bottom/front)\n5. Adjust ball speed vector based on collision angle\n6. Apply speed multiplier after 5 consecutive hits",
+    "ball_trajectory": "1. Apply base speed (px/frame) to X/Y coordinates\n2. Add acceleration factor after collisions\n3. Clamp maximum speed thresholds\n4. Apply directional inversion on wall/paddle contact",
+    "paddle_movement": "1. Receive normalized input (-1 to +1)\n2. Multiply by frame delta time\n3. Apply to current Y position\n4. Constrain within canvas boundaries\n5. Smooth movement using easing function",
+    "score_handling": "1. Detect ball out-of-bounds behind paddle\n2. Increment opponent's score\n3. Check win condition (score \u226511)\n4. Reset ball position\n5. Update session statistics\n6. Trigger UI score flash animation",
+    "sound_triggering": "1. Subscribe to collision events\n2. Map event type to sound profile\n3. Check current audio context state\n4. Apply spatial audio effects based on collision location\n5. Queue sound with priority override"
+  },
+  "interfaces": {
+    "GameEngine": {
+      "public_methods": {
+        "startGame()": "Initializes game objects and starts main loop",
+        "resetPhysics()": "Resets ball/paddle positions and speed",
+        "updateScore()": "Modifies player scores and checks win conditions"
+      },
+      "events": {
+        "scoreChanged": "Emits {player: 1|2, newScore: number}",
+        "gameStateChange": "Broadcasts state transitions"
+      }
+    },
+    "PhysicsEngine": {
+      "public_methods": {
+        "calculateFrame()": "Processes all collision detection and position updates",
+        "getBallState()": "Returns current ball position/speed",
+        "resetSpeed()": "Reverts to initial movement parameters"
+      }
+    },
+    "InputHandler": {
+      "public_methods": {
+        "bindKeys()": "Attaches event listeners to specified key codes",
+        "getInputState()": "Returns normalized movement values"
+      }
+    },
+    "UIController": {
+      "public_methods": {
+        "renderFrame()": "Manages canvas drawing operations",
+        "showOverlay()": "Controls translucent UI overlays",
+        "updateScoreDisplay()": "Modifies DOM score elements"
+      }
+    },
+    "SoundManager": {
+      "public_methods": {
+        "playEffect()": "Accepts sound type enum (PADDLE, WALL, SCORE)",
+        "setVolume()": "Adjusts master output level"
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "name": "Valid User Login",
+      "description": "Verify successful authentication with correct credentials",
+      "component": "UserManagementService",
+      "steps": [
+        "Send POST /auth/login with valid email/password",
+        "Check response status code",
+        "Validate JWT structure"
+      ],
+      "expected_result": "200 OK with valid JWT tokens in body and cookie"
+    },
+    {
+      "id": "TC-002",
+      "name": "Grammar Exercise Generation",
+      "description": "Test personalized exercise creation based on error patterns",
+      "component": "ExerciseGenerator",
+      "steps": [
+        "Seed Redis with user error data",
+        "Call grammar generation endpoint",
+        "Analyze generated exercise structure"
+      ],
+      "expected_result": "Exercise contains 4 options with Markov chain distractors and contextual hints"
+    },
+    {
+      "id": "TC-003",
+      "name": "Pronunciation Scoring",
+      "description": "Validate speech analysis pipeline",
+      "component": "SpeechProcessingModule",
+      "steps": [
+        "Submit 16kHz Linear16 encoded audio sample",
+        "Process through noise reduction filters",
+        "Analyze API response"
+      ],
+      "expected_result": "Composite score calculated as 0.4*accuracy + 0.3*fluency + 0.2*prosody + 0.1*confidence"
+    },
+    {
+      "id": "TC-004",
+      "name": "Spaced Repetition Scheduling",
+      "description": "Test interval calculation algorithm",
+      "component": "spaced_repetition",
+      "steps": [
+        "Input previous_interval=2, success_rate=0.8",
+        "Calculate new difficulty",
+        "Compute next review date"
+      ],
+      "expected_result": "new_interval = 2 \u00d7 (1 + e^(-0.1\u00d70.8)) \u2248 2.85 days with UTC offset adjustment"
+    },
+    {
+      "id": "TC-005",
+      "name": "Badge Allocation",
+      "description": "Verify DailyStreak badge awarding",
+      "component": "gamification_rules",
+      "steps": [
+        "Simulate 5 consecutive days of >30min activity",
+        "Check badge assignment",
+        "Verify cooldown enforcement"
+      ],
+      "expected_result": "DailyStreak badge added to user profile after 5 valid days"
+    },
+    {
+      "id": "TC-006",
+      "name": "Database Schema Compliance",
+      "description": "Validate UserProfile data structure",
+      "component": "PostgreSQL",
+      "steps": [
+        "Create test user with all profile fields",
+        "Query database schema information",
+        "Verify data types and constraints"
+      ],
+      "expected_result": "User record matches UUID primary key and ENUM proficiency_level constraints"
+    },
+    {
+      "id": "TC-007",
+      "name": "API Rate Limiting",
+      "description": "Test endpoint request throttling",
+      "component": "UserManagementService",
+      "steps": [
+        "Send 6 login requests in 60 seconds",
+        "Monitor response headers"
+      ],
+      "expected_result": "429 status code on 6th request with Retry-After header"
+    },
+    {
+      "id": "TC-008",
+      "name": "Content Version Control",
+      "description": "Verify grammar content schema validation",
+      "component": "ContentDeliveryEngine",
+      "steps": [
+        "Retrieve latest grammar document",
+        "Check BSON schema_version",
+        "Validate embedded exercises"
+      ],
+      "expected_result": "Schema version 2.1 with valid Protobuf-encoded exercise bundles"
+    },
+    {
+      "id": "TC-009",
+      "name": "WebSocket Audio Handling",
+      "description": "Test real-time pronunciation feedback",
+      "component": "WebSocket_API",
+      "steps": [
+        "Send base64 audio over WebSocket",
+        "Measure response time",
+        "Check error conditions"
+      ],
+      "expected_result": "Feedback delivered <500ms with score 0-100 or 4401 error for low quality"
+    },
+    {
+      "id": "TC-010",
+      "name": "Token Expiration",
+      "description": "Validate JWT expiration enforcement",
+      "component": "UserManagementService",
+      "steps": [
+        "Use expired access token",
+        "Attempt protected API call",
+        "Check error response"
+      ],
+      "expected_result": "401 Unauthorized with 'Token expired' message"
+    }
+  ],
+  "component_coverage": {
+    "UserManagementService": [
+      "TC-001",
+      "TC-007",
+      "TC-010"
+    ],
+    "ExerciseGenerator": [
+      "TC-002"
+    ],
+    "SpeechProcessingModule": [
+      "TC-003"
+    ],
+    "spaced_repetition": [
+      "TC-004"
+    ],
+    "gamification_rules": [
+      "TC-005"
+    ],
+    "PostgreSQL": [
+      "TC-006"
+    ],
+    "ContentDeliveryEngine": [
+      "TC-008"
+    ],
+    "WebSocket_API": [
+      "TC-009"
+    ]
+  },
+  "pass_criteria": {
+    "success_threshold": "100% of test cases must pass",
+    "performance": {
+      "api_response": "<200ms for 95% of requests",
+      "audio_processing": "<1s end-to-end latency"
+    },
+    "security": {
+      "token_validation": "0 successful authentications with invalid tokens",
+      "encryption": "All sensitive data encrypted at rest and in transit"
+    }
+  },
+  "test_environment": {
+    "services": [
+      "PostgreSQL 14",
+      "MongoDB 6.0",
+      "Redis 7.0",
+      "Mock Google Speech API"
+    ],
+    "tools": [
+      "Jest 29",
+      "Postman 10",
+      "WebSocket Test Client",
+      "JMeter 5.5"
+    ],
+    "config": {
+      "timezone": "UTC+0",
+      "network": "Isolated testing VLAN",
+      "monitoring": "Prometheus/Grafana dashboard"
+    }
+  },
+  "test_data": {
+    "users": [
+      {
+        "email": "test_user@elc.com",
+        "password": "ValidPass123!",
+        "proficiency_level": "B1"
+      }
+    ],
+    "exercises": [
+      {
+        "exercise_id": "GRAM-001",
+        "difficulty": 0.75,
+        "error_patterns": [
+          "third_conditional"
+        ]
+      }
+    ],
+    "audio_samples": {
+      "valid": "base64 encoded 16kHz Linear16 clip",
+      "noisy": "low SNR audio sample"
+    },
+    "api_tokens": {
+      "valid": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlRlc3QgVXNlciIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+      "expired": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTg3MzQwMDAsImlhdCI6MTY5ODczNDAwMH0.7Gm6Y4J7XRl7k4Jj7k4J7XRl7k4Jj7k4J7XRl7k4Jj"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify QR code generation from manual text input with default settings",
+      "steps": [
+        "Open the application GUI",
+        "Enter valid text/data into the input field",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "A QR code is generated and displayed in the preview pane matching the input data with default customization settings"
+    },
+    {
+      "id": "TC002",
+      "description": "Verify QR code customization: size, color, and error correction level",
+      "steps": [
+        "Enter valid data",
+        "Adjust size slider to a specific value",
+        "Select a color from the color picker",
+        "Choose an error correction level from the dropdown",
+        "Click 'Generate'"
+      ],
+      "expected_result": "Generated QR code reflects the selected size, color, and error correction level in the preview"
+    },
+    {
+      "id": "TC003",
+      "description": "Verify preview updates in real-time upon changing input or customization options",
+      "steps": [
+        "Enter data",
+        "Modify size, color, or error correction options",
+        "Observe the preview pane"
+      ],
+      "expected_result": "Preview updates immediately to reflect the latest input and customization changes"
+    },
+    {
+      "id": "TC004",
+      "description": "Verify saving QR code in PNG format",
+      "steps": [
+        "Generate a QR code",
+        "Click 'Save' and select PNG format",
+        "Choose save location and confirm"
+      ],
+      "expected_result": "A PNG file of the QR code is saved successfully at the specified location"
+    },
+    {
+      "id": "TC005",
+      "description": "Verify saving QR code in JPG format",
+      "steps": [
+        "Generate a QR code",
+        "Click 'Save' and select JPG format",
+        "Choose save location and confirm"
+      ],
+      "expected_result": "A JPG file of the QR code is saved successfully at the specified location"
+    },
+    {
+      "id": "TC006",
+      "description": "Verify saving QR code in SVG format",
+      "steps": [
+        "Generate a QR code",
+        "Click 'Save' and select SVG format",
+        "Choose save location and confirm"
+      ],
+      "expected_result": "An SVG file of the QR code is saved successfully at the specified location"
+    },
+    {
+      "id": "TC007",
+      "description": "Verify batch processing from a valid input file",
+      "steps": [
+        "Upload a file containing multiple data entries",
+        "Click 'Generate' for batch processing"
+      ],
+      "expected_result": "Multiple QR codes are generated for each data entry and displayed or saved accordingly"
+    },
+    {
+      "id": "TC008",
+      "description": "Verify application handles invalid input data gracefully",
+      "steps": [
+        "Enter invalid data (e.g., empty string, unsupported characters)",
+        "Click 'Generate'"
+      ],
+      "expected_result": "An error message is displayed indicating invalid input, and no QR code is generated"
+    },
+    {
+      "id": "TC009",
+      "description": "Verify application handles invalid file input during batch processing",
+      "steps": [
+        "Upload a malformed or unsupported file",
+        "Attempt to generate QR codes"
+      ],
+      "expected_result": "An error message is displayed, and batch processing is halted without crashing"
+    },
+    {
+      "id": "TC010",
+      "description": "Verify responsiveness of the GUI on different devices",
+      "steps": [
+        "Open the application on a desktop and a tablet",
+        "Resize window or change device orientation",
+        "Interact with input fields and buttons"
+      ],
+      "expected_result": "The interface remains usable, with elements properly aligned and accessible"
+    }
+  ],
+  "requirements_coverage": {
+    "Text input for QR code content": [
+      "TC001",
+      "TC008"
+    ],
+    "Customization options (size, color, error correction level)": [
+      "TC002"
+    ],
+    "Save functionality in PNG, JPG, SVG formats": [
+      "TC004",
+      "TC005",
+      "TC006"
+    ],
+    "Preview functionality": [
+      "TC001",
+      "TC002",
+      "TC003"
+    ],
+    "Batch generation from file input": [
+      "TC007"
+    ],
+    "Simple GUI interface": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007",
+      "TC008",
+      "TC009",
+      "TC010"
+    ],
+    "Error handling for invalid inputs": [
+      "TC008",
+      "TC009"
+    ],
+    "Responsive design": [
+      "TC010"
+    ]
+  },
+  "pass_criteria": "The system passes all test cases where the actual results match the expected results. All critical functionalities, including QR code generation, customization, saving in multiple formats, batch processing, and error handling, must work correctly. The application should handle invalid inputs gracefully without crashes and maintain responsiveness across devices.",
+  "test_environment": "The tests should be conducted on a desktop and a tablet with modern browsers or operating systems. The environment should have Python installed with the necessary libraries (qrcode, pillow), and the GUI should be accessible via a desktop application or web interface. Test files for batch processing should be prepared in supported formats (e.g., CSV, TXT). Network connectivity is not required unless the application is web-based. Screen resolution should vary to test responsiveness.",
+  "test_data": "Sample text/data entries for QR code generation, including alphanumeric, special characters, and empty strings. Batch input files containing multiple data entries in supported formats. Invalid data samples such as empty files, unsupported formats, or malformed entries."
+}

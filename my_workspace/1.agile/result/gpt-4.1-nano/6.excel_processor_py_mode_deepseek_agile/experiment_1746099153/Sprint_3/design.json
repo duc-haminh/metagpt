@@ -1,0 +1,54 @@
+{
+  "architecture_description": "The system architecture for the Excel Processor focusing on file merging functionality is modular and layered. It comprises core classes responsible for reading Excel files, handling null values, and merging datasets, integrated with a PySimpleGUI-based user interface. The architecture ensures separation of concerns: data operations are encapsulated within dedicated classes, while UI interactions are managed by the MainApp class. Data flows from user inputs (file selection, options) through the data processing classes, culminating in data display and file output. The design emphasizes extensibility, maintainability, and seamless support for both .xlsx and .xls formats, with clear data flow pathways and robust state management.",
+  "class_diagram": {
+    "classes": {
+      "ExcelReader": {
+        "methods": [
+          "read_file(filepath)",
+          "get_sheet_names()",
+          "get_data(sheet_name)"
+        ]
+      },
+      "ExcelMerger": {
+        "methods": [
+          "merge_files(list_of_dataframes)",
+          "save_merged_file(output_path)"
+        ]
+      },
+      "NullHandler": {
+        "methods": [
+          "replace_nulls(dataframe, replacement='N/A')",
+          "skip_nulls(dataframe)"
+        ]
+      },
+      "MainApp": {
+        "methods": [
+          "setup_ui()",
+          "bind_events()",
+          "load_files()",
+          "display_data(dataframe)",
+          "handle_merge()",
+          "handle_preview()",
+          "update_status(message)"
+        ],
+        "attributes": [
+          "window",
+          "file_list",
+          "current_dataframe",
+          "null_handling_enabled",
+          "merged_dataframe"
+        ]
+      }
+    }
+  },
+  "data_flow": "User interacts with the UI to select files and set options. The MainApp class captures these events, invoking ExcelReader to load data from selected files. Data is stored in memory as pandas DataFrames. If null handling is enabled, NullHandler processes the data accordingly. For merging, ExcelMerger combines multiple DataFrames into a single DataFrame, which can then be saved or displayed. Data flows from file selection through reading, optional null handling, merging, and finally to display or export. The UI updates dynamically based on user actions and processing results.",
+  "library_dependencies": [
+    "PySimpleGUI",
+    "pandas",
+    "openpyxl",
+    "xlrd"
+  ],
+  "main_loop": "The main application loop waits for user events such as button clicks. On 'Select Files', it opens a file dialog and loads selected Excel files via ExcelReader. On 'Preview', it displays the selected file's data in the table. On 'Merge Files', it combines all loaded DataFrames using ExcelMerger, optionally handling nulls via NullHandler, and updates the display. The loop also updates the status bar with operation statuses and handles UI updates accordingly, ensuring responsiveness and accurate reflection of current application state.",
+  "state_management": "Application state is maintained within the MainApp class attributes, including the list of loaded files, current DataFrame for display, null handling options, and merged DataFrame. State changes occur upon user actions such as file selection, data preview, null handling toggling, and merging. These states are synchronized with the UI components to ensure consistency. Persistent state is not required beyond runtime, simplifying management. Error handling and status updates are integrated to inform users of current operation statuses.",
+  "requirements_mapping": "The implementation directly addresses core PRD requirements: reading and displaying Excel files (via ExcelReader), supporting both formats (.xlsx and .xls), providing a user-friendly UI (PySimpleGUI in MainApp), previewing data, handling null values (NullHandler), and merging multiple files (ExcelMerger). The merge functionality is central, enabling users to consolidate data efficiently, with options for null value handling. The design ensures that each requirement is met with clear class responsibilities, facilitating maintainability and potential feature expansion."
+}

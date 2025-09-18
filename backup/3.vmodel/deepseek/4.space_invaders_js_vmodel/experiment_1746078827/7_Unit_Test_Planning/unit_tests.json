@@ -1,0 +1,270 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Player ship moves left within bounds",
+      "steps": [
+        "Initialize player ship at position x=100",
+        "Simulate left arrow key press",
+        "Update player position",
+        "Check if player position is x=95"
+      ],
+      "expected_result": "Player ship moves left by 5 units"
+    },
+    {
+      "id": "TC002",
+      "description": "Player ship does not move beyond left boundary",
+      "steps": [
+        "Initialize player ship at position x=0",
+        "Simulate left arrow key press",
+        "Update player position",
+        "Check if player position remains x=0"
+      ],
+      "expected_result": "Player ship position remains at x=0"
+    },
+    {
+      "id": "TC003",
+      "description": "Player ship moves right within bounds",
+      "steps": [
+        "Initialize player ship at position x=100",
+        "Simulate right arrow key press",
+        "Update player position",
+        "Check if player position is x=105"
+      ],
+      "expected_result": "Player ship moves right by 5 units"
+    },
+    {
+      "id": "TC004",
+      "description": "Player ship does not move beyond right boundary",
+      "steps": [
+        "Initialize player ship at position x=760 (canvas_width - ship_width)",
+        "Simulate right arrow key press",
+        "Update player position",
+        "Check if player position remains x=760"
+      ],
+      "expected_result": "Player ship position remains at x=760"
+    },
+    {
+      "id": "TC005",
+      "description": "Alien formation moves right and descends when hitting right boundary",
+      "steps": [
+        "Initialize alien formation at position x=700",
+        "Set formation direction to right",
+        "Update alien position",
+        "Check if formation direction changes to left and y position increases by 20"
+      ],
+      "expected_result": "Alien formation changes direction and descends"
+    },
+    {
+      "id": "TC006",
+      "description": "Alien formation moves left and descends when hitting left boundary",
+      "steps": [
+        "Initialize alien formation at position x=0",
+        "Set formation direction to left",
+        "Update alien position",
+        "Check if formation direction changes to right and y position increases by 20"
+      ],
+      "expected_result": "Alien formation changes direction and descends"
+    },
+    {
+      "id": "TC007",
+      "description": "Player bullet moves upward from ship position",
+      "steps": [
+        "Initialize player ship at position x=100, y=500",
+        "Fire bullet",
+        "Update bullet position",
+        "Check if bullet y position decreases by 7 units"
+      ],
+      "expected_result": "Bullet moves upward from ship position"
+    },
+    {
+      "id": "TC008",
+      "description": "Alien bullet moves downward from alien position",
+      "steps": [
+        "Initialize alien at position x=100, y=100",
+        "Fire alien bullet",
+        "Update bullet position",
+        "Check if bullet y position increases by 4 units"
+      ],
+      "expected_result": "Bullet moves downward from alien position"
+    },
+    {
+      "id": "TC009",
+      "description": "Player bullet collides with alien",
+      "steps": [
+        "Initialize player bullet at position x=100, y=100",
+        "Initialize alien at position x=100, y=100",
+        "Check collision",
+        "Verify collision event is triggered"
+      ],
+      "expected_result": "Collision detected between player bullet and alien"
+    },
+    {
+      "id": "TC010",
+      "description": "Alien bullet collides with player",
+      "steps": [
+        "Initialize alien bullet at position x=100, y=500",
+        "Initialize player ship at position x=100, y=500",
+        "Check collision",
+        "Verify collision event is triggered"
+      ],
+      "expected_result": "Collision detected between alien bullet and player"
+    },
+    {
+      "id": "TC011",
+      "description": "Score increases when player destroys alien",
+      "steps": [
+        "Initialize score at 0",
+        "Simulate alien destruction (top row)",
+        "Check if score increases by 30"
+      ],
+      "expected_result": "Score increases by 30 points"
+    },
+    {
+      "id": "TC012",
+      "description": "Player loses life when hit by alien bullet",
+      "steps": [
+        "Initialize lives at 3",
+        "Simulate player hit by alien bullet",
+        "Check if lives decrease to 2"
+      ],
+      "expected_result": "Player lives decrease by 1"
+    },
+    {
+      "id": "TC013",
+      "description": "Game transitions to next level when all aliens destroyed",
+      "steps": [
+        "Initialize level at 1",
+        "Simulate destruction of all aliens",
+        "Check if level increases to 2"
+      ],
+      "expected_result": "Level increases to 2"
+    },
+    {
+      "id": "TC014",
+      "description": "Game state transitions from START to RUNNING",
+      "steps": [
+        "Initialize game state as START",
+        "Simulate player input",
+        "Check if game state changes to RUNNING"
+      ],
+      "expected_result": "Game state changes to RUNNING"
+    },
+    {
+      "id": "TC015",
+      "description": "Game state transitions from RUNNING to PAUSED",
+      "steps": [
+        "Initialize game state as RUNNING",
+        "Simulate pause command",
+        "Check if game state changes to PAUSED"
+      ],
+      "expected_result": "Game state changes to PAUSED"
+    }
+  ],
+  "component_coverage": {
+    "PlayerShipController": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004"
+    ],
+    "AlienFleetManager": [
+      "TC005",
+      "TC006"
+    ],
+    "BulletManager": [
+      "TC007",
+      "TC008"
+    ],
+    "CollisionDetectionSystem": [
+      "TC009",
+      "TC010"
+    ],
+    "ScoreTracker": [
+      "TC011"
+    ],
+    "LivesManager": [
+      "TC012"
+    ],
+    "LevelManager": [
+      "TC013"
+    ],
+    "GameStateController": [
+      "TC014",
+      "TC015"
+    ]
+  },
+  "pass_criteria": {
+    "functional": {
+      "all_test_cases": "All test cases must pass with expected results",
+      "edge_cases": "All boundary conditions must be handled correctly",
+      "error_handling": "Invalid inputs should be handled gracefully"
+    },
+    "performance": {
+      "response_time": "Functions should complete within expected time limits",
+      "memory_usage": "Memory usage should remain within expected bounds"
+    }
+  },
+  "test_environment": {
+    "hardware": {
+      "cpu": "2.0 GHz or higher",
+      "memory": "4GB RAM or higher",
+      "storage": "100MB free space"
+    },
+    "software": {
+      "os": "Windows 10/11, macOS 10.15+, Linux",
+      "browser": "Chrome 100+, Firefox 100+, Safari 15+",
+      "node": "Node.js 16+ (if applicable)"
+    },
+    "tools": {
+      "testing_framework": "Jest, Mocha, or similar",
+      "assertion_library": "Chai, Jasmine, or similar"
+    }
+  },
+  "test_data": {
+    "player_ship": {
+      "initial_position": {
+        "x": 100,
+        "y": 500
+      },
+      "size": {
+        "width": 40,
+        "height": 24
+      }
+    },
+    "alien_formation": {
+      "initial_position": {
+        "x": 50,
+        "y": 100
+      },
+      "size": {
+        "width": 440,
+        "height": 150
+      }
+    },
+    "bullets": {
+      "player": {
+        "speed": -7,
+        "size": {
+          "width": 3,
+          "height": 10
+        }
+      },
+      "alien": {
+        "speed": 4,
+        "size": {
+          "width": 3,
+          "height": 10
+        }
+      }
+    },
+    "game_state": {
+      "initial": {
+        "state": "START",
+        "level": 1,
+        "score": 0,
+        "lives": 3
+      }
+    }
+  }
+}

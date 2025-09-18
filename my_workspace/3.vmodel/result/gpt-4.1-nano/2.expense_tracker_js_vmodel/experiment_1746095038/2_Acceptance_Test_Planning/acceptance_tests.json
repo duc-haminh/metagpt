@@ -1,0 +1,129 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Add a new expense with valid details",
+      "steps": [
+        "Navigate to the Expense Tracker app",
+        "Fill in the amount field with a valid number",
+        "Select a category from Food, Transportation, or Hotel",
+        "Choose a date from the date picker",
+        "Enter a description (optional)",
+        "Click the 'Add Expense' button"
+      ],
+      "expected_result": "The expense is added to the expense history list, displayed with correct details, and stored persistently."
+    },
+    {
+      "id": "TC002",
+      "description": "View expense history displays all added expenses",
+      "steps": [
+        "Add multiple expenses",
+        "Navigate to the expense history section"
+      ],
+      "expected_result": "All added expenses are listed with correct details, including amount, category, date, and description."
+    },
+    {
+      "id": "TC003",
+      "description": "Edit an existing expense",
+      "steps": [
+        "Locate an expense in the history list",
+        "Click the 'Edit' button/icon for that expense",
+        "Modify one or more fields",
+        "Save the changes"
+      ],
+      "expected_result": "The expense entry updates with new details, and changes are reflected immediately and stored persistently."
+    },
+    {
+      "id": "TC004",
+      "description": "Delete an expense",
+      "steps": [
+        "Locate an expense in the history list",
+        "Click the 'Delete' button/icon for that expense",
+        "Confirm deletion if prompted"
+      ],
+      "expected_result": "The expense is removed from the list and data storage updates accordingly."
+    },
+    {
+      "id": "TC005",
+      "description": "Display summary statistics by category",
+      "steps": [
+        "Add multiple expenses across different categories",
+        "Navigate to the summary section"
+      ],
+      "expected_result": "The summary displays total expenses overall and broken down by each category accurately."
+    },
+    {
+      "id": "TC006",
+      "description": "Verify responsiveness on mobile device",
+      "steps": [
+        "Open the app on a mobile device or resize browser window to mobile dimensions",
+        "Navigate through input form, expense list, and summary sections"
+      ],
+      "expected_result": "UI elements adapt correctly, touch-friendly buttons are accessible, and layout remains usable and clear."
+    },
+    {
+      "id": "TC007",
+      "description": "Verify responsiveness on desktop device",
+      "steps": [
+        "Open the app on a desktop browser",
+        "Navigate through all sections"
+      ],
+      "expected_result": "UI layout is spacious, elements are properly aligned, and functionality is consistent with mobile view."
+    },
+    {
+      "id": "TC008",
+      "description": "Test data persistence across sessions",
+      "steps": [
+        "Add expenses",
+        "Close the app or refresh the page",
+        "Reopen the app or reload the page"
+      ],
+      "expected_result": "Previously added expenses are retained and displayed correctly after reload."
+    },
+    {
+      "id": "TC009",
+      "description": "Test interactive clickable elements for editing and deleting",
+      "steps": [
+        "Click on expense entries' edit and delete icons/buttons"
+      ],
+      "expected_result": "Edit and delete actions are triggered correctly, with appropriate UI responses and data updates."
+    }
+  ],
+  "requirements_coverage": {
+    "Add new expense entry": [
+      "TC001"
+    ],
+    "View expense history": [
+      "TC002"
+    ],
+    "Edit existing expense": [
+      "TC003"
+    ],
+    "Delete expense": [
+      "TC004"
+    ],
+    "Display summary statistics by category": [
+      "TC005"
+    ],
+    "Responsive UI design": [
+      "TC006",
+      "TC007"
+    ],
+    "Expense categories: Food, Transportation, Hotel": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005"
+    ],
+    "Interactive clickable elements": [
+      "TC009"
+    ],
+    "Data persistence across sessions": [
+      "TC008"
+    ]
+  },
+  "pass_criteria": "All test cases pass without critical issues. Expenses can be added, viewed, edited, and deleted accurately. Summary statistics are correct. UI is responsive and user-friendly across devices. Data persists correctly across sessions. All interactive elements function as intended.",
+  "test_environment": "The testing environment should include modern desktop browsers (Chrome, Firefox, Edge) and mobile devices (iOS and Android). The app should be hosted locally or on a staging server with access to local storage or a mock backend API. Network conditions should simulate typical usage scenarios. Developer tools for responsive design testing should be available.",
+  "test_data": "Sample expense entries with various amounts, categories, dates, and descriptions. Data should include multiple entries to test aggregation and editing. No sensitive data is required; use dummy data for testing purposes."
+}

@@ -1,0 +1,156 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Player ship moves left within screen bounds (5% padding)",
+      "component": "PlayerShipController",
+      "method": "move()",
+      "input": "Left arrow input, deltaTime=16ms",
+      "expected": "X position decreases by 7.68px (480px/s * 0.016s) without crossing left boundary"
+    },
+    {
+      "id": "TC2",
+      "description": "Player ship cannot move beyond right screen boundary",
+      "component": "PlayerShipController",
+      "method": "move()",
+      "input": "Right arrow input at 95% screen width",
+      "expected": "X position remains at 95% screen width minus ship width/2"
+    },
+    {
+      "id": "TC3",
+      "description": "Player fire cooldown enforcement",
+      "component": "PlayerShipController",
+      "method": "fire()",
+      "input": "Rapid spacebar presses (3x in 500ms)",
+      "expected": "Only 2 successful shots with 500ms interval between"
+    },
+    {
+      "id": "TC4",
+      "description": "Alien formation horizontal sine wave movement",
+      "component": "AlienFleetManager",
+      "method": "updatePositions()",
+      "input": "deltaTime=16ms, speedMultiplier=1",
+      "expected": "X position changes by cos(gameTime) * 4% screen width * deltaTime"
+    },
+    {
+      "id": "TC5",
+      "description": "Alien vertical descent on edge contact",
+      "component": "AlienFleetManager",
+      "method": "updatePositions()",
+      "input": "Formation at 96% screen width",
+      "expected": "All aliens descend 32px and reverse horizontal direction"
+    },
+    {
+      "id": "TC6",
+      "description": "Bullet pool reuse (LRU logic)",
+      "component": "BulletManager",
+      "method": "addProjectile()",
+      "input": "32 active player bullets + new fire",
+      "expected": "Oldest inactive bullet reused with new position/direction"
+    },
+    {
+      "id": "TC7",
+      "description": "AABB collision detection player bullet vs alien",
+      "component": "CollisionSystem",
+      "method": "checkBulletCollisions()",
+      "input": "Player bullet (8x16) at (100,200), Alien at (95-143, 190-214)",
+      "expected": "Collision detected with destruction events"
+    },
+    {
+      "id": "TC8",
+      "description": "Score calculation for UFO destruction",
+      "component": "ScoreTracker",
+      "method": "updateScore()",
+      "input": "UFO destroyed",
+      "expected": "Score increases by value between 300-600 points"
+    },
+    {
+      "id": "TC9",
+      "description": "Life deduction on player hit",
+      "component": "ScoreTracker",
+      "method": "handleCollision()",
+      "input": "Alien bullet collision with player",
+      "expected": "Lives counter decreases by 1, respawn initiated"
+    },
+    {
+      "id": "TC10",
+      "description": "Speed multiplier after 10 kills",
+      "component": "LevelManager",
+      "method": "getCurrentSpeedMultiplier()",
+      "input": "15 alien kills",
+      "expected": "1 + (0.08 * 1) = 1.08 multiplier"
+    },
+    {
+      "id": "TC11",
+      "description": "Game state transition PAUSED->PLAYING",
+      "component": "GameStateController",
+      "method": "handleInput()",
+      "input": "Any key press during PAUSED state",
+      "expected": "State transitions to PLAYING, game loop resumes"
+    },
+    {
+      "id": "TC12",
+      "description": "High score persistence",
+      "component": "ScoreTracker",
+      "method": "saveHighScore()",
+      "input": "Score=1500",
+      "expected": "localStorage contains 'highScore:1500'"
+    }
+  ],
+  "component_coverage": {
+    "PlayerShipController": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "AlienFleetManager": [
+      "TC4",
+      "TC5"
+    ],
+    "BulletManager": [
+      "TC6"
+    ],
+    "CollisionSystem": [
+      "TC7"
+    ],
+    "ScoreTracker": [
+      "TC8",
+      "TC9",
+      "TC12"
+    ],
+    "LevelManager": [
+      "TC10"
+    ],
+    "GameStateController": [
+      "TC11"
+    ]
+  },
+  "pass_criteria": {
+    "all_tests_pass": "100% of test cases execute without errors",
+    "coverage": "All interface methods from component specs covered",
+    "performance": "Collision checks complete in <2ms per frame (60fps)",
+    "determinism": "Identical input sequences produce same results across runs"
+  },
+  "test_environment": {
+    "runtime": "JavaScript engine with 60Hz update cycle",
+    "mocking": "Virtual input devices and headless renderer",
+    "viewport": "1920x1080 virtual screen resolution",
+    "dependencies": "Mocked game state with controlled entity positions"
+  },
+  "test_data": {
+    "initial_positions": {
+      "player": "Screen center (960, 1000)",
+      "alien_grid": "5x11 matrix starting at (240, 200)",
+      "bullets": "Predefined trajectory paths for collision tests"
+    },
+    "entities": {
+      "basic_alien": "{type: 'CRAB', position: (500,300), points: 100}",
+      "ufo": "{position: (1920, 200), points: 450}"
+    },
+    "timestamps": [
+      "t=0ms (initial state)",
+      "t=500ms (cooldown check)",
+      "t=1500ms (speed multiplier test)"
+    ]
+  }
+}

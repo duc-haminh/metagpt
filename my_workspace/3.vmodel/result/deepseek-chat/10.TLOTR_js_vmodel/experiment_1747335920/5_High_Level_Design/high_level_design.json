@@ -1,0 +1,120 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        [Game Loop]\n        [State Management]\n    }\n    component NarrativeSystem {\n        [Story Nodes]\n        [Choice Resolution]\n    }\n    component CharacterSystem {\n        [Creation]\n        [Stats]\n        [Skills]\n    }\n    component CombatSystem {\n        [Turn Logic]\n        [Damage Calc]\n    }\n    component InventorySystem {\n        [Item DB]\n        [Equip Logic]\n    }\n    component LocationSystem {\n        [Map Data]\n        [Pathfinding]\n    }\n    component SaveSystem {\n        [Serialization]\n        [LocalStorage]\n    }\n    component UISystem {\n        [Text Render]\n        [Input Handler]\n    }\n    GameEngine --> NarrativeSystem\n    GameEngine --> CharacterSystem\n    GameEngine --> CombatSystem\n    GameEngine --> InventorySystem\n    GameEngine --> LocationSystem\n    GameEngine --> SaveSystem\n    GameEngine --> UISystem\n    UISystem --> GameEngine",
+  "component_interactions": {
+    "GameEngine": {
+      "description": "Central coordinator that manages the game loop and component communication",
+      "interactions": [
+        "Receives input events from UISystem and delegates to appropriate subsystems",
+        "Requests narrative content from NarrativeSystem based on game state",
+        "Updates CharacterSystem stats during progression/combat",
+        "Triggers CombatSystem when encounters occur",
+        "Persists/loads state via SaveSystem",
+        "Synchronizes LocationSystem with narrative progression"
+      ]
+    },
+    "NarrativeSystem": {
+      "description": "Manages story graph and choice consequences",
+      "interactions": [
+        "Provides current story text and valid choices to GameEngine",
+        "Receives player choices from GameEngine and transitions nodes",
+        "Triggers GameState updates for story flags/quests",
+        "Requests CharacterSystem checks for skill-based branches"
+      ]
+    },
+    "CombatSystem": {
+      "description": "Handles turn-based combat resolution",
+      "interactions": [
+        "Receives combat actions from GameEngine",
+        "Calculates outcomes using CharacterSystem stats",
+        "Updates CharacterSystem health/status effects",
+        "Consults InventorySystem for equipped items",
+        "Returns combat results to GameEngine"
+      ]
+    }
+  },
+  "data_flow": {
+    "initialization": [
+      "UISystem loads DOM elements and registers event handlers",
+      "GameEngine initializes subsystems with default configs",
+      "NarrativeSystem loads JSON story definition",
+      "LocationSystem loads map topology",
+      "CharacterSystem loads race/skill definitions"
+    ],
+    "gameplay": [
+      "UISystem captures player input \u2192 GameEngine",
+      "GameEngine validates input \u2192 relevant subsystem",
+      "Subsystem processes request \u2192 updates GameState",
+      "GameEngine requests UI updates \u2192 UISystem",
+      "NarrativeSystem provides next story segment \u2192 UISystem",
+      "CombatSystem resolves round \u2192 updates CharacterSystem \u2192 GameEngine"
+    ],
+    "persistence": [
+      "GameEngine serializes GameState \u2192 SaveSystem",
+      "SaveSystem compresses data \u2192 localStorage",
+      "Load path reverses with version checking"
+    ]
+  },
+  "algorithms": {
+    "narrative_progression": {
+      "steps": [
+        "1. Get current story node ID from GameState",
+        "2. Retrieve node from NarrativeSystem graph",
+        "3. Filter available choices based on GameState flags",
+        "4. Present valid choices via UISystem",
+        "5. On choice: apply node effects to GameState",
+        "6. Transition to connected node"
+      ],
+      "complexity": "O(1) node lookup, O(n) choice filtering"
+    },
+    "combat_resolution": {
+      "steps": [
+        "1. Calculate base damage (attacker skill - defender defense)",
+        "2. Apply random modifier (\u00b110%)",
+        "3. Check InventorySystem for weapon bonuses",
+        "4. Apply damage to CharacterSystem health",
+        "5. Check victory/loss conditions",
+        "6. Award XP if victorious"
+      ],
+      "formula": "damage = (attack * skillMod) * (1 + weaponBonus) * (0.9-1.1 random)"
+    },
+    "pathfinding": {
+      "steps": [
+        "1. Get current location from GameState",
+        "2. Retrieve connected nodes from LocationSystem",
+        "3. Filter based on narrative flags (e.g. 'hasRing')",
+        "4. Return available paths to UISystem"
+      ],
+      "note": "Uses simple graph traversal rather than A* (no need for optimal paths)"
+    }
+  },
+  "interfaces": {
+    "GameEngine": {
+      "public_methods": [
+        "handleInput(choiceId): void",
+        "getCurrentState(): GameState",
+        "saveGame(slot: number): boolean",
+        "loadGame(slot: number): boolean"
+      ]
+    },
+    "NarrativeSystem": {
+      "public_methods": [
+        "getCurrentNode(): StoryNode",
+        "getValidChoices(nodeId, gameState): Choice[]",
+        "applyChoiceEffects(choiceId, gameState): void"
+      ]
+    },
+    "UISystem": {
+      "public_methods": [
+        "displayText(content: string, speed: number): void",
+        "showChoices(choices: Choice[]): void",
+        "updateCharacterDisplay(stats: CharacterStats): void",
+        "showCombatScreen(combatState: CombatState): void"
+      ],
+      "events": [
+        "choiceSelected(choiceId: string)",
+        "combatActionSelected(action: string)",
+        "inventoryAction(itemId: string, action: string)"
+      ]
+    }
+  }
+}

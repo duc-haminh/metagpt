@@ -1,0 +1,122 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify snake movement using arrow keys",
+      "result": "Pass",
+      "details": "Snake correctly responded to all arrow key inputs, moving in the corresponding directions."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify food appears randomly on the screen",
+      "result": "Pass",
+      "details": "Food spawned at random positions after being eaten, with no immediate respawn at the same location."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify snake growth when eating food",
+      "result": "Pass",
+      "details": "Snake length increased by one segment immediately after consuming food."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify score increases when eating food",
+      "result": "Pass",
+      "details": "Score increased by 10 points for each food consumed, as expected."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify game over when snake collides with wall",
+      "result": "Pass",
+      "details": "Game correctly transitioned to 'Game Over' state upon wall collision."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify game over when snake collides with itself",
+      "result": "Pass",
+      "details": "Game correctly transitioned to 'Game Over' state when snake collided with its own body."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify game pause and resume functionality",
+      "result": "Fail",
+      "details": "Pause functionality worked (Space key), but resume did not - required game restart."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify increasing game speed with higher score",
+      "result": "Fail",
+      "details": "No observable speed increase after score increments. Speed remained constant throughout gameplay."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify visual feedback for eating food",
+      "result": "Pass",
+      "details": "Brief color flash effect confirmed when food was consumed."
+    },
+    {
+      "id": "TC10",
+      "description": "Verify visual feedback for collisions",
+      "result": "Fail",
+      "details": "No visual effects triggered during wall or self collisions."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 7,
+    "failed": 3,
+    "pass_percentage": 70.0,
+    "p0_pass_rate": "100% (6/6)",
+    "p1_pass_rate": "25% (1/4)"
+  },
+  "requirements_verified": {
+    "P0": {
+      "Implement snake movement using arrow keys": "Verified",
+      "Spawn food randomly on the screen": "Verified",
+      "Grow the snake when it eats food": "Verified",
+      "Detect collisions with walls and the snake itself": "Verified",
+      "Display the player's score": "Verified",
+      "Manage game states (start, pause, game over)": "Partially Verified (resume failed)"
+    },
+    "P1": {
+      "Increase game speed as the score rises": "Not Verified",
+      "Add visual effects for eating food and collisions": "Partially Verified (food only)",
+      "Improve UI with colors and clear text": "Partially Verified (food effect only)"
+    }
+  },
+  "issues_found": [
+    {
+      "test_case": "TC7",
+      "severity": "High",
+      "description": "Game resume functionality not working after pause - requires restart to continue playing."
+    },
+    {
+      "test_case": "TC8",
+      "severity": "Medium",
+      "description": "Game speed does not increase with higher scores, reducing gameplay challenge progression."
+    },
+    {
+      "test_case": "TC10",
+      "severity": "Low",
+      "description": "Missing visual feedback for collision events reduces game polish and user experience."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "Critical",
+      "action": "Fix pause/resume state machine implementation to properly handle game continuation after pause."
+    },
+    {
+      "priority": "High",
+      "action": "Implement progressive difficulty by increasing snake speed relative to the player's score."
+    },
+    {
+      "priority": "Medium",
+      "action": "Add collision visual effects (e.g., screen flash or particle explosion) for better user feedback."
+    },
+    {
+      "priority": "Low",
+      "action": "Consider adding sound effects to complement visual feedback for key game events."
+    }
+  ]
+}

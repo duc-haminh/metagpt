@@ -1,0 +1,321 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central orchestrator managing game flow, coordinating all components.",
+      "responsibilities": [
+        "Initialize game components",
+        "Manage game loop timing",
+        "Handle game state transitions",
+        "Coordinate component interactions",
+        "Trigger rendering updates"
+      ],
+      "inputs": ["User commands", "Component status updates"],
+      "outputs": ["Game state updates", "UI updates"]
+    },
+    "GameStateController": {
+      "description": "Manages current game state (start, playing, paused, game over).",
+      "responsibilities": [
+        "Transition between states",
+        "Handle pause/resume",
+        "Trigger game over conditions",
+        "Notify UIManager for overlays"
+      ],
+      "inputs": ["User inputs", "Game events"],
+      "outputs": ["State change signals"]
+    },
+    "LevelManager": {
+      "description": "Controls level progression and difficulty scaling.",
+      "responsibilities": [
+        "Track current level",
+        "Determine when to advance levels",
+        "Adjust game parameters (alien speed, shooting frequency)",
+        "Notify AlienFleetManager of difficulty changes"
+      ],
+      "inputs": ["Game completion events"],
+      "outputs": ["Difficulty parameters"]
+    },
+    "AlienFleetManager": {
+      "description": "Manages alien formation, movement, and shooting.",
+      "responsibilities": [
+        "Create and position alien ships",
+        "Update alien positions based on movement pattern",
+        "Handle descent when edges are reached",
+        "Trigger alien shooting at intervals"
+      ],
+      "inputs": ["Difficulty parameters", "Alien shooting triggers"],
+      "outputs": ["Alien position updates", "Alien shooting events"]
+    },
+    "BulletManager": {
+      "description": "Handles creation, movement, and removal of bullets.",
+      "responsibilities": [
+        "Create bullets when player or aliens shoot",
+        "Update bullet positions each frame",
+        "Remove bullets when off-screen or upon collision"
+      ],
+      "inputs": ["Shooting commands", "Collision detection results"],
+      "outputs": ["Active bullets list"]
+    },
+    "PlayerController": {
+      "description": "Processes user input and controls PlayerShip.",
+      "responsibilities": [
+        "Capture keyboard/touch input",
+        "Translate input into movement or shooting commands",
+        "Update PlayerShip state accordingly"
+      ],
+      "inputs": ["InputHandler signals"],
+      "outputs": ["PlayerShip commands"]
+    },
+    "UFOManager": {
+      "description": "Manages spawning and movement of UFOs.",
+      "responsibilities": [
+        "Periodically spawn UFOs",
+        "Control UFO movement across top of screen",
+        "Detect shots hitting UFOs"
+      ],
+      "inputs": ["Difficulty parameters"],
+      "outputs": ["UFO spawn events", "UFO removal"]
+    },
+    "CollisionDetectionSystem": {
+      "description": "Detects collisions among game objects.",
+      "responsibilities": [
+        "Receive positional data of all moving objects",
+        "Check overlaps between bullets and targets",
+        "Detect collisions with player, bunkers, UFOs",
+        "Trigger damage or destruction events"
+      ],
+      "inputs": ["Active objects' positions"],
+      "outputs": ["Collision events"]
+    },
+    "UIManager": {
+      "description": "Displays game information and overlays.",
+      "responsibilities": [
+        "Render score, lives, level info",
+        "Show start, pause, game over screens",
+        "Update UI based on game state"
+      ],
+      "inputs": ["Game state updates", "Score and lives data"],
+      "outputs": ["Visual overlays"]
+    },
+    "ScoreLivesTracker": {
+      "description": "Tracks and updates score and remaining lives.",
+      "responsibilities": [
+        "Increment score on alien/UFO destruction",
+        "Decrement lives on player hit",
+        "Notify UIManager of updates"
+      ],
+      "inputs": ["Collision events"],
+      "outputs": ["Score and lives data"]
+    },
+    "PlayerShip": {
+      "description": "Represents the player's controllable ship.",
+      "responsibilities": [
+        "Move left/right within screen bounds",
+        "Fire bullets",
+        "Handle damage and destruction"
+      ],
+      "attributes": {
+        "position": "x, y coordinates",
+        "speed": "movement speed",
+        "lives": "remaining lives"
+      }
+    },
+    "AlienShips": {
+      "description": "Represents individual alien units.",
+      "attributes": {
+        "position": "x, y",
+        "type": "alien type",
+        "status": "alive/destroyed"
+      }
+    },
+    "Bullets": {
+      "description": "Represents bullets fired by player or aliens.",
+      "attributes": {
+        "position": "x, y",
+        "velocity": "movement vector",
+        "owner": "player or alien"
+      }
+    },
+    "UFOs": {
+      "description": "Represents UFO objects moving across the top.",
+      "attributes": {
+        "position": "x, y",
+        "speed": "movement speed",
+        "direction": "left or right"
+      }
+    },
+    "InputHandler": {
+      "description": "Captures and processes user input events.",
+      "responsibilities": [
+        "Detect key presses or touch events",
+        "Translate into commands for PlayerController"
+      ],
+      "inputs": ["User input events"],
+      "outputs": ["Commands to PlayerController"]
+    },
+    "CollidableObjects": {
+      "description": "Abstract representation of objects that can collide.",
+      "attributes": {
+        "boundingBox": "coordinates defining collision area",
+        "type": "alien, bullet, UFO, player, bunker"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "PlayerInputProcessing": {
+      "steps": [
+        "Capture keyboard/touch events",
+        "Determine if event is move left, move right, or shoot",
+        "Send command to PlayerController"
+      ]
+    },
+    "AlienMovement": {
+      "steps": [
+        "Move all aliens horizontally by current speed",
+        "Check if any alien reaches screen edge",
+        "If edge reached:",
+        "Reverse horizontal direction",
+        "Descend all aliens by a fixed step",
+        "Increase speed based on level"
+      ]
+    },
+    "ShootingMechanics": {
+      "steps": [
+        "On shoot command, create Bullet object at PlayerShip position",
+        "Set bullet velocity upward",
+        "Add bullet to BulletManager's active list"
+      ]
+    },
+    "BulletMovement": {
+      "steps": [
+        "For each active bullet:",
+        "Update position based on velocity",
+        "Remove if off-screen"
+      ]
+    },
+    "CollisionDetection": {
+      "steps": [
+        "For each bullet:",
+        "Check overlap with potential targets (aliens, UFOs, bunkers, player)",
+        "If collision detected:",
+        "Apply damage or destroy objects",
+        "Update score or lives accordingly",
+        "Remove involved objects if destroyed"
+      ]
+    },
+    "AlienShooting": {
+      "steps": [
+        "At random intervals, select a subset of aliens",
+        "Create bullets moving downward from selected aliens",
+        "Add bullets to BulletManager"
+      ]
+    },
+    "UFOManagement": {
+      "steps": [
+        "Periodically spawn UFOs at screen edges",
+        "Move UFOs across top at set speed",
+        "Detect shots hitting UFOs",
+        "On hit, award bonus points and remove UFO"
+      ]
+    },
+    "LevelProgression": {
+      "steps": [
+        "Check if all aliens are destroyed",
+        "If yes:",
+        "Increment level counter",
+        "Adjust alien speed and shooting frequency",
+        "Create new alien formation"
+      ]
+    },
+    "GameStateTransitions": {
+      "steps": [
+        "Monitor for game over conditions (player lives = 0 or time out)",
+        "Transition to game over state",
+        "Display overlay via UIManager",
+        "Await user input to restart or exit"
+      ]
+    },
+    "RenderingLoop": {
+      "steps": [
+        "Clear the canvas",
+        "Draw all game objects based on current positions",
+        "Overlay UI elements (score, lives, level)",
+        "Repeat each frame"
+      ]
+    }
+  },
+  "data_structures": {
+    "PlayerShip": {
+      "position": {"x": float, "y": float},
+      "speed": float,
+      "lives": int,
+      "size": {"width": float, "height": float}
+    },
+    "AlienShip": {
+      "id": int,
+      "position": {"x": float, "y": float},
+      "type": string,
+      "status": "alive" | "destroyed",
+      "size": {"width": float, "height": float}
+    },
+    "Bullet": {
+      "id": int,
+      "position": {"x": float, "y": float},
+      "velocity": {"x": float, "y": float},
+      "owner": "player" | "alien",
+      "size": {"width": float, "height": float}
+    },
+    "UFO": {
+      "id": int,
+      "position": {"x": float, "y": float},
+      "speed": float,
+      "direction": "left" | "right",
+      "size": {"width": float, "height": float}
+    },
+    "GameState": {
+      "current": "start" | "playing" | "paused" | "game over",
+      "level": int,
+      "score": int,
+      "lives": int
+    },
+    "CollisionBox": {
+      "x": float,
+      "y": float,
+      "width": float,
+      "height": float
+    }
+  },
+  "detailed_interfaces": {
+    "InputHandler to PlayerController": {
+      "method": "getInputCommands()",
+      "description": "Returns current user commands such as move left/right or shoot."
+    },
+    "GameEngine to UIManager": {
+      "method": "updateUI(score, lives, level, gameState)",
+      "description": "Updates UI overlays with current game data."
+    },
+    "GameEngine to LevelManager": {
+      "method": "getDifficultyParameters(level)",
+      "description": "Provides parameters like alien speed, shooting frequency based on level."
+    },
+    "AlienFleetManager to BulletManager": {
+      "method": "triggerAlienShot(alienId)",
+      "description": "Instructs BulletManager to create a bullet from specified alien."
+    },
+    "CollisionDetectionSystem": {
+      "method": "detectCollisions(objectsList)",
+      "description": "Receives list of objects with positions and sizes, returns collision events."
+    },
+    "UFOManager to GameEngine": {
+      "method": "spawnUFO()",
+      "description": "Signals UFO spawn event."
+    },
+    "Renderer": {
+      "method": "render(objects, UIOverlay)",
+      "description": "Draws all game objects and UI overlays each frame."
+    },
+    "GameStateController to UIManager": {
+      "method": "showOverlay(state)",
+      "description": "Displays start, pause, or game over overlays based on game state."
+    }
+  }
+}

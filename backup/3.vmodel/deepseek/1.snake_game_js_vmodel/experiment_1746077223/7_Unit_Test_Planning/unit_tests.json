@@ -1,0 +1,236 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test GameEngine.startGame initializes game state correctly",
+      "steps": [
+        "Call startGame()",
+        "Verify game state is initialized with default values"
+      ],
+      "expected_result": "Game state has snake with initial length, food at valid position, score 0, and isGameOver false"
+    },
+    {
+      "id": "TC2",
+      "description": "Test GameEngine.pauseGame stops game loop",
+      "steps": [
+        "Start game",
+        "Call pauseGame()",
+        "Verify game loop stops"
+      ],
+      "expected_result": "Game loop stops updating"
+    },
+    {
+      "id": "TC3",
+      "description": "Test Snake.move updates head position correctly",
+      "steps": [
+        "Initialize snake with known position and direction",
+        "Call move()",
+        "Check new head position"
+      ],
+      "expected_result": "Head moves in current direction while body follows"
+    },
+    {
+      "id": "TC4",
+      "description": "Test Snake.grow increases length",
+      "steps": [
+        "Initialize snake with known length",
+        "Call grow()",
+        "Check body length"
+      ],
+      "expected_result": "Body length increases by 1"
+    },
+    {
+      "id": "TC5",
+      "description": "Test Snake.changeDirection handles valid direction changes",
+      "steps": [
+        "Initialize snake moving right",
+        "Call changeDirection('up')",
+        "Verify direction changed",
+        "Call changeDirection('left')",
+        "Verify direction not changed (invalid opposite direction)"
+      ],
+      "expected_result": "Direction changes only to valid non-opposite directions"
+    },
+    {
+      "id": "TC6",
+      "description": "Test Food.generateNewPosition creates valid position",
+      "steps": [
+        "Initialize snake with known position",
+        "Call generateNewPosition()",
+        "Verify new position doesn't overlap snake"
+      ],
+      "expected_result": "New food position is within bounds and not on snake"
+    },
+    {
+      "id": "TC7",
+      "description": "Test CollisionDetection with wall",
+      "steps": [
+        "Position snake head at wall boundary",
+        "Call update()",
+        "Verify gameOver event emitted"
+      ],
+      "expected_result": "Game ends when snake hits wall"
+    },
+    {
+      "id": "TC8",
+      "description": "Test CollisionDetection with self",
+      "steps": [
+        "Create snake that overlaps with itself",
+        "Call update()",
+        "Verify gameOver event emitted"
+      ],
+      "expected_result": "Game ends when snake hits itself"
+    },
+    {
+      "id": "TC9",
+      "description": "Test CollisionDetection with food",
+      "steps": [
+        "Position snake head at food position",
+        "Call update()",
+        "Verify snake grows and score increases"
+      ],
+      "expected_result": "Snake grows and score increases when eating food"
+    },
+    {
+      "id": "TC10",
+      "description": "Test InputHandler processes keyboard inputs",
+      "steps": [
+        "Simulate arrow key presses",
+        "Verify getCurrentDirection() returns correct direction"
+      ],
+      "expected_result": "Direction changes match key inputs"
+    },
+    {
+      "id": "TC11",
+      "description": "Test Render.drawSnake draws correct segments",
+      "steps": [
+        "Initialize snake with known positions",
+        "Call drawSnake()",
+        "Verify canvas drawing calls match snake positions"
+      ],
+      "expected_result": "Canvas receives correct draw calls for snake segments"
+    },
+    {
+      "id": "TC12",
+      "description": "Test UIController updates score display",
+      "steps": [
+        "Set test score value",
+        "Call updateUI()",
+        "Verify UI displays correct score"
+      ],
+      "expected_result": "UI displays current score correctly"
+    },
+    {
+      "id": "TC13",
+      "description": "Test DifficultyScaling increases speed with score",
+      "steps": [
+        "Set test score values",
+        "Verify game loop interval decreases appropriately"
+      ],
+      "expected_result": "Game speed increases as score increases"
+    },
+    {
+      "id": "TC14",
+      "description": "Test UIController stores high score",
+      "steps": [
+        "Set new high score",
+        "Verify localStorage is updated"
+      ],
+      "expected_result": "High score is persisted in localStorage"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC1",
+      "TC2",
+      "TC7",
+      "TC8",
+      "TC9",
+      "TC13"
+    ],
+    "Snake": [
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "Food": [
+      "TC6"
+    ],
+    "Render": [
+      "TC11"
+    ],
+    "InputHandler": [
+      "TC10"
+    ],
+    "UIController": [
+      "TC12",
+      "TC14"
+    ],
+    "CollisionDetection": [
+      "TC7",
+      "TC8",
+      "TC9"
+    ],
+    "DifficultyScaling": [
+      "TC13"
+    ]
+  },
+  "pass_criteria": {
+    "all": "All test cases must pass with expected results",
+    "coverage": "100% of components must have at least one test case",
+    "boundary": "All boundary conditions must be tested",
+    "edge_cases": "All edge cases must be handled correctly"
+  },
+  "test_environment": {
+    "platform": "Node.js 16+ or modern browser",
+    "dependencies": [
+      "jest",
+      "canvas",
+      "jsdom"
+    ],
+    "mocking": "Required for canvas and DOM interactions",
+    "timeout": "5000ms per test case"
+  },
+  "test_data": {
+    "snake_positions": [
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 7
+      }
+    ],
+    "food_positions": [
+      {
+        "x": 10,
+        "y": 10
+      },
+      {
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "score_values": [
+      0,
+      10,
+      50,
+      100
+    ],
+    "direction_values": [
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "grid_boundaries": {
+      "min": 0,
+      "max": 20
+    }
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "component_specs": {
+    "UIController": {
+      "description": "Main mediator handling user interactions and updating UI components.",
+      "responsibilities": [
+        "Handle user events from letter buttons, difficulty selector, and play again button.",
+        "Update WordDisplay with current guessed state.",
+        "Update HangmanVisual based on current stage.",
+        "Display status messages for game over, win, or loss.",
+        "Display current score and update it.",
+        "Coordinate with other components to manage game flow."
+      ],
+      "methods": [
+        "initialize()",
+        "handleLetterClick(letter)",
+        "handleDifficultyChange(level)",
+        "handlePlayAgain()",
+        "updateWordDisplay()",
+        "updateHangmanVisual()",
+        "showStatusMessage(message)",
+        "updateScoreDisplay()"
+      ]
+    },
+    "HangmanVisual": {
+      "description": "Visual component rendering the hangman figure based on game state.",
+      "responsibilities": [
+        "Render hangman stages from 0 to maximum incorrect guesses.",
+        "Provide method to set current stage."
+      ],
+      "methods": [
+        "setStage(stageNumber)"
+      ],
+      "details": "Uses SVG or Canvas to draw hangman parts progressively."
+    },
+    "ScoreDisplay": {
+      "description": "Displays current score to the user.",
+      "responsibilities": [
+        "Render score value.",
+        "Update score when changed."
+      ],
+      "methods": [
+        "setScore(score)"
+      ]
+    },
+    "DifficultySelector": {
+      "description": "UI component allowing user to select difficulty level.",
+      "responsibilities": [
+        "Provide options (e.g., Easy, Medium, Hard).",
+        "Notify UIController of changes."
+      ],
+      "methods": [
+        "getSelectedDifficulty()",
+        "onChange(callback)"
+      ]
+    },
+    "PlayAgainButton": {
+      "description": "Button to restart the game.",
+      "responsibilities": [
+        "Trigger game reset when clicked."
+      ],
+      "methods": [
+        "onClick(callback)"
+      ]
+    },
+    "LetterButtons": {
+      "description": "Alphabet buttons for user guesses.",
+      "responsibilities": [
+        "Handle user clicks to guess a letter.",
+        "Disable button after selection."
+      ],
+      "methods": [
+        "setLetter(letter)",
+        "disableLetter(letter)"
+      ]
+    },
+    "WordDisplay": {
+      "description": "Displays the current guessed state of the word.",
+      "responsibilities": [
+        "Render underscores and revealed letters."
+      ],
+      "methods": [
+        "updateDisplay(currentWordState)"
+      ]
+    },
+    "IncorrectGuessesDisplay": {
+      "description": "Shows list of incorrect guessed letters.",
+      "responsibilities": [
+        "Render incorrect guesses."
+      ],
+      "methods": [
+        "updateDisplay(incorrectLetters)"
+      ]
+    },
+    "StatusMessage": {
+      "description": "Displays game status messages.",
+      "responsibilities": [
+        "Show messages like 'You Win!', 'Game Over', etc."
+      ],
+      "methods": [
+        "showMessage(message)"
+      ]
+    },
+    "Game": {
+      "description": "Core game logic managing game state, guesses, and progression.",
+      "responsibilities": [
+        "Initialize game with new word.",
+        "Process guesses, update game state.",
+        "Check win/loss conditions.",
+        "Update score.",
+        "Request new words from WordManager."
+      ],
+      "methods": [
+        "startNewGame()",
+        "makeGuess(letter)",
+        "checkWin()",
+        "checkLoss()",
+        "updateGameState()",
+        "getGameStatus()"
+      ],
+      "attributes": {
+        "currentWord": "String",
+        "guessedLetters": "Set of characters",
+        "incorrectLetters": "Set of characters",
+        "remainingAttempts": "Integer",
+        "maxAttempts": "Integer",
+        "gameStatus": "Enum (Playing, Won, Lost)"
+      }
+    },
+    "WordManager": {
+      "description": "Manages word selection based on difficulty.",
+      "responsibilities": [
+        "Provide random words filtered by difficulty.",
+        "Maintain word lists for each difficulty."
+      ],
+      "methods": [
+        "selectWord(difficulty)",
+        "getWordList(difficulty)"
+      ],
+      "attributes": {
+        "wordLists": {
+          "easy": ["cat", "dog", "ball", ...],
+          "medium": ["planet", "garden", "window", ...],
+          "hard": ["xylophone", "quizzical", "juxtapose", ...]
+        }
+      }
+    },
+    "ScoreManager": {
+      "description": "Handles score calculation and persistence.",
+      "responsibilities": [
+        "Calculate score based on game outcome.",
+        "Persist score in localStorage."
+      ],
+      "methods": [
+        "updateScore(win)",
+        "getScore()",
+        "saveScore()",
+        "loadScore()"
+      ],
+      "attributes": {
+        "score": "Integer"
+      }
+    },
+    "DifficultyManager": {
+      "description": "Tracks and manages current difficulty level.",
+      "responsibilities": [
+        "Set and get difficulty level.",
+        "Notify WordManager of difficulty changes."
+      ],
+      "methods": [
+        "setDifficulty(level)",
+        "getDifficulty()"
+      ],
+      "attributes": {
+        "currentDifficulty": "String (easy, medium, hard)"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Word Selection Algorithm": {
+      "description": "Selects a random word based on current difficulty.",
+      "steps": [
+        "Retrieve current difficulty from DifficultyManager.",
+        "Access corresponding word list from WordManager.",
+        "Randomly select a word from the list.",
+        "Return selected word to Game."
+      ],
+      "pseudocode": "function selectWord() { difficulty = DifficultyManager.getDifficulty(); list = WordManager.getWordList(difficulty); index = random(0, list.length - 1); return list[index]; }"
+    },
+    "Letter Validation Logic": {
+      "description": "Validates user guessed letter.",
+      "steps": [
+        "Check if input is a single alphabetic character.",
+        "Verify if letter has not been guessed before.",
+        "Proceed with guess processing."
+      ],
+      "pseudocode": "function validateLetter(letter) { if (!isSingleAlpha(letter)) return false; if (guessedLetters.contains(letter)) return false; return true; }"
+    },
+    "Hangman Drawing Stages": {
+      "description": "Defines visual stages of hangman drawing.",
+      "stages": [
+        "Stage 0: Empty gallows.",
+        "Stage 1: Head.",
+        "Stage 2: Body.",
+        "Stage 3: Left arm.",
+        "Stage 4: Right arm.",
+        "Stage 5: Left leg.",
+        "Stage 6: Right leg (max)."
+      ],
+      "algorithm": "setStage(stageNumber) { render corresponding parts based on stageNumber }"
+    },
+    "Game State Transitions": {
+      "description": "Defines transitions between game states.",
+      "states": ["Playing", "Won", "Lost"],
+      "transitions": [
+        "Start: Playing",
+        "Correct guess: remain Playing, check for win",
+        "Incorrect guess: decrement attempts, check for loss",
+        "Win condition met: transition to Won",
+        "Loss condition met: transition to Lost"
+      ],
+      "pseudocode": "if (allLettersGuessed) { gameStatus = 'Won'; } else if (remainingAttempts == 0) { gameStatus = 'Lost'; }"
+    },
+    "Score Calculation": {
+      "description": "Calculates score based on game outcome.",
+      "rules": [
+        "Win: base points + bonus for remaining attempts.",
+        "Loss: no points or penalty."
+      ],
+      "formula": "score += (remainingAttempts * 10) + 50 for win; score remains same or decreases for loss."
+    },
+    "Difficulty Adjustments": {
+      "description": "Adjusts game parameters based on difficulty.",
+      "steps": [
+        "User selects difficulty.",
+        "DifficultyManager updates currentDifficulty.",
+        "WordManager adjusts word list parameters (e.g., word length, complexity)."
+      ],
+      "pseudocode": "function setDifficulty(level) { DifficultyManager.setDifficulty(level); }"
+    }
+  },
+  "data_structures": {
+    "Word Lists": {
+      "type": "Object with arrays",
+      "structure": {
+        "easy": ["cat", "dog", "ball", ...],
+        "medium": ["planet", "garden", "window", ...],
+        "hard": ["xylophone", "quizzical", "juxtapose", ...]
+      }
+    },
+    "Game State": {
+      "type": "Object",
+      "attributes": {
+        "currentWord": "String",
+        "guessedLetters": "Set of characters",
+        "incorrectLetters": "Set of characters",
+        "remainingAttempts": "Integer",
+        "maxAttempts": "Integer",
+        "gameStatus": "Enum"
+      }
+    },
+    "Score": {
+      "type": "Integer",
+      "description": "Tracks player's current score."
+    },
+    "UI Elements": {
+      "type": "DOM elements",
+      "structure": {
+        "letterButtons": "Array of button elements",
+        "wordDisplay": "HTMLElement",
+        "hangmanSVG": "SVG element",
+        "scoreDisplay": "HTMLElement",
+        "statusMessage": "HTMLElement",
+        "difficultySelector": "HTMLElement",
+        "playAgainButton": "HTMLElement",
+        "incorrectGuessesDisplay": "HTMLElement"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "UIController to UI Components": {
+      "description": "Methods for updating UI components based on game state.",
+      "interfaces": [
+        {
+          "name": "updateWordDisplay",
+          "parameters": ["currentWordState: String"],
+          "description": "Updates the word display with guessed and unguessed letters."
+        },
+        {
+          "name": "updateHangmanVisual",
+          "parameters": ["stageNumber: Integer"],
+          "description": "Sets the hangman drawing to the specified stage."
+        },
+        {
+          "name": "showStatusMessage",
+          "parameters": ["message: String"],
+          "description": "Displays game status messages to the user."
+        },
+        {
+          "name": "updateScoreDisplay",
+          "parameters": ["score: Integer"],
+          "description": "Updates the score shown to the user."
+        },
+        {
+          "name": "disableLetterButton",
+          "parameters": ["letter: String"],
+          "description": "Disables a letter button after it has been guessed."
+        }
+      ]
+    },
+    "Game to WordManager": {
+      "description": "Request and receive words for game initialization.",
+      "interfaces": [
+        {
+          "name": "requestWord",
+          "parameters": ["difficulty: String"],
+          "return": "String",
+          "description": "Fetches a new word based on difficulty."
+        }
+      ]
+    },
+    "Game to ScoreManager": {
+      "description": "Update and retrieve score.",
+      "interfaces": [
+        {
+          "name": "updateScore",
+          "parameters": ["won: Boolean"],
+          "description": "Adjusts score based on game outcome."
+        },
+        {
+          "name": "getScore",
+          "return": "Integer",
+          "description": "Returns current score."
+        }
+      ]
+    },
+    "DifficultySelector to DifficultyManager": {
+      "description": "Set and get difficulty level.",
+      "interfaces": [
+        {
+          "name": "setDifficulty",
+          "parameters": ["level: String"],
+          "description": "Sets current difficulty."
+        },
+        {
+          "name": "getDifficulty",
+          "return": "String",
+          "description": "Returns current difficulty level."
+        }
+      ]
+    },
+    "Event Handlers": {
+      "description": "Bind UI events to game logic methods.",
+      "examples": [
+        "Letter button click triggers handleLetterClick(letter).",
+        "Difficulty change triggers handleDifficultyChange(level).",
+        "Play again button click triggers handlePlayAgain()."
+      ]
+    }
+  }
+}

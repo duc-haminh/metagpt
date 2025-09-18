@@ -1,0 +1,49 @@
+{
+  "architecture_description": "Client-side architecture built with JavaScript MVC pattern, leveraging localStorage for persistence. Core systems: 1) Item/Inventory System - Manages item data, storage, and interactions 2) Combat System - Handles turn-based mechanics and battle states 3) State Manager - Tracks game progress and player decisions. UI layer decoupled from game logic with event-driven communication.",
+  "component_diagram": "graph TD\n  A[UI Controller] -->|DOM Events| B[State Manager]\n  B -->|Persist Data| C[Data Storage]\n  B <--> D[Items/Inventory Module]\n  B <--> E[Combat Module]\n  A -->|Render Updates| F[Game View]\n  F -->|User Input| A\n  D -->|Item Data| G[JSON Loader]\n  E -->|Enemy Data| G",
+  "data_flow": "1) Inventory interactions trigger ItemModule updates to StateManager\n2) Combat actions flow through CombatModule to modify battle state\n3) UI polls StateManager for updates using Observer pattern\n4) Persistent data saved to localStorage after key events\n5) Item/character stats loaded from JSON files on game init",
+  "ui_design": {
+    "InventoryUI": {
+      "Desktop": "Grid layout (4x5) with drag-and-drop support, tooltips showing item stats and LOTR lore",
+      "Mobile": "Carousel list with tap-hold for item actions",
+      "Behavior": "Auto-sorts items by type (weapons/armor/artifacts), highlights quest-critical items"
+    },
+    "CombatUI": {
+      "Actions": "Radial menu (desktop) vs button bar (mobile) for attack/skill/item/flee",
+      "Status": "Health bars with elvish styling, temporary buff indicators",
+      "Animation": "Canvas-based effect overlays for attacks/parries"
+    },
+    "Shared": {
+      "ItemTooltip": "Contextual popup with cinematic artwork and combat stats",
+      "DecisionModal": "Full-screen choice overlay during narrative moments",
+      "ResponsiveRules": "Media queries switch layouts at 768px breakpoint"
+    }
+  },
+  "state_management": {
+    "InventoryState": "Array of item objects with metadata, stored in StateManager.slot\nEncrypted localStorage backup every 5 minutes",
+    "CombatState": {
+      "PhaseTracking": "FSM (Init > PlayerTurn > EnemyTurn > Resolution)",
+      "BattleStats": "Current HP/MP, active status effects, turn order",
+      "Persistent": "Weapon durability, potion cooldowns carry between battles"
+    },
+    "Implementation": "Singleton StateManager class with:\n- inventory: {capacity: 20, items: [...]}\n- combat: {phase: 'PlayerTurn', participants: [...]}\n- Save/load via JSON.stringify"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Inventory": "Array-based storage in StateManager",
+      "Combat": "Turn-based FSM implementation",
+      "Responsive": "Media query breakpoints in CSS",
+      "Items": "20+ predefined LOTR items in items.json"
+    },
+    "P1": {
+      "ItemEffects": "Combat modifiers in item data schema",
+      "TouchControls": "Hammer.js integration for mobile gestures",
+      "Achievements": "LocalStorage tracking for collection milestones"
+    },
+    "PRD_Alignment": {
+      "BranchingStories": "StateManager tracks decision flags",
+      "LOTR_Authenticity": "Item data includes movie/book references",
+      "CrossDevice": "Flexbox/CSS Grid layout system"
+    }
+  }
+}

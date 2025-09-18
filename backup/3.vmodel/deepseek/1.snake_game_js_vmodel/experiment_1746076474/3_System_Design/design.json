@@ -1,0 +1,88 @@
+{
+  "architecture_description": "The Snake Game is implemented as a client-side web application using HTML, CSS, and JavaScript. The architecture follows a Model-View-Controller (MVC) pattern where the game state (Model) is separate from the rendering (View) and user input handling (Controller). The game runs in a single HTML page with JavaScript managing all game logic and CSS providing styling. The core components include the Game Engine (handling game loop and state), Snake (movement and growth), Food (random generation), Grid (game environment), and UI Controller (handling user input and rendering).",
+  "class_diagram": "classDiagram\n    class Game {\n        -state: string\n        -score: number\n        -difficulty: number\n        +start()\n        +pause()\n        +gameOver()\n        +reset()\n        +update()\n    }\n    class Snake {\n        -body: array\n        -direction: string\n        +move()\n        +grow()\n        +changeDirection()\n        +checkCollision()\n    }\n    class Food {\n        -position: object\n        +generate()\n    }\n    class Grid {\n        -width: number\n        -height: number\n        -cellSize: number\n        +draw()\n    }\n    class UIController {\n        -game: Game\n        +handleInput()\n        +render()\n        +updateScore()\n    }\n    Game --> Snake\n    Game --> Food\n    Game --> Grid\n    Game --> UIController\n    UIController --> Game",
+  "data_flow": "1. User input (key presses) is captured by the UIController and passed to the Game object.\n2. Game updates the Snake's direction based on input.\n3. During each game loop iteration:\n   a. Game calls Snake.move() which updates the snake's position\n   b. Game checks for collisions between Snake and Food using their positions\n   c. If collision with Food occurs, Game calls Snake.grow(), increases score, and Food.generate()\n   d. Game checks for wall/self collisions using Snake.checkCollision()\n4. Game updates difficulty level based on score\n5. UIController renders the current game state (Snake position, Food position, score) on the Grid\n6. When game state changes (pause, game over), UIController updates the display accordingly",
+  "ui_design": {
+    "game_canvas": {
+      "description": "Centered grid (20x20 cells by default) where snake and food are rendered",
+      "dimensions": "400x400px (20 cells x 20px each)",
+      "background": "Dark color with grid lines",
+      "elements": {
+        "snake": "Series of connected squares (green by default)",
+        "food": "Single red square"
+      }
+    },
+    "score_display": {
+      "position": "Above game canvas",
+      "content": "Current score and high score (if implemented)",
+      "styling": "Large, readable font with contrasting color"
+    },
+    "control_buttons": {
+      "start_button": {
+        "position": "Below game canvas",
+        "behavior": "Initial state: visible; starts game when clicked"
+      },
+      "pause_button": {
+        "position": "Below game canvas",
+        "behavior": "Visible during gameplay; pauses/resumes game"
+      },
+      "restart_button": {
+        "position": "Below game canvas (game over state)",
+        "behavior": "Appears after game over; resets game when clicked"
+      }
+    },
+    "game_over_screen": {
+      "description": "Semi-transparent overlay appearing when game ends",
+      "content": "Final score and restart button",
+      "animation": "Fade-in effect"
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state with start button visible",
+        "transitions": [
+          "PLAYING (on start button click)"
+        ]
+      },
+      "PLAYING": {
+        "description": "Game is running, snake is moving",
+        "transitions": [
+          "PAUSED (on pause button or ESC key)",
+          "GAME_OVER (on collision)"
+        ]
+      },
+      "PAUSED": {
+        "description": "Game is temporarily stopped",
+        "transitions": [
+          "PLAYING (on pause button or ESC key)"
+        ]
+      },
+      "GAME_OVER": {
+        "description": "Game has ended due to collision",
+        "transitions": [
+          "START (on restart button click)"
+        ]
+      }
+    },
+    "implementation": "The Game class maintains current state and handles transitions. Each state affects which UI elements are visible and how user input is processed. The game loop only updates game logic when in PLAYING state."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Implement snake movement controls": "Handled by Snake class move() and changeDirection() methods, with input processing in UIController",
+      "Randomly generate food": "Food class generate() method ensures fair random placement",
+      "Grow the snake when it eats food": "Snake.grow() called during food collision",
+      "Detect collisions": "Snake.checkCollision() handles wall/self collisions",
+      "Track and display score": "Game class manages score, UIController renders it",
+      "Game states": "Game class state machine handles all state transitions"
+    },
+    "P1": {
+      "Increase difficulty": "Game class adjusts game speed based on score",
+      "Visual feedback": "UIController implements flash effect on food consumption"
+    },
+    "P2": {
+      "Sound effects": "Not implemented in core architecture but can be added via Audio API",
+      "High score system": "Could be implemented using localStorage"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description).",
+      "result": "Pass",
+      "details": "New expense was successfully added and displayed in the history table with correct details."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that an expense can be edited.",
+      "result": "Pass",
+      "details": "Expense was successfully edited and updates were reflected in the history table."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an expense can be deleted.",
+      "result": "Pass",
+      "details": "Expense was successfully deleted from the history table."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the expense history is displayed correctly.",
+      "result": "Pass",
+      "details": "All added expenses were displayed in the history table with correct details."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are displayed accurately.",
+      "result": "Fail",
+      "details": "Summary statistics did not update correctly when new expenses were added."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the UI is responsive on mobile devices.",
+      "result": "Pass",
+      "details": "Application layout adjusted appropriately for mobile screen size and all interactive elements were accessible."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that data persists after refreshing the page.",
+      "result": "Fail",
+      "details": "Added expenses were not retained after page refresh."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the form validates input before submission.",
+      "result": "Pass",
+      "details": "Form displayed error messages when required fields were left blank and did not submit."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 8,
+    "passed": 6,
+    "failed": 2,
+    "pass_percentage": 75.0
+  },
+  "requirements_verified": {
+    "P0": {
+      "TC1": "Pass",
+      "TC2": "Pass",
+      "TC3": "Pass",
+      "TC4": "Pass",
+      "TC6": "Pass",
+      "TC7": "Fail"
+    },
+    "P1": {
+      "TC5": "Fail",
+      "TC8": "Pass"
+    },
+    "P2": {}
+  },
+  "issues_found": [
+    {
+      "test_case": "TC5",
+      "issue": "Summary statistics do not update correctly when new expenses are added.",
+      "severity": "Medium"
+    },
+    {
+      "test_case": "TC7",
+      "issue": "Data persistence is not working; expenses are lost after page refresh.",
+      "severity": "High"
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "Summary statistics not updating",
+      "recommendation": "Review the summary calculation logic to ensure it properly aggregates expenses by category and updates when new expenses are added."
+    },
+    {
+      "issue": "Data persistence not working",
+      "recommendation": "Implement local storage or another persistence mechanism to retain expense data between page refreshes."
+    }
+  ]
+}

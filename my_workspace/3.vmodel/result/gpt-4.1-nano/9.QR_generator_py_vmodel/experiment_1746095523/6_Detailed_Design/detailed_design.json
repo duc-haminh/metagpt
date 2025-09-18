@@ -1,0 +1,293 @@
+{
+  "component_specs": {
+    "UIController": {
+      "Purpose": "Manages user interactions, validates inputs, updates UI components, and coordinates backend processing.",
+      "Responsibilities": [
+        "Handle user events from UI components",
+        "Validate input data and customization parameters",
+        "Manage state updates via StateManager",
+        "Trigger QR code generation and file saving",
+        "Update preview pane and status area"
+      ],
+      "Inputs": [
+        "User inputs (manual, batch files)",
+        "Customization options",
+        "Action commands (generate, save)"
+      ],
+      "Outputs": [
+        "Validation results",
+        "QR code images",
+        "Status messages"
+      ]
+    },
+    "MainWindow": {
+      "Purpose": "Main application window hosting all UI components.",
+      "Responsibilities": [
+        "Display input fields, customization options, preview, action buttons, and status area",
+        "Capture user interactions and forward to UIController"
+      ],
+      "Inputs": [
+        "User interactions"
+      ],
+      "Outputs": [
+        "UI events"
+      ]
+    },
+    "InputArea": {
+      "Purpose": "Allows manual data entry for QR code content.",
+      "Responsibilities": [
+        "Capture text input",
+        "Validate input data"
+      ],
+      "Inputs": [
+        "User-entered data"
+      ],
+      "Outputs": [
+        "Validated data to UIController"
+      ]
+    },
+    "CustomizationPanel": {
+      "Purpose": "Provides options for customizing QR code appearance.",
+      "Responsibilities": [
+        "Allow selection of size, color, error correction level",
+        "Send customization parameters to QRCodeGenerator"
+      ],
+      "Inputs": [
+        "User-selected customization options"
+      ],
+      "Outputs": [
+        "Customization parameters"
+      ]
+    },
+    "PreviewPane": {
+      "Purpose": "Displays generated QR code images for user review.",
+      "Responsibilities": [
+        "Render QR code images",
+        "Update in real-time upon customization changes"
+      ],
+      "Inputs": [
+        "QR code images from QRCodeGenerator"
+      ],
+      "Outputs": [
+        "Displayed images"
+      ]
+    },
+    "ActionButtons": {
+      "Purpose": "Trigger actions like generate, save, batch process.",
+      "Responsibilities": [
+        "Invoke corresponding backend functions"
+      ],
+      "Inputs": [
+        "Button click events"
+      ],
+      "Outputs": [
+        "Action commands to UIController"
+      ]
+    },
+    "StatusArea": {
+      "Purpose": "Displays status messages, errors, and process updates.",
+      "Responsibilities": [
+        "Show real-time feedback",
+        "Display error messages"
+      ],
+      "Inputs": [
+        "Status messages from backend"
+      ],
+      "Outputs": [
+        "Displayed status updates"
+      ]
+    },
+    "QRCodeGenerator": {
+      "Purpose": "Generates QR code images based on data and customization.",
+      "Responsibilities": [
+        "Create QR code images using qrcode library",
+        "Apply customization parameters",
+        "Handle batch QR code creation"
+      ],
+      "Inputs": [
+        "Data string",
+        "Customization parameters"
+      ],
+      "Outputs": [
+        "QR code image objects",
+        "Batch results"
+      ]
+    },
+    "FileHandler": {
+      "Purpose": "Handles saving QR code images to disk in various formats.",
+      "Responsibilities": [
+        "Save images in formats like PNG, JPEG, SVG",
+        "Manage file naming and directory selection",
+        "Handle batch saving"
+      ],
+      "Inputs": [
+        "Image objects",
+        "Filename",
+        "Format",
+        "Save location"
+      ],
+      "Outputs": [
+        "Success/error status"
+      ]
+    },
+    "BatchProcessor": {
+      "Purpose": "Processes multiple data entries from batch files.",
+      "Responsibilities": [
+        "Read batch input files",
+        "Iterate over data items",
+        "Generate and save QR codes for each item",
+        "Collect processing status"
+      ],
+      "Inputs": [
+        "Batch input file"
+      ],
+      "Outputs": [
+        "Batch processing report"
+      ]
+    },
+    "StateManager": {
+      "Purpose": "Maintains application state, including current data, customization, and processing status.",
+      "Responsibilities": [
+        "Store current input data",
+        "Track customization settings",
+        "Manage error states"
+      ],
+      "Inputs": [
+        "Updates from UIController"
+      ],
+      "Outputs": [
+        "State data for processing"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "generate_qr_code": {
+      "Description": "Creates a QR code image based on input data and customization.",
+      "Steps": [
+        "Validate input data and customization parameters",
+        "Configure qrcode.QRCode object with error correction level, box size, border",
+        "Add data to QRCode object",
+        "Generate QR code image",
+        "Apply color customization if specified",
+        "Return image object"
+      ],
+      "Edge Cases": [
+        "Invalid data input",
+        "Unsupported customization parameters"
+      ]
+    },
+    "batch_process": {
+      "Description": "Processes multiple data entries from a batch file.",
+      "Steps": [
+        "Read batch file (CSV, JSON, or text)",
+        "For each data item:",
+        "Call generate_qr_code with data and current customization",
+        "Save generated QR code using FileHandler",
+        "Log success or failure for each item",
+        "Return overall batch report"
+      ],
+      "Edge Cases": [
+        "Corrupted batch file",
+        "Invalid data entries",
+        "File write errors"
+      ]
+    },
+    "validate_input": {
+      "Description": "Checks if user input data and customization parameters are valid.",
+      "Steps": [
+        "Check for empty data",
+        "Verify data format (e.g., no special invalid characters)",
+        "Validate customization options (size, color, error correction level)",
+        "Return validation status and messages"
+      ],
+      "Edge Cases": [
+        "Invalid color codes",
+        "Size outside acceptable range",
+        "Unsupported error correction level"
+      ]
+    },
+    "save_image": {
+      "Description": "Saves QR code image to disk in specified format.",
+      "Steps": [
+        "Receive image object, filename, format, save location",
+        "Use image.save() with appropriate format",
+        "Handle exceptions during file write",
+        "Return success or error status"
+      ],
+      "Edge Cases": [
+        "Invalid file path",
+        "Unsupported format",
+        "Write permission issues"
+      ]
+    }
+  },
+  "data_structures": {
+    "InputData": {
+      "data_string": "String containing the data to encode",
+      "customization": {
+        "size": "Integer (e.g., pixel size)",
+        "color": "Tuple (R, G, B)",
+        "error_correction": "Enum (L, M, Q, H)"
+      }
+    },
+    "BatchData": {
+      "entries": "List of InputData objects",
+      "file_format": "CSV, JSON, or plain text"
+    },
+    "QRCodeImage": {
+      "image_object": "Instance of PIL Image or similar",
+      "metadata": {
+        "data": "Original data string",
+        "customization": "Applied customization parameters"
+      }
+    },
+    "StatusMessage": {
+      "type": "Enum or String",
+      "content": "Success, Error, Processing, etc."
+    },
+    "ApplicationState": {
+      "current_input": "Current InputData",
+      "batch_status": "Processing status and logs",
+      "last_error": "Error message if any"
+    }
+  },
+  "detailed_interfaces": {
+    "UI to Backend": {
+      "Methods": [
+        "validateInput(data: String): ValidationResult",
+        "generateQRCode(data: String, customization: CustomizationOptions): QRCodeImage",
+        "saveQRCode(image: QRCodeImage, filename: String, format: String): SaveStatus",
+        "loadBatchFile(filePath: String): BatchData",
+        "processBatch(batchData: BatchData): BatchReport"
+      ],
+      "Events": [
+        "OnGenerateButtonClick",
+        "OnSaveButtonClick",
+        "OnBatchProcessClick",
+        "OnCustomizationChange"
+      ]
+    },
+    "Backend to UI": {
+      "Methods": [
+        "updatePreview(image: QRCodeImage)",
+        "showStatus(message: String)",
+        "showError(errorMessage: String)",
+        "updateBatchProgress(progress: Float)"
+      ]
+    },
+    "File System": {
+      "Read": "Batch input files (CSV, JSON, TXT)",
+      "Write": "QR code images in selected formats",
+      "Directories": "User-selected save locations"
+    },
+    "External Libraries": {
+      "QR code library": "qrcode (Python library), configured with error correction, box size, border",
+      "Image handling": "PIL (Python Imaging Library) for image processing"
+    },
+    "Error Handling": {
+      "Validation errors": "Return specific messages to UI",
+      "File errors": "Catch exceptions, notify user",
+      "Processing errors": "Log errors, continue batch if possible"
+    }
+  }
+}

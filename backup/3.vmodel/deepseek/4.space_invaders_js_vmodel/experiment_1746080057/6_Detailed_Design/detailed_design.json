@@ -1,0 +1,478 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Core game loop manager that orchestrates all subsystems. Handles frame timing and update/render cycles.",
+      "subcomponents": {
+        "PlayerController": {
+          "description": "Manages player ship state and behavior.",
+          "methods": {
+            "movePlayer(direction)": "Moves player left/right based on input, constrained to screen bounds",
+            "fireBullet()": "Requests new bullet from BulletManager when player shoots",
+            "resetPosition()": "Returns player to starting position",
+            "takeDamage()": "Handles player hit by alien bullet"
+          },
+          "properties": {
+            "moveSpeed": "Pixels per frame (default: 5)",
+            "fireCooldown": "Minimum frames between shots (default: 15)",
+            "invulnerabilityFrames": "Frames after hit where player can't be damaged (default: 60)"
+          }
+        },
+        "AlienManager": {
+          "description": "Controls alien fleet behavior and composition.",
+          "methods": {
+            "updateFleetPosition()": "Calculates and applies fleet movement",
+            "checkBoundaryCollision()": "Detects screen edge collisions",
+            "getShootingAliens()": "Returns bottom-most aliens eligible to shoot",
+            "spawnUFO()": "Creates special UFO entity at random interval"
+          },
+          "properties": {
+            "fleetRows": "Number of alien rows (default: 5)",
+            "fleetColumns": "Number of alien columns (default: 11)",
+            "horizontalSpeed": "Base horizontal movement speed",
+            "verticalStep": "Pixels moved down when reversing direction",
+            "shootingProbability": "Chance per frame an alien will shoot (scales with level)"
+          }
+        },
+        "BulletManager": {
+          "description": "Manages all active bullets in the game.",
+          "methods": {
+            "createBullet(owner, position)": "Adds new bullet to appropriate list (player/alien)",
+            "updateBullets()": "Moves all active bullets",
+            "cleanupBullets()": "Removes bullets that left screen",
+            "clearAllBullets()": "Removes all bullets (used on level transition)"
+          },
+          "properties": {
+            "playerBulletSpeed": "Pixels per frame (default: -7)",
+            "alienBulletSpeed": "Pixels per frame (default: 4)",
+            "maxPlayerBullets": "Maximum allowed player bullets on screen (default: 1)"
+          }
+        },
+        "CollisionSystem": {
+          "description": "Handles all collision detection and resolution.",
+          "methods": {
+            "checkBulletCollisions()": "Tests all bullets against all collidable entities",
+            "checkPlayerCollisions()": "Tests player against aliens and bullets",
+            "checkBunkerCollisions()": "Tests bullets against bunker shields"
+          },
+          "properties": {
+            "collisionLayers": "Bitmask for collision layer configuration",
+            "hitboxSizes": "Predefined hitbox dimensions for all entity types"
+          }
+        },
+        "ScoreTracker": {
+          "description": "Manages scoring system and player lives.",
+          "methods": {
+            "addPoints(points)": "Adds to current score",
+            "loseLife()": "Decrements life count",
+            "reset()": "Returns to initial score/lives state"
+          },
+          "properties": {
+            "currentScore": "Running total of points earned",
+            "livesRemaining": "Player lives (default: 3)",
+            "scoreValues": "Points per alien type/UFO"
+          }
+        },
+        "LevelManager": {
+          "description": "Handles level progression and difficulty scaling.",
+          "methods": {
+            "nextLevel()": "Advances to next level with increased difficulty",
+            "resetLevel()": "Resets current level state",
+            "getDifficultyMultiplier()": "Returns current level scaling factor"
+          },
+          "properties": {
+            "currentLevel": "Starting at 1",
+            "speedIncreasePerLevel": "Percentage increase in alien speed",
+            "ufoSpawnChance": "Base chance per frame for UFO appearance"
+          }
+        },
+        "GameStateController": {
+          "description": "Manages finite state machine for game flow.",
+          "methods": {
+            "setState(newState)": "Validates and transitions to new state",
+            "isState(state)": "Checks if in specified state"
+          },
+          "states": {
+            "START": "Initial menu screen",
+            "PLAYING": "Active gameplay",
+            "PAUSED": "Game loop suspended",
+            "GAME_OVER": "End game screen",
+            "LEVEL_TRANSITION": "Brief pause between levels"
+          }
+        }
+      }
+    },
+    "UI": {
+      "description": "Handles all visual rendering and screen management.",
+      "subcomponents": {
+        "GameCanvas": {
+          "description": "Main rendering surface for game entities.",
+          "methods": {
+            "drawEntity(type, position)": "Renders specific game entity",
+            "clear()": "Clears the canvas",
+            "drawHUD()": "Renders score/lives/level info"
+          }
+        },
+        "StartScreen": {
+          "description": "Initial game menu.",
+          "elements": {
+            "title": "Space Invaders logo",
+            "startButton": "Triggers game start",
+            "highScoreDisplay": "Shows top scores"
+          }
+        },
+        "PauseScreen": {
+          "description": "Overlay shown when game is paused.",
+          "elements": {
+            "resumeButton": "Returns to game",
+            "quitButton": "Returns to start screen"
+          }
+        },
+        "GameOverScreen": {
+          "description": "End game display.",
+          "elements": {
+            "finalScore": "Displays achieved score",
+            "restartButton": "Starts new game",
+            "highScoreEntry": "If score qualifies"
+          }
+        }
+      }
+    },
+    "InputHandler": {
+      "description": "Processes and normalizes input from various sources.",
+      "subcomponents": {
+        "KeyboardInput": {
+          "description": "Handles keyboard controls.",
+          "keyBindings": {
+            "LEFT": "ArrowLeft or A",
+            "RIGHT": "ArrowRight or D",
+            "FIRE": "Space or ArrowUp",
+            "PAUSE": "Escape or P"
+          }
+        },
+        "TouchInput": {
+          "description": "Handles touch screen controls.",
+          "touchRegions": {
+            "leftHalf": "Move left when pressed",
+            "rightHalf": "Move right when pressed",
+            "topThird": "Fire when tapped"
+          }
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Main Game Loop": {
+      "steps": [
+        "1. Calculate delta time since last frame",
+        "2. If in PLAYING state:",
+        "   a. Process accumulated input events",
+        "   b. Update all game entities:",
+        "      i. Player position based on input",
+        "      ii. Alien fleet position according to movement pattern",
+        "      iii. All bullet positions",
+        "   c. Run collision detection pass",
+        "   d. Check for level completion",
+        "3. Render current frame:",
+        "   a. Clear canvas",
+        "   b. Draw all active entities",
+        "   c. Draw appropriate UI overlay based on game state",
+        "4. Request next animation frame"
+      ],
+      "timing": "Targets 60fps with time delta compensation"
+    },
+    "Player Movement": {
+      "description": "Handles player ship horizontal movement.",
+      "steps": [
+        "1. Receive input direction (left/right)",
+        "2. Calculate new position: position += (direction * speed * deltaTime)",
+        "3. Clamp position to screen boundaries:",
+        "   minX = 0 + shipWidth/2",
+        "   maxX = screenWidth - shipWidth/2",
+        "4. Update collision hitbox position"
+      ]
+    },
+    "Alien Fleet Movement": {
+      "description": "Controls the coordinated movement of the alien swarm.",
+      "steps": [
+        "1. Move entire fleet horizontally by current speed",
+        "2. For each alien in fleet:",
+        "   a. Check if position.x <= leftBound OR position.x >= rightBound",
+        "   b. If any alien touches boundary:",
+        "      i. Move fleet down by verticalStep",
+        "      ii. Reverse horizontal direction",
+        "      iii. Increase speed by small increment",
+        "3. If any alien's position.y >= playerYThreshold:",
+        "   a. Trigger game over"
+      ],
+      "pattern": "Snake-like movement with progressive acceleration"
+    },
+    "Bullet Management": {
+      "creation": {
+        "steps": [
+          "1. For player bullets:",
+          "   a. Check cooldown timer",
+          "   b. Verify max bullets not reached",
+          "   c. Create at player position + offset",
+          "2. For alien bullets:",
+          "   a. Select shooting aliens (bottom-most per column)",
+          "   b. For each, roll probability based on level difficulty",
+          "   c. Create bullet at alien position"
+        ]
+      },
+      "movement": {
+        "steps": [
+          "1. For each active bullet:",
+          "   a. Update position: position.y += (speed * direction * deltaTime)",
+          "   b. If position outside screen bounds, mark for removal"
+        ]
+      }
+    },
+    "Collision Detection": {
+      "broadPhase": {
+        "description": "Quick rejection of impossible collisions",
+        "steps": [
+          "1. Sort all entities by y-position",
+          "2. Only test entities within vertical proximity"
+        ]
+      },
+      "narrowPhase": {
+        "description": "Precise AABB (axis-aligned bounding box) checks",
+        "steps": [
+          "1. For each bullet:",
+          "   a. Calculate its hitbox (position + predefined size)",
+          "   b. For each nearby entity:",
+          "      i. Calculate entity hitbox",
+          "      ii. Check overlap:",
+          "          maxX1 > minX2 AND minX1 < maxX2 AND",
+          "          maxY1 > minY2 AND minY1 < maxY2",
+          "      iii. If overlapping:",
+          "           - Remove bullet",
+          "           - Trigger hit effect on entity",
+          "           - Award points if applicable"
+        ]
+      }
+    },
+    "Level Progression": {
+      "steps": [
+        "1. When last alien destroyed:",
+        "   a. Increment level counter",
+        "   b. Calculate speed multiplier: 1 + (level * speedIncreasePerLevel)",
+        "   c. Reset alien fleet with new speed",
+        "   d. Increase alien shooting probability",
+        "   e. Brief pause with LEVEL_TRANSITION state",
+        "2. Random UFO spawning:",
+        "   a. Each frame, chance = ufoSpawnChance * difficultyMultiplier",
+        "   b. If spawned, move across top of screen"
+      ]
+    },
+    "Game State Management": {
+      "transitions": {
+        "START \u2192 PLAYING": [
+          "1. Reset all game systems",
+          "2. Initialize player and aliens",
+          "3. Start game loop"
+        ],
+        "PLAYING \u2192 PAUSED": [
+          "1. Suspend game loop updates",
+          "2. Show pause menu"
+        ],
+        "PAUSED \u2192 PLAYING": [
+          "1. Resume game loop",
+          "2. Hide pause menu"
+        ],
+        "PLAYING \u2192 GAME_OVER": [
+          "1. Stop game loop",
+          "2. Show game over screen",
+          "3. Process high score if applicable"
+        ],
+        "PLAYING \u2192 LEVEL_TRANSITION \u2192 PLAYING": [
+          "1. Brief delay (1 second)",
+          "2. Initialize next level",
+          "3. Resume gameplay"
+        ]
+      }
+    }
+  },
+  "data_structures": {
+    "Entity": {
+      "description": "Base game object representation",
+      "fields": {
+        "id": "Unique identifier",
+        "position": "{ x, y } coordinates",
+        "hitbox": "{ width, height } collision dimensions",
+        "sprite": "Reference to visual representation"
+      }
+    },
+    "Player": {
+      "extends": "Entity",
+      "additionalFields": {
+        "lives": "Current remaining lives",
+        "invulnerable": "Boolean flag",
+        "lastFired": "Frame timestamp of last shot"
+      }
+    },
+    "Alien": {
+      "extends": "Entity",
+      "additionalFields": {
+        "type": "Enum (squid, crab, octopus)",
+        "column": "Position in fleet grid",
+        "points": "Score value when destroyed"
+      }
+    },
+    "Bullet": {
+      "extends": "Entity",
+      "additionalFields": {
+        "owner": "Reference to shooter (player/alien)",
+        "direction": "1 (down) or -1 (up)",
+        "speed": "Movement rate"
+      }
+    },
+    "FleetState": {
+      "description": "Alien swarm configuration",
+      "fields": {
+        "aliens": "2D array of Alien references",
+        "direction": "Current movement direction (1 or -1)",
+        "speed": "Current pixels per frame",
+        "bottomRow": "Reference to lowest active aliens per column"
+      }
+    },
+    "GameState": {
+      "description": "Current game status snapshot",
+      "fields": {
+        "state": "Enum (START, PLAYING, etc)",
+        "level": "Current level number",
+        "score": "Current points",
+        "lives": "Remaining player lives",
+        "paused": "Boolean flag"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngine": {
+      "Public Methods": {
+        "startGame()": {
+          "description": "Initializes new game session",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Resets all subsystems, transitions to PLAYING state"
+        },
+        "pauseGame()": {
+          "description": "Suspends gameplay",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Sets PAUSED state, stops update cycles"
+        },
+        "resumeGame()": {
+          "description": "Resumes from pause",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Returns to PLAYING state, resumes updates"
+        },
+        "resetGame()": {
+          "description": "Returns to initial state",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Resets all components, shows START screen"
+        }
+      },
+      "Events": {
+        "gameStateChanged": {
+          "data": {
+            "previousState": "String",
+            "newState": "String"
+          },
+          "listeners": [
+            "UI",
+            "InputHandler"
+          ]
+        }
+      }
+    },
+    "UI": {
+      "Public Methods": {
+        "renderFrame()": {
+          "description": "Main rendering method",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Redraws entire canvas based on current game state"
+        },
+        "showScreen(screenName)": {
+          "description": "Displays specific UI screen",
+          "parameters": {
+            "screenName": "String (start/pause/gameOver)"
+          },
+          "returns": "void",
+          "effects": "Hides other screens, shows requested screen"
+        }
+      },
+      "Events": {
+        "uiEvent": {
+          "data": {
+            "type": "String (play/pause/resume/quit)",
+            "source": "String (button identifier)"
+          },
+          "listeners": [
+            "GameEngine"
+          ]
+        }
+      }
+    },
+    "InputHandler": {
+      "Public Methods": {
+        "bindControls()": {
+          "description": "Activates input listeners",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Begins listening for keyboard/touch events"
+        },
+        "unbindControls()": {
+          "description": "Deactivates input listeners",
+          "parameters": "None",
+          "returns": "void",
+          "effects": "Stops all input processing"
+        }
+      },
+      "Events": {
+        "playerAction": {
+          "data": {
+            "action": "String (moveLeft/moveRight/fire/pause)",
+            "state": "Boolean (true for key down, false for up)"
+          },
+          "listeners": [
+            "PlayerController",
+            "GameStateController"
+          ]
+        }
+      }
+    },
+    "GameStateController": {
+      "Public Methods": {
+        "setState(newState)": {
+          "description": "Changes game state",
+          "parameters": {
+            "newState": "String (valid state enum)"
+          },
+          "returns": "Boolean (success)",
+          "effects": "Validates and executes state transition"
+        },
+        "getState()": {
+          "description": "Returns current state",
+          "parameters": "None",
+          "returns": "String",
+          "effects": "None"
+        }
+      },
+      "Events": {
+        "stateChanged": {
+          "data": {
+            "previousState": "String",
+            "newState": "String"
+          },
+          "listeners": [
+            "All game systems"
+          ]
+        }
+      }
+    }
+  }
+}

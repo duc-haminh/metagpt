@@ -1,0 +1,79 @@
+{
+  "architecture_description": "The Ping Pong Game is designed as a client-side web application using HTML, CSS, and JavaScript. The architecture follows a modular approach with clear separation of concerns. The game is structured around a main Game class that orchestrates all components: Paddle controls, Ball physics, Score tracking, Game states, Sound effects, and Visual effects. The game loop runs using requestAnimationFrame for smooth animations. All game objects are rendered on an HTML5 Canvas element. The architecture ensures responsive controls, accurate collision detection, and real-time feedback through visual and auditory cues.",
+  "class_diagram": "classDiagram\n    class Game {\n      -canvas: HTMLCanvasElement\n      -ctx: CanvasRenderingContext2D\n      -leftPaddle: Paddle\n      -rightPaddle: Paddle\n      -ball: Ball\n      -score: Score\n      -gameState: GameState\n      -soundManager: SoundManager\n      -visualEffects: VisualEffects\n      +start()\n      +pause()\n      +reset()\n      +gameLoop()\n    }\n    class Paddle {\n      -x: number\n      -y: number\n      -width: number\n      -height: number\n      -speed: number\n      +moveUp()\n      +moveDown()\n      +draw()\n    }\n    class Ball {\n      -x: number\n      -y: number\n      -radius: number\n      -dx: number\n      -dy: number\n      -speed: number\n      -hitCount: number\n      +move()\n      +checkCollision()\n      +draw()\n      +increaseSpeed()\n    }\n    class Score {\n      -leftPlayer: number\n      -rightPlayer: number\n      +incrementLeft()\n      +incrementRight()\n      +draw()\n      +reset()\n    }\n    class GameState {\n      -currentState: string\n      +setState()\n      +getState()\n    }\n    class SoundManager {\n      -paddleHitSound: Audio\n      -scoreSound: Audio\n      +playPaddleHit()\n      +playScore()\n    }\n    class VisualEffects {\n      -flashPaddle()\n      -ballTrail()\n    }\n    Game --> Paddle\n    Game --> Ball\n    Game --> Score\n    Game --> GameState\n    Game --> SoundManager\n    Game --> VisualEffects",
+  "data_flow": "1. User inputs (keyboard presses) are captured via event listeners and passed to the Game class.\n2. The Game class updates Paddle positions based on input.\n3. The Ball's position is updated each frame, checking for collisions with Paddles (using Paddle and Ball classes) and walls.\n4. On collision, SoundManager plays appropriate sounds and VisualEffects trigger animations.\n5. When a player scores, the Score class updates and displays the new scores.\n6. The GameState class manages transitions between start, pause, and game over states.\n7. The Ball class tracks hit counts and increases speed after certain hits.\n8. All objects are drawn to the canvas in the game loop.",
+  "ui_design": {
+    "game_canvas": {
+      "description": "Centered HTML5 canvas element where all game objects are rendered.",
+      "dimensions": "800px wide x 500px tall",
+      "background": "Black or dark color for contrast"
+    },
+    "score_display": {
+      "description": "Displayed at top center above the game canvas.",
+      "left_score": "Left-aligned, player 1 score",
+      "right_score": "Right-aligned, player 2 score",
+      "font": "Large, monospace for clear readability"
+    },
+    "start_screen": {
+      "description": "Shown when game loads",
+      "elements": [
+        "Title: 'Ping Pong Game'",
+        "Play button (centered)",
+        "Brief instructions"
+      ]
+    },
+    "pause_screen": {
+      "description": "Shown when game is paused",
+      "elements": [
+        "'Game Paused' text",
+        "Resume button",
+        "Restart button"
+      ]
+    },
+    "game_over_screen": {
+      "description": "Shown when a player reaches winning score",
+      "elements": [
+        "'Game Over' text",
+        "Winner announcement",
+        "Play Again button",
+        "Final scores display"
+      ]
+    },
+    "visual_effects": {
+      "paddle_flash": "Brief white flash when paddle hits ball",
+      "ball_trail": "Subtle fading trail behind ball"
+    }
+  },
+  "state_management": {
+    "states": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "transitions": {
+      "START -> PLAYING": "When Play button is clicked",
+      "PLAYING -> PAUSED": "When Escape key is pressed",
+      "PAUSED -> PLAYING": "When Resume button is clicked",
+      "PAUSED -> START": "When Restart button is clicked",
+      "PLAYING -> GAME_OVER": "When a player reaches winning score",
+      "GAME_OVER -> START": "When Play Again button is clicked"
+    },
+    "implementation": "The GameState class maintains current state and exposes methods to transition between states. Each state renders appropriate UI screens and enables/disables relevant game functionality."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "paddle_controls": "Implemented in Paddle class with keyboard event listeners in Game class",
+      "ball_physics": "Implemented in Ball class with movement and collision methods",
+      "score_tracking": "Implemented in Score class with draw method for display"
+    },
+    "P1": {
+      "game_states": "Implemented via GameState class and managed in main Game class",
+      "ball_speed_increase": "Ball class tracks hits and increases speed after threshold",
+      "sound_effects": "SoundManager class handles loading and playing of audio files"
+    },
+    "P2": {
+      "visual_effects": "VisualEffects class handles paddle flashes and ball trails"
+    }
+  }
+}

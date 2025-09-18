@@ -1,0 +1,323 @@
+{
+  "SystemArchitecture": {
+    "Layers": [
+      {
+        "Name": "Application Layer",
+        "Components": [
+          "Pygame Initialization",
+          "Window Management",
+          "Main Loop"
+        ],
+        "Responsibility": "Handle OS interaction and core application execution"
+      },
+      {
+        "Name": "Game Layer",
+        "Components": [
+          "Game Engine",
+          "Physics System",
+          "Audio System",
+          "Scoring System"
+        ],
+        "Responsibility": "Manage game state and core mechanics"
+      },
+      {
+        "Name": "Data Layer",
+        "Components": [
+          "High Score Manager",
+          "Settings Persistence",
+          "Encryption Module"
+        ],
+        "Responsibility": "Handle data storage and security"
+      },
+      {
+        "Name": "UI Layer",
+        "Components": [
+          "Render System",
+          "Menu System",
+          "HUD Manager",
+          "Input Handler"
+        ],
+        "Responsibility": "Manage user interface and input processing"
+      }
+    ],
+    "ClassDiagram": {
+      "GameEngine": {
+        "Methods": [
+          "initialize()",
+          "start_new_game(mode)",
+          "update(dt)",
+          "pause()",
+          "resume()",
+          "game_over()",
+          "save_score()"
+        ]
+      },
+      "Tetrimino": {
+        "Methods": [
+          "rotate(direction)",
+          "move(x_offset, y_offset)",
+          "lock()",
+          "get_ghost_position()"
+        ],
+        "Properties": [
+          "shape_type",
+          "color",
+          "rotation_state",
+          "position"
+        ]
+      },
+      "Board": {
+        "Methods": [
+          "check_collision(tetrimino)",
+          "clear_lines()",
+          "add_to_matrix(tetrimino)",
+          "get_buffer_state()"
+        ],
+        "Properties": [
+          "matrix",
+          "buffer_rows",
+          "current_piece",
+          "hold_piece"
+        ]
+      },
+      "InputHandler": {
+        "Methods": [
+          "process_input()",
+          "handle_das()",
+          "handle_arr()",
+          "update_keybinds(config)"
+        ]
+      },
+      "UIManager": {
+        "Methods": [
+          "draw_board()",
+          "draw_sidebar()",
+          "update_hud()",
+          "show_menu()",
+          "play_animation(effect)"
+        ]
+      },
+      "AudioManager": {
+        "Methods": [
+          "play_sfx(event)",
+          "play_music(track)",
+          "set_volume(level)"
+        ]
+      },
+      "DataManager": {
+        "Methods": [
+          "load_high_scores()",
+          "save_high_scores()",
+          "encrypt_data()",
+          "decrypt_data()"
+        ]
+      }
+    },
+    "DataFlow": {
+      "Processes": [
+        {
+          "Name": "Input Processing",
+          "Flow": "Hardware Input -> InputHandler -> GameEngine -> Board/Tetrimino"
+        },
+        {
+          "Name": "Game State Update",
+          "Flow": "GameEngine -> Physics System -> Scoring System -> Audio System"
+        },
+        {
+          "Name": "Rendering Pipeline",
+          "Flow": "Board State -> UIManager -> Pygame Surface -> Display Buffer"
+        }
+      ]
+    },
+    "PygameSetup": {
+      "Display": {
+        "Resolution": "1280x720",
+        "Flags": [
+          "HWSURFACE",
+          "DOUBLEBUF"
+        ],
+        "Depth": 32
+      },
+      "Performance": {
+        "FPS": 60,
+        "DeltaTime": "Clock.tick(FPS) / 1000.0",
+        "VSync": true
+      },
+      "AssetPaths": {
+        "Fonts": "assets/fonts/",
+        "Sounds": "assets/audio/",
+        "Textures": "assets/textures/"
+      }
+    },
+    "GameLoop": {
+      "Stages": [
+        "1. Process Input (Keyboard/Mouse Events)",
+        "2. Update Game State (Physics/Scoring)",
+        "3. Handle Collisions and Locking",
+        "4. Check for Line Clears",
+        "5. Update Level Progress",
+        "6. Render Graphics",
+        "7. Handle Audio Events",
+        "8. Maintain Frame Timing"
+      ],
+      "Pseudocode": [
+        "while running:",
+        "    dt = clock.tick(FPS) / 1000.0",
+        "    process_input()",
+        "    if not paused:",
+        "        update_game(dt)",
+        "    render_frame()",
+        "    handle_audio()"
+      ]
+    },
+    "StateManagement": {
+      "States": [
+        "MENU",
+        "PLAYING",
+        "PAUSED",
+        "GAME_OVER",
+        "SETTINGS"
+      ],
+      "Transitions": [
+        "MENU -> PLAYING: Start Game",
+        "PLAYING -> PAUSED: Escape Pressed",
+        "PAUSED -> PLAYING: Resume Selected",
+        "PLAYING -> GAME_OVER: Lockout Condition",
+        "GAME_OVER -> MENU: Return to Main Menu"
+      ],
+      "StateMachine": {
+        "CurrentState": "Enum(MENU, PLAYING, PAUSED...)",
+        "Handlers": {
+          "MENU": "handle_menu_input()",
+          "PLAYING": "handle_game_input()",
+          "PAUSED": "handle_pause_input()"
+        }
+      }
+    },
+    "RequirementsMapping": {
+      "P0": {
+        "PieceRotation": "Tetrimino.rotate() + Board.check_collision()",
+        "CollisionSystem": "Board.matrix checks + Position validation",
+        "Scoring": "GameEngine.line_clear_handler()",
+        "UIFramework": "UIManager.draw_board() + HUD elements"
+      },
+      "P1": {
+        "HoldQueue": "Board.hold_piece property + swap logic",
+        "GameModes": "GameEngine.start_new_game(mode)",
+        "AudioSystem": "AudioManager.play_sfx()",
+        "SettingsPersistence": "DataManager.save/load config"
+      },
+      "P2": {
+        "ControllerSupport": "InputHandler.joystick_init()",
+        "StreamOverlay": "UIManager.custom_hud_layer()",
+        "Challenges": "GameMode subclasses",
+        "ModdingAPI": "ScriptingSystem class"
+      }
+    },
+    "TetriminoSpecs": {
+      "Shapes": {
+        "I": {
+          "Color": "#00F0F0",
+          "Rotations": [
+            [
+              [
+                -2,
+                0
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                -2
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "KickTable": "SRS_I_KickData"
+        },
+        "O": {
+          "Color": "#F0F000",
+          "Rotations": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          ],
+          "KickTable": "No kicks needed"
+        }
+      },
+      "RotationSystem": {
+        "WallKicks": {
+          "JLSTZ": "Standard SRS Kick Table",
+          "I": "Special I-Piece Kicks"
+        },
+        "Direction": [
+          "CW",
+          "CCW"
+        ]
+      }
+    },
+    "ScoringSystem": {
+      "BPSRules": {
+        "LineClears": {
+          "Single": 100,
+          "Double": 300,
+          "Triple": 500,
+          "Tetris": 800
+        },
+        "Combo": {
+          "Base": 50,
+          "Multiplier": 2
+        },
+        "Level": {
+          "SpeedIncrease": "Every 10 lines",
+          "Multiplier": "Level * ScoreValue"
+        },
+        "SoftDrop": 1,
+        "HardDrop": 2
+      },
+      "Implementation": {
+        "CalculateScore": "GameEngine.apply_scoring_rules()",
+        "ComboCounter": "GameState.combo_streak",
+        "LevelProgression": "LinesClearedCounter // 10"
+      }
+    }
+  }
+}

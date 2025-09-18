@@ -1,0 +1,84 @@
+{
+  "architecture_description": "Modular Pygame architecture following MVC pattern. Core components: GameManager (controller), GridManager/Tetrimino (model), UIManager (view). Separates game logic from rendering with event-driven updates. Uses Pygame's clock for frame-rate independent movement.",
+  "class_diagram": "classDiagram\n    class GameManager{\n        -current_piece: Tetrimino\n        -next_pieces: list\n        -game_state: Enum\n        +handle_input()\n        +update()\n        +spawn_piece()\n        +check_game_over()\n    }\n    class Tetrimino{\n        -shape: list\n        -color: tuple\n        -rotation: int\n        +rotate()\n        +get_rotated()\n    }\n    class GridManager{\n        -matrix: list[list]\n        +clear_lines()\n        +merge_piece()\n        +get_cell()\n    }\n    class CollisionSystem{\n        +check_wall_collision()\n        +check_floor_collision()\n        +check_piece_overlap()\n    }\n    class UIManager{\n        -playfield_rect: pygame.Rect\n        +draw_grid()\n        +draw_piece()\n        +draw_hud()\n    }\n    class ScoreManager{\n        -score: int\n        -level: int\n        +update_lines()\n        +calculate_speed()\n    }\n    GameManager -- Tetrimino: Manages\n    GameManager -- GridManager: Updates\n    GameManager -- CollisionSystem: Consults\n    GameManager -- ScoreManager: Notifies\n    UIManager -- GameManager: Observes\n    UIManager -- GridManager: Queries",
+  "data_flow": "1. InputHandler \u2192 GameManager: Keyboard events\n2. GameManager \u2192 CollisionSystem: Movement validation\n3. GameManager \u2192 GridManager: Piece merging/line checks\n4. GridManager \u2192 ScoreManager: Line clear notifications\n5. ScoreManager \u2192 GameManager: Level speed updates\n6. GameManager \u2192 UIManager: State/position data\n7. UIManager \u2192 Pygame.display: Render commands\n8. HoldManager \u2194 GameManager: Piece swapping\n9. NextPieceManager \u2192 GameManager: Queue replenishment",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Main Playfield",
+        "dimensions": "600x720px (30px cells * 20 rows/10 cols)",
+        "behavior": "Renders grid lines + active piece. Flashes cleared lines with alpha animation"
+      },
+      {
+        "name": "Next-Piece Preview",
+        "dimensions": "120x120px (4x4 grid)",
+        "behavior": "Shows queued pieces with ghost rotation. Updates on piece spawn"
+      },
+      {
+        "name": "Hold Area",
+        "dimensions": "120x120px",
+        "behavior": "Displays held piece with swap counter. Greyed out when unavailable"
+      },
+      {
+        "name": "Score HUD",
+        "elements": [
+          "Retro LCD-style font (green on black)",
+          "Level indicator pulsates on level change",
+          "Combo counter resets after 1sec inactivity"
+        ]
+      },
+      {
+        "name": "State Overlays",
+        "types": [
+          "Pause: Semi-transparent dark layer with 'PAUSED' text",
+          "Game Over: Red tint + modal with restart button",
+          "Start Screen: Animated title + control scheme display"
+        ]
+      }
+    ],
+    "interactions": [
+      "Piece movement: Immediate 1-step lateral motion with keypress",
+      "Hard drop: Plays 'snap' sound + particle effect",
+      "Rotation: Smooth 90deg animation over 3 frames",
+      "Button hover: Pixel-style glow effect"
+    ]
+  },
+  "state_management": {
+    "states": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "transitions": [
+      "START \u2192 PLAYING: On spacebar press",
+      "PLAYING \u2194 PAUSED: On ESC key toggle",
+      "PLAYING \u2192 GAME_OVER: When new piece can't spawn",
+      "GAME_OVER \u2192 START: On restart button click"
+    ],
+    "persistence": [
+      "Score preserved during pause",
+      "Hold piece retained between states",
+      "Level progression persists through restarts"
+    ]
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Tetrimino shapes": "Tetrimino class shape definitions + rotation matrices",
+      "10x20 grid": "GridManager matrix initialization",
+      "Collision detection": "CollisionSystem methods called before movement",
+      "Scoring": "ScoreManager tracks via line clears + combos"
+    },
+    "P1": {
+      "Next-piece preview": "UIManager right panel drawing from GameManager queue",
+      "Hold functionality": "HoldManager class with swap cooldown tracking",
+      "Level progression": "ScoreManager.calculate_speed() modulates game clock",
+      "Pause system": "State transition handling + UI overlay"
+    },
+    "P2": {
+      "Particle effects": "LineClearAnimation class (not implemented)",
+      "High-score system": "ScoreManager.save_to_file() stub",
+      "Sound effects": "AudioEngine class skeleton"
+    }
+  }
+}

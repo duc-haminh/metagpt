@@ -1,0 +1,60 @@
+{
+  "component_diagram": "componentDiagram\n    direction TB\n    class GameEngine {\n        +startGame()\n        +pauseGame()\n        +endGame()\n        +updateGame()\n    }\n    class PaddleController {\n        +movePaddle()\n        +getPosition()\n    }\n    class BallPhysics {\n        +moveBall()\n        +checkCollision()\n        +resetBall()\n    }\n    class CollisionDetection {\n        +checkPaddleCollision()\n        +checkWallCollision()\n    }\n    class ScoreManager {\n        +updateScore()\n        +displayScore()\n    }\n    class SoundManager {\n        +playCollisionSound()\n        +playScoreSound()\n    }\n    GameEngine --> PaddleController\n    GameEngine --> BallPhysics\n    GameEngine --> CollisionDetection\n    GameEngine --> ScoreManager\n    GameEngine --> SoundManager\n    BallPhysics --> CollisionDetection\n    CollisionDetection --> ScoreManager\n    CollisionDetection --> SoundManager",
+  "component_interactions": {
+    "GameEngine": "Orchestrates the game loop and manages communication between all components. Calls update methods on PaddleController and BallPhysics, checks for collisions via CollisionDetection, updates scores via ScoreManager, and triggers sound effects via SoundManager.",
+    "PaddleController": "Receives user input and updates paddle positions. Provides current paddle position to CollisionDetection when requested by GameEngine.",
+    "BallPhysics": "Manages ball movement and position. Requests collision checks from CollisionDetection and responds to collision events by changing ball direction.",
+    "CollisionDetection": "Performs collision checks between ball and paddles/walls. Notifies ScoreManager when a point is scored and SoundManager when collisions occur.",
+    "ScoreManager": "Tracks and displays player scores. Receives score updates from CollisionDetection and updates the UI accordingly.",
+    "SoundManager": "Handles all audio feedback. Plays appropriate sounds when triggered by CollisionDetection or GameEngine events."
+  },
+  "data_flow": {
+    "input_processing": "1) Keyboard input captured by browser \u2192 2) PaddleController processes input and updates paddle position \u2192 3) GameEngine collects updated paddle positions",
+    "game_loop": "1) GameEngine calls BallPhysics.moveBall() \u2192 2) BallPhysics requests CollisionDetection.checkCollision() \u2192 3) Collision results sent to relevant components (ScoreManager for points, SoundManager for audio, BallPhysics for direction changes)",
+    "rendering": "1) GameEngine collects all position data \u2192 2) GameEngine sends render commands to UI components \u2192 3) UI components update canvas display",
+    "state_changes": "1) Game state changes (pause, score limit reached) processed by GameEngine \u2192 2) GameEngine updates all components with new state \u2192 3) UI components reflect state change"
+  },
+  "algorithms": {
+    "game_loop": "1. Process user input\n2. Update paddle positions\n3. Update ball position\n4. Check collisions\n5. Handle collision responses\n6. Update scores\n7. Check game state\n8. Render frame\n9. Repeat at 60fps",
+    "collision_detection": "1. Check ball vs top/bottom walls: if collision, reverse Y velocity\n2. Check ball vs paddles: if collision, reverse X velocity and adjust angle based on impact position\n3. Check ball vs left/right walls: if collision, award point to opponent and reset ball",
+    "score_management": "1. On collision with left wall: increment player2 score\n2. On collision with right wall: increment player1 score\n3. If score >= winning_score: trigger GAME_OVER state",
+    "ball_movement": "1. Calculate new position: x += speedX * deltaTime, y += speedY * deltaTime\n2. Apply speed multiplier based on hitCount\n3. Cap maximum speed"
+  },
+  "interfaces": {
+    "user_input": {
+      "description": "Keyboard interface for paddle control",
+      "left_paddle": "W (up), S (down)",
+      "right_paddle": "\u2191 (up), \u2193 (down)",
+      "game_controls": "Space (pause), Enter (start)"
+    },
+    "rendering": {
+      "description": "Canvas-based rendering interface",
+      "dimensions": "800x600 pixels",
+      "elements": [
+        "Paddles (20x100px)",
+        "Ball (10x10px)",
+        "Score display",
+        "Game state messages"
+      ]
+    },
+    "audio": {
+      "description": "Web Audio API interface",
+      "sounds": [
+        "Paddle hit",
+        "Wall hit",
+        "Score",
+        "Game over"
+      ]
+    },
+    "state_management": {
+      "description": "Game state interface",
+      "states": [
+        "START",
+        "PLAYING",
+        "PAUSED",
+        "GAME_OVER"
+      ],
+      "transitions": "Controlled by GameEngine via user input and game events"
+    }
+  }
+}

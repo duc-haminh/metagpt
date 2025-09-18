@@ -1,0 +1,161 @@
+**1. Architecture Description**  
+The architecture of the **Ping Pong Game** is designed as a **client-side web application** built using **HTML, CSS, and JavaScript**. The game follows a **modular structure** with distinct components for **game logic, rendering, input handling, and state management**.  
+
+- **Game Loop**: A **requestAnimationFrame** loop drives the game, updating the ball and paddle positions, checking collisions, and rendering the UI.  
+- **Input System**: Keyboard events (W/S for left paddle, arrow keys for right paddle) control paddle movement.  
+- **Physics Engine**: Handles **ball movement, collision detection (paddles, walls), and bounce mechanics**.  
+- **Score System**: Tracks and displays scores for both players.  
+- **State Manager**: Manages game states (**start, pause, game over**) and transitions.  
+- **Audio & Visual Effects**: Triggers sound effects (ball-paddle hit, score) and visual feedback (ball hit animation).  
+
+---
+
+**2. Class Diagram (Mermaid.js)**  
+
+{
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "Game",
+        "attributes": ["canvas", "ctx", "paddles", "ball", "score", "gameState"],
+        "methods": ["start()", "pause()", "reset()", "update()", "render()"]
+      },
+      {
+        "name": "Paddle",
+        "attributes": ["x", "y", "width", "height", "speed", "score"],
+        "methods": ["moveUp()", "moveDown()", "draw()"]
+      },
+      {
+        "name": "Ball",
+        "attributes": ["x", "y", "radius", "dx", "dy", "speed"],
+        "methods": ["move()", "collide()", "reset()"]
+      },
+      {
+        "name": "Score",
+        "attributes": ["player1", "player2"],
+        "methods": ["update()", "draw()"]
+      },
+      {
+        "name": "GameState",
+        "attributes": ["currentState"],
+        "methods": ["start()", "pause()", "gameOver()"]
+      }
+    ],
+    "relationships": [
+      "Game contains Paddle, Ball, Score, GameState",
+      "Paddle interacts with Ball (collision)",
+      "Ball updates Score"
+    ]
+  }
+}
+
+
+---
+
+**3. Data Flow**  
+- **Input Handling**:  
+  - Keyboard events → `Game` class → `Paddle` movement (update `y` position).  
+- **Physics & Collision**:  
+  - `Ball` checks collisions with `Paddle` (hit detection) or walls (bounce).  
+  - On collision:  
+    - Ball reverses direction (`dx/dy` updated).  
+    - `Score` increments if ball passes paddle.  
+    - Audio/visual effects triggered.  
+- **Rendering**:  
+  - `Game` calls `render()` on `Paddle`, `Ball`, `Score` to draw on canvas.  
+
+---
+
+**4. UI Design**  
+
+{
+  "ui_design": {
+    "components": [
+      {
+        "name": "Game Canvas",
+        "description": "Centered HTML5 canvas for rendering game elements.",
+        "behavior": "Updates 60fps via game loop."
+      },
+      {
+        "name": "Paddles",
+        "description": "Left (W/S keys) and right (arrow keys) paddles.",
+        "behavior": "Moves vertically within canvas bounds."
+      },
+      {
+        "name": "Ball",
+        "description": "Circular ball with dynamic speed.",
+        "behavior": "Bounces off paddles/walls; resets on score."
+      },
+      {
+        "name": "Score Display",
+        "description": "Top-center text showing player scores.",
+        "behavior": "Updates on ball reset."
+      },
+      {
+        "name": "Control Buttons",
+        "description": "Start/Pause/Reset buttons.",
+        "behavior": "Changes game state on click."
+      }
+    ]
+  }
+}
+
+
+---
+
+**5. State Management**  
+
+{
+  "state_management": {
+    "states": [
+      {
+        "name": "START",
+        "actions": ["Initialize paddles/ball", "Reset scores", "Wait for input"]
+      },
+      {
+        "name": "PLAY",
+        "actions": ["Run game loop", "Process input", "Update physics"]
+      },
+      {
+        "name": "PAUSE",
+        "actions": ["Freeze game loop", "Show pause screen"]
+      },
+      {
+        "name": "GAME_OVER",
+        "actions": ["Stop game loop", "Show winner", "Enable reset"]
+      }
+    ],
+    "transitions": [
+      "START → PLAY (on button press)",
+      "PLAY → PAUSE (on ESC key)",
+      "PAUSE → PLAY (on button press)",
+      "PLAY → GAME_OVER (score limit reached)"
+    ]
+  }
+}
+
+
+---
+
+**6. Requirement Mapping**  
+
+{
+  "requirement_mapping": {
+    "P0": {
+      "Paddles": "Keyboard input for W/S and arrow keys.",
+      "Ball Physics": "Bounces off paddles/walls.",
+      "Score Tracking": "Displays scores for both players.",
+      "Game States": "Start/Pause/Game Over logic."
+    },
+    "P1": {
+      "Speed Increase": "Ball speed increments after 5 hits.",
+      "Sound Effects": "Played on paddle hit and score.",
+      "Visual Effects": "Ball flashes on collision."
+    },
+    "P2": {
+      "Main Menu": "Added as a future enhancement.",
+      "Countdown Timer": "Not implemented in MVP.",
+      "Custom Controls": "Future feature."
+    }
+  }
+}

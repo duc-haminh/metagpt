@@ -1,0 +1,206 @@
+{
+  "architecture_description": "The architecture of the Tetris Clone is designed around a modular approach, where each component has a specific responsibility. The GameManager oversees the overall game state and score, while the GameBoard manages the grid and current Tetrimino. The Tetrimino class encapsulates the properties and behaviors of the falling shapes, including rotation and movement. Collision detection is handled within the GameBoard, ensuring that Tetriminos interact correctly with the grid and each other. This separation of concerns allows for easier maintenance and scalability of the game.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing the Tetrimino shape",
+        "color": "Color of the Tetrimino",
+        "position": "Current position on the GameBoard (x, y)",
+        "rotation": "Current rotation state"
+      },
+      "methods": [
+        "rotate()",
+        "move_left()",
+        "move_right()",
+        "move_down()"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing the game grid",
+        "width": "Width of the grid",
+        "height": "Height of the grid",
+        "current_piece": "Current Tetrimino being controlled"
+      },
+      "methods": [
+        "check_collision(tetrimino)",
+        "place_tetrimino(tetrimino)",
+        "clear_lines()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current score of the player",
+        "level": "Current level of the game",
+        "game_state": "Current state of the game (menu, playing, paused, game over)",
+        "next_piece": "Next Tetrimino to be played"
+      },
+      "methods": [
+        "start_game()",
+        "pause_game()",
+        "resume_game()",
+        "end_game()",
+        "update_score(lines_cleared)"
+      ]
+    }
+  },
+  "data_flow": "The GameManager initializes the GameBoard and Tetrimino instances. The GameBoard handles the grid and current Tetrimino, checking for collisions and clearing lines. The GameManager updates the score based on the lines cleared and manages the game state. User inputs are captured and processed in the game loop, affecting the Tetrimino's position and rotation, which in turn may trigger collision checks and line clearing.",
+  "pygame_setup": {
+    "window_size": {
+      "width": 800,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": "Setup for capturing keyboard events for movement and rotation, as well as quitting the game."
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events (movement, rotation, pause)",
+      "Update current Tetrimino position",
+      "Check for collisions with the GameBoard",
+      "If collision occurs, place Tetrimino on the grid",
+      "Check for line clears and update score",
+      "Update the next Tetrimino",
+      "Render the game state to the screen"
+    ]
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "menu",
+        "actions": "Display start and reset buttons, handle user input to start the game."
+      },
+      {
+        "name": "playing",
+        "actions": "Update game state, handle Tetrimino movement and rotation, check for game over conditions."
+      },
+      {
+        "name": "paused",
+        "actions": "Stop game updates, display pause menu, handle resume input."
+      },
+      {
+        "name": "game over",
+        "actions": "Display game over screen, show final score, handle reset input."
+      }
+    ]
+  },
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Implemented in Tetrimino class with move and rotate methods.",
+    "Collision detection": "Handled in GameBoard class with check_collision method.",
+    "Line clearing and scoring": "Implemented in GameBoard class with clear_lines method and GameManager for score updates.",
+    "Game states (menu, playing, paused, game over)": "Managed by GameManager with state management logic.",
+    "Next Tetrimino preview": "Handled by GameManager, displaying next_piece.",
+    "Visual polish and animations": "To be implemented in rendering logic.",
+    "Sound effects": "To be added in the game loop."
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "cyan"
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "purple"
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": "green"
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    "J": {
+      "shape": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "orange"
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "single_line": 100,
+      "double_line": 300,
+      "triple_line": 500,
+      "tetris": 800
+    },
+    "description": "Score increases based on the number of lines cleared at once. Clearing multiple lines in a single move yields higher scores."
+  }
+}

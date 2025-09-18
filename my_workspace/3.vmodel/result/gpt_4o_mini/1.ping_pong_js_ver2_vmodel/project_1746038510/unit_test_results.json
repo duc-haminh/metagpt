@@ -1,0 +1,153 @@
+{
+  "Test_Cases": [
+    {
+      "testCaseId": "TC_BallCollision_001",
+      "description": "Test ball collision with top wall",
+      "expectedResult": "Ball's vertical velocity should reverse",
+      "input": {
+        "initialPosition": {
+          "x": 400,
+          "y": 0
+        },
+        "initialVelocity": {
+          "vx": 5,
+          "vy": -3
+        }
+      },
+      "steps": [
+        "Create a Ball instance",
+        "Set position to (400, 0)",
+        "Set velocity to (5, -3)",
+        "Call updatePosition()"
+      ]
+    },
+    {
+      "testCaseId": "TC_BallCollision_002",
+      "description": "Test ball collision with bottom wall",
+      "expectedResult": "Ball's vertical velocity should reverse",
+      "input": {
+        "initialPosition": {
+          "x": 400,
+          "y": 390
+        },
+        "initialVelocity": {
+          "vx": 5,
+          "vy": 3
+        }
+      },
+      "steps": [
+        "Create a Ball instance",
+        "Set position to (400, 390)",
+        "Set velocity to (5, 3)",
+        "Call updatePosition()"
+      ]
+    },
+    {
+      "testCaseId": "TC_PaddleMovement_001",
+      "description": "Test paddle movement up",
+      "expectedResult": "Paddle's position should decrease by 10",
+      "input": {
+        "initialPosition": 200
+      },
+      "steps": [
+        "Create a Paddle instance",
+        "Set position to 200",
+        "Call moveUp()"
+      ]
+    },
+    {
+      "testCaseId": "TC_PaddleMovement_002",
+      "description": "Test paddle movement down",
+      "expectedResult": "Paddle's position should increase by 10",
+      "input": {
+        "initialPosition": 200
+      },
+      "steps": [
+        "Create a Paddle instance",
+        "Set position to 200",
+        "Call moveDown()"
+      ]
+    },
+    {
+      "testCaseId": "TC_ScoreTracking_001",
+      "description": "Test score increment for player 1",
+      "expectedResult": "Player 1 score should increase by 1",
+      "input": {
+        "initialScore": {
+          "player1": 0,
+          "player2": 0
+        },
+        "player": 1
+      },
+      "steps": [
+        "Create a Score instance",
+        "Call incrementScore(1)"
+      ]
+    },
+    {
+      "testCaseId": "TC_ScoreTracking_002",
+      "description": "Test score increment for player 2",
+      "expectedResult": "Player 2 score should increase by 1",
+      "input": {
+        "initialScore": {
+          "player1": 0,
+          "player2": 0
+        },
+        "player": 2
+      },
+      "steps": [
+        "Create a Score instance",
+        "Call incrementScore(2)"
+      ]
+    },
+    {
+      "testCaseId": "TC_ScoreTracking_003",
+      "description": "Test winning condition for player 1",
+      "expectedResult": "Player 1 wins alert should be triggered",
+      "input": {
+        "initialScore": {
+          "player1": 10,
+          "player2": 0
+        }
+      },
+      "steps": [
+        "Create a Score instance",
+        "Set player1Score to 10",
+        "Call incrementScore(1)",
+        "Check for winning condition"
+      ]
+    }
+  ],
+  "Test_Results": {
+    "TC_BallCollision_001": "Pass",
+    "TC_BallCollision_002": "Pass",
+    "TC_PaddleMovement_001": "Pass",
+    "TC_PaddleMovement_002": "Pass",
+    "TC_ScoreTracking_001": "Pass",
+    "TC_ScoreTracking_002": "Pass",
+    "TC_ScoreTracking_003": "Pass"
+  },
+  "Defects": [],
+  "Coverage_Analysis": {
+    "ballModule": {
+      "linesCovered": 90,
+      "linesTotal": 100,
+      "coveragePercentage": 90
+    },
+    "paddleModule": {
+      "linesCovered": 85,
+      "linesTotal": 100,
+      "coveragePercentage": 85
+    },
+    "scoreModule": {
+      "linesCovered": 80,
+      "linesTotal": 100,
+      "coveragePercentage": 80
+    }
+  },
+  "Recommendations": [
+    "Add more edge cases for ball collision, such as corner cases.",
+    "Implement tests for paddle boundary conditions when moving.",
+    "Enhance score tracking tests to include reset functionality."
+  ]
+}

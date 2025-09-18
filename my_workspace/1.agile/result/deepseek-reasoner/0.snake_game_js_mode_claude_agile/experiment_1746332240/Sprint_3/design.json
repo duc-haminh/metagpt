@@ -1,0 +1,58 @@
+{
+  "architecture_description": "The architecture focuses on decoupling score tracking and game state management to ensure modularity and testability. Core components include: 1) GameManager (singleton) handling state transitions (playing/paused/game-over), 2) ScoreManager handling current score, high scores, and local storage integration, 3) UI components for real-time score display and state-triggered overlays. State changes propagate through observer pattern while scores use publisher-subscriber model for updates.",
+  "class_diagram": "classDiagram\n  class GameManager {\n    -currentState: GameState\n    -gameSpeed: number\n    +changeState(newState: GameState)\n    +handleCollision()\n    +togglePause()\n  }\n  class ScoreManager {\n    -currentScore: number\n    -highScore: number\n    +updateScore(points: number)\n    +resetCurrentScore()\n    +getHighScore(): number\n    +saveHighScore()\n  }\n  class GameState {\n    <<enumeration>>\n    PLAYING\n    PAUSED\n    GAME_OVER\n  }\n  GameManager --> ScoreManager : Updates\n  GameManager --> GameState : Manages\n  ScoreManager --> localStorage : Persists",
+  "data_flow": "1) User actions \u2192 GameManager (state changes) \u2192 UI renders state-appropriate components\n2) Food consumption \u2192 GameManager \u2192 ScoreManager.updateScore() \u2192 UI score display updates\n3) Game-over condition \u2192 ScoreManager.saveHighScore() \u2192 localStorage\n4) Initial load \u2192 ScoreManager retrieves high score from localStorage \u2192 UI displays\n5) Pause/resume events \u2192 GameManager.togglePause() \u2192 UI shows/hides pause overlay",
+  "ui_design": {
+    "score_display": {
+      "behavior": "Dynamic text element updated via ScoreManager observers. Flashes on score increase with CSS animation"
+    },
+    "game_over_modal": {
+      "components": [
+        "Final score display",
+        "High score badge (if broken)",
+        "Restart button"
+      ],
+      "behavior": "Triggered by GAME_OVER state. Shows comparison between current and historical high score"
+    },
+    "pause_overlay": {
+      "behavior": "Semi-transparent overlay with 'PAUSED' text, appears on PAUSED state. Auto-hides on state change"
+    },
+    "state_buttons": {
+      "components": [
+        "Pause/Resume toggle",
+        "New Game"
+      ],
+      "behavior": "Pause button disabled in GAME_OVER state. New Game resets ScoreManager and GameManager"
+    }
+  },
+  "state_management": {
+    "game_states": {
+      "PLAYING": "Active game loop, accepts inputs, updates score",
+      "PAUSED": "Frozen game loop with overlay, preserves score",
+      "GAME_OVER": "Stopped loop, shows modal with score actions"
+    },
+    "persistence": {
+      "high_score": "Stored in localStorage via ScoreManager, survives page reloads",
+      "session_score": "In-memory current score reset on new game"
+    },
+    "transitions": {
+      "START_GAME": "PLAYING (new/reset)",
+      "PAUSE": "PLAYING \u2194 PAUSED toggle",
+      "COLLISION": "PLAYING \u2192 GAME_OVER",
+      "RESTART": "GAME_OVER \u2192 PLAYING (reset)"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Score increment": "ScoreManager.updateScore() called on food consumption",
+      "Game-over/restart": "GameState transitions handled by GameManager + modal UI"
+    },
+    "P1": {
+      "High-score tracker": "ScoreManager with localStorage integration",
+      "Pause/resume": "GameState.PAUSED handling + UI overlay"
+    },
+    "P2": {
+      "Themes (indirect)": "State-specific UI components (modals/buttons) follow theme system"
+    }
+  }
+}

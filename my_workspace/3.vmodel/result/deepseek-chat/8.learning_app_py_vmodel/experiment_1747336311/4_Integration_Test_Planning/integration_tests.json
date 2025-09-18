@@ -1,0 +1,203 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify successful user authentication flow and subsequent access to protected resources",
+      "steps": [
+        "Send POST request to /auth/login with valid credentials",
+        "Verify response contains valid JWT token",
+        "Use token to access protected endpoint /vocabulary/beginner",
+        "Verify vocabulary data is returned"
+      ],
+      "expected_result": "User authenticated and able to access protected content"
+    },
+    {
+      "id": "IT-002",
+      "description": "Test vocabulary learning flow with progress tracking integration",
+      "steps": [
+        "Authenticate as test user",
+        "Request vocabulary cards via /vocabulary/intermediate",
+        "Mark card as mastered via /progress/vocabulary",
+        "Query user progress via /progress/me",
+        "Verify vocabulary_mastered count increased"
+      ],
+      "expected_result": "Vocabulary progress correctly tracked across services"
+    },
+    {
+      "id": "IT-003",
+      "description": "Validate grammar exercise generation and evaluation flow",
+      "steps": [
+        "Request grammar exercise via /grammar/tenses",
+        "Submit answer via /grammar/check",
+        "Verify response contains correctness and explanation",
+        "Check progress service updated via /progress/me"
+      ],
+      "expected_result": "Grammar exercise lifecycle completed with progress tracking"
+    },
+    {
+      "id": "IT-004",
+      "description": "Test pronunciation evaluation flow with speech processing",
+      "steps": [
+        "Upload audio sample to /pronunciation/evaluate",
+        "Verify response contains accuracy score",
+        "Check pronunciation_score updated in progress service",
+        "Verify achievement service checked for pronunciation milestones"
+      ],
+      "expected_result": "Pronunciation evaluation completes with all integrations"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify conversation AI integration with analytics",
+      "steps": [
+        "Start conversation session via /conversation/start",
+        "Exchange multiple messages via /conversation/respond",
+        "End session via /conversation/end",
+        "Verify transcript saved in database",
+        "Check conversations_completed counter incremented"
+      ],
+      "expected_result": "Conversation session fully tracked in analytics"
+    },
+    {
+      "id": "IT-006",
+      "description": "Test gamification triggers across multiple modules",
+      "steps": [
+        "Reset test user achievements",
+        "Complete vocabulary, grammar, and pronunciation activities",
+        "Query achievements via /achievements/me",
+        "Verify appropriate badges awarded",
+        "Check total_points updated in user profile"
+      ],
+      "expected_result": "Gamification engine responds to all progress events"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify frontend-backend data flow for dashboard rendering",
+      "steps": [
+        "Authenticate via frontend UI",
+        "Capture API calls during dashboard load",
+        "Verify all required data endpoints are called",
+        "Check frontend correctly renders all dashboard components"
+      ],
+      "expected_result": "Frontend successfully integrates with all backend services"
+    },
+    {
+      "id": "IT-008",
+      "description": "Test session management across multiple services",
+      "steps": [
+        "Login and obtain session token",
+        "Make concurrent requests to different services",
+        "Verify session remains valid across all services",
+        "Logout and verify token invalidated"
+      ],
+      "expected_result": "Consistent session state maintained across all components"
+    }
+  ],
+  "component_coverage": {
+    "User_Management": [
+      "IT-001",
+      "IT-008"
+    ],
+    "Vocabulary_Builder": [
+      "IT-002",
+      "IT-006"
+    ],
+    "Grammar_Engine": [
+      "IT-003",
+      "IT-006"
+    ],
+    "Pronunciation_Evaluator": [
+      "IT-004",
+      "IT-006"
+    ],
+    "Conversation_AI": [
+      "IT-005"
+    ],
+    "Progress_Tracker": [
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005"
+    ],
+    "Gamification_Engine": [
+      "IT-006"
+    ],
+    "Admin_Interface": [],
+    "Frontend": [
+      "IT-007"
+    ],
+    "Backend_Services": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-008"
+    ]
+  },
+  "pass_criteria": {
+    "authentication": "100% of authentication test cases pass",
+    "data_flow": "All components successfully exchange data via APIs",
+    "state_consistency": "User state remains consistent across all services",
+    "error_handling": "Errors are properly propagated and handled between components",
+    "performance": "All integrated operations complete within acceptable time limits",
+    "coverage": "All critical component interactions are verified"
+  },
+  "test_environment": {
+    "hardware": {
+      "backend_servers": "2+ nodes with load balancing",
+      "database": "PostgreSQL instance with Redis cache",
+      "frontend": "Browser testing devices/emulators"
+    },
+    "software": {
+      "backend": "Python 3.8+, Flask 2.0+",
+      "frontend": "Latest Chrome, Firefox, Safari",
+      "testing": "Postman, Jest, Selenium"
+    },
+    "network": "Simulated production environment with monitoring"
+  },
+  "test_data": {
+    "users": [
+      {
+        "email": "test_user@example.com",
+        "password": "securePassword123",
+        "level": "intermediate"
+      },
+      {
+        "email": "admin_user@example.com",
+        "password": "adminPassword456",
+        "level": "advanced"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "ephemeral",
+        "definition": "Lasting for a very short time",
+        "level": "advanced"
+      }
+    ],
+    "grammar_exercises": [
+      {
+        "topic": "tenses",
+        "question": "She _____ to Paris three times.",
+        "options": [
+          "has been",
+          "was",
+          "had been"
+        ]
+      }
+    ],
+    "pronunciation_samples": [
+      {
+        "phrase": "The quick brown fox jumps over the lazy dog",
+        "audio_file": "sample_pronunciation.wav"
+      }
+    ],
+    "conversation_prompts": [
+      {
+        "topic": "travel",
+        "starter": "Tell me about your favorite vacation"
+      }
+    ]
+  }
+}

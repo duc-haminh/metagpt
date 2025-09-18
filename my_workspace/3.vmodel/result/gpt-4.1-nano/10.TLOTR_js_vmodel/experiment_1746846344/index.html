@@ -1,0 +1,43 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Lord of the Rings Text Adventure</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h1>Lord of the Rings Text Adventure</h1>
+    <div id="gameContainer">
+        <div id="narrativeSection">
+            <textarea id="narrativeText" readonly></textarea>
+        </div>
+        <div id="choicesSection">
+            <!-- Choice buttons will be generated here -->
+        </div>
+        <div id="locationSection">
+            <h2>Location</h2>
+            <p id="locationDescription"></p>
+            <button id="moveButton">Move to another location</button>
+        </div>
+        <div id="inventorySection">
+            <h2>Inventory</h2>
+            <ul id="inventoryDisplay"></ul>
+        </div>
+        <div id="combatSection" style="display:none;">
+            <h2>Combat</h2>
+            <div id="combatUI">
+                <p id="playerHealth">Player Health: </p>
+                <p id="enemyHealth">Enemy Health: </p>
+                <button id="attackButton">Attack</button>
+                <button id="fleeButton">Flee</button>
+            </div>
+        </div>
+        <div id="statusSection">
+            <button id="saveButton">Save Game</button>
+            <button id="loadButton">Load Game</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

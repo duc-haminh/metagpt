@@ -1,0 +1,153 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify the application can read and display .xlsx files correctly",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select a .xlsx file using the file browser",
+        "Click the 'Preview' button"
+      ],
+      "expected_result": "The content of the .xlsx file is displayed correctly in the scrollable view"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify the application can read and display .xls files correctly",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select a .xls file using the file browser",
+        "Click the 'Preview' button"
+      ],
+      "expected_result": "The content of the .xls file is displayed correctly in the scrollable view"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify the application can merge multiple Excel files into a single file",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select multiple Excel files (.xlsx and/or .xls) using the file browser",
+        "Click the 'Merge Files' button",
+        "Specify an output file name and location"
+      ],
+      "expected_result": "A single merged Excel file is created containing the data from all selected files"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify the application can handle null values by replacing them with 'N/A'",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select an Excel file containing null values",
+        "Click the 'Handle Null Values' button",
+        "Select the 'Replace with N/A' option",
+        "Click the 'Preview' button"
+      ],
+      "expected_result": "All null values in the displayed data are replaced with 'N/A'"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify the application can handle null values by skipping them",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select an Excel file containing null values",
+        "Click the 'Handle Null Values' button",
+        "Select the 'Skip Null Values' option",
+        "Click the 'Preview' button"
+      ],
+      "expected_result": "All null values in the displayed data are skipped (rows or columns are removed)"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify the scrollable view displays the full content of large Excel files",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select a large Excel file (many rows/columns)",
+        "Click the 'Preview' button",
+        "Scroll through the displayed data"
+      ],
+      "expected_result": "All data in the Excel file is accessible via the scrollable view"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify the UI allows selection of multiple files for processing",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Use the file browser to select multiple Excel files"
+      ],
+      "expected_result": "All selected files appear in the file selection area and can be processed"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify the application handles corrupt or improperly formatted files gracefully",
+      "steps": [
+        "Launch the Excel Processor application",
+        "Select a corrupt or improperly formatted Excel file",
+        "Attempt to preview the file"
+      ],
+      "expected_result": "An appropriate error message is displayed and the application remains stable"
+    }
+  ],
+  "requirements_coverage": {
+    "Read and display Excel files (.xlsx and .xls)": [
+      "TC1",
+      "TC2"
+    ],
+    "Merge multiple Excel files into a single file": [
+      "TC3"
+    ],
+    "Support both .xlsx and .xls file formats": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "User-friendly UI for file selection, merging, and previewing data": [
+      "TC7"
+    ],
+    "Display full content of Excel files with scrollable view": [
+      "TC6"
+    ],
+    "Handle null values (replace with 'N/A' or skip them)": [
+      "TC4",
+      "TC5"
+    ],
+    "Include 'Preview' button to show content of selected files": [
+      "TC1",
+      "TC2",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "Include 'Handle Null Values' button to process null values": [
+      "TC4",
+      "TC5"
+    ]
+  },
+  "pass_criteria": {
+    "must_pass": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC7"
+    ],
+    "should_pass": [
+      "TC6",
+      "TC8"
+    ],
+    "success_threshold": "All 'must_pass' test cases must pass, and at least 75% of 'should_pass' test cases must pass"
+  },
+  "test_environment": {
+    "os": "Windows 10/11 or macOS 10.15+",
+    "python_version": "Python 3.8 or higher",
+    "dependencies": "pandas, PySimpleGUI, openpyxl, xlrd",
+    "hardware": "Minimum 4GB RAM, 2GHz processor",
+    "display": "Minimum 1280x720 resolution"
+  },
+  "test_data": {
+    "valid_xlsx": "Sample Excel files in .xlsx format with various data types and sizes (small, medium, large)",
+    "valid_xls": "Sample Excel files in .xls format with various data types and sizes",
+    "files_with_null": "Excel files containing null values in different columns",
+    "large_files": "Excel files with >10,000 rows or >50 columns",
+    "corrupt_files": "Intentionally corrupted or improperly formatted Excel files"
+  }
+}

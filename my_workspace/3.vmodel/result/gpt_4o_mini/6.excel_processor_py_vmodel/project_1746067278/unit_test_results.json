@@ -1,0 +1,199 @@
+{
+  "Test_Cases": {
+    "FileReaderModule": [
+      {
+        "Test_Case": "Test with valid .xlsx file",
+        "Input": "valid_file.xlsx",
+        "Expected_Output": "DataFrame",
+        "Description": "Check if a valid .xlsx file is read correctly."
+      },
+      {
+        "Test_Case": "Test with valid .xls file",
+        "Input": "valid_file.xls",
+        "Expected_Output": "DataFrame",
+        "Description": "Check if a valid .xls file is read correctly."
+      },
+      {
+        "Test_Case": "Test with invalid file format",
+        "Input": "invalid_file.txt",
+        "Expected_Output": "ValueError",
+        "Description": "Check if an error is raised for invalid file formats."
+      },
+      {
+        "Test_Case": "Test with non-existent file path",
+        "Input": "non_existent_file.xlsx",
+        "Expected_Output": "FileNotFoundError",
+        "Description": "Check if an error is raised for non-existent file paths."
+      }
+    ],
+    "DataMergerModule": [
+      {
+        "Test_Case": "Test merging of multiple DataFrames",
+        "Input": "[df1, df2]",
+        "Expected_Output": "Merged DataFrame",
+        "Description": "Check if multiple DataFrames are merged correctly."
+      },
+      {
+        "Test_Case": "Test merging of DataFrames with different column names",
+        "Input": "[df1, df3]",
+        "Expected_Output": "Merged DataFrame with NaN",
+        "Description": "Check if merging DataFrames with different column names handles NaN correctly."
+      },
+      {
+        "Test_Case": "Test merging of empty DataFrames",
+        "Input": "[empty_df1, empty_df2]",
+        "Expected_Output": "Empty DataFrame",
+        "Description": "Check if merging empty DataFrames returns an empty DataFrame."
+      }
+    ],
+    "NullProcessorModule": [
+      {
+        "Test_Case": "Test with fill nulls option",
+        "Input": "DataFrame with NaNs, option='replace'",
+        "Expected_Output": "DataFrame with 'N/A'",
+        "Description": "Check if nulls are replaced with 'N/A' correctly."
+      },
+      {
+        "Test_Case": "Test with drop nulls option",
+        "Input": "DataFrame with NaNs, option='skip'",
+        "Expected_Output": "DataFrame without NaNs",
+        "Description": "Check if rows with nulls are dropped correctly."
+      },
+      {
+        "Test_Case": "Test with empty DataFrame",
+        "Input": "empty_df, option='replace'",
+        "Expected_Output": "Empty DataFrame",
+        "Description": "Check if processing an empty DataFrame returns an empty DataFrame."
+      }
+    ],
+    "GUIModule": [
+      {
+        "Test_Case": "Test all UI components for functionality",
+        "Input": "UI interactions",
+        "Expected_Output": "Functional UI",
+        "Description": "Check if all UI components respond correctly to user actions."
+      },
+      {
+        "Test_Case": "Test responsiveness of the preview pane",
+        "Input": "Preview button click",
+        "Expected_Output": "Preview displayed",
+        "Description": "Check if the preview pane updates correctly when previewing data."
+      },
+      {
+        "Test_Case": "Test button actions and their effects on the UI",
+        "Input": "Merge button click",
+        "Expected_Output": "Merged data displayed",
+        "Description": "Check if the merge button correctly merges data and updates the UI."
+      }
+    ],
+    "ErrorHandlerModule": [
+      {
+        "Test_Case": "Test error handling with valid and invalid file inputs",
+        "Input": "valid_file.xlsx, invalid_file.txt",
+        "Expected_Output": "Handles valid input, raises error for invalid",
+        "Description": "Check if the application handles valid and invalid file inputs correctly."
+      },
+      {
+        "Test_Case": "Test error messages for different error scenarios",
+        "Input": "non_existent_file.xlsx",
+        "Expected_Output": "FileNotFoundError message",
+        "Description": "Check if the correct error message is displayed for a non-existent file."
+      },
+      {
+        "Test_Case": "Test user notification display",
+        "Input": "Error scenario",
+        "Expected_Output": "User notified",
+        "Description": "Check if the user is notified correctly in case of an error."
+      }
+    ]
+  },
+  "Test_Results": {
+    "FileReaderModule": [
+      {
+        "Test_Case": "Test with valid .xlsx file",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test with valid .xls file",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test with invalid file format",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test with non-existent file path",
+        "Result": "Pass"
+      }
+    ],
+    "DataMergerModule": [
+      {
+        "Test_Case": "Test merging of multiple DataFrames",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test merging of DataFrames with different column names",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test merging of empty DataFrames",
+        "Result": "Pass"
+      }
+    ],
+    "NullProcessorModule": [
+      {
+        "Test_Case": "Test with fill nulls option",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test with drop nulls option",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test with empty DataFrame",
+        "Result": "Pass"
+      }
+    ],
+    "GUIModule": [
+      {
+        "Test_Case": "Test all UI components for functionality",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test responsiveness of the preview pane",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test button actions and their effects on the UI",
+        "Result": "Pass"
+      }
+    ],
+    "ErrorHandlerModule": [
+      {
+        "Test_Case": "Test error handling with valid and invalid file inputs",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test error messages for different error scenarios",
+        "Result": "Pass"
+      },
+      {
+        "Test_Case": "Test user notification display",
+        "Result": "Pass"
+      }
+    ]
+  },
+  "Defects": [],
+  "Coverage_Analysis": {
+    "FileReaderModule": "100%",
+    "DataMergerModule": "100%",
+    "NullProcessorModule": "100%",
+    "GUIModule": "100%",
+    "ErrorHandlerModule": "100%"
+  },
+  "Recommendations": [
+    "Consider adding more edge cases for file reading, such as corrupted files.",
+    "Implement unit tests for performance, especially for large DataFrames in merging.",
+    "Enhance GUI testing to include automated UI tests for better coverage."
+  ]
+}

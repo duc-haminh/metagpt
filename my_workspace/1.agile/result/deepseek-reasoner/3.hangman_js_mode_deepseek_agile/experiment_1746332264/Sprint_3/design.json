@@ -1,0 +1,45 @@
+{
+  "architecture_description": "Client-side MVC architecture focusing on UI components and game state synchronization. Three main components: 1) Word Selector (handles word bank and randomization), 2) Game State Manager (tracks attempts, guesses, and scoring), 3) UI Controller (manages visual elements and user interactions through DOM manipulation). Components communicate through event listeners and callback functions.",
+  "class_diagram": "classDiagram\n    class WordSelector {\n        +wordBank: string[]\n        +getRandomWord(): string\n    }\n    class GameStateManager {\n        -currentWord: string\n        -guessedLetters: Set<string>\n        -attemptsLeft: number\n        -score: number\n        -gameState: 'playing'|'won'|'lost'\n        +processGuess(letter: string): void\n        +resetGame(): void\n    }\n    class UIController {\n        -wordDisplay: HTMLElement\n        -keyboardButtons: NodeList\n        -attemptsDisplay: HTMLElement\n        -scoreDisplay: HTMLElement\n        -resetButton: HTMLElement\n        +updateDisplay(state: GameState): void\n        +handleInput(callback: Function): void\n    }\n    WordSelector -- GameStateManager: Provides\n    GameStateManager -- UIController: Notifies\n    UIController -- GameStateManager: Updates",
+  "data_flow": "1. User interaction triggers keyboard event \u2192 2. UIController passes input to GameStateManager \u2192 3. GameStateManager validates guess and updates state \u2192 4. Updated state sent back to UIController \u2192 5. UIController renders new game state \u2192 6. WordSelector provides new word on reset",
+  "ui_design": {
+    "MainWordDisplay": "Dynamic element showing underscores for unguessed letters and revealed characters. Updates after each guess with CSS transitions",
+    "OnScreenKeyboard": "Grid of letter buttons (A-Z) with click handlers. Disabled buttons after use with visual state (color change) for correct/incorrect guesses",
+    "AttemptsCounter": "Numerical display with progress bar/animation. Changes color when \u22642 attempts remain",
+    "ScoreDisplay": "Persistent counter with increment animation on correct guesses",
+    "GuessedLetters": "Side panel showing all tried letters in chronological order",
+    "ResetButton": "Prominent CTA that resets all game states. Changes label to 'New Game' when game ends",
+    "VisualFeedback": "Temporary status messages with color coding (green=correct, red=incorrect, gold=game win/loss)"
+  },
+  "state_management": {
+    "PlayingState": {
+      "Conditions": "Active game with <6 wrong guesses",
+      "UI Behavior": "Interactive keyboard, updating displays"
+    },
+    "WonState": {
+      "Conditions": "All letters guessed correctly",
+      "UI Behavior": "Victory animation, keyboard disable, score increment"
+    },
+    "LostState": {
+      "Conditions": "0 attempts remaining",
+      "UI Behavior": "Reveal full word, red background pulse, reset prompt"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "WordBank": "WordSelector.wordBank (50+ words)",
+      "AttemptTracking": "GameStateManager.attemptsLeft",
+      "CoreGameLoop": "UIController.handleInput \u2194 GameStateManager.processGuess"
+    },
+    "P1": {
+      "OnScreenKeyboard": "UIController.keyboardButtons with click handlers",
+      "ScoreSystem": "GameStateManager.score \u2194 UIController.scoreDisplay"
+    },
+    "UserStories": {
+      "GuessedLettersDisplay": "UIController GuessedLetters component",
+      "AttemptsDisplay": "AttemptsCounter with color coding",
+      "VisualFeedback": "Status messages and button state changes",
+      "NewGame": "ResetButton tied to GameStateManager.resetGame()"
+    }
+  }
+}

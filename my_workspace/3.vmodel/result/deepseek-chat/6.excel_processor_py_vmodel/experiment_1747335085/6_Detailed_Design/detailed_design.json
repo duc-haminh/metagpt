@@ -1,0 +1,429 @@
+{
+  "component_specs": {
+    "UI": {
+      "FileBrowser": {
+        "description": "Handles file selection and path management",
+        "functions": {
+          "get_file_paths": "Opens file dialog for multiple Excel file selection",
+          "get_save_path": "Opens save dialog for output Excel file",
+          "validate_paths": "Checks if selected files exist and are Excel format"
+        },
+        "dependencies": [
+          "PySimpleGUI.FileBrowse",
+          "os.path"
+        ]
+      },
+      "DataDisplay": {
+        "description": "Displays Excel data in scrollable table format",
+        "functions": {
+          "show_preview": "Displays first 100 rows of selected DataFrame",
+          "update_display": "Refreshes table with new data",
+          "clear_display": "Clears the table view"
+        },
+        "dependencies": [
+          "PySimpleGUI.Table"
+        ]
+      },
+      "UserControls": {
+        "description": "Manages user interaction elements",
+        "functions": {
+          "create_layout": "Builds the main window with all UI elements",
+          "get_actions": "Captures button clicks and menu selections",
+          "show_status": "Displays processing messages to user"
+        },
+        "components": [
+          "Merge Button",
+          "Save Button",
+          "Null Handling Dropdown",
+          "File List Component",
+          "Status Bar"
+        ]
+      }
+    },
+    "ExcelProcessor": {
+      "FileReader": {
+        "description": "Handles Excel file reading operations",
+        "functions": {
+          "read_excel": "Loads Excel file into pandas DataFrame",
+          "validate_data": "Checks DataFrame structure and content",
+          "get_metadata": "Extracts file metadata (sheets, columns, row count)"
+        },
+        "configurations": {
+          "supported_formats": [
+            ".xlsx",
+            ".xls",
+            ".xlsm"
+          ],
+          "engines": [
+            "openpyxl",
+            "xlrd"
+          ]
+        }
+      },
+      "DataMerger": {
+        "description": "Manages DataFrame merging operations",
+        "functions": {
+          "concatenate": "Vertically stacks multiple DataFrames",
+          "align_columns": "Ensures consistent column ordering",
+          "validate_merge": "Checks for merge integrity issues"
+        },
+        "rules": {
+          "merge_order": "First loaded file determines column order",
+          "index_handling": "Resets index after merge"
+        }
+      },
+      "NullValueHandler": {
+        "description": "Processes null/missing values in DataFrames",
+        "strategies": {
+          "skip": "Drops rows with any null values",
+          "fill_na": "Replaces nulls with specified value",
+          "interpolate": "Fills nulls using linear interpolation"
+        },
+        "defaults": {
+          "fill_value": "N/A",
+          "interpolation_method": "linear"
+        }
+      },
+      "ErrorHandler": {
+        "description": "Manages application errors and exceptions",
+        "handled_errors": {
+          "file_errors": [
+            "FileNotFoundError",
+            "PermissionError"
+          ],
+          "pandas_errors": [
+            "pd.errors.EmptyDataError",
+            "pd.errors.ParserError"
+          ],
+          "value_errors": [
+            "ColumnNotFound",
+            "InvalidMergeOperation"
+          ]
+        },
+        "functions": {
+          "log_error": "Records error details to log file",
+          "user_message": "Generates user-friendly error message",
+          "recovery": "Attempts to restore stable state after error"
+        }
+      }
+    },
+    "DataStore": {
+      "LoadedFiles": {
+        "description": "Stores individual file data before merging",
+        "structure": "Dictionary of {filepath: DataFrame} pairs",
+        "metadata": "Stores original file names, sheet counts, load timestamps",
+        "capacity": "Maximum 10 files stored simultaneously"
+      },
+      "MergedData": {
+        "description": "Stores the combined dataset",
+        "structure": "Single pandas DataFrame",
+        "metadata": "Stores merge timestamp, source files, row count",
+        "versioning": "Maintains last 3 merged versions"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "file_reading": {
+      "steps": [
+        "1. Receive file paths from UI",
+        "2. For each path:",
+        "   a. Verify file exists and is accessible",
+        "   b. Determine appropriate pandas engine based on extension",
+        "   c. Read first sheet or specified sheet into DataFrame",
+        "   d. Validate DataFrame has at least 1 row and 1 column",
+        "   e. Store original column names and dtypes",
+        "   f. Add file to LoadedFiles store with metadata",
+        "3. Return success count and any errors"
+      ],
+      "error_handling": {
+        "missing_file": "Skip and report to user",
+        "empty_file": "Store empty DataFrame with warning",
+        "format_error": "Attempt alternative engine before failing"
+      }
+    },
+    "data_merging": {
+      "steps": [
+        "1. Verify at least 2 DataFrames available",
+        "2. Get column union from all DataFrames",
+        "3. For each DataFrame:",
+        "   a. Add missing columns filled with nulls",
+        "   b. Reorder columns to match first DataFrame",
+        "   c. Validate compatible dtypes for each column",
+        "4. Concatenate DataFrames using pandas.concat",
+        "5. Reset index and drop original index column",
+        "6. Validate row count equals sum of source rows",
+        "7. Store in MergedData with merge metadata"
+      ],
+      "validation": {
+        "row_count_tolerance": "Allow 5% variance for possible null drops",
+        "dtype_mapping": "Automatically convert compatible types"
+      }
+    },
+    "null_handling": {
+      "strategies": {
+        "skip": {
+          "steps": [
+            "1. Identify null values using DataFrame.isna()",
+            "2. Drop rows with any null values using dropna()",
+            "3. Report dropped row count to user"
+          ],
+          "parameters": {
+            "how": "any",
+            "subset": "All columns"
+          }
+        },
+        "fill_na": {
+          "steps": [
+            "1. Receive fill value from UI (default 'N/A')",
+            "2. Apply fillna() to entire DataFrame",
+            "3. For numeric columns: optionally use mean/median",
+            "4. Report fill statistics to user"
+          ],
+          "options": {
+            "numeric_strategy": [
+              "value",
+              "mean",
+              "median",
+              "mode"
+            ],
+            "text_strategy": [
+              "value",
+              "empty string"
+            ]
+          }
+        },
+        "interpolate": {
+          "steps": [
+            "1. Determine interpolation method from UI",
+            "2. Sort DataFrame by primary key if available",
+            "3. Apply interpolate() to numeric columns only",
+            "4. Fill remaining nulls with specified value",
+            "5. Report interpolation results to user"
+          ],
+          "methods": [
+            "linear",
+            "time",
+            "index",
+            "values"
+          ]
+        }
+      }
+    },
+    "error_handling": {
+      "workflow": [
+        "1. Catch exception and determine type",
+        "2. Log full traceback with timestamp",
+        "3. Classify error severity (warning, error, critical)",
+        "4. Generate user message based on error type",
+        "5. For recoverable errors:",
+        "   a. Roll back to last stable state",
+        "   b. Suggest corrective action",
+        "6. For critical errors:",
+        "   a. Preserve state for debugging",
+        "   b. Graceful shutdown with error report"
+      ],
+      "mapping": {
+        "FileNotFoundError": "Please check file exists and path is correct",
+        "pd.errors.EmptyDataError": "Selected file contains no readable data",
+        "ValueError": "Invalid operation requested with current data"
+      }
+    }
+  },
+  "data_structures": {
+    "DataFrame": {
+      "description": "Primary pandas DataFrame structure for all data operations",
+      "metadata": {
+        "file_source": "Original file path",
+        "load_timestamp": "When file was read",
+        "dimensions": "(rows, columns)",
+        "column_stats": {
+          "name": "Original column name",
+          "dtype": "Pandas data type",
+          "null_count": "Number of null values"
+        }
+      },
+      "constraints": {
+        "max_rows": "1,000,000 rows per file",
+        "max_columns": "100 columns per file"
+      }
+    },
+    "MergedResult": {
+      "description": "Structure containing merge operation output",
+      "components": {
+        "data": "Merged DataFrame",
+        "sources": "List of source file paths",
+        "merge_date": "Timestamp of merge",
+        "stats": {
+          "total_rows": "Sum of all source rows",
+          "merged_rows": "Rows in final DataFrame",
+          "null_counts": "Per-column null statistics"
+        }
+      }
+    },
+    "UIState": {
+      "description": "Tracks current state of user interface",
+      "elements": {
+        "loaded_files": "List of displayed file names",
+        "current_preview": "Reference to currently shown data",
+        "merge_status": "Enabled/disabled state of merge button",
+        "null_strategy": "Currently selected null handling method"
+      }
+    },
+    "ErrorLog": {
+      "description": "Structure for error recording and reporting",
+      "fields": {
+        "timestamp": "When error occurred",
+        "error_type": "Python exception class",
+        "message": "Exception message",
+        "context": "What operation was running",
+        "state": "Application state snapshot",
+        "user_message": "Formatted message for UI"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "user_interface": {
+      "layout": {
+        "FileBrowser": {
+          "type": "PySimpleGUI.Frame",
+          "elements": [
+            "FileBrowse button",
+            "Input text field for paths",
+            "File list display"
+          ],
+          "size": "(600, 200)"
+        },
+        "DataDisplay": {
+          "type": "PySimpleGUI.Table",
+          "config": {
+            "headings": "Dynamic from DataFrame",
+            "values": "First 100 rows",
+            "num_rows": 20,
+            "scrollable": true,
+            "select_mode": "extended"
+          },
+          "size": "(800, 400)"
+        },
+        "UserControls": {
+          "buttons": [
+            {
+              "key": "merge_btn",
+              "text": "Merge Files",
+              "disabled": "When <2 files loaded"
+            },
+            {
+              "key": "save_btn",
+              "text": "Save Merged",
+              "disabled": "When no merged data"
+            }
+          ],
+          "dropdowns": [
+            {
+              "key": "null_strategy",
+              "values": [
+                "Skip nulls",
+                "Fill with N/A",
+                "Interpolate"
+              ],
+              "default": "Skip nulls"
+            }
+          ],
+          "status": {
+            "type": "PySimpleGUI.StatusBar",
+            "size": "(800, 20)"
+          }
+        }
+      },
+      "events": {
+        "file_selected": "Triggers preview update",
+        "merge_clicked": "Initiates merge process",
+        "save_clicked": "Starts save dialog",
+        "strategy_changed": "Updates null handling method"
+      }
+    },
+    "file_io": {
+      "read_interface": {
+        "input": {
+          "paths": "List of file paths",
+          "options": {
+            "sheet_name": "None (first sheet) or specific name",
+            "header": "0 (first row as header)",
+            "engine": "Auto-detected based on extension"
+          }
+        },
+        "output": {
+          "success": "List of loaded DataFrames",
+          "errors": "List of failed files with reasons"
+        }
+      },
+      "write_interface": {
+        "input": {
+          "path": "Output file path",
+          "data": "Merged DataFrame",
+          "options": {
+            "index": "False (no index column)",
+            "sheet_name": "'Merged_Data'"
+          }
+        },
+        "output": {
+          "success": "Boolean write status",
+          "message": "Save confirmation or error"
+        }
+      }
+    },
+    "processing_interface": {
+      "merge_interface": {
+        "input": {
+          "dataframes": "List of DataFrames to merge",
+          "options": {
+            "validate": true,
+            "reset_index": true
+          }
+        },
+        "output": {
+          "result": "Merged DataFrame",
+          "stats": "Merge operation statistics"
+        }
+      },
+      "null_interface": {
+        "input": {
+          "dataframe": "Input DataFrame",
+          "strategy": "Selected strategy",
+          "parameters": "Strategy-specific options"
+        },
+        "output": {
+          "result": "Processed DataFrame",
+          "changes": "Count of affected cells"
+        }
+      }
+    },
+    "error_interface": {
+      "reporting": {
+        "developer": {
+          "level": "DEBUG",
+          "content": "Full traceback and state dump"
+        },
+        "user": {
+          "level": "ERROR",
+          "content": "Simple explanation and recovery steps"
+        }
+      },
+      "handling": {
+        "recoverable": {
+          "actions": [
+            "Reset to last good state",
+            "Disable affected functionality",
+            "Suggest alternatives"
+          ]
+        },
+        "fatal": {
+          "actions": [
+            "Save state to recovery file",
+            "Notify user",
+            "Exit gracefully"
+          ]
+        }
+      }
+    }
+  }
+}

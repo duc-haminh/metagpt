@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Expense Tracker</title>
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker</h1>
+        <nav>
+            <button id="show-dashboard">Dashboard</button>
+            <button id="show-add-expense">Add Expense</button>
+            <button id="show-reports">Reports</button>
+        </nav>
+    </header>
+    <main>
+        <div id="dashboard-view" class="view"></div>
+        <div id="add-edit-expense-view" class="view hidden">
+            <h2>Add/Edit Expense</h2>
+            <form id="expense-form">
+                <input type="hidden" id="expense-id">
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" required>
+                <label for="category">Category:</label>
+                <select id="category" required></select>
+                <label for="date">Date:</label>
+                <input type="date" id="date" required>
+                <label for="description">Description:</label>
+                <textarea id="description"></textarea>
+                <button type="submit">Save Expense</button>
+            </form>
+        </div>
+        <div id="report-view" class="view hidden">
+            <h2>Reports</h2>
+            <button id="generate-report">Generate Report</button>
+            <div id="report-results"></div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

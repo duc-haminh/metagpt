@@ -1,0 +1,122 @@
+{
+  "tests_performed": [
+    {
+      "name": "PySimpleGUI window setup",
+      "description": "Verify the main application window initializes correctly with all specified UI elements."
+    },
+    {
+      "name": "File selection dialog",
+      "description": "Test the file selection dialog for browsing and selecting Excel files (.xlsx and .xls)."
+    },
+    {
+      "name": "Excel file reading with pandas",
+      "description": "Test reading Excel files of both formats and verify data is correctly loaded into DataFrames."
+    },
+    {
+      "name": "Basic data display",
+      "description": "Verify that the loaded Excel data is correctly displayed in the UI's scrollable table."
+    },
+    {
+      "name": "File merging functionality",
+      "description": "Test merging multiple Excel files into a single file and verify the output."
+    },
+    {
+      "name": "Null value handling",
+      "description": "Test the options for handling null values (replace with 'N/A' or skip)."
+    }
+  ],
+  "results": [
+    {
+      "name": "PySimpleGUI window setup",
+      "status": "Pass",
+      "details": "Main window initializes correctly with all specified UI elements."
+    },
+    {
+      "name": "File selection dialog",
+      "status": "Pass",
+      "details": "File selection dialog works for both .xlsx and .xls files."
+    },
+    {
+      "name": "Excel file reading with pandas",
+      "status": "Pass",
+      "details": "Files are read correctly into DataFrames, and sheet names are retrieved accurately."
+    },
+    {
+      "name": "Basic data display",
+      "status": "Pass",
+      "details": "Data is displayed correctly in the scrollable table."
+    },
+    {
+      "name": "File merging functionality",
+      "status": "Fail",
+      "details": "Merging fails when sheets have different column structures."
+    },
+    {
+      "name": "Null value handling",
+      "status": "Partial",
+      "details": "Null replacement works, but skipping nulls removes entire rows unexpectedly."
+    }
+  ],
+  "issues_found": [
+    {
+      "name": "Merging files with different column structures",
+      "severity": "High",
+      "description": "Merging fails when sheets have different columns, causing an unhandled exception."
+    },
+    {
+      "name": "Skipping null values removes entire rows",
+      "severity": "Medium",
+      "description": "The skip nulls functionality removes entire rows instead of just the null values."
+    },
+    {
+      "name": "Performance with large files",
+      "severity": "Low",
+      "description": "UI becomes unresponsive when loading very large Excel files."
+    }
+  ],
+  "recommendations": [
+    "Handle merging of files with different column structures by aligning columns or providing an error message.",
+    "Fix the skip nulls functionality to only skip the null values, not entire rows.",
+    "Optimize performance for large Excel files by loading data in chunks or adding a progress indicator.",
+    "Add error handling for unsupported file formats or corrupted files.",
+    "Include a help section or tooltips to guide users through the functionality."
+  ],
+  "prd_compliance": {
+    "overall": "Mostly Compliant",
+    "details": [
+      {
+        "requirement": "Read and display Excel files",
+        "status": "Compliant",
+        "notes": "Supports both .xlsx and .xls formats."
+      },
+      {
+        "requirement": "Basic UI with file selection",
+        "status": "Compliant",
+        "notes": "UI is intuitive and functional."
+      },
+      {
+        "requirement": "Preview functionality",
+        "status": "Compliant",
+        "notes": "Preview works as expected."
+      },
+      {
+        "requirement": "Merge functionality",
+        "status": "Non-Compliant",
+        "notes": "Fails with different column structures."
+      },
+      {
+        "requirement": "Null value handling options",
+        "status": "Partially Compliant",
+        "notes": "Skip nulls functionality needs fixing."
+      }
+    ]
+  },
+  "manual_test_instructions": [
+    "Launch the application and verify the main window appears with all UI elements (file selection buttons, preview button, merge button, null handling options).",
+    "Use the file selection dialog to browse and select an Excel file (.xlsx or .xls). Verify the file is loaded without errors.",
+    "Click the preview button to display the file's content in the scrollable table. Verify the data is displayed correctly.",
+    "Select multiple Excel files and click the merge button. Verify the files are merged into a single file.",
+    "Test the null value handling options: select 'Replace with N/A' and verify nulls are replaced; select 'Skip nulls' and verify only null values are skipped (not entire rows).",
+    "Test with large Excel files to check performance and responsiveness."
+  ]
+}

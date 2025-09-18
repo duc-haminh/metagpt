@@ -1,0 +1,219 @@
+{
+  "test_cases": [
+    {
+      "id": "TG-01",
+      "component": "TetriminoGenerator",
+      "description": "7-bag randomization integrity",
+      "steps": [
+        "1. Generate 8 consecutive bags",
+        "2. Track piece distribution"
+      ],
+      "expected": "Each 7-piece group contains all types before duplicates"
+    },
+    {
+      "id": "TG-02",
+      "component": "TetriminoGenerator",
+      "description": "Hold piece swap validation",
+      "steps": [
+        "1. Call swap_hold() before first move",
+        "2. Attempt second swap without new drop"
+      ],
+      "expected": "First swap succeeds, second fails until new piece lock"
+    },
+    {
+      "id": "MC-01",
+      "component": "MovementController",
+      "description": "Wall kick rotation success",
+      "steps": [
+        "1. Place T-piece against right wall",
+        "2. Attempt clockwise rotation"
+      ],
+      "expected": "Successful rotation with (+2,0) wall kick offset"
+    },
+    {
+      "id": "MC-02",
+      "component": "MovementController",
+      "description": "Hard drop collision",
+      "steps": [
+        "1. Spawn I-piece above existing stack",
+        "2. Execute hard_drop()"
+      ],
+      "expected": "Piece stops 1 row above collision with locked pieces"
+    },
+    {
+      "id": "CD-01",
+      "component": "CollisionDetector",
+      "description": "I-piece wall kick offsets",
+      "steps": [
+        "1. Position I-piece at left edge",
+        "2. Test all rotation states"
+      ],
+      "expected": "Uses I-specific kick table with larger offsets"
+    },
+    {
+      "id": "LC-01",
+      "component": "LineClearer",
+      "description": "Tetris clear recognition",
+      "steps": [
+        "1. Fill 4 consecutive rows",
+        "2. Trigger clear_rows()"
+      ],
+      "expected": "4 rows cleared, 4x score multiplier applied"
+    },
+    {
+      "id": "LC-02",
+      "component": "LineClearer",
+      "description": "Partial row preservation",
+      "steps": [
+        "1. Create staggered row pattern",
+        "2. Execute clear_rows()"
+      ],
+      "expected": "Only fully filled rows are removed"
+    },
+    {
+      "id": "SM-01",
+      "component": "ScoreManager",
+      "description": "Back-to-back tetris bonus",
+      "steps": [
+        "1. Clear two consecutive tetrises",
+        "2. Check score increments"
+      ],
+      "expected": "Second tetris receives 1.5x bonus multiplier"
+    },
+    {
+      "id": "SM-02",
+      "component": "ScoreManager",
+      "description": "Level progression threshold",
+      "steps": [
+        "1. Clear 10 lines at level 1",
+        "2. Check level increment"
+      ],
+      "expected": "Level increases after every 10 lines cleared"
+    },
+    {
+      "id": "GL-01",
+      "component": "GameLoop",
+      "description": "Lock delay expiration",
+      "steps": [
+        "1. Reach piece collision",
+        "2. Wait 500ms without movement"
+      ],
+      "expected": "Piece locks after 500ms delay period"
+    }
+  ],
+  "component_coverage": {
+    "TetriminoGenerator": [
+      "TG-01",
+      "TG-02"
+    ],
+    "MovementController": [
+      "MC-01",
+      "MC-02"
+    ],
+    "CollisionDetector": [
+      "CD-01"
+    ],
+    "LineClearer": [
+      "LC-01",
+      "LC-02"
+    ],
+    "ScoreManager": [
+      "SM-01",
+      "SM-02"
+    ],
+    "GameLoop": [
+      "GL-01"
+    ]
+  },
+  "pass_criteria": {
+    "requirements": [
+      "All test cases execute without errors",
+      "100% component interface coverage",
+      "90% code coverage minimum",
+      "Response times <16ms per frame (60fps)",
+      "Zero false positive collision detections"
+    ]
+  },
+  "test_environment": {
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "dependencies": [
+      "SDL2",
+      "pytest",
+      "game_build >=1.0.0"
+    ],
+    "mocking": [
+      "Mock SDL2 event subsystem",
+      "Fake time source for frame control",
+      "Virtual renderer for headless testing"
+    ]
+  },
+  "test_data": {
+    "shapes": {
+      "I": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "T": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "grid_states": {
+      "empty": "20x10 zero matrix",
+      "full_row": "Row 15 filled with non-zero values",
+      "staggered": "Alternating filled cells in rows 10-19"
+    },
+    "score_data": {
+      "initial": {
+        "score": 0,
+        "level": 1,
+        "lines": 0,
+        "combo": -1
+      },
+      "post_tetris": {
+        "score": 800,
+        "level": 1,
+        "lines": 4,
+        "combo": 0
+      }
+    }
+  }
+}

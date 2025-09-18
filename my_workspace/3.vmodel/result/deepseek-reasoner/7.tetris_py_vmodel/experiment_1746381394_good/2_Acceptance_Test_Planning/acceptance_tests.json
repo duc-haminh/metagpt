@@ -1,0 +1,111 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "description": "Verify all 7 Tetrimino shapes spawn with correct initial orientations",
+      "expected_result": "All I/J/L/O/S/T/Z pieces appear with proper color coding and default rotation states"
+    },
+    {
+      "id": "TC-02",
+      "description": "Test piece rotation mechanics",
+      "expected_result": "All pieces rotate clockwise/counter-clockwise without clipping into walls/stacked pieces. Kickback mechanics prevent illegal rotations"
+    },
+    {
+      "id": "TC-03",
+      "description": "Validate movement collision detection",
+      "expected_result": "Pieces cannot move through walls/stacked blocks. Soft drop stops at first collision"
+    },
+    {
+      "id": "TC-04",
+      "description": "Test line clearing mechanics",
+      "expected_result": "Completed rows disappear, score increments appropriately (1 line=100, 2=300, 3=500, 4=800), grid compacts downward"
+    },
+    {
+      "id": "TC-05",
+      "description": "Verify score tracking accuracy",
+      "expected_result": "Score updates immediately after line clears, soft/hard drops. Persistent through pause/resume"
+    },
+    {
+      "id": "TC-06",
+      "description": "Test level progression system",
+      "expected_result": "Speed increases every 10 lines cleared. Level counter increments with matching speed changes"
+    },
+    {
+      "id": "TC-07",
+      "description": "Validate game state transitions",
+      "expected_result": "Start screen \u2192 Game \u2192 Pause \u2192 Resume \u2192 Game Over \u2192 Restart flow works with correct UI overlays"
+    },
+    {
+      "id": "TC-08",
+      "description": "Test game over condition",
+      "expected_result": "Game stops when new piece cannot spawn. Modal appears with restart option"
+    },
+    {
+      "id": "TC-09",
+      "description": "Verify next-piece preview functionality",
+      "expected_result": "Upcoming piece displays correctly in sidebar. Sequence remains consistent after holds"
+    },
+    {
+      "id": "TC-10",
+      "description": "Test hold functionality",
+      "expected_result": "Player can swap current piece with hold slot once per drop. Empty hold slot accepts first swap"
+    }
+  ],
+  "requirements_coverage": {
+    "P0-1": [
+      "TC-01",
+      "TC-02"
+    ],
+    "P0-2": [
+      "TC-03"
+    ],
+    "P0-3": [
+      "TC-03"
+    ],
+    "P0-4": [
+      "TC-04"
+    ],
+    "P0-5": [
+      "TC-04",
+      "TC-05"
+    ],
+    "P0-6": [
+      "TC-08"
+    ],
+    "P0-7": [
+      "TC-05",
+      "TC-06"
+    ],
+    "P1-1": [
+      "TC-09"
+    ],
+    "P1-2": [
+      "TC-10"
+    ],
+    "P1-3": [
+      "TC-06"
+    ],
+    "P1-4": [
+      "TC-07"
+    ],
+    "P1-5": [
+      "TC-07"
+    ]
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass",
+    "optional": "At least 80% of P1 test cases must pass",
+    "critical_failures": "Any crash, data corruption, or input unresponsiveness fails entire suite"
+  },
+  "test_environment": {
+    "os": "Windows 10/macOS Monterey",
+    "software": "Python 3.9+, Pygame 2.1+",
+    "display": "1280x720 resolution",
+    "input": "QWERTY keyboard with arrow/WASD key support"
+  },
+  "test_data": [
+    "Predefined Tetrimino sequences for repeatable rotation tests",
+    "Grid states with pre-filled blocks for collision/line clear tests",
+    "Score threshold datasets for level progression validation"
+  ]
+}

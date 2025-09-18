@@ -1,0 +1,249 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Core game coordinator maintaining 60 FPS frame rate",
+      "responsibilities": [
+        "Initialize Pygame subsystems and window",
+        "Calculate delta time (dt = clock.tick(60)/1000)",
+        "Coordinate input processing sequence",
+        "Manage game state transitions"
+      ],
+      "attributes": {
+        "target_fps": 60,
+        "screen_width": 288,
+        "screen_height": 512,
+        "last_spawn_time": "Timestamp for pipe generation"
+      }
+    },
+    "BirdController": {
+      "description": "Manages bird physics and animation states",
+      "responsibilities": [
+        "Handle spacebar input for flap impulse",
+        "Manage sprite animation frames (3-frame cycle)",
+        "Calculate rotation angle based on velocity"
+      ],
+      "attributes": {
+        "position": {
+          "x": 50,
+          "y": 256
+        },
+        "velocity": 0,
+        "flap_strength": 300,
+        "rotation_angle": 0,
+        "animation_timer": 0
+      }
+    },
+    "PipeGenerator": {
+      "description": "Manages pipe pair creation and movement",
+      "responsibilities": [
+        "Generate pipe pairs at 1500ms intervals",
+        "Maintain scrolling velocity (pipe_speed = -120 px/s)",
+        "Calculate vertical gap positioning (gap_y_range = [100, 400])"
+      ],
+      "attributes": {
+        "pipe_pool": "Array of active pipe pairs",
+        "scroll_speed": -120,
+        "gap_height": 100,
+        "next_spawn": 1500
+      }
+    },
+    "CollisionDetector": {
+      "description": "Axis-aligned bounding box collision system",
+      "responsibilities": [
+        "Check bird collision with pipes/ground",
+        "Detect pipe exit events for scoring",
+        "Manage collision masks (3px tolerance)"
+      ],
+      "attributes": {
+        "ground_level": 400,
+        "collision_buffer": 3
+      }
+    },
+    "PhysicsEngine": {
+      "description": "Handles movement and acceleration",
+      "responsibilities": [
+        "Apply gravity (980 px/s\u00b2)",
+        "Update positions using Euler integration",
+        "Handle screen boundary constraints"
+      ],
+      "attributes": {
+        "gravity": 980,
+        "terminal_velocity": 400
+      }
+    },
+    "ScoreManager": {
+      "description": "Score persistence and display system",
+      "responsibilities": [
+        "Track current score increments",
+        "Maintain high score in score.dat",
+        "Handle score display formatting"
+      ],
+      "attributes": {
+        "current_score": 0,
+        "high_score": 0,
+        "score_file": "score.dat"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "bird_movement": {
+      "steps": [
+        "On flap: velocity = -flap_strength",
+        "Each frame: velocity += gravity * dt",
+        "position.y += velocity * dt",
+        "rotation_angle = clamp(velocity * 0.15, -30, 90)"
+      ],
+      "params": {
+        "flap_strength": 300,
+        "rotation_factor": 0.15
+      }
+    },
+    "pipe_scrolling": {
+      "steps": [
+        "For each pipe pair: pipe.x += scroll_speed * dt",
+        "Remove pipes when x < -52",
+        "On spawn: gap_center = random(150, 350)",
+        "Create top pipe: (gap_center - gap_height/2 - 320)",
+        "Create bottom pipe: (gap_center + gap_height/2)"
+      ],
+      "params": {
+        "scroll_speed": -120,
+        "gap_range": [
+          150,
+          350
+        ]
+      }
+    },
+    "collision_detection": {
+      "steps": [
+        "Create bird_rect = sprite_rect.inflate(-6, -6)",
+        "For each pipe in pipe_rects:",
+        "   if bird_rect.colliderect(pipe): return True",
+        "Check if bird_rect.bottom >= (ground_level - 3)"
+      ],
+      "buffer": 3
+    },
+    "score_update": {
+      "steps": [
+        "For each pipe pair:",
+        "   if pipe.right < bird_x and not scored:",
+        "       increment score",
+        "       mark pipe as scored",
+        "if current_score > high_score: update high_score"
+      ],
+      "persistence": "Save high_score to score.dat on game over"
+    }
+  },
+  "data_structures": {
+    "Bird": {
+      "type": "struct",
+      "fields": {
+        "rect": "pygame.Rect(50, 256, 34, 24)",
+        "velocity": "float",
+        "rotation": "float",
+        "anim_frame": "int (0-2)"
+      }
+    },
+    "PipePair": {
+      "type": "class",
+      "properties": {
+        "top_rect": "pygame.Rect",
+        "bottom_rect": "pygame.Rect",
+        "scored": "boolean"
+      }
+    },
+    "GameState": {
+      "type": "enum",
+      "values": [
+        "START",
+        "PLAYING",
+        "GAME_OVER"
+      ]
+    },
+    "PhysicsParams": {
+      "type": "struct",
+      "fields": {
+        "gravity": 980,
+        "flap_strength": 300
+      }
+    },
+    "UIAssets": {
+      "type": "collection",
+      "items": [
+        "background: pygame.Surface",
+        "bird_frames: [Surface\u00d73]",
+        "pipe_texture: Surface",
+        "font: pygame.Font"
+      ]
+    }
+  },
+  "detailed_interfaces": {
+    "GameLoop": {
+      "methods": {
+        "initialize()": "Creates window, initializes subsystems",
+        "run()": "Starts main game loop"
+      },
+      "events": {
+        "on_quit": "pygame.QUIT \u2192 exit game",
+        "on_keydown": "SPACE \u2192 state transitions/bird flap"
+      }
+    },
+    "BirdController": {
+      "methods": {
+        "flap()": "Applies upward velocity",
+        "reset()": "Resets to start position/rotation",
+        "update(dt)": "Applies physics and animation"
+      },
+      "properties": {
+        "rect": "Read-only collision rect",
+        "rotation": "Current sprite rotation"
+      }
+    },
+    "PipeGenerator": {
+      "methods": {
+        "spawn()": "Creates new pipe pair",
+        "reset()": "Clears all pipes"
+      },
+      "properties": {
+        "pipes": "List of active PipePairs"
+      }
+    },
+    "CollisionDetector": {
+      "methods": {
+        "check_all()": "Returns collision state"
+      },
+      "events": {
+        "score": "Triggered on pipe exit",
+        "collision": "Triggered on impact"
+      }
+    },
+    "PhysicsEngine": {
+      "methods": {
+        "apply_gravity(entity, dt)": "Updates vertical velocity",
+        "update_position(entity, dt)": "Updates spatial position"
+      }
+    },
+    "ScoreManager": {
+      "methods": {
+        "increment()": "Adds 1 to current score",
+        "save()": "Persists high score",
+        "reset()": "Resets current score"
+      },
+      "properties": {
+        "display_score": "Formatted string"
+      }
+    },
+    "UIRenderer": {
+      "methods": {
+        "draw_entity(surface)": "Renders game objects",
+        "draw_text(text, position)": "Renders HUD elements"
+      },
+      "layers": [
+        "background",
+        "pipes",
+        "bird",
+        "UI"
+      ]
+    }
+  }
+}

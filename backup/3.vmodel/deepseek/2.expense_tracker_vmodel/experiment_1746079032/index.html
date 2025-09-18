@@ -1,0 +1,120 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Expense Tracker</h1>
+        </header>
+
+        <main>
+            <section class="add-expense">
+                <h2>Add New Expense</h2>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Hotel">Hotel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description">
+                    </div>
+                    <button type="submit" class="btn">Add Expense</button>
+                </form>
+            </section>
+
+            <section class="expense-summary">
+                <h2>Summary</h2>
+                <div class="summary-cards">
+                    <div class="card">
+                        <h3>Total</h3>
+                        <p id="total-amount">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Food</h3>
+                        <p id="food-amount">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Transportation</h3>
+                        <p id="transportation-amount">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Hotel</h3>
+                        <p id="hotel-amount">$0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="expense-history">
+                <h2>Expense History</h2>
+                <div class="filter-controls">
+                    <label for="filter-category">Filter by Category:</label>
+                    <select id="filter-category">
+                        <option value="all">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Hotel">Hotel</option>
+                    </select>
+                    <label for="filter-date">Filter by Date:</label>
+                    <input type="month" id="filter-date">
+                </div>
+                <div class="expense-list" id="expense-list">
+                    <!-- Expenses will be added here dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Expense</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-amount">Amount</label>
+                    <input type="number" id="edit-amount" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-category">Category</label>
+                    <select id="edit-category" required>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Hotel">Hotel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-date">Date</label>
+                    <input type="date" id="edit-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <input type="text" id="edit-description">
+                </div>
+                <button type="submit" class="btn">Update Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test player ship movement and bullet firing",
+      "steps": [
+        "Initialize the game",
+        "Move player ship left and right",
+        "Fire bullets from player ship"
+      ],
+      "expected_result": "Player ship moves smoothly and bullets are fired correctly"
+    },
+    {
+      "id": "TC2",
+      "description": "Test alien fleet movement and bullet firing",
+      "steps": [
+        "Initialize the game",
+        "Observe alien fleet movement",
+        "Wait for alien fleet to fire bullets"
+      ],
+      "expected_result": "Alien fleet moves in correct pattern and fires bullets at specified intervals"
+    },
+    {
+      "id": "TC3",
+      "description": "Test collision detection between player bullets and aliens",
+      "steps": [
+        "Initialize the game",
+        "Fire bullet from player ship",
+        "Collide bullet with alien"
+      ],
+      "expected_result": "Alien is removed and score is increased"
+    },
+    {
+      "id": "TC4",
+      "description": "Test collision detection between alien bullets and player",
+      "steps": [
+        "Initialize the game",
+        "Wait for alien to fire bullet",
+        "Collide bullet with player ship"
+      ],
+      "expected_result": "Player loses a life or game ends if no lives remain"
+    },
+    {
+      "id": "TC5",
+      "description": "Test collision detection between bullets and bunkers",
+      "steps": [
+        "Initialize the game",
+        "Fire bullet from player ship",
+        "Collide bullet with bunker"
+      ],
+      "expected_result": "Bunker health is reduced and bullet is removed"
+    },
+    {
+      "id": "TC6",
+      "description": "Test collision detection with UFO",
+      "steps": [
+        "Initialize the game",
+        "Wait for UFO to appear",
+        "Fire bullet from player ship",
+        "Collide bullet with UFO"
+      ],
+      "expected_result": "UFO is removed and special score is awarded"
+    },
+    {
+      "id": "TC7",
+      "description": "Test game state transitions",
+      "steps": [
+        "Start game from main menu",
+        "Pause game during play",
+        "Resume game",
+        "Lose all lives",
+        "Restart game"
+      ],
+      "expected_result": "Game correctly transitions between all states"
+    },
+    {
+      "id": "TC8",
+      "description": "Test level progression",
+      "steps": [
+        "Initialize the game",
+        "Destroy all aliens",
+        "Observe level transition"
+      ],
+      "expected_result": "Game progresses to next level with increased difficulty"
+    }
+  ],
+  "component_coverage": {
+    "GameManager": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "PlayerShip": [
+      "TC1",
+      "TC3",
+      "TC4"
+    ],
+    "AlienManager": [
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC6"
+    ],
+    "BulletManager": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "CollisionSystem": [
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "UIManager": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "Bunker": [
+      "TC5"
+    ],
+    "UFO": [
+      "TC6"
+    ]
+  },
+  "pass_criteria": {
+    "player_ship": "Player ship moves and fires bullets correctly",
+    "alien_fleet": "Alien fleet moves and fires bullets correctly",
+    "collision_detection": "All collision types are detected and handled properly",
+    "scoring": "Score updates correctly for all scoring events",
+    "lives": "Lives system works correctly",
+    "game_states": "All game state transitions work as expected",
+    "level_progression": "Level progression works with increasing difficulty"
+  },
+  "test_environment": {
+    "hardware": "Modern PC or mobile device",
+    "software": "Latest version of Chrome, Firefox, Safari, or Edge",
+    "screen_resolution": "Minimum 1024x768",
+    "input_devices": "Keyboard or touch screen"
+  },
+  "test_data": {
+    "player_ship": {
+      "start_position": "Bottom center of screen",
+      "movement_speed": "Predefined value from game settings",
+      "bullet_speed": "Predefined value from game settings"
+    },
+    "alien_fleet": {
+      "start_positions": "Grid at top of screen",
+      "movement_pattern": "Predefined pattern from game settings",
+      "bullet_frequency": "Predefined value from game settings"
+    },
+    "bunkers": {
+      "positions": "Midway between player and aliens",
+      "health": "Predefined value from game settings"
+    },
+    "ufo": {
+      "spawn_frequency": "Random within predefined range",
+      "movement_speed": "Predefined value from game settings",
+      "score_value": "Random from predefined values"
+    },
+    "scoring": {
+      "alien_points": "Predefined values for different alien types",
+      "ufo_points": "Random from predefined values"
+    }
+  }
+}

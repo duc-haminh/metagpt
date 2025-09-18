@@ -1,0 +1,350 @@
+{
+  "Architectural_Design": {
+    "Backend": {
+      "Framework": "Flask",
+      "Architecture": "REST API",
+      "Endpoints": [
+        "/api/auth/login",
+        "/api/auth/register",
+        "/api/expenses",
+        "/api/expenses/<id>",
+        "/api/categories",
+        "/api/reports"
+      ]
+    },
+    "Database": {
+      "Type": "SQLite",
+      "Schema": {
+        "Tables": [
+          {
+            "Name": "expenses",
+            "Columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "constraints": "PRIMARY KEY AUTOINCREMENT"
+              },
+              {
+                "name": "amount",
+                "type": "REAL",
+                "constraints": "NOT NULL"
+              },
+              {
+                "name": "category_id",
+                "type": "INTEGER",
+                "constraints": "NOT NULL"
+              },
+              {
+                "name": "date",
+                "type": "DATE",
+                "constraints": "NOT NULL"
+              },
+              {
+                "name": "description",
+                "type": "TEXT"
+              }
+            ]
+          },
+          {
+            "Name": "categories",
+            "Columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "constraints": "PRIMARY KEY AUTOINCREMENT"
+              },
+              {
+                "name": "name",
+                "type": "TEXT",
+                "constraints": "NOT NULL UNIQUE"
+              }
+            ]
+          },
+          {
+            "Name": "users",
+            "Columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "constraints": "PRIMARY KEY AUTOINCREMENT"
+              },
+              {
+                "name": "username",
+                "type": "TEXT",
+                "constraints": "NOT NULL UNIQUE"
+              },
+              {
+                "name": "password_hash",
+                "type": "TEXT",
+                "constraints": "NOT NULL"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Frontend": {
+      "Technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "Framework": "None (Vanilla JS)",
+      "Responsive": "Yes"
+    }
+  },
+  "Component_Design": {
+    "Backend_Components": {
+      "Routes": [
+        {
+          "path": "/api/auth/login",
+          "method": "POST"
+        },
+        {
+          "path": "/api/auth/register",
+          "method": "POST"
+        },
+        {
+          "path": "/api/expenses",
+          "method": "GET, POST"
+        },
+        {
+          "path": "/api/expenses/<id>",
+          "method": "GET, PUT, DELETE"
+        },
+        {
+          "path": "/api/categories",
+          "method": "GET"
+        },
+        {
+          "path": "/api/reports",
+          "method": "GET"
+        }
+      ],
+      "Models": [
+        "Expense",
+        "Category",
+        "User"
+      ],
+      "Services": [
+        "ExpenseService",
+        "CategoryService",
+        "UserService"
+      ]
+    },
+    "Frontend_Components": {
+      "UI_Views": [
+        "DashboardView",
+        "AddEditExpenseView",
+        "FilterExpensesView",
+        "ReportView"
+      ],
+      "API_Clients": [
+        "AuthAPIClient",
+        "ExpenseAPIClient",
+        "CategoryAPIClient",
+        "ReportAPIClient"
+      ]
+    },
+    "Database_Models": [
+      "Expense",
+      "Category",
+      "User"
+    ]
+  },
+  "Interface_Design": {
+    "API_Endpoints_Specification": [
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "request_body": {
+          "username": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string"
+        }
+      },
+      {
+        "endpoint": "/api/expenses",
+        "method": "GET",
+        "response": [
+          {
+            "id": "integer",
+            "amount": "float",
+            "category_id": "integer",
+            "date": "string",
+            "description": "string"
+          }
+        ]
+      },
+      {
+        "endpoint": "/api/expenses",
+        "method": "POST",
+        "request_body": {
+          "amount": "float",
+          "category_id": "integer",
+          "date": "string",
+          "description": "string"
+        },
+        "response": {
+          "id": "integer"
+        }
+      },
+      {
+        "endpoint": "/api/expenses/<id>",
+        "method": "PUT",
+        "request_body": {
+          "amount": "float",
+          "category_id": "integer",
+          "date": "string",
+          "description": "string"
+        },
+        "response": {
+          "success": "boolean"
+        }
+      },
+      {
+        "endpoint": "/api/expenses/<id>",
+        "method": "DELETE",
+        "response": {
+          "success": "boolean"
+        }
+      },
+      {
+        "endpoint": "/api/categories",
+        "method": "GET",
+        "response": [
+          {
+            "id": "integer",
+            "name": "string"
+          }
+        ]
+      },
+      {
+        "endpoint": "/api/reports",
+        "method": "GET",
+        "query_params": {
+          "frequency": "string"
+        },
+        "response": {
+          "report_data": "array"
+        }
+      }
+    ],
+    "Component_Interfaces": {
+      "Dashboard": {
+        "methods": [
+          "loadRecentExpenses",
+          "getSummary"
+        ]
+      },
+      "AddEditExpense": {
+        "methods": [
+          "submitExpense",
+          "loadExpense"
+        ]
+      },
+      "FilterExpenses": {
+        "methods": [
+          "applyFilters"
+        ]
+      },
+      "Report": {
+        "methods": [
+          "generateReport"
+        ]
+      }
+    }
+  },
+  "Database_Design": {
+    "Tables": [
+      {
+        "name": "expenses",
+        "relationships": [
+          {
+            "type": "foreign_key",
+            "table": "categories",
+            "column": "category_id"
+          }
+        ]
+      },
+      {
+        "name": "categories",
+        "relationships": []
+      },
+      {
+        "name": "users",
+        "relationships": []
+      }
+    ],
+    "Indexes": [
+      {
+        "table": "expenses",
+        "columns": [
+          "date"
+        ]
+      },
+      {
+        "table": "expenses",
+        "columns": [
+          "category_id"
+        ]
+      },
+      {
+        "table": "users",
+        "columns": [
+          "username"
+        ]
+      }
+    ]
+  },
+  "Integration_Strategy": {
+    "Frontend_Backend_Communication": {
+      "Method": "HTTP REST API calls",
+      "Data_Formats": [
+        "JSON"
+      ]
+    },
+    "Data_Flow_Between_Components": {
+      "User": {
+        "interacts_with": [
+          "Dashboard",
+          "Add/Edit Expense",
+          "Filter Expenses",
+          "Reports"
+        ],
+        "data_flow": [
+          {
+            "action": "add expense",
+            "flow": "AddEditExpense -> ExpenseAPIClient -> Backend"
+          },
+          {
+            "action": "view expenses",
+            "flow": "Dashboard -> ExpenseAPIClient -> Backend"
+          },
+          {
+            "action": "generate report",
+            "flow": "Report -> ReportAPIClient -> Backend"
+          }
+        ]
+      }
+    }
+  },
+  "Design_Validation_Criteria": {
+    "Criteria": [
+      {
+        "test": "All CRUD operations must work correctly",
+        "description": "Ensure that create, read, update, and delete operations function as intended."
+      },
+      {
+        "test": "Reports must accurately reflect expense data",
+        "description": "Verify that generated reports match the underlying expense records."
+      },
+      {
+        "test": "UI must be responsive on different devices",
+        "description": "Check that the application displays correctly on various screen sizes and devices."
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "architecture_description": "The English Learning App follows a modular architecture with a clear separation of concerns. The frontend is built using HTML, CSS, and JavaScript, following the MVC pattern. The vocabulary learning module is a core component that interacts with content storage and user progress tracking. The app uses client-side storage for offline capabilities and may integrate with backend services for advanced features. The architecture is designed to be scalable, allowing future addition of grammar and pronunciation modules.",
+  "class_diagram": "classDiagram\n    class User {\n        +String userId\n        +String name\n        +String email\n        +String learningLevel\n        +saveProgress()\n        +getProgress()\n    }\n    class VocabularyModule {\n        +List<Word> wordList\n        +getNextWord()\n        +checkAnswer()\n        +updateProgress()\n    }\n    class Word {\n        +String word\n        +String definition\n        +String exampleSentence\n        +String audioUrl\n    }\n    class Quiz {\n        +List<Question> questions\n        +generateQuiz()\n        +evaluateAnswers()\n    }\n    class ProgressTracker {\n        +Map<String, Integer> vocabularyProgress\n        +updateVocabularyProgress()\n        +getProgressReport()\n    }\n    User --> VocabularyModule\n    User --> ProgressTracker\n    VocabularyModule --> Word\n    VocabularyModule --> Quiz\n    VocabularyModule --> ProgressTracker",
+  "data_flow": "1. User data flows from registration to user profile storage. 2. Vocabulary content is loaded from storage (JSON files or database) to the VocabularyModule. 3. During exercises, user responses flow to the VocabularyModule for validation. 4. Results flow to ProgressTracker for storage. 5. Progress data flows from ProgressTracker to UI components for display. 6. Quiz questions are generated dynamically based on user progress and flow from Quiz to VocabularyModule.",
+  "ui_design": {
+    "VocabularySection": {
+      "FlashcardComponent": {
+        "behavior": "Displays word, definition, and example sentence. Flips on click to show/hide details. Includes audio playback button.",
+        "interaction": "User can mark words as known/unknown, triggering progress update."
+      },
+      "QuizComponent": {
+        "behavior": "Presents multiple-choice or fill-in-the-blank questions. Shows immediate feedback after answer submission.",
+        "interaction": "Submit button validates answers, shows score, and updates progress."
+      },
+      "ProgressBar": {
+        "behavior": "Visual indicator of vocabulary mastery level, updates in real-time.",
+        "interaction": "Clicking expands to show detailed progress report."
+      }
+    },
+    "Navigation": {
+      "MainMenu": "Persistent sidebar with icons for Vocabulary, Grammar, Pronunciation, and Progress sections",
+      "Breadcrumbs": "Shows current learning path within vocabulary hierarchy (e.g., Basic > Food > Fruits)"
+    }
+  },
+  "state_management": {
+    "UserState": {
+      "learningLevel": "Stored in localStorage, determines vocabulary difficulty",
+      "currentSession": "Tracks active module and progress within session"
+    },
+    "VocabularyState": {
+      "currentWord": "Tracks which word/flashcard is currently displayed",
+      "quizState": "Manages current question, selected answers, and quiz completion status"
+    },
+    "ProgressState": {
+      "vocabularyMastery": "Map of word IDs to mastery levels (0-100%)",
+      "completionStatus": "Tracks which vocabulary sets are completed"
+    }
+  },
+  "requirements_mapping": {
+    "User registration and login": "Implemented via User class and authentication flow",
+    "Vocabulary practice with flashcards and quizzes": "VocabularyModule with FlashcardComponent and QuizComponent",
+    "Progress tracking dashboard": "ProgressTracker class with visualization in UI",
+    "Responsive UI for mobile and desktop": "UI design components adapt based on screen size",
+    "Offline access to lessons": "Content stored in IndexedDB, UserState in localStorage"
+  }
+}

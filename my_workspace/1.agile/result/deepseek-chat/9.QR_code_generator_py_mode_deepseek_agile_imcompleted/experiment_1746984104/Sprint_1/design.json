@@ -1,0 +1,107 @@
+{
+  "architecture_description": "The QR Code Generator architecture is designed to be modular, separating the core QR code generation logic from the user interface. The system consists of a QRGenerator class that handles the generation, preview, and saving of QR codes. For the GUI implementation, a separate class manages the user interface using Tkinter. The architecture ensures that the core functionality is independent of the interface, allowing for potential future extensions like a CLI or web interface. The data flows from user input through validation, QR code generation, preview, and finally to saving the output file.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Generates a QR code from input text with specified customization options (size, color, error correction). Returns a QR code image object.",
+        "save": "Saves the generated QR code image to a file in the specified format (PNG, JPG, SVG).",
+        "preview": "Displays a preview of the generated QR code in the GUI."
+      },
+      "attributes": {
+        "qr": "Stores the generated QR code object",
+        "image": "Stores the image object for preview and saving"
+      }
+    },
+    "GUIInterface": {
+      "methods": {
+        "run": "Initializes and runs the main application window",
+        "create_widgets": "Sets up all GUI elements (input field, customization controls, preview area, save buttons)",
+        "handle_generate": "Event handler for generate button, calls QRGenerator.generate",
+        "handle_save": "Event handler for save buttons, calls QRGenerator.save with selected format"
+      },
+      "attributes": {
+        "root": "Tkinter root window",
+        "qr_generator": "Instance of QRGenerator class"
+      }
+    }
+  },
+  "data_flow": [
+    "User enters text in GUI input field",
+    "User sets customization options (size, color, etc.)",
+    "GUI passes input and options to QRGenerator.generate()",
+    "QRGenerator creates QR code using qrcode library",
+    "Generated image is stored in QRGenerator.image",
+    "GUI calls QRGenerator.preview() to display the image",
+    "When user clicks save, GUI calls QRGenerator.save() with selected format",
+    "QRGenerator uses Pillow library to save image in requested format"
+  ],
+  "library_setup": {
+    "qrcode": {
+      "purpose": "Core QR code generation functionality",
+      "version": "7.4.2",
+      "key_features": [
+        "QRCode generation from text",
+        "Customization of size, colors",
+        "Error correction levels"
+      ]
+    },
+    "Pillow": {
+      "purpose": "Image processing and saving in various formats",
+      "version": "9.5.0",
+      "key_features": [
+        "Image format conversion",
+        "Image saving (PNG, JPG, etc.)",
+        "Image display for preview"
+      ]
+    },
+    "tkinter": {
+      "purpose": "GUI interface implementation",
+      "version": "Included with Python",
+      "key_features": [
+        "Window and widget creation",
+        "Event handling",
+        "Simple layout management"
+      ]
+    }
+  },
+  "main_workflow": {
+    "input_processing": [
+      "User enters text in input field",
+      "Input is validated (non-empty, length check)",
+      "Customization options are collected from UI controls"
+    ],
+    "generation": [
+      "QRGenerator creates QRCode instance",
+      "Settings applied (version, error correction)",
+      "Image is generated with specified colors and size"
+    ],
+    "preview": [
+      "Generated image is displayed in preview pane",
+      "User can inspect QR code before saving"
+    ],
+    "saving": [
+      "User selects format (PNG/JPG/SVG) and location",
+      "Pillow library saves image in selected format",
+      "Success/failure message is displayed to user"
+    ]
+  },
+  "error_handling": {
+    "invalid_input": [
+      "Empty input: Show error message, disable generate button",
+      "Excessive length: Warn about possible QR code complexity"
+    ],
+    "save_failures": [
+      "Invalid file path: Show error message",
+      "Permission issues: Prompt to choose different location",
+      "Unsupported format: Disable unsupported format buttons"
+    ]
+  },
+  "requirements_mapping": {
+    "Text input field for QR code content": "Implemented in GUIInterface.create_widgets with input validation",
+    "Customization options (size, color, error correction level)": "Handled by QRGenerator.generate with parameters from GUI controls",
+    "Save functionality (different formats: PNG, JPG, SVG)": "Implemented in QRGenerator.save using Pillow library",
+    "Preview functionality": "Provided by QRGenerator.preview displaying in GUI",
+    "Simple GUI interface": "Implemented by GUIInterface class using Tkinter",
+    "Error handling for invalid inputs": "Covered by input validation and error_handling section"
+  }
+}

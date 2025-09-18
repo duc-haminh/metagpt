@@ -1,0 +1,146 @@
+{
+  "deployment_instructions": {
+    "overview": "The Excel Processor application is deployed as a standalone Windows application packaged in a ZIP file. It requires .NET Framework 4.7.2 or later.",
+    "steps": [
+      "1. Extract the deployment package to the target machine",
+      "2. Run Setup.exe to install prerequisites if needed",
+      "3. Copy the ExcelProcessor folder to the desired installation location",
+      "4. Create shortcuts as needed (done automatically by setup)",
+      "5. Verify installation by launching the application"
+    ],
+    "post_installation": [
+      "Verify all users have appropriate permissions to access Excel files",
+      "Ensure Microsoft Excel is installed for full functionality",
+      "Test with sample Excel files to confirm proper operation"
+    ]
+  },
+  "installation_steps": [
+    {
+      "step": 1,
+      "description": "Download the deployment package (ExcelProcessor_v1.0.zip)",
+      "details": "Obtain the package from the shared deployment location or distribution media"
+    },
+    {
+      "step": 2,
+      "description": "Extract the ZIP file contents",
+      "details": "Right-click the ZIP file and select 'Extract All' to a temporary location"
+    },
+    {
+      "step": 3,
+      "description": "Run Setup.exe",
+      "details": "Double-click Setup.exe and follow the on-screen instructions to install prerequisites"
+    },
+    {
+      "step": 4,
+      "description": "Copy application files",
+      "details": "Copy the ExcelProcessor folder to the desired installation directory (e.g., C:\\Program Files\\ExcelProcessor)"
+    },
+    {
+      "step": 5,
+      "description": "Create shortcuts",
+      "details": "Right-click ExcelProcessor.exe and select 'Create shortcut'. Move shortcut to Desktop or Start Menu as desired"
+    },
+    {
+      "step": 6,
+      "description": "Verify installation",
+      "details": "Launch the application and test basic functionality"
+    }
+  ],
+  "user_guide": {
+    "getting_started": {
+      "launching": "Double-click the ExcelProcessor shortcut or ExcelProcessor.exe to launch the application",
+      "interface_overview": "The main window contains: File menu, Toolbar with common actions, Workspace area, and Status bar"
+    },
+    "basic_operations": [
+      {
+        "operation": "Opening files",
+        "steps": [
+          "Click 'File > Open' or the Open toolbar button",
+          "Select one or more Excel files",
+          "Choose the desired worksheet from the dropdown (new in v1.0)",
+          "Click 'Open'"
+        ]
+      },
+      {
+        "operation": "Merging files",
+        "steps": [
+          "Open two or more files",
+          "Click 'Tools > Merge Files'",
+          "Use the column mapping interface (new in v1.0) to align columns",
+          "Select output location",
+          "Click 'Merge'"
+        ]
+      },
+      {
+        "operation": "Processing data",
+        "steps": [
+          "Open a file",
+          "Select data range",
+          "Choose operation from the Tools menu",
+          "Monitor progress in the status bar (new in v1.0)",
+          "Save results when complete"
+        ]
+      }
+    ],
+    "advanced_features": {
+      "batch_processing": "Use 'Tools > Batch Process' to apply operations to multiple files",
+      "templates": "Save and load processing templates for repetitive tasks",
+      "memory_management": "For large files, enable 'Low Memory Mode' in Settings"
+    },
+    "troubleshooting": {
+      "common_issues": [
+        "If files won't open, check Excel is installed and files aren't password protected",
+        "For slow performance with large files, enable Low Memory Mode",
+        "Permission errors may require running as Administrator"
+      ]
+    }
+  },
+  "known_issues": [
+    {
+      "issue": "Window elements may not resize properly when maximizing",
+      "workaround": "Use standard window size or restart the application",
+      "fix_planned": "Yes (v1.1)"
+    },
+    {
+      "issue": "No progress indicator for very large merges",
+      "workaround": "Wait for status bar message indicating completion",
+      "fix_planned": "Yes (v1.1)"
+    },
+    {
+      "issue": "Memory usage grows with multiple large files",
+      "workaround": "Close and reopen application between large operations",
+      "fix_planned": "Yes (v1.2)"
+    },
+    {
+      "issue": "Limited Excel format support (XLSX only)",
+      "workaround": "Convert older .XLS files to .XLSX format first",
+      "fix_planned": "No"
+    }
+  ],
+  "system_requirements": {
+    "minimum": {
+      "os": "Windows 10 (64-bit)",
+      "cpu": "1.8 GHz dual-core processor",
+      "memory": "4 GB RAM",
+      "storage": "500 MB available space",
+      "software": ".NET Framework 4.7.2, Microsoft Excel 2013 or later"
+    },
+    "recommended": {
+      "os": "Windows 11 (64-bit)",
+      "cpu": "2.4 GHz quad-core processor",
+      "memory": "8 GB RAM",
+      "storage": "1 GB available space (SSD recommended)",
+      "software": ".NET Framework 4.8, Microsoft Excel 2019 or later"
+    }
+  },
+  "future_enhancements": [
+    "Implement dynamic UI scaling for all window sizes",
+    "Add background threading for smoother operation during long processes",
+    "Develop comprehensive column mapping system for merges",
+    "Implement progress bars for all operations",
+    "Add memory management for large file handling",
+    "Support for additional file formats (CSV, XLS)",
+    "Cloud storage integration (OneDrive, Google Drive)",
+    "Advanced data transformation capabilities"
+  ]
+}

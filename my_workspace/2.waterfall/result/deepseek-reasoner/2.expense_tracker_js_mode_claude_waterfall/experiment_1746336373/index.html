@@ -1,0 +1,105 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker</h1>
+        <div class="budget-summary">
+            <div class="summary-card">
+                <h3>Monthly Budget</h3>
+                <p id="monthly-budget">$0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Current Total</h3>
+                <p id="current-total">$0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Remaining</h3>
+                <p id="remaining-budget">$0</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="controls">
+            <button id="add-expense" class="fab">+</button>
+            <div class="filters">
+                <input type="date" id="start-date">
+                <input type="date" id="end-date">
+                <select id="category-filter" multiple>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Housing">Housing</option>
+                    <option value="Entertainment">Entertainment</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="chart-container">
+            <div class="chart-controls">
+                <button class="chart-toggle active" data-type="pie">Pie</button>
+                <button class="chart-toggle" data-type="bar">Bar</button>
+            </div>
+            <canvas id="chart"></canvas>
+        </section>
+
+        <div class="modal" id="expense-modal">
+            <div class="modal-content">
+                <form id="expense-form">
+                    <h2>Add Expense</h2>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Housing">Housing</option>
+                            <option value="Entertainment">Entertainment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel">Cancel</button>
+                        <button type="submit">Save Expense</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <section class="expense-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="amount">Amount</th>
+                        <th data-sort="date">Date</th>
+                        <th data-sort="category">Category</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expense-list"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

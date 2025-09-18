@@ -1,0 +1,156 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "Paddle Movement Integration",
+      "description": "Verify paddle movement through keyboard input",
+      "steps": [
+        "Press W/S keys for left paddle movement",
+        "Press Up/Down arrow keys for right paddle movement",
+        "Monitor paddle positions via debug tools"
+      ],
+      "expected": [
+        "Left paddle moves vertically within canvas boundaries",
+        "Right paddle responds to arrow key inputs",
+        "UIController updates positions via requestAnimationFrame"
+      ]
+    },
+    {
+      "id": "TC2",
+      "name": "Ball Collision Detection",
+      "description": "Validate physics interactions with paddles/walls",
+      "steps": [
+        "Position ball for paddle collision",
+        "Trigger collision with paddle center",
+        "Force wall collision scenario"
+      ],
+      "expected": [
+        "PhysicsEngine reverses ball X/Y speed appropriately",
+        "SoundManager plays paddle_hit/wall_hit sounds",
+        "UIController activates paddle glow effect"
+      ]
+    },
+    {
+      "id": "TC3",
+      "name": "Score Management Flow",
+      "description": "Test scoring mechanism and UI updates",
+      "steps": [
+        "Force ball beyond left/right canvas boundaries",
+        "Monitor GameEngine score variables",
+        "Check UI scoreboard updates"
+      ],
+      "expected": [
+        "GameEngine increments correct player score",
+        "UIController shows +1 indicator and updates numbers",
+        "SoundManager plays score_sound effect"
+      ]
+    },
+    {
+      "id": "TC4",
+      "name": "State Transition Validation",
+      "description": "Verify game state machine transitions",
+      "steps": [
+        "Trigger start/pause/resume/restart actions",
+        "Simulate score threshold achievement",
+        "Force ESC key during gameplay"
+      ],
+      "expected": [
+        "GameStateManager transitions states per spec",
+        "UIController toggles correct overlays",
+        "Session storage updates win/loss records"
+      ]
+    },
+    {
+      "id": "TC5",
+      "name": "Audio Feedback Integration",
+      "description": "Validate sound triggers across game events",
+      "steps": [
+        "Trigger paddle/wall collisions",
+        "Score points",
+        "Initiate pause/resume actions"
+      ],
+      "expected": [
+        "SoundManager plays distinct sounds per event",
+        "No audio delays (>200ms) between event and playback",
+        "Concurrent sounds mix properly"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "InputHandler": [
+      "TC1"
+    ],
+    "PhysicsEngine": [
+      "TC2"
+    ],
+    "GameEngine": [
+      "TC3",
+      "TC4"
+    ],
+    "SoundManager": [
+      "TC2",
+      "TC3",
+      "TC5"
+    ],
+    "UIController": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "GameStateManager": [
+      "TC4"
+    ],
+    "Paddle": [
+      "TC1"
+    ],
+    "Ball": [
+      "TC2",
+      "TC3"
+    ]
+  },
+  "pass_criteria": [
+    "All paddle movements respect canvas boundaries",
+    "Ball trajectory changes correctly on collisions",
+    "Score increments/decrements synchronize across GameEngine and UI",
+    "State transitions occur within 500ms of triggers",
+    "Audio feedback latency <100ms from event detection",
+    "Visual effects render without frame drops (>45fps)"
+  ],
+  "test_environment": {
+    "browser": "Chrome 112+, Firefox 108+",
+    "viewport": "1280x720 resolution",
+    "audio": "Enabled Web Audio API",
+    "tools": [
+      "Browser developer tools",
+      "Network latency simulator (100-200ms)",
+      "Frame rate monitoring extension"
+    ]
+  },
+  "test_data": {
+    "predefined_positions": {
+      "paddle_collision": "Ball X=50, Y=200 (left paddle)",
+      "wall_collision": "Ball X=300, Y=5 (top wall)",
+      "scoring_position": "Ball X=-10, Y=200 (left boundary)"
+    },
+    "input_sequences": [
+      {
+        "keys": [
+          "w",
+          "ArrowUp"
+        ],
+        "duration": "500ms"
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "repeat": 2
+      }
+    ],
+    "mock_states": {
+      "pre_paused": "PLAYING state with ball in motion",
+      "near_threshold": "Player1=10, Player2=9 scores"
+    }
+  }
+}

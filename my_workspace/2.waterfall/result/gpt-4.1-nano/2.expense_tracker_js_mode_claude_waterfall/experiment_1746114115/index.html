@@ -1,0 +1,122 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js CDN for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker</h1>
+        <div class="budget-section">
+            <label for="budgetInput">Set Budget: </label>
+            <input type="number" id="budgetInput" min="0" step="1" placeholder="Enter budget" />
+            <button id="setBudgetBtn">Set Budget</button>
+        </div>
+    </header>
+    <main>
+        <section class="add-expense-section">
+            <h2>Add Expense</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount:</label>
+                    <input type="number" id="amount" min="0" step="0.01" required />
+                </div>
+                <div class="form-group">
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" required />
+                </div>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" rows="2" placeholder="Optional"></textarea>
+                </div>
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+        <section class="filter-section">
+            <h2>Filter Expenses</h2>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filterCategory">Category:</label>
+                    <select id="filterCategory">
+                        <option value="">All</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" />
+                </div>
+                <div class="filter-group">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" id="endDate" />
+                </div>
+                <div class="filter-group">
+                    <label for="minAmount">Min Amount:</label>
+                    <input type="number" id="minAmount" min="0" step="0.01" />
+                </div>
+                <div class="filter-group">
+                    <label for="maxAmount">Max Amount:</label>
+                    <input type="number" id="maxAmount" min="0" step="0.01" />
+                </div>
+                <button id="applyFilterBtn">Apply Filters</button>
+                <button id="clearFilterBtn">Clear Filters</button>
+            </div>
+        </section>
+        <section class="expenses-table-section">
+            <h2>Expenses</h2>
+            <table id="expensesTable">
+                <thead>
+                    <tr>
+                        <th data-sort="date">Date</th>
+                        <th data-sort="category">Category</th>
+                        <th data-sort="amount">Amount</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+        <section class="charts-section">
+            <h2>Expense Analysis</h2>
+            <div class="charts-container">
+                <canvas id="categoryPieChart"></canvas>
+                <canvas id="monthlyBarChart"></canvas>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="summary">
+            <p>Total Expenses: <span id="totalExpenses">$0.00</span></p>
+            <p>Budget: <span id="currentBudget">Not set</span></p>
+            <p id="budgetStatus"></p>
+        </div>
+        <div class="footer-buttons">
+            <button id="exportBtn">Export CSV</button>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

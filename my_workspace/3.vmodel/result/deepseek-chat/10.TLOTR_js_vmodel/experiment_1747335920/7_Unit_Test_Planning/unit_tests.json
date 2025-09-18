@@ -1,0 +1,199 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "name": "Character attribute calculation for Hobbit",
+      "description": "Verify base stats and XP calculation for Hobbit race",
+      "steps": [
+        "Initialize CharacterSystem with Hobbit race",
+        "Check base stats match specification",
+        "Calculate XP using formula with luck=6",
+        "Verify XP calculation matches expected value"
+      ],
+      "expected": {
+        "strength": 3,
+        "agility": 5,
+        "wisdom": 4,
+        "luck": 6,
+        "xpModifier": 1.6
+      }
+    },
+    {
+      "id": "TC-002",
+      "name": "Combat turn order calculation",
+      "description": "Verify turn order calculation with agility and luck",
+      "steps": [
+        "Create combatant with agility=5, luck=4",
+        "Add weapon with speedBonus=2",
+        "Calculate turn order value",
+        "Verify calculation matches expected formula"
+      ],
+      "expected": "turnOrderValue = 5 + (4/2) + 2 = 9"
+    },
+    {
+      "id": "TC-003",
+      "name": "Inventory capacity calculation",
+      "description": "Verify inventory capacity scales with strength",
+      "steps": [
+        "Initialize InventorySystem with strength=5",
+        "Calculate max capacity",
+        "Verify capacity matches base + (strength * 2)"
+      ],
+      "expected": "maxCapacity = 10 + (5 * 2) = 20"
+    },
+    {
+      "id": "TC-004",
+      "name": "Narrative choice filtering",
+      "description": "Verify choices are filtered based on flags and inventory",
+      "steps": [
+        "Set gameState flags {hasSword: true}",
+        "Load node with choice requiring hasSword flag",
+        "Call getValidChoices()",
+        "Verify choice is available"
+      ],
+      "expected": "Choice requiring hasSword flag should be included"
+    },
+    {
+      "id": "TC-005",
+      "name": "Location transition validation",
+      "description": "Verify restricted location transitions enforce requirements",
+      "steps": [
+        "Attempt transition to OldForest without guidanceFlag",
+        "Verify transition is blocked",
+        "Set guidanceFlag=true",
+        "Verify transition succeeds"
+      ],
+      "expected": "Transition should fail without flag and succeed with flag"
+    },
+    {
+      "id": "TC-006",
+      "name": "Save file roundtrip",
+      "description": "Verify game state survives serialization/deserialization",
+      "steps": [
+        "Create sample gameState",
+        "Serialize with SaveSystem",
+        "Deserialize back to object",
+        "Compare before/after states"
+      ],
+      "expected": "Deserialized state should match original exactly"
+    },
+    {
+      "id": "TC-007",
+      "name": "UI text rendering",
+      "description": "Verify formatted text displays with proper styling",
+      "steps": [
+        "Call displayText with keyword markup",
+        "Verify keywords receive gold color",
+        "Verify locations receive blue italic style"
+      ],
+      "expected": "Text should render with specified formatting"
+    },
+    {
+      "id": "TC-008",
+      "name": "Combat damage calculation",
+      "description": "Verify physical damage formula application",
+      "steps": [
+        "Create attacker with strength=5",
+        "Equip weapon with damage=10, modifier=1.2",
+        "Calculate damage against target",
+        "Verify damage = 10 * (5/10) * 1.2 = 6"
+      ],
+      "expected": "Damage should match formula result"
+    },
+    {
+      "id": "TC-009",
+      "name": "Level progression",
+      "description": "Verify level-up thresholds and stat increases",
+      "steps": [
+        "Set character XP to 99",
+        "Award 10 XP",
+        "Verify level increases to 2",
+        "Check stats increased by perLevel value"
+      ],
+      "expected": "Level should increment at threshold and stats should increase"
+    },
+    {
+      "id": "TC-010",
+      "name": "Ring corruption effect",
+      "description": "Verify ring equipment increases corruption over time",
+      "steps": [
+        "Equip ring with power=5",
+        "Advance game time by 3 turns",
+        "Verify corruption value increased",
+        "Check stat penalties applied"
+      ],
+      "expected": "Corruption should increase with each turn while ring is equipped"
+    }
+  ],
+  "component_coverage": {
+    "CharacterSystem": [
+      "TC-001",
+      "TC-009"
+    ],
+    "CombatSystem": [
+      "TC-002",
+      "TC-008"
+    ],
+    "InventorySystem": [
+      "TC-003",
+      "TC-010"
+    ],
+    "NarrativeSystem": [
+      "TC-004"
+    ],
+    "LocationSystem": [
+      "TC-005"
+    ],
+    "SaveSystem": [
+      "TC-006"
+    ],
+    "UISystem": [
+      "TC-007"
+    ],
+    "GameEngine": [
+      "TC-004",
+      "TC-005"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "performance": "Critical path operations complete within 50ms",
+    "coverage": "All component methods have at least one test case",
+    "boundary": "Edge cases from detailed_algorithms.edgeCases are covered",
+    "consistency": "State remains valid after all operations"
+  },
+  "test_environment": {
+    "runtime": "Node.js 16+",
+    "libraries": [
+      "Jest 28+",
+      "jsdom (for UI tests)",
+      "zlib (for save compression tests)"
+    ],
+    "mocks": {
+      "UI": "Virtual DOM implementation",
+      "Storage": "Mock localStorage",
+      "RNG": "Seeded random number generator"
+    },
+    "isolation": "Each test runs in clean environment"
+  },
+  "test_data": {
+    "character": {
+      "Hobbit": "raceDefinition.json",
+      "Human": "raceDefinition.json"
+    },
+    "nodes": {
+      "ShireStart": "shireNode.json",
+      "OldForest": "oldForestNode.json"
+    },
+    "items": {
+      "Sword": "basicSword.json",
+      "Ring": "oneRing.json"
+    },
+    "enemies": {
+      "Orc": "orcCombatant.json"
+    },
+    "saves": {
+      "Sample": "validSaveV1.bin"
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "architecture_description": "The system uses a classic game loop architecture with Pygame for rendering and input handling. Core components include: 1) GameManager as central coordinator 2) GameBoard for grid state management 3) Tetrimino class for piece logic 4) Separate UI rendering system handling buttons and displays. Controls are implemented through Pygame's event system with configurable repeat delays. UI elements follow a layered drawing system with z-ordering for overlays.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing piece structure",
+        "color": "RGB tuple from predefined palette",
+        "position": "(x,y) grid coordinates",
+        "rotation": "Current rotation state (0-3)"
+      },
+      "methods": [
+        "rotate() - handles rotation with wall kicks",
+        "move(dx, dy) - updates position"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array tracking occupied cells/colors",
+        "width": 10,
+        "height": 20,
+        "current_piece": "Active Tetrimino instance"
+      },
+      "methods": [
+        "check_collision()",
+        "merge_piece()",
+        "clear_lines()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": 0,
+        "level": 1,
+        "game_state": "Enum (MENU, PLAYING, PAUSED, GAME_OVER)",
+        "next_piece": "Tetrimino instance preview"
+      },
+      "methods": [
+        "handle_input()",
+        "update_level()",
+        "manage_states()"
+      ]
+    },
+    "UIElements": {
+      "properties": {
+        "buttons": "Dictionary of rects and states",
+        "fonts": "Preloaded Pygame fonts",
+        "animations": "Line clear effects tracker"
+      }
+    }
+  },
+  "data_flow": "1) Pygame events -> GameManager input handler 2) GameManager updates GameBoard and Tetrimino positions 3) Collision checks feed back to movement logic 4) Line clear results -> Score updates 5) Game state changes trigger UI updates 6) Rendering system polls all components for current visual state",
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "color_palette": {
+      "background": [
+        47,
+        47,
+        47
+      ],
+      "grid_lines": [
+        255,
+        255,
+        255,
+        128
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ]
+    },
+    "fonts": {
+      "score": "monospace_bold_32",
+      "buttons": "sans_serif_24"
+    },
+    "event_handling": {
+      "repeat_delays": {
+        "initial_move": 200,
+        "repeat_move": 50
+      },
+      "key_bindings": {
+        "left": "K_LEFT",
+        "right": "K_RIGHT",
+        "rotate": "K_UP",
+        "hard_drop": "K_SPACE",
+        "pause": "K_p"
+      }
+    }
+  },
+  "game_loop": {
+    "structure": [
+      "1. Process input events (keyboard/buttons)",
+      "2. Update game state based on current level speed",
+      "3. Handle Tetrimino movement/rotation with collision checks",
+      "4. Check for completed lines and calculate score",
+      "5. Draw background/grid",
+      "6. Render current piece and ghost piece",
+      "7. Draw UI elements (score, next piece preview)",
+      "8. Handle state-specific overlays (pause/game over)"
+    ],
+    "control_handling": {
+      "rotation": "Immediate with rotation lock prevention",
+      "movement": "Accumulated input buffer for smooth control",
+      "hard_drop": "Instant placement with score bonus"
+    }
+  },
+  "state_management": {
+    "states": [
+      "MENU",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "transitions": {
+      "START_BUTTON": "MENU->PLAYING",
+      "PAUSE_KEY": "PLAYING<->PAUSED",
+      "GAME_OVER_CONDITION": "PLAYING->GAME_OVER"
+    },
+    "UI_visibility": {
+      "PLAYING": [
+        "score",
+        "next_piece",
+        "grid"
+      ],
+      "PAUSED": [
+        "pause_overlay"
+      ],
+      "GAME_OVER": [
+        "game_over_text",
+        "final_score"
+      ]
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Movement/Rotation": "Tetrimino.move() + collision checks",
+      "Line Clearing": "GameBoard.clear_lines()",
+      "Scoring": "GameManager.update_score()"
+    },
+    "P1": {
+      "Game States": "State management system",
+      "Next Preview": "GameManager.next_piece rendering"
+    },
+    "P2": {
+      "Visual Polish": "Ghost piece, line clear animations",
+      "UI Layout": "Positioned UI elements per design doc"
+    }
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        255
+      ]
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        255,
+        0
+      ]
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        128,
+        0,
+        128
+      ]
+    },
+    "L": {
+      "shape": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        165,
+        0
+      ]
+    },
+    "J": {
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        0,
+        255
+      ]
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        0
+      ]
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        0,
+        0
+      ]
+    }
+  },
+  "scoring_system": {
+    "base_scores": {
+      "single": 100,
+      "double": 300,
+      "triple": 500,
+      "tetris": 800
+    },
+    "multipliers": {
+      "level": "score * current_level",
+      "hard_drop": "+2 per cell dropped"
+    },
+    "level_speed": "Fall speed = 1.0 - (level * 0.07)"
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "component_specs": {
+    "UI_Controller": {
+      "responsibilities": [
+        "Orchestrates workflow between components",
+        "Manages application state (selected_files, current_data)",
+        "Handles user event bindings",
+        "Coordinates error reporting flow"
+      ],
+      "dependencies": ["PySimpleGUI 4.60+", "Python 3.10+"],
+      "state_management": {
+        "selected_files": "List[str]",
+        "current_data": "pandas.DataFrame|null",
+        "processing_strategy": "{null_handling: 'replace'|'skip'|'none', replacement_value: any}"
+      }
+    },
+    "File_Reader": {
+      "validation_rules": [
+        "File extension must be .xls or .xlsx",
+        "Maximum file size: 250MB",
+        "Maximum column count: 16384",
+        "Supported encodings: UTF-8, ASCII, Latin-1"
+      ],
+      "engine_config": {
+        ".xls": "xlrd 2.0.1+",
+        ".xlsx": "openpyxl 3.1.2+"
+      },
+      "performance": {
+        "chunk_size": "None (full load)",
+        "memory_allocation": "System RAM - 20% safety buffer"
+      }
+    },
+    "Data_Merger": {
+      "preconditions": [
+        "All input DataFrames must have identical column structure",
+        "Minimum 1 DataFrame required",
+        "Consistent dtypes across matching columns"
+      ],
+      "merge_parameters": {
+        "axis": 0,
+        "ignore_index": true,
+        "verify_integrity": false,
+        "sort": false
+      },
+      "post_merge": ["Reset index", "Preserve original row order"]
+    },
+    "Null_Handler": {
+      "strategies": {
+        "replace": {
+          "supported_types": ["str", "numeric", "datetime"],
+          "default_values": {"numeric": 0, "str": "N/A", "datetime": "1900-01-01"}
+        },
+        "skip": {
+          "axis": 0,
+          "how": "any|all",
+          "threshold": "int|null"
+        }
+      },
+      "performance": {
+        "inplace_processing": true,
+        "memory_optimization": "Downcast numeric types"
+      }
+    },
+    "Data_Display": {
+      "preview_settings": {
+        "max_rows": 100,
+        "scroll_step": 5,
+        "column_width": 15,
+        "auto_size_columns": false
+      },
+      "rendering": {
+        "null_representation": "∅",
+        "truncation": "...",
+        "text_alignment": "left"
+      }
+    },
+    "Error_Handler": {
+      "error_categories": {
+        "critical": ["MemoryError", "SystemError"],
+        "operational": ["FileNotFoundError", "MergeConflictError"],
+        "validation": ["InvalidExtensionError", "ColumnMismatchError"]
+      },
+      "recovery_strategies": {
+        "retry": ["IOError", "TimeoutError"],
+        "abort": ["MemoryError", "KeyboardInterrupt"],
+        "continue": ["MergeWarning", "NullProcessingWarning"]
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "File_Reader": {
+      "read_excel": [
+        "1. Validate path exists (os.path.exists)",
+        "2. Check file extension against allowed_types",
+        "3. Verify file size < max_size",
+        "4. Select engine based on extension",
+        "5. Read with pd.read_excel(engine=engine, dtype_backend='pyarrow')",
+        "6. Standardize column names (strip, lowercase)",
+        "7. Return DataFrame with metadata (source_file, load_timestamp)"
+      ],
+      "write_excel": [
+        "1. Validate DataFrame not empty",
+        "2. Check write permissions on path",
+        "3. Use ExcelWriter with mode='w'",
+        "4. Save with index=False",
+        "5. Preserve header formatting"
+      ]
+    },
+    "Data_Merger": {
+      "validate_inputs": [
+        "Check len(dataframes) > 0",
+        "Verify all(df.columns == dataframes[0].columns)",
+        "Ensure no duplicate indices"
+      ],
+      "execute_merge": [
+        "1. Create empty list of verified_dfs",
+        "2. For each df in input: df.reset_index(drop=True)",
+        "3. pd.concat(verified_dfs, axis=0, copy=False)",
+        "4. Generate merge_report: {input_count: int, row_counts: list}",
+        "5. Return merged_df, merge_report"
+      ]
+    },
+    "Null_Handler": {
+      "detect_nulls": [
+        "df.isna().sum().to_dict()",
+        "Calculate null_percentage per column",
+        "Identify null_patterns (consecutive, scattered)"
+      ],
+      "apply_strategy": [
+        "Case 'replace':",
+        "  - For numeric cols: fillna(config.replacement_value)",
+        "  - For object cols: fillna('N/A')",
+        "  - For datetime cols: fillna(pd.NaT)",
+        "Case 'skip':",
+        "  - Calculate pre_drop_count",
+        "  - df.dropna(axis=0, how=params.how, subset=params.columns)",
+        "  - Return dropped_count = pre_drop_count - len(df)"
+      ]
+    }
+  },
+  "data_structures": {
+    "DataFrame": {
+      "structure": {
+        "metadata": {
+          "source_files": "List[str]",
+          "merge_timestamp": "datetime",
+          "processing_history": "List[Operation]"
+        },
+      "data_schema": {
+        "columns": "OrderedDict(name: str, dtype: str)",
+        "constraints": ["No duplicate column names", "Consistent dtypes"]
+      }
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["merge", "null_processing", "export"]},
+        "timestamp": "datetime",
+        "parameters": "object",
+        "input_shape": "(rows, cols)",
+        "output_shape": "(rows, cols)"
+      }
+    },
+    "Error": {
+      "type": "object",
+      "required": ["timestamp", "message", "context"],
+      "properties": {
+        "timestamp": "datetime",
+        "message": "str",
+        "context": "str",
+        "stack_trace": "str",
+        "component": {"enum": ["File_Reader", "Data_Merger", "Null_Handler"]},
+        "severity": {"enum": ["critical", "error", "warning"]}
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "UI_Controller": {
+      "gui_layout": [
+        "FileBrowser: sg.Input() + sg.FileBrowse(file_types=(('Excel', '*.xls*'),))",
+        "ProcessControls: sg.Button('Merge Files'), sg.Button('Clean Data'), sg.Button('Export')",
+        "PreviewPane: sg.Table(values=[], headings=[], key='-PREVIEW-', num_rows=25, scrollable=True)",
+        "StatusBar: sg.Text('Ready', key='-STATUS-')"
+      ],
+      "event_mapping": {
+        "Merge Files": "trigger_merge_workflow()",
+        "Clean Data": "open_clean_settings_dialog()",
+        "Export": "validate_and_export()"
+      },
+      "state_bindings": {
+        "selected_files": "-FILELIST-",
+        "current_data": "-PREVIEW-",
+        "error_state": "-STATUS-"
+      }
+    },
+    "Data_Display": {
+      "table_config": {
+        "max_display_rows": 100,
+        "auto_refresh": true,
+        "column_order": "Original",
+        "sorting": {
+          "enabled": true,
+          "default_sort": "None",
+          "multi_sort": false
+        }
+      },
+      "scroll_implementation": [
+        "PySimpleGUI Table element with scrollable=True",
+        "Vertical scroll with PgUp/PgDown keys",
+        "Row navigation with arrow keys",
+        "Dynamic loading for >10k rows"
+      ]
+    },
+    "Error_Handler": {
+      "error_dialog": {
+        "layout": [
+          "sg.Text('Error Type:', size=(10,1)), sg.Text(key='-ERRTYPE-')",
+          "sg.Multiline(key='-ERRMSG-', size=(60,5))",
+          "sg.Button('Details'), sg.Button('Dismiss')"
+        ],
+        "error_level_colors": {
+          "critical": "#FFB2B2",
+          "error": "#FFD9B2",
+          "warning": "#FFFFB2"
+        }
+      },
+      "log_format": {
+        "file_rotation": "daily",
+        "entry_format": "%(asctime)s | %(component)s | %(levelname)s | %(message)s",
+        "retention_policy": "30 days"
+      }
+    }
+  }
+}

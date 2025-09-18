@@ -1,0 +1,121 @@
+{
+  "deployment_checklist": [
+    "Verify all P0 requirements are met (game controls, collisions, scoring)",
+    "Confirm build passes all passed test cases (TC1, TC3-TC12)",
+    "Document known issues (ISSUE1, ISSUE2, ISSUE3) in release notes",
+    "Validate server configuration matches staging environment",
+    "Check domain DNS records point to correct deployment server",
+    "Ensure SSL certificate is valid and properly installed",
+    "Confirm backup of previous version exists",
+    "Verify monitoring tools (error tracking, performance metrics) are active",
+    "Test database connection strings in production configuration",
+    "Validate content delivery network (CDN) configuration"
+  ],
+  "deployment_process": [
+    {
+      "step": 1,
+      "action": "Merge final code to release branch",
+      "details": "Perform last code review and merge feature/p3-fixes branch to main"
+    },
+    {
+      "step": 2,
+      "action": "Build production artifacts",
+      "details": "Run npm build --production to generate optimized bundle"
+    },
+    {
+      "step": 3,
+      "action": "Server preparation",
+      "details": "Set up NGINX web server with gzip compression and proper MIME types"
+    },
+    {
+      "step": 4,
+      "action": "Deploy static assets",
+      "details": "Transfer build files to /var/www/pingpong directory using rsync"
+    },
+    {
+      "step": 5,
+      "action": "Configuration validation",
+      "details": "Verify production environment variables and API endpoints"
+    },
+    {
+      "step": 6,
+      "action": "Smoke test",
+      "details": "Validate core gameplay on desktop/mobile devices"
+    },
+    {
+      "step": 7,
+      "action": "DNS propagation check",
+      "details": "Confirm pingpong.example.com resolves to new deployment"
+    },
+    {
+      "step": 8,
+      "action": "Monitoring activation",
+      "details": "Enable New Relic monitoring and Sentry error tracking"
+    },
+    {
+      "step": 9,
+      "action": "Phased rollout",
+      "details": "Release to 10% of users initially, monitor for 2 hours before full launch"
+    }
+  ],
+  "rollback_plan": {
+    "triggers": [
+      "Critical gameplay failure rate > 5%",
+      "Server error rate > 1% sustained for 5 minutes",
+      "Mobile performance degradation > 200ms response time"
+    ],
+    "steps": [
+      "1. Redirect traffic to previous stable version",
+      "2. Revert DNS records if necessary",
+      "3. Restore database snapshot if data schema changed",
+      "4. Roll back to Git tag v1.0.2",
+      "5. Verify rollback completion through health checks",
+      "6. Notify stakeholders via incident channel",
+      "7. Preserve error logs for post-mortem analysis"
+    ]
+  },
+  "maintenance_plan": {
+    "monitoring": [
+      "Daily error log review",
+      "Weekly performance metric analysis",
+      "Real-time uptime monitoring with StatusCake"
+    ],
+    "bug_management": [
+      "Prioritize ISSUE1 (mobile controls) for next sprint",
+      "Address ISSUE2 (overlay visibility) in patch update",
+      "Schedule ISSUE3 (AI difficulty) for P2 implementation"
+    ],
+    "updates": [
+      "Monthly security patches every 2nd Tuesday",
+      "Bi-weekly game balance reviews",
+      "Quarterly browser compatibility checks"
+    ],
+    "backups": [
+      "Nightly database snapshots retained for 30 days",
+      "Weekly full server images stored offsite",
+      "Versioned game state saves in S3 bucket"
+    ]
+  },
+  "user_documentation": {
+    "getting_started": [
+      "Desktop: Use \u2190 \u2192 arrow keys to move paddle",
+      "Mobile: Swipe left/right in bottom screen area (note: known responsiveness issues)",
+      "Click 'Start Game' to begin match"
+    ],
+    "gameplay": [
+      "First to 11 points wins",
+      "Ball accelerates after 5 consecutive hits",
+      "Pause with SPACE key or pause button"
+    ],
+    "troubleshooting": [
+      "If controls freeze: Refresh browser",
+      "Black screen: Check WebGL support in browser settings",
+      "Mobile issues: Use desktop for optimal experience (temporary workaround)"
+    ],
+    "known_issues": [
+      "Mobile touch controls may require firm swipes (fix in progress)",
+      "AI difficulty cannot be adjusted (coming in v1.1)",
+      "Sound effects not yet implemented"
+    ]
+  }
+}

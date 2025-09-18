@@ -1,0 +1,281 @@
+{
+  "test_cases": [
+    {
+      "id": "WS-001",
+      "component": "WordSelectionModule",
+      "function": "getRandomWord",
+      "description": "Should return a word of appropriate length for EASY difficulty",
+      "steps": [
+        "Call getRandomWord with 'EASY' difficulty",
+        "Verify returned word length is between 3-5 characters",
+        "Verify word is in uppercase"
+      ],
+      "expected_result": "Word meets EASY difficulty criteria"
+    },
+    {
+      "id": "WS-002",
+      "component": "WordSelectionModule",
+      "function": "getRandomWord",
+      "description": "Should handle empty word list gracefully",
+      "steps": [
+        "Set local word list for MEDIUM difficulty to empty array",
+        "Call getRandomWord with 'MEDIUM' difficulty",
+        "Verify function falls back to default word list"
+      ],
+      "expected_result": "Function returns a valid word from default list"
+    },
+    {
+      "id": "WS-003",
+      "component": "WordSelectionModule",
+      "function": "setWordSource",
+      "description": "Should successfully switch between LOCAL and API sources",
+      "steps": [
+        "Call setWordSource with 'API'",
+        "Verify return value is true",
+        "Call setWordSource with 'LOCAL'",
+        "Verify return value is true"
+      ],
+      "expected_result": "Source changes are successful"
+    },
+    {
+      "id": "GL-001",
+      "component": "GameLogicController",
+      "function": "processGuess",
+      "description": "Should correctly identify valid letter guess",
+      "steps": [
+        "Initialize game with known word 'TEST'",
+        "Call processGuess with 'T'",
+        "Verify letter is marked as correct",
+        "Verify game state shows T's revealed in word"
+      ],
+      "expected_result": "Letter processed correctly"
+    },
+    {
+      "id": "GL-002",
+      "component": "GameLogicController",
+      "function": "processGuess",
+      "description": "Should reject duplicate letter guesses",
+      "steps": [
+        "Initialize game with known word 'TEST'",
+        "Call processGuess with 'T'",
+        "Call processGuess with 'T' again",
+        "Verify duplicate guess error is returned"
+      ],
+      "expected_result": "Duplicate guess rejected"
+    },
+    {
+      "id": "GL-003",
+      "component": "GameLogicController",
+      "function": "checkGameStatus",
+      "description": "Should detect win condition when all letters guessed",
+      "steps": [
+        "Initialize game with known word 'CAT'",
+        "Call processGuess with 'C'",
+        "Call processGuess with 'A'",
+        "Call processGuess with 'T'",
+        "Call checkGameStatus",
+        "Verify status is 'WON'"
+      ],
+      "expected_result": "Win condition detected"
+    },
+    {
+      "id": "UI-001",
+      "component": "UserInputHandler",
+      "function": "handleLetterInput",
+      "description": "Should validate single alphabetic character input",
+      "steps": [
+        "Call handleLetterInput with 'A'",
+        "Verify valid=true",
+        "Call handleLetterInput with '1'",
+        "Verify valid=false",
+        "Call handleLetterInput with 'AB'",
+        "Verify valid=false"
+      ],
+      "expected_result": "Only single letters accepted"
+    },
+    {
+      "id": "UI-002",
+      "component": "UserInputHandler",
+      "function": "handleDifficultyChange",
+      "description": "Should only accept valid difficulty levels",
+      "steps": [
+        "Call handleDifficultyChange with 'EASY'",
+        "Verify return is true",
+        "Call handleDifficultyChange with 'INVALID'",
+        "Verify return is false"
+      ],
+      "expected_result": "Only valid difficulties accepted"
+    },
+    {
+      "id": "VR-001",
+      "component": "VisualRenderingSystem",
+      "function": "drawHangman",
+      "description": "Should render correct hangman stage for incorrect guesses",
+      "steps": [
+        "Call drawHangman with stage 0",
+        "Verify only gallows drawn",
+        "Call drawHangman with stage 3",
+        "Verify head, body, and left arm drawn"
+      ],
+      "expected_result": "Correct visual elements rendered"
+    },
+    {
+      "id": "VR-002",
+      "component": "VisualRenderingSystem",
+      "function": "displayWord",
+      "description": "Should correctly reveal guessed letters",
+      "steps": [
+        "Call displayWord with word 'TEST' and guessed letters ['T']",
+        "Verify output shows 'T _ _ T'"
+      ],
+      "expected_result": "Letters revealed correctly"
+    },
+    {
+      "id": "SM-001",
+      "component": "ScoreManager",
+      "function": "updateScores",
+      "description": "Should correctly update scores for EASY win",
+      "steps": [
+        "Reset scores",
+        "Call updateScores with 'WIN' and 'EASY'",
+        "Verify wins=1, losses=0, totalScore=10"
+      ],
+      "expected_result": "Scores updated correctly"
+    },
+    {
+      "id": "SM-002",
+      "component": "ScoreManager",
+      "function": "updateScores",
+      "description": "Should apply streak bonus after 3 wins",
+      "steps": [
+        "Reset scores",
+        "Call updateScores with 'WIN' and 'MEDIUM' 3 times",
+        "Verify totalScore=120 (20+20+80)"
+      ],
+      "expected_result": "Streak bonus applied"
+    },
+    {
+      "id": "DM-001",
+      "component": "DifficultyManager",
+      "function": "setDifficulty",
+      "description": "Should persist difficulty setting",
+      "steps": [
+        "Call setDifficulty with 'HARD'",
+        "Call getDifficulty",
+        "Verify returned value is 'HARD'"
+      ],
+      "expected_result": "Difficulty setting persisted"
+    }
+  ],
+  "component_coverage": {
+    "WordSelectionModule": [
+      "WS-001",
+      "WS-002",
+      "WS-003"
+    ],
+    "GameLogicController": [
+      "GL-001",
+      "GL-002",
+      "GL-003"
+    ],
+    "UserInputHandler": [
+      "UI-001",
+      "UI-002"
+    ],
+    "VisualRenderingSystem": [
+      "VR-001",
+      "VR-002"
+    ],
+    "ScoreManager": [
+      "SM-001",
+      "SM-002"
+    ],
+    "DifficultyManager": [
+      "DM-001"
+    ]
+  },
+  "pass_criteria": {
+    "requirements": [
+      "All test cases execute without errors",
+      "100% component coverage achieved",
+      "All assertions pass",
+      "Edge cases properly handled",
+      "Error conditions properly tested"
+    ],
+    "metrics": [
+      "Minimum 90% code coverage per component",
+      "All critical paths tested",
+      "All error conditions tested"
+    ]
+  },
+  "test_environment": {
+    "requirements": [
+      "Isolated test environment",
+      "Mock API endpoints for word selection",
+      "Clean localStorage for score tests",
+      "Headless browser for UI rendering tests",
+      "Test framework (e.g., Jest, Mocha)"
+    ],
+    "dependencies": [
+      "Test double framework for mocks/stubs",
+      "Code coverage tool",
+      "Assertion library"
+    ]
+  },
+  "test_data": {
+    "word_lists": {
+      "EASY": [
+        "CAT",
+        "DOG",
+        "SUN"
+      ],
+      "MEDIUM": [
+        "BANANA",
+        "GUITAR",
+        "WINDOW"
+      ],
+      "HARD": [
+        "KALEIDOSCOPE",
+        "QUINTESSENTIAL",
+        "EXTRAVAGANZA"
+      ]
+    },
+    "game_states": {
+      "initial": {
+        "currentWord": "TEST",
+        "guessedLetters": [],
+        "incorrectGuesses": 0,
+        "maxAttempts": 6,
+        "gameStatus": "INITIAL",
+        "difficulty": "MEDIUM"
+      },
+      "mid_game": {
+        "currentWord": "TEST",
+        "guessedLetters": [
+          "T",
+          "E"
+        ],
+        "incorrectGuesses": 1,
+        "maxAttempts": 6,
+        "gameStatus": "ACTIVE",
+        "difficulty": "MEDIUM"
+      }
+    },
+    "score_data": {
+      "initial": {
+        "wins": 0,
+        "losses": 0,
+        "currentStreak": 0,
+        "highestStreak": 0,
+        "totalScore": 0
+      },
+      "after_win": {
+        "wins": 1,
+        "losses": 0,
+        "currentStreak": 1,
+        "highestStreak": 1,
+        "totalScore": 20
+      }
+    }
+  }
+}

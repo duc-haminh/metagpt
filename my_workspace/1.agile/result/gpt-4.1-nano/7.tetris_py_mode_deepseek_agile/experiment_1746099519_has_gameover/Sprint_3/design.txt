@@ -1,0 +1,50 @@
+{
+  "architecture_description": "The system follows a modular architecture with core classes managing game logic, rendering, and user input. The GameManager orchestrates overall game flow, maintaining game state, score, and level. The GameBoard manages the grid, line clearing, and collision detection. Tetrimino objects represent falling shapes with properties for shape, position, rotation, and color. Pygame handles rendering, event handling, and timing. Data flows from user input to GameManager, which updates the current Tetrimino and game state, then passes rendering instructions to Pygame. Line clearing and scoring are tightly integrated within the GameBoard, which detects complete lines, clears them, and updates the score accordingly, with the GameManager updating the display and game speed based on progress.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": ["shape", "color", "position", "rotation"],
+      "methods": ["rotate()", "move_left()", "move_right()", "drop()"]
+    },
+    "GameBoard": {
+      "properties": ["grid", "width", "height", "current_piece"],
+      "methods": ["detect_collision()", "lock_piece()", "clear_lines()", "update_grid()"]
+    },
+    "GameManager": {
+      "properties": ["score", "level", "game_state", "next_piece"],
+      "methods": ["start_game()", "pause_game()", "resume_game()", "update_score()", "advance_level()"]
+    }
+  },
+  "data_flow": "User input events (move, rotate, drop) are captured by Pygame and sent to GameManager. The GameManager updates the current Tetrimino's position or rotation, then checks for collisions via GameBoard. If a collision occurs when moving down, the piece is locked into the grid, and GameBoard checks for complete lines. Completed lines are cleared, and the score is updated accordingly. The GameManager then spawns the next Tetrimino, updates the level if needed, and triggers rendering. Rendering displays the grid, current Tetrimino, score, next piece, and game state indicators.",
+  "pygame_setup": {
+    "window_size": "800x600",
+    "frame_rate": 60,
+    "event_handling": "Capture key presses for movement (left/right), rotation (up), drop (space), pause/resume, and reset. Use Pygame event queue to process inputs each frame."
+  },
+  "game_loop": "Initialize Pygame, set up display and clock. While game is running: handle events, update game state (move Tetrimino, check collisions), if Tetrimino locks, clear lines and update score, increase speed if level advances, render the current game state, and regulate frame rate. Exit loop on game over or quit event.",
+  "state_management": "Game states are managed via a variable (e.g., 'menu', 'playing', 'paused', 'game_over'). Transitions occur based on user input or game conditions. For example, starting the game sets state to 'playing', pausing toggles to 'paused', and game over sets to 'game_over'. The main loop checks the current state to determine behavior and rendering.",
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Handled in Tetrimino class and event handling",
+    "Collision detection": "Implemented in GameBoard.detect_collision()",
+    "Line clearing and scoring": "Implemented in GameBoard.clear_lines() and GameManager.update_score()",
+    "Game states": "Managed in state_management section",
+    "Next Tetrimino preview": "Managed in GameManager.next_piece",
+    "Visual polish and animations": "Optional enhancements, not core to line clearing/scoring",
+    "Sound effects": "Optional, can be integrated with event triggers"
+  },
+  "tetrimino_details": {
+    "I": {"shape": [[1, 1, 1, 1]], "color": "Cyan"},
+    "O": {"shape": [[1, 1], [1, 1]], "color": "Yellow"},
+    "T": {"shape": [[0, 1, 0], [1, 1, 1]], "color": "Purple"},
+    "S": {"shape": [[0, 1, 1], [1, 1, 0]], "color": "Green"},
+    "Z": {"shape": [[1, 1, 0], [0, 1, 1]], "color": "Red"},
+    "J": {"shape": [[1, 0, 0], [1, 1, 1]], "color": "Blue"},
+    "L": {"shape": [[0, 0, 1], [1, 1, 1]], "color": "Orange"}
+  },
+  "scoring_system": {
+    "single_line": 100 points,
+    "double_lines": 300 points,
+    "triple_lines": 500 points,
+    "tetris (four lines)": 800 points,
+    "additional": "Score increases cumulatively based on number of lines cleared simultaneously. The score is updated immediately after line clearing, and the total score is displayed prominently."
+  }
+}

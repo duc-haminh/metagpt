@@ -1,0 +1,171 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Test bird flap interaction with physics engine",
+      "steps": [
+        "Initialize game with PLAYING state",
+        "Simulate space bar press",
+        "Verify bird's y-velocity equals -8 pixels/frame (flap_strength)",
+        "Verify bird's y-position decreases in next frame",
+        "Verify gravity (0.4 pixels/frame\u00b2) continues to affect bird after flap"
+      ],
+      "expected_result": "Bird responds to flap input with correct upward velocity while gravity continues to act"
+    },
+    {
+      "id": "IT-002",
+      "description": "Test pipe generation and scrolling",
+      "steps": [
+        "Initialize game with PLAYING state",
+        "Advance game clock by 150 frames",
+        "Verify new pipe pair is generated",
+        "Verify pipe positions update leftward by scroll_speed (2 pixels/frame) each frame",
+        "Verify pipe is removed when fully scrolled off screen"
+      ],
+      "expected_result": "Pipes generate at correct intervals and scroll leftward at specified speed"
+    },
+    {
+      "id": "IT-003",
+      "description": "Test collision detection between bird and pipes",
+      "steps": [
+        "Position bird at known pipe gap center",
+        "Advance game by 1 frame",
+        "Verify no collision detected",
+        "Position bird to intersect with pipe",
+        "Verify collision system returns true",
+        "Verify game transitions to GAME_OVER state"
+      ],
+      "expected_result": "Collision system accurately detects intersections and triggers game over"
+    },
+    {
+      "id": "IT-004",
+      "description": "Test score increment when passing pipes",
+      "steps": [
+        "Position bird just before pipe gap",
+        "Advance game until bird passes pipe pair",
+        "Verify score increments by 1",
+        "Verify displayed score updates in UI"
+      ],
+      "expected_result": "Score increments when bird successfully passes between pipes"
+    },
+    {
+      "id": "IT-005",
+      "description": "Test game state transitions",
+      "steps": [
+        "Start game in START state",
+        "Simulate space bar press",
+        "Verify transition to PLAYING state",
+        "Trigger collision detection",
+        "Verify transition to GAME_OVER state",
+        "Simulate space bar press",
+        "Verify reset to PLAYING state with cleared score"
+      ],
+      "expected_result": "Game correctly transitions between all states based on input and collision events"
+    },
+    {
+      "id": "IT-006",
+      "description": "Test UI rendering synchronization",
+      "steps": [
+        "Position bird at known coordinates",
+        "Place pipes at known positions",
+        "Capture screen output",
+        "Verify bird and pipe positions match expected render positions",
+        "Verify score displays correct value",
+        "Trigger game over and verify UI elements appear"
+      ],
+      "expected_result": "All game objects render at correct positions and UI updates match game state"
+    },
+    {
+      "id": "IT-007",
+      "description": "Test increasing difficulty mechanism",
+      "steps": [
+        "Set score to 5",
+        "Verify pipe scroll speed increases to 2.1 pixels/frame",
+        "Set score to 10",
+        "Verify pipe scroll speed increases to 2.2 pixels/frame",
+        "Verify pipe gap decreases according to design spec"
+      ],
+      "expected_result": "Game difficulty parameters adjust correctly based on score progression"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "IT-001",
+      "IT-003",
+      "IT-005"
+    ],
+    "Bird": [
+      "IT-001"
+    ],
+    "PipeManager": [
+      "IT-002",
+      "IT-007"
+    ],
+    "CollisionSystem": [
+      "IT-003",
+      "IT-005"
+    ],
+    "ScoreManager": [
+      "IT-004",
+      "IT-007"
+    ],
+    "UIManager": [
+      "IT-005",
+      "IT-006"
+    ]
+  },
+  "pass_criteria": {
+    "physics_verification": "All physics interactions between components produce mathematically correct results within 1% tolerance",
+    "state_integrity": "Game state transitions occur exactly when specified conditions are met with no intermediate states",
+    "rendering_accuracy": "Visual representation matches logical game state with pixel-perfect accuracy",
+    "performance": "All integrated components maintain target 60fps performance on reference hardware",
+    "error_handling": "System maintains stable operation through all test cases with no unhandled exceptions"
+  },
+  "test_environment": {
+    "hardware": "Reference test machine: 2.5GHz CPU, 4GB RAM, 1080p display",
+    "software": "Python 3.8+, Pygame 2.0+, Windows 10/Linux",
+    "dependencies": "All game assets present in specified paths",
+    "monitoring": "Frame rate counter, memory usage tracker, collision visualization overlay"
+  },
+  "test_data": {
+    "bird_positions": [
+      {
+        "x": 100,
+        "y": 300
+      },
+      {
+        "x": 100,
+        "y": 0
+      },
+      {
+        "x": 100,
+        "y": 500
+      }
+    ],
+    "pipe_positions": [
+      {
+        "x": 400,
+        "gap_y": 300
+      },
+      {
+        "x": 200,
+        "gap_y": 400
+      },
+      {
+        "x": -100,
+        "gap_y": 200
+      }
+    ],
+    "score_values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "game_states": [
+      "START",
+      "PLAYING",
+      "GAME_OVER"
+    ]
+  }
+}

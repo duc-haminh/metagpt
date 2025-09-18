@@ -1,0 +1,147 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Test Bird flapping and gravity interaction",
+      "steps": [
+        "Initialize the game in the 'playing' state.",
+        "Simulate pressing the space bar to flap the bird.",
+        "Update the game state to reflect gravity.",
+        "Check the bird's vertical position after flapping."
+      ],
+      "expected_result": "The bird's position should increase (flap) and then decrease (gravity) appropriately."
+    },
+    {
+      "id": "TC002",
+      "description": "Test Pipe generation and scrolling",
+      "steps": [
+        "Initialize the game in the 'playing' state.",
+        "Check the initial number of pipes on the screen.",
+        "Update the game state to scroll pipes.",
+        "Check the position of pipes after scrolling."
+      ],
+      "expected_result": "Pipes should move from right to left and new pipes should be generated at intervals."
+    },
+    {
+      "id": "TC003",
+      "description": "Test collision detection between Bird and Pipes",
+      "steps": [
+        "Initialize the game in the 'playing' state.",
+        "Place the bird in a position to collide with a pipe.",
+        "Update the game state to check for collisions.",
+        "Check the game state after collision detection."
+      ],
+      "expected_result": "The game state should transition to 'game_over' upon collision."
+    },
+    {
+      "id": "TC004",
+      "description": "Test score increment on passing through pipes",
+      "steps": [
+        "Initialize the game in the 'playing' state.",
+        "Set the bird's position to pass through a pipe.",
+        "Update the game state to check for scoring.",
+        "Check the score value after passing through the pipe."
+      ],
+      "expected_result": "The score should increment by 1."
+    },
+    {
+      "id": "TC005",
+      "description": "Test UI rendering during game play",
+      "steps": [
+        "Initialize the game in the 'playing' state.",
+        "Update the game state.",
+        "Render the UI components.",
+        "Check if the score and bird are displayed correctly."
+      ],
+      "expected_result": "The UI should display the current score and the bird's position correctly."
+    },
+    {
+      "id": "TC006",
+      "description": "Test game over screen rendering",
+      "steps": [
+        "Initialize the game in the 'game_over' state.",
+        "Render the game over screen.",
+        "Check if the 'Game Over' text and buttons are displayed."
+      ],
+      "expected_result": "The game over screen should display the correct text and buttons."
+    },
+    {
+      "id": "TC007",
+      "description": "Test restart functionality from game over",
+      "steps": [
+        "Initialize the game in the 'game_over' state.",
+        "Simulate clicking the restart button.",
+        "Check the game state after restart."
+      ],
+      "expected_result": "The game state should transition back to 'playing'."
+    },
+    {
+      "id": "TC008",
+      "description": "Test exit functionality from game over",
+      "steps": [
+        "Initialize the game in the 'game_over' state.",
+        "Simulate clicking the exit button.",
+        "Check if the game exits properly."
+      ],
+      "expected_result": "The game should close without errors."
+    }
+  ],
+  "component_coverage": {
+    "Bird": [
+      "TC001",
+      "TC003"
+    ],
+    "Pipe": [
+      "TC002",
+      "TC004"
+    ],
+    "Game": [
+      "TC003",
+      "TC006",
+      "TC007",
+      "TC008"
+    ],
+    "Score": [
+      "TC004"
+    ],
+    "UI": [
+      "TC005",
+      "TC006"
+    ]
+  },
+  "pass_criteria": {
+    "TC001": "Bird flaps and gravity affects its position correctly.",
+    "TC002": "Pipes are generated and scrolled correctly.",
+    "TC003": "Collision detection transitions to game over state.",
+    "TC004": "Score increments correctly when passing pipes.",
+    "TC005": "UI displays current score and bird position correctly.",
+    "TC006": "Game over screen displays correctly.",
+    "TC007": "Game restarts correctly from game over state.",
+    "TC008": "Game exits without errors."
+  },
+  "test_environment": {
+    "hardware": "PC or laptop with minimum specifications to run Pygame.",
+    "software": [
+      "Python 3.x",
+      "Pygame library",
+      "Operating System: Windows/Linux/MacOS"
+    ]
+  },
+  "test_data": {
+    "initial_bird_position": {
+      "x": 50,
+      "y": 200
+    },
+    "initial_pipe_positions": [
+      {
+        "x": 800,
+        "y": 150
+      },
+      {
+        "x": 900,
+        "y": 200
+      }
+    ],
+    "initial_score": 0
+  }
+}

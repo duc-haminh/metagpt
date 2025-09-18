@@ -1,0 +1,59 @@
+/* style.css */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+#game-container {
+    position: relative;
+}
+
+canvas {
+    border: 1px solid white;
+    background-color: black;
+}
+
+#scoreDisplay, #livesIndicator {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+}
+
+#scoreDisplay {
+    top: 10px;
+    left: 10px;
+}
+
+#livesIndicator {
+    top: 10px;
+    right: 10px;
+}
+
+#startScreen, #gameOverScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    text-align: center;
+}
+
+#startScreen h1, #gameOverScreen h1 {
+    margin: 0;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#gameOverScreen {
+    display: none;
+}

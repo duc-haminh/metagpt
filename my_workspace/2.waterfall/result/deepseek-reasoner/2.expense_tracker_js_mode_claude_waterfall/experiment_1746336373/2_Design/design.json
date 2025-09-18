@@ -1,0 +1,57 @@
+{
+  "architecture_description": "Client-side MVC architecture with localStorage persistence. Components: 1) UI Layer (HTML/CSS) 2) Data Layer (Expense Manager) 3) Visualization Layer (Chart Renderer) 4) Storage Layer (LocalStorage API). No server component - all operations occur in browser memory with data persisted to localStorage.",
+  "class_diagram": "classDiagram\n    class Expense {\n        +string id\n        +number amount\n        +Date date\n        +string category\n        +string description\n        +constructor()\n    }\n    class ExpenseManager {\n        -Expense[] expenses\n        +addExpense(expense)\n        +updateExpense(id, newData)\n        +deleteExpense(id)\n        +filterExpenses(filters)\n        +saveToLocalStorage()\n        +loadFromLocalStorage()\n    }\n    class BudgetTracker {\n        +number monthlyBudget\n        +calculateMonthlyTotal()\n        +getBudgetStatus()\n    }\n    class ChartRenderer {\n        +renderPieChart(data)\n        +renderBarChart(data)\n        +updateChartType(type)\n    }\n    class CSVHandler {\n        +exportToCSV()\n        +importFromCSV()\n    }\n    ExpenseManager --> Expense\n    ExpenseManager --> BudgetTracker\n    ChartRenderer --> ExpenseManager\n    CSVHandler --> ExpenseManager",
+  "data_flow": "1. User interaction (add/edit) \u2192 UI Controller \u2192 ExpenseManager updates model \u2192 localStorage\n2. Filter changes \u2192 ExpenseManager filters data \u2192 ChartRenderer/Table update\n3. Initial load: ExpenseManager loads from localStorage \u2192 Populates UI components\n4. Chart updates: ExpenseManager provides filtered data \u2192 ChartRenderer processes \u2192 Canvas update\n5. Export: CSVHandler requests data from ExpenseManager \u2192 Generates Blob \u2192 File download",
+  "ui_design": {
+    "Core Components": {
+      "ExpenseForm": "Modal with dropdown (category), date picker, amount input, description. Validation: positive amount, required fields. Submit triggers ExpenseManager.addExpense()",
+      "ExpenseTable": "Sortable columns with mobile overflow scroll. Each row has edit/delete controls. Category badges with color coding",
+      "ChartContainer": "Dynamic canvas element with chart type toggle (pie/bar). Tooltips show exact values. Clicking segments filters by category",
+      "SummaryCards": [
+        "Current Month Total: Bold display with trend arrow",
+        "Budget Progress: Circular progress bar with percentage",
+        "Top Category: Icon + percentage of total"
+      ]
+    },
+    "Responsive Behavior": {
+      "Mobile": "Form in bottom sheet modal, table hidden behind 'View List' button, charts full-width",
+      "Tablet": "2-column grid with fixed form position",
+      "Desktop": "Sidebar with quick filters, persistent table view"
+    },
+    "Interactions": {
+      "Add Expense": "Floating Action Button \u2192 Form modal",
+      "Edit": "Row click \u2192 Pre-filled form modal",
+      "Delete": "Confirmation dialog \u2192 ExpenseManager update",
+      "Filter": "Date range picker + category multi-select \u2192 Live table/chart update"
+    }
+  },
+  "state_management": {
+    "Data State": "Managed by ExpenseManager singleton. LocalStorage sync on every CRUD operation. Expenses array kept in memory for performance",
+    "UI State": {
+      "ActiveView": "Current chart type stored in localStorage",
+      "Filters": "{ startDate, endDate, categories } persisted across sessions",
+      "Budget": "Monthly value stored in localStorage with fallback to default"
+    },
+    "Event Flow": "Custom DOM events for major actions (expenseAdded, filterChanged). Components subscribe to relevant events"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Expense Form": "ExpenseForm component with validation",
+      "LocalStorage": "ExpenseManager save/load methods",
+      "Responsive Table": "CSS overflow + priority columns on mobile",
+      "Mobile Layout": "Media queries + mobile-first CSS"
+    },
+    "P1": {
+      "Filtering": "ExpenseManager.filterExpenses() with date/category params",
+      "Charts": "ChartRenderer class wrapping Chart.js",
+      "Monthly Total": "BudgetTracker.calculateMonthlyTotal()",
+      "Budget Indicator": "SummaryCards[1] with progress calculation"
+    },
+    "P2": {
+      "Date Picker": "Native input[type=date] with polyfill",
+      "CSV Export": "CSVHandler.exportToCSV() using Blob API",
+      "Budget Alerts": "BudgetTracker.getBudgetStatus() \u2192 UI toast",
+      "Multi-Currency": "Intl.NumberFormat usage in display layer"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+/* style.css */
+/* Enhanced animations and visual states */
+.keyboard-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.keyboard-btn.correct {
+  background: #4CAF50 !important;
+  transform: rotateX(360deg);
+}
+
+.keyboard-btn.incorrect {
+  background: #f44336 !important;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Letter flip animation */
+.letter-container {
+  perspective: 1000px;
+  display: inline-block;
+}
+
+.letter {
+  display: inline-block;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.letter.revealed {
+  transform: rotateX(360deg);
+}
+
+/* Hangman SVG animations */
+.hangman-part {
+  opacity: 0;
+  transition: opacity 0.3s ease-in;
+}
+
+.hangman-part.visible {
+  opacity: 1;
+}
+
+/* Score animation */
+.score-number {
+  transition: all 0.5s ease-out;
+}
+
+.score-number.updated {
+  transform: scale(1.2);
+  text-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+}
+
+/* Win/loss animations */
+.overlay {
+  animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #FFD700;
+  animation: confettiFall 3s linear;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-100vh) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(720deg); }
+}

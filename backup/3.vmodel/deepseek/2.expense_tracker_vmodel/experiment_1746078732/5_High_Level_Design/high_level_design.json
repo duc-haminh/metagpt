@@ -1,0 +1,96 @@
+{
+  "component_diagram": "componentDiagram\n    component ExpenseTracker {\n        component ExpenseManager\n        component CategoryManager\n        component StatisticsCalculator\n        component DataPersistence\n    }\n    component UI {\n        component FormHandler\n        component ListRenderer\n        component SummaryRenderer\n    }\n    component DataPersistence {\n        component LocalStorageAdapter\n    }\n    ExpenseTracker --> UI\n    ExpenseTracker --> DataPersistence\n    UI --> ExpenseTracker\n    DataPersistence --> ExpenseTracker",
+  "component_interaction": {
+    "ExpenseTracker": {
+      "interacts_with": [
+        "UI for receiving user actions and providing updated data",
+        "DataPersistence for saving and loading expense data"
+      ]
+    },
+    "UI": {
+      "interacts_with": [
+        "ExpenseTracker for sending user actions and receiving updated data",
+        "FormHandler for processing form submissions",
+        "ListRenderer for displaying expense list",
+        "SummaryRenderer for showing statistics"
+      ]
+    },
+    "DataPersistence": {
+      "interacts_with": [
+        "ExpenseTracker for persisting and retrieving expense data"
+      ]
+    }
+  },
+  "data_flow": {
+    "add_expense": {
+      "1": "User submits form via UI FormHandler",
+      "2": "UI sends data to ExpenseTracker's ExpenseManager",
+      "3": "ExpenseManager validates and processes data",
+      "4": "CategoryManager updates category data if needed",
+      "5": "DataPersistence saves updated data to localStorage",
+      "6": "UI ListRenderer and SummaryRenderer update views"
+    },
+    "edit_expense": {
+      "1": "User selects expense to edit via UI ListRenderer",
+      "2": "UI populates form with existing data",
+      "3": "User submits updated data via FormHandler",
+      "4": "ExpenseManager processes update",
+      "5": "DataPersistence saves updated data",
+      "6": "UI updates all affected views"
+    },
+    "view_statistics": {
+      "1": "User requests statistics view",
+      "2": "UI SummaryRenderer requests data from ExpenseTracker",
+      "3": "StatisticsCalculator processes data",
+      "4": "SummaryRenderer displays formatted results"
+    }
+  },
+  "algorithms": {
+    "add_expense": {
+      "1": "Validate input fields",
+      "2": "Generate unique ID for new expense",
+      "3": "Create expense object with timestamp",
+      "4": "Add to expenses array",
+      "5": "Update category statistics",
+      "6": "Persist to storage"
+    },
+    "calculate_statistics": {
+      "1": "Group expenses by category",
+      "2": "Calculate totals for each category",
+      "3": "Calculate percentage of total spending",
+      "4": "Determine highest/lowest spending categories",
+      "5": "Format results for display"
+    },
+    "persist_data": {
+      "1": "Stringify expense data",
+      "2": "Encrypt sensitive fields (if implemented)",
+      "3": "Write to localStorage with timestamp",
+      "4": "Handle storage quota exceeded errors"
+    }
+  },
+  "interfaces": {
+    "ExpenseTracker": {
+      "methods": {
+        "addExpense": "Accepts expense object, returns success/failure",
+        "getExpenses": "Returns array of all expenses",
+        "getStatistics": "Returns calculated statistics object",
+        "saveData": "Persists current state to storage"
+      }
+    },
+    "UI": {
+      "methods": {
+        "renderForm": "Displays input form with current state",
+        "renderList": "Displays sorted list of expenses",
+        "renderSummary": "Displays statistics visualization",
+        "handleEvents": "Binds UI actions to controller methods"
+      }
+    },
+    "DataPersistence": {
+      "methods": {
+        "save": "Accepts data object, writes to storage",
+        "load": "Retrieves and returns stored data",
+        "clear": "Removes all stored data"
+      }
+    }
+  }
+}

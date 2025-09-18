@@ -1,0 +1,292 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "name": "Bird initial position",
+      "description": "Verify bird starts at correct initial position",
+      "component": "BirdController.PositionTracking",
+      "steps": [
+        "Initialize BirdController",
+        "Get initial position"
+      ],
+      "expected_result": "Position is (100, 300)"
+    },
+    {
+      "id": "TC002",
+      "name": "Bird flap physics",
+      "description": "Verify flap applies correct upward velocity",
+      "component": "BirdController.FlapPhysics",
+      "steps": [
+        "Initialize BirdController",
+        "Call flap() method",
+        "Check velocity"
+      ],
+      "expected_result": "Velocity is -12px/frame"
+    },
+    {
+      "id": "TC003",
+      "name": "Bird gravity application",
+      "description": "Verify gravity affects bird velocity correctly",
+      "component": "PhysicsEngine.GravityCalculation",
+      "steps": [
+        "Initialize Bird with velocity 0",
+        "Apply gravity for 1 frame",
+        "Check velocity"
+      ],
+      "expected_result": "Velocity is 0.8px/frame downward"
+    },
+    {
+      "id": "TC004",
+      "name": "Terminal velocity enforcement",
+      "description": "Verify bird cannot exceed terminal velocity",
+      "component": "PhysicsEngine.GravityCalculation",
+      "steps": [
+        "Initialize Bird with velocity 20",
+        "Call cap_velocity()",
+        "Check velocity"
+      ],
+      "expected_result": "Velocity is capped at 15px/frame"
+    },
+    {
+      "id": "TC005",
+      "name": "Pipe generation interval",
+      "description": "Verify pipes are generated at correct intervals",
+      "component": "PipeGenerator.PipeCreation",
+      "steps": [
+        "Initialize PipeGenerator",
+        "Simulate 1500ms of game time",
+        "Check pipe count"
+      ],
+      "expected_result": "New pipe pair generated"
+    },
+    {
+      "id": "TC006",
+      "name": "Pipe gap randomization",
+      "description": "Verify pipe gaps are within specified range",
+      "component": "PipeGenerator.PipeCreation",
+      "steps": [
+        "Initialize PipeGenerator",
+        "Generate 10 pipe pairs",
+        "Record gap positions"
+      ],
+      "expected_result": "All gaps between 150-450px from top"
+    },
+    {
+      "id": "TC007",
+      "name": "Pipe scrolling speed",
+      "description": "Verify pipes move at correct base speed",
+      "component": "PipeGenerator.ScrollingLogic",
+      "steps": [
+        "Initialize PipeGenerator",
+        "Generate pipe pair",
+        "Update position for 1 frame",
+        "Check x-position change"
+      ],
+      "expected_result": "Pipe moves -4px/frame"
+    },
+    {
+      "id": "TC008",
+      "name": "Difficulty scaling - gap size",
+      "description": "Verify gap size decreases with score",
+      "component": "PipeGenerator.DifficultyScaling",
+      "steps": [
+        "Initialize PipeGenerator with score 0",
+        "Get initial gap size",
+        "Set score to 50",
+        "Get new gap size"
+      ],
+      "expected_result": "Gap size decreases appropriately"
+    },
+    {
+      "id": "TC009",
+      "name": "Bird-pipe collision detection",
+      "description": "Verify collision detected when bird hits pipe",
+      "component": "CollisionDetector.BirdPipeDetection",
+      "steps": [
+        "Initialize Bird at known position",
+        "Create pipe overlapping bird position",
+        "Call check_collisions()"
+      ],
+      "expected_result": "Collision detected (True)"
+    },
+    {
+      "id": "TC010",
+      "name": "Ground collision detection",
+      "description": "Verify collision detected when bird hits ground",
+      "component": "CollisionDetector.BirdGroundDetection",
+      "steps": [
+        "Initialize Bird with y-position > 520",
+        "Call check_ground_hit()"
+      ],
+      "expected_result": "Ground hit detected (True)"
+    },
+    {
+      "id": "TC011",
+      "name": "Score increment on pipe pass",
+      "description": "Verify score increases when bird passes pipe",
+      "component": "ScoreManager.ScoreTracking",
+      "steps": [
+        "Initialize ScoreManager",
+        "Simulate pipe pass event",
+        "Check score"
+      ],
+      "expected_result": "Score increases by 1"
+    },
+    {
+      "id": "TC012",
+      "name": "High score persistence",
+      "description": "Verify high score is saved and loaded correctly",
+      "component": "ScoreManager.ScoreTracking",
+      "steps": [
+        "Initialize ScoreManager",
+        "Set new high score",
+        "Save and reload",
+        "Check high score"
+      ],
+      "expected_result": "High score persists between sessions"
+    },
+    {
+      "id": "TC013",
+      "name": "Menu to play transition",
+      "description": "Verify game transitions from MENU to PLAY state",
+      "component": "GameLoop.StateManagement",
+      "steps": [
+        "Initialize GameLoop in MENU state",
+        "Simulate SPACE key press",
+        "Check current state"
+      ],
+      "expected_result": "State transitions to PLAY"
+    },
+    {
+      "id": "TC014",
+      "name": "Play to game over transition",
+      "description": "Verify game transitions from PLAY to GAME_OVER on collision",
+      "component": "GameLoop.StateManagement",
+      "steps": [
+        "Initialize GameLoop in PLAY state",
+        "Simulate collision event",
+        "Check current state"
+      ],
+      "expected_result": "State transitions to GAME_OVER"
+    },
+    {
+      "id": "TC015",
+      "name": "Frame rate control",
+      "description": "Verify game loop maintains 60 FPS",
+      "component": "GameLoop.MainGameLoop",
+      "steps": [
+        "Initialize GameLoop",
+        "Run for 1 second",
+        "Measure frame count"
+      ],
+      "expected_result": "Approximately 60 frames rendered"
+    }
+  ],
+  "component_coverage": {
+    "BirdController": [
+      "TC001",
+      "TC002"
+    ],
+    "PhysicsEngine": [
+      "TC003",
+      "TC004"
+    ],
+    "PipeGenerator": [
+      "TC005",
+      "TC006",
+      "TC007",
+      "TC008"
+    ],
+    "CollisionDetector": [
+      "TC009",
+      "TC010"
+    ],
+    "ScoreManager": [
+      "TC011",
+      "TC012"
+    ],
+    "GameLoop": [
+      "TC013",
+      "TC014",
+      "TC015"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_coverage": "All components must have at least one passing test case",
+    "success_rate": "100% of test cases must pass",
+    "performance": "Physics calculations must complete within 1ms per frame",
+    "consistency": "Tests must pass in 100% of repeated runs"
+  },
+  "test_environment": {
+    "hardware": "Any modern PC",
+    "software": [
+      "Python 3.8+",
+      "Pygame 2.0+",
+      "pytest 7.0+"
+    ],
+    "dependencies": [
+      "numpy (for vector calculations)",
+      "pytest-mock (for mocking)"
+    ]
+  },
+  "test_data": {
+    "bird_positions": [
+      {
+        "x": 100,
+        "y": 300
+      },
+      {
+        "x": 100,
+        "y": 520
+      },
+      {
+        "x": 200,
+        "y": 200
+      }
+    ],
+    "pipe_configurations": [
+      {
+        "gap_y": 300,
+        "gap_height": 200
+      },
+      {
+        "gap_y": 150,
+        "gap_height": 200
+      },
+      {
+        "gap_y": 450,
+        "gap_height": 200
+      }
+    ],
+    "collision_scenarios": [
+      {
+        "bird_x": 300,
+        "bird_y": 300,
+        "pipe_x": 290,
+        "pipe_top": 200,
+        "pipe_bottom": 400,
+        "expected": true
+      },
+      {
+        "bird_x": 300,
+        "bird_y": 100,
+        "pipe_x": 290,
+        "pipe_top": 200,
+        "pipe_bottom": 400,
+        "expected": false
+      }
+    ],
+    "score_values": [
+      {
+        "initial": 0,
+        "increment": 1,
+        "expected": 1
+      },
+      {
+        "initial": 10,
+        "increment": 1,
+        "expected": 11
+      }
+    ]
+  }
+}

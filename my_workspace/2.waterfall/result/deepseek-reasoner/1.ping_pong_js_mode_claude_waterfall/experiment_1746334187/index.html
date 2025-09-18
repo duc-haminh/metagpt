@@ -1,0 +1,41 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping Pong Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="score-display">
+            <span id="player-score">00</span>
+            <span>:</span>
+            <span id="ai-score">00</span>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="controls">
+            <button id="startBtn" class="control-btn">Start</button>
+            <button id="pauseBtn" class="control-btn">Pause</button>
+            <button id="resetBtn" class="control-btn">Reset</button>
+        </div>
+
+        <div class="touch-overlay">
+            <div class="touch-zone left-zone"></div>
+            <div class="touch-zone right-zone"></div>
+        </div>
+
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2 id="winnerText"></h2>
+                <button id="restartBtn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

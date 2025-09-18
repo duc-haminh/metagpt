@@ -1,0 +1,169 @@
+{
+  "architecture_description": "The architecture of the Snake Game is designed to be modular and follows the Model-View-Controller (MVC) pattern. The game is built using Python with Pygame, which handles rendering, input, and game loop management. The architecture consists of the following components: Game Engine (Controller), Game State (Model), and Renderer (View). The Game Engine manages the game loop, processes user input, and updates the game state. The Game State holds all game data, including the snake, food, score, and game status. The Renderer is responsible for drawing the game elements on the screen based on the current game state. The game screen is set to a fixed size of 800x600 pixels, with a bordered play area of 600x600 pixels centered on the screen. The remaining space is used for displaying the score and game status.",
+  "class_diagram": {
+    "GameEngine": {
+      "attributes": [
+        "game_state",
+        "renderer",
+        "clock"
+      ],
+      "methods": [
+        "run()",
+        "process_input()",
+        "update()",
+        "render()"
+      ]
+    },
+    "GameState": {
+      "attributes": [
+        "snake",
+        "food",
+        "score",
+        "game_status",
+        "speed"
+      ],
+      "methods": [
+        "update_snake()",
+        "generate_food()",
+        "check_collision()",
+        "increase_score()",
+        "change_speed()"
+      ]
+    },
+    "Snake": {
+      "attributes": [
+        "body",
+        "direction",
+        "color"
+      ],
+      "methods": [
+        "move()",
+        "grow()",
+        "change_direction()",
+        "check_self_collision()"
+      ]
+    },
+    "Food": {
+      "attributes": [
+        "position",
+        "color"
+      ],
+      "methods": [
+        "generate()"
+      ]
+    },
+    "Renderer": {
+      "attributes": [
+        "screen",
+        "font"
+      ],
+      "methods": [
+        "draw_snake()",
+        "draw_food()",
+        "draw_score()",
+        "draw_game_status()"
+      ]
+    }
+  },
+  "data_flow": {
+    "input_processing": "Player input is captured by Pygame's event system and processed by the GameEngine, which updates the Snake's direction in the GameState.",
+    "game_update": "The GameEngine updates the GameState by moving the Snake, checking for collisions, and generating new food if needed. The score and speed are updated based on game events.",
+    "rendering": "The Renderer queries the GameState for current game data (snake position, food position, score, etc.) and draws them on the screen.",
+    "game_loop": "The GameEngine's run() method maintains a consistent game loop that processes input, updates the game state, and renders the frame at a rate controlled by the clock."
+  },
+  "ui_design": {
+    "screen": {
+      "dimensions": "800x600 pixels",
+      "background": "Black",
+      "components": {
+        "play_area": {
+          "dimensions": "600x600 pixels",
+          "position": "Centered",
+          "border": "White, 2px thick"
+        },
+        "score_display": {
+          "position": "Top right, outside play area",
+          "font": "Arial, 24px",
+          "color": "White",
+          "content": "Score: [current_score]"
+        },
+        "game_status": {
+          "position": "Center of screen",
+          "font": "Arial, 48px",
+          "color": "Red",
+          "states": [
+            "Press SPACE to start",
+            "PAUSED",
+            "GAME OVER"
+          ]
+        }
+      }
+    },
+    "game_elements": {
+      "snake": {
+        "segment_size": "20x20 pixels",
+        "color": "Green",
+        "head_color": "Light green"
+      },
+      "food": {
+        "size": "20x20 pixels",
+        "color": "Red"
+      }
+    },
+    "interactions": {
+      "keyboard": {
+        "UP": "Move snake up",
+        "DOWN": "Move snake down",
+        "LEFT": "Move snake left",
+        "RIGHT": "Move snake right",
+        "SPACE": "Start/pause game",
+        "ESC": "Quit game"
+      }
+    }
+  },
+  "state_management": {
+    "game_states": {
+      "START": "Initial state, waiting for player to start",
+      "RUNNING": "Game is active, snake is moving",
+      "PAUSED": "Game is paused, snake is stationary",
+      "GAME_OVER": "Game has ended, waiting for restart"
+    },
+    "transitions": {
+      "START to RUNNING": "SPACE key press",
+      "RUNNING to PAUSED": "SPACE key press",
+      "PAUSED to RUNNING": "SPACE key press",
+      "RUNNING to GAME_OVER": "Collision detected",
+      "GAME_OVER to START": "SPACE key press"
+    },
+    "state_data": {
+      "RUNNING": {
+        "snake_movement": "Active",
+        "collision_detection": "Active",
+        "score_updates": "Active"
+      },
+      "PAUSED": {
+        "snake_movement": "Inactive",
+        "collision_detection": "Inactive",
+        "score_updates": "Inactive"
+      },
+      "GAME_OVER": {
+        "snake_movement": "Inactive",
+        "collision_detection": "Inactive",
+        "score_updates": "Inactive"
+      }
+    }
+  },
+  "requirement_mapping": {
+    "PRD_requirements": {
+      "snake_control": "Implemented via GameEngine.process_input() and Snake.change_direction()",
+      "food_generation": "Implemented via GameState.generate_food()",
+      "snake_growth": "Implemented via Snake.grow() when food is eaten",
+      "collision_detection": "Implemented via GameState.check_collision()",
+      "score_display": "Implemented via Renderer.draw_score()",
+      "game_states": "Implemented via GameState.game_status and state transitions",
+      "difficulty_scaling": "Implemented via GameState.change_speed() based on score",
+      "UI_elements": "Implemented via Renderer class and UI design specifications",
+      "pause_functionality": "Implemented via game state transitions between RUNNING and PAUSED"
+    }
+  }
+}

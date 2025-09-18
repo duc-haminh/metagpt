@@ -1,0 +1,54 @@
+{
+  "architecture_description": "Layered architecture focusing on polished interactions and visual feedback. Separates game logic (ES6 classes) from reactive UI components with enhanced animations and sound effects. Uses a pub/sub pattern for state updates to enable smooth transitions and real-time feedback.",
+  "class_diagram": "classDiagram\n  class WordSelector {\n    +wordBank: string[]\n    +getRandomWord()\n    +validateWord()\n  }\n  class GameManager {\n    -currentWord: string\n    -guessedLetters: Set<string>\n    -attemptsLeft: number\n    -score: number\n    +processGuess(letter)\n    +checkWinCondition()\n    +resetGame()\n  }\n  class UIManager {\n    -hangmanSVG: string[]\n    +renderWordDisplay()\n    +updateKeyboardState()\n    +animateElement()\n    +showWinLossBanner()\n  }\n  class SoundController {\n    +playSoundEffect()\n    +preloadAudioFiles()\n  }\n  GameManager --> WordSelector\n  UIManager --> GameManager\n  UIManager --> SoundController",
+  "data_flow": "1. Player interaction triggers UI event\n2. UIManager sends guess to GameManager\n3. GameManager updates state and validates guess\n4. State changes published to:\n   - UIManager for visual updates (word reveal, hangman progression)\n   - SoundController for feedback sounds\n5. WordSelector provides new word on reset\n6. Score updates propagate to localStorage",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Interactive Keyboard",
+        "behavior": "Keys show color-coded states (green=correct, red=incorrect). Disables after use with CSS transition. Has hover states and click animations"
+      },
+      {
+        "name": "Dynamic Hangman SVG",
+        "behavior": "Vector-based drawing that progressively reveals body parts with smooth path animations"
+      },
+      {
+        "name": "Word Display",
+        "behavior": "Letter slots flip animation on reveal. Responsive font sizing with letter-spacing adjustment"
+      },
+      {
+        "name": "Score Meter",
+        "behavior": "Animated number roll effect with particle animation on increases"
+      },
+      {
+        "name": "Win/Loss Overlay",
+        "behavior": "Slide-in modal with confetti animation (wins) or shake effect (losses)"
+      }
+    ]
+  },
+  "state_management": {
+    "states": {
+      "PLAYING": "Active input, updating UI elements",
+      "WON": "Freeze input, show celebration effects, update high score",
+      "LOST": "Freeze input, reveal word, show retry prompt"
+    },
+    "transitions": {
+      "resetGame": "WON/LOST \u2192 PLAYING (new word, clear guesses)",
+      "correctGuess": "Check \u2192 remain PLAYING or transition to WON",
+      "incorrectGuess": "Decrement attempts \u2192 PLAYING or LOST"
+    }
+  },
+  "requirements_mapping": {
+    "P0": "GameManager handles core guessing logic and state",
+    "P1": {
+      "On-screen Keyboard": "UIManager's interactive component with visual states",
+      "Score Tracking": "GameManager persists to localStorage with animated display"
+    },
+    "P2": "UIManager's SVG rendering with progressive animation",
+    "Enhancements": {
+      "Sound Effects": "SoundController class with preloaded audio",
+      "Animations": "CSS transitions and JS-based animations in UIManager",
+      "Responsive Design": "Viewport-aware layout calculations in UI components"
+    }
+  }
+}

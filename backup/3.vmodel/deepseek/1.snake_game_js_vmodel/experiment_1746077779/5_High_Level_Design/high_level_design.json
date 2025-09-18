@@ -1,0 +1,38 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        [Game Engine]\n    }\n    component Renderer {\n        [Renderer]\n    }\n    component InputHandler {\n        [Input Handler]\n    }\n    component CollisionSystem {\n        [Collision System]\n    }\n    component StateManager {\n        [State Manager]\n    }\n    component Snake {\n        [Snake]\n    }\n    component Food {\n        [Food]\n    }\n    component ScoreManager {\n        [Score Manager]\n    }\n    GameEngine --> Renderer\n    GameEngine --> InputHandler\n    GameEngine --> CollisionSystem\n    GameEngine --> StateManager\n    GameEngine --> Snake\n    GameEngine --> Food\n    GameEngine --> ScoreManager",
+  "component_interactions": "The GameEngine acts as the central controller, coordinating interactions between all components. The InputHandler captures user input and updates the Snake's direction. The CollisionSystem checks for collisions between the Snake, Food, and game boundaries. The StateManager manages game states (START, PLAY, PAUSE, GAME_OVER). The Renderer displays the game state based on data from the GameEngine. The ScoreManager tracks and updates the score. The Snake and Food components manage their respective game objects' positions and behaviors.",
+  "data_flow": "1. GameEngine initializes all components and starts the game loop.\n2. InputHandler sends user input to GameEngine, which updates Snake direction.\n3. GameEngine updates Snake position and checks for collisions via CollisionSystem.\n4. If collision with Food is detected, GameEngine triggers Snake growth and updates ScoreManager.\n5. Food generates a new position when consumed.\n6. GameEngine updates game state via StateManager based on collision results.\n7. Renderer receives game state and object positions from GameEngine and renders the game.\n8. ScoreManager updates and persists score data, which is displayed by Renderer.",
+  "algorithm": {
+    "GameLoop": "1. Process input\n2. Update game state\n3. Check collisions\n4. Update score\n5. Render frame\n6. Repeat at 60fps",
+    "CollisionDetection": "1. Check Snake head position against wall boundaries\n2. Check Snake head position against Snake body segments\n3. Check Snake head position against Food position\n4. Return collision type (wall, self, food, none)",
+    "StateTransition": "1. Check current state (START, PLAY, PAUSE, GAME_OVER)\n2. Validate requested transition\n3. Update state if valid\n4. Enable/disable relevant systems based on new state",
+    "Rendering": "1. Clear canvas\n2. Draw grid\n3. Draw Snake segments\n4. Draw Food\n5. Draw UI elements (score, state-specific overlays)"
+  },
+  "interface": {
+    "GameEngine": {
+      "Methods": "startGame(), pauseGame(), endGame(), updateDifficulty()",
+      "Inputs": "User input events, collision detection results",
+      "Outputs": "Game state updates, render commands"
+    },
+    "Renderer": {
+      "Methods": "drawSnake(), drawFood(), drawGrid(), drawScore(), drawGameOver()",
+      "Inputs": "Game state, object positions, score data",
+      "Outputs": "Visual representation of game"
+    },
+    "InputHandler": {
+      "Methods": "handleKeyPress(), getCurrentDirection()",
+      "Inputs": "Keyboard/mouse/touch events",
+      "Outputs": "Direction commands"
+    },
+    "CollisionSystem": {
+      "Methods": "checkWallCollision(), checkSelfCollision(), checkFoodCollision()",
+      "Inputs": "Object positions",
+      "Outputs": "Collision detection results"
+    },
+    "StateManager": {
+      "Methods": "setState(), getState()",
+      "Inputs": "State transition requests",
+      "Outputs": "Current game state"
+    }
+  }
+}

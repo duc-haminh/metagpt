@@ -1,0 +1,221 @@
+{
+  "architecture_description": "The system architecture for 'The Lord of the Rings: Frodo's Journey' is a client-side web application built with HTML, CSS, and JavaScript. It follows a modular design with clear separation between game logic, UI, and data management. The core components include a Game Engine handling state and progression, a Story Manager for narrative content and choices, an Inventory System for item management, a Character System for interactions, and a UI Controller managing all visual elements. Data persistence is achieved through localStorage for save games. The architecture supports extensibility for additional locations, characters, and story branches.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +currentState: GameState\n        +locations: Location[]\n        +startGame()\n        +saveGame()\n        +loadGame()\n        +endGame()\n    }\n    class StoryManager {\n        +storyNodes: StoryNode[]\n        +getCurrentNode()\n        +processChoice()\n        +updateStoryState()\n    }\n    class InventorySystem {\n        +items: Item[]\n        +addItem()\n        +removeItem()\n        +useItem()\n    }\n    class CharacterSystem {\n        +characters: Character[]\n        +getCharacter()\n        +triggerDialogue()\n        +updateRelationships()\n    }\n    class UIController {\n        +displayText()\n        +showChoices()\n        +updateInventory()\n        +showCharacterInfo()\n        +showModal()\n    }\n    GameEngine --> StoryManager\n    GameEngine --> InventorySystem\n    GameEngine --> CharacterSystem\n    GameEngine --> UIController\n    StoryManager --> UIController\n    InventorySystem --> UIController\n    CharacterSystem --> UIController",
+  "data_flow": "1. Initialization Flow:\n   - UI loads and initializes GameEngine\n   - GameEngine loads StoryManager with initial story node\n   - StoryManager sends initial text and choices to UIController\n\n2. Player Interaction Flow:\n   - Player makes choice via UI\n   - UIController sends choice to StoryManager\n   - StoryManager processes choice, updates game state\n   - StoryManager may trigger:\n     * InventorySystem changes (add/remove items)\n     * CharacterSystem interactions (dialogue, relationship changes)\n     * Location transitions\n   - Updated story content sent back to UIController\n\n3. Inventory Flow:\n   - Player uses item from UI\n   - UIController calls InventorySystem\n   - InventorySystem validates use, updates game state\n   - Effects communicated to StoryManager\n\n4. Save/Load Flow:\n   - Save: GameEngine serializes current state to localStorage\n   - Load: GameEngine retrieves state from localStorage, rebuilds all systems\n\n5. Game State Flow:\n   - All major systems report to GameEngine\n   - GameEngine manages transitions between game states (start, play, game over)",
+  "ui_design": {
+    "main_text_area": {
+      "description": "Primary display area for narrative text, 70% of screen width",
+      "behavior": "Displays story content with typewriter animation. Scrolls automatically for long text. Has adjustable font size."
+    },
+    "choice_buttons": {
+      "description": "Vertical list of interactive buttons below main text",
+      "behavior": "Display 2-5 choices per story node. Highlight on hover. Disabled during text animation."
+    },
+    "inventory_sidebar": {
+      "description": "Right sidebar (30% width) showing inventory items",
+      "behavior": "Grid layout of item icons with tooltips. Highlight usable items in current context. Drag-and-drop enabled."
+    },
+    "character_stats": {
+      "description": "Collapsible panel in sidebar showing Fellowship status",
+      "behavior": "Shows health, status effects, and relationships. Icons expand to detailed views on click."
+    },
+    "action_footer": {
+      "description": "Fixed footer with game controls",
+      "buttons": [
+        {
+          "save": "Opens save dialog with timestamped slots",
+          "load": "Opens load dialog with saved games",
+          "settings": "Toggle for text speed, volume, etc.",
+          "menu": "Returns to main menu with confirmation"
+        }
+      ]
+    },
+    "modal_dialogs": {
+      "save_load": "Darkened overlay with card-style dialog. Save shows 5 slots with preview. Load validates data integrity.",
+      "game_over": "Thematic display with replay option and story summary."
+    },
+    "theming": {
+      "colors": "Earthy tones - #3A2D1B (brown), #1E3A1E (green), #5C4033 (dark brown)",
+      "fonts": "'Ringbearer' for headings, 'Book Antiqua' for body text",
+      "icons": "Silhouette-style icons for items and actions"
+    }
+  },
+  "state_management": {
+    "game_states": {
+      "START": "Shows title screen and menu options. Initializes all systems on play.",
+      "PLAY": "Main game state. Handles these substates:\n  - EXPLORATION: Moving between locations\n  - DIALOGUE: Character interactions\n  - INVENTORY: Item management\n  - CUTSCENE: Non-interactive story segments",
+      "GAME_OVER": "Terminal states (win/loss) with story summary"
+    },
+    "persistence": {
+      "save_data": {
+        "story": "Current node ID, visited locations, story flags",
+        "inventory": "Item IDs and quantities",
+        "characters": "Relationship scores, status effects",
+        "meta": "Timestamp, playtime, game version"
+      },
+      "validation": "Checks for data integrity on load. Provides fallback for corrupt saves."
+    },
+    "transition_rules": {
+      "location_changes": "Validated against story progress and inventory requirements",
+      "game_over": "Triggered by story flags (Ring destroyed/Sauron wins) or character death"
+    }
+  },
+  "story_structure": {
+    "locations": [
+      {
+        "id": "shire",
+        "name": "The Shire",
+        "nodes": [
+          "birthday",
+          "gandalf_visit",
+          "leave_shire"
+        ],
+        "requirements": null
+      },
+      {
+        "id": "rivendell",
+        "name": "Rivendell",
+        "nodes": [
+          "council",
+          "fellowship_form",
+          "depart"
+        ],
+        "requirements": [
+          "has_ring"
+        ]
+      },
+      {
+        "id": "moria",
+        "name": "Mines of Moria",
+        "nodes": [
+          "enter",
+          "bridge",
+          "balrog"
+        ],
+        "requirements": [
+          "fellowship_present"
+        ]
+      },
+      {
+        "id": "lothlorien",
+        "name": "Lothl\u00f3rien",
+        "nodes": [
+          "meet_galadriel",
+          "gifts",
+          "depart"
+        ],
+        "requirements": [
+          "survived_moria"
+        ]
+      },
+      {
+        "id": "mordor",
+        "name": "Mordor",
+        "nodes": [
+          "black_gate",
+          "cirith_ungol",
+          "mount_doom"
+        ],
+        "requirements": [
+          "ring_present"
+        ]
+      }
+    ],
+    "critical_path": "shire -> rivendell -> moria -> lothlorien -> mordor",
+    "branching_points": [
+      {
+        "node": "gandalf_visit",
+        "choices": [
+          "Trust Gandalf (leads to Rivendell path)",
+          "Delay leaving (increases Black Rider encounters)"
+        ]
+      },
+      {
+        "node": "moria_enter",
+        "choices": [
+          "Enter Moria (risk Balrog encounter)",
+          "Attempt Caradhras (risk avalanche)"
+        ]
+      }
+    ],
+    "endings": [
+      {
+        "id": "good",
+        "description": "Ring destroyed, Sauron defeated",
+        "requirements": [
+          "reach_mount_doom",
+          "destroy_ring"
+        ]
+      },
+      {
+        "id": "bad_corrupted",
+        "description": "Frodo claims the Ring",
+        "requirements": [
+          "reach_mount_doom",
+          "has_ring"
+        ]
+      },
+      {
+        "id": "bad_captured",
+        "description": "Ring taken by enemies",
+        "requirements": [
+          "ring_captured"
+        ]
+      }
+    ]
+  },
+  "character_system": {
+    "fellowship_members": [
+      {
+        "id": "gandalf",
+        "relationship": "Trust (0-100)",
+        "effects": "High trust gives better advice and help"
+      },
+      {
+        "id": "aragorn",
+        "relationship": "Respect (0-100)",
+        "effects": "Affects willingness to protect Frodo"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "ringwraiths",
+        "awareness": "Tracked (0-100)",
+        "effects": "Higher awareness increases encounter rate"
+      }
+    ],
+    "interaction_model": {
+      "dialogue": "Branching dialogues with personality-based responses",
+      "gifts": "Certain items can improve relationships",
+      "betrayal": "Possible in high-stress situations"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "core_gameplay": "Implemented in GameEngine and StoryManager",
+      "locations": "Story structure with location nodes and requirements",
+      "inventory": "InventorySystem with UI integration",
+      "character_interactions": "CharacterSystem with relationship tracking",
+      "game_states": "State management system with transitions"
+    },
+    "P1": {
+      "decision_points": "Branching story nodes with consequences",
+      "expanded_inventory": "Item usage tied to story progression",
+      "dialogue_options": "Character interaction model",
+      "save_load": "Persistence system with localStorage"
+    },
+    "P2": {
+      "additional_content": "Extensible location and node structure",
+      "ui_enhancements": "Theming and interactive elements",
+      "character_depth": "Relationship system with multiple factors",
+      "mobile_optimization": "Responsive UI design"
+    },
+    "user_stories": {
+      "navigate_locations": "Location-based story progression",
+      "meaningful_choices": "Branching story with consequences",
+      "character_interactions": "Character system with dialogue",
+      "inventory_management": "Inventory system with UI",
+      "save_progress": "Persistence implementation"
+    }
+  }
+}

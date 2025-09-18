@@ -1,0 +1,309 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-01",
+      "name": "User Authentication Flow",
+      "description": "Test complete registration/login flow with JWT token management",
+      "components_involved": [
+        "AuthManager",
+        "User",
+        "UserProfile",
+        "PostgreSQL",
+        "UI"
+      ],
+      "pass_criteria": [
+        "JWT token received within 500ms of login",
+        "User data consistency between frontend Vuex store and PostgreSQL",
+        "Correct error handling for invalid credentials"
+      ]
+    },
+    {
+      "id": "IT-02",
+      "name": "Vocabulary Session Generation",
+      "description": "Test flashcard delivery with spaced repetition scheduling",
+      "components_involved": [
+        "VocabularyModule",
+        "SpacedRepetition",
+        "MongoDB",
+        "Redis",
+        "UI"
+      ],
+      "pass_criteria": [
+        "Cards delivered per user's proficiency level",
+        "Redis updates scheduling timestamps within 200ms",
+        "UI animation sync with card transitions"
+      ]
+    },
+    {
+      "id": "IT-03",
+      "name": "Grammar Exercise Validation",
+      "description": "End-to-end test of drag-and-drop exercise with instant feedback",
+      "components_involved": [
+        "GrammarModule",
+        "FeedbackSystem",
+        "ProgressTracker",
+        "UI"
+      ],
+      "pass_criteria": [
+        "Color-coded UI validation within 1s",
+        "Error explanations match mistake patterns",
+        "ProgressTracker updates visible in Skill Matrix"
+      ]
+    },
+    {
+      "id": "IT-04",
+      "name": "Pronunciation Analysis",
+      "description": "Speech-to-text conversion with visual feedback",
+      "components_involved": [
+        "PronunciationModule",
+        "GoogleSpeechAPI",
+        "WebSocket",
+        "UI"
+      ],
+      "pass_criteria": [
+        "Audio processing latency <2s",
+        "Waveform-color coding matches API accuracy score",
+        "WebSocket maintains connection during 5min session"
+      ]
+    },
+    {
+      "id": "IT-05",
+      "name": "AI Conversation Flow",
+      "description": "Complete chat interaction with NLP processing",
+      "components_involved": [
+        "ConversationModule",
+        "DialogFlow",
+        "ProgressTracker",
+        "GamificationEngine",
+        "UI"
+      ],
+      "pass_criteria": [
+        "Contextually relevant responses within 3s",
+        "Conversation metrics recorded in PostgreSQL",
+        "XP points awarded in real-time"
+      ]
+    },
+    {
+      "id": "IT-06",
+      "name": "Badge Unlock Workflow",
+      "description": "Cross-module test of achievement unlocking",
+      "components_involved": [
+        "GamificationEngine",
+        "ProgressTracker",
+        "Redis",
+        "UI",
+        "UserProfile"
+      ],
+      "pass_criteria": [
+        "Confetti animation triggers on conditions met",
+        "Badge data persists across sessions",
+        "Leaderboard updates within 5s"
+      ]
+    },
+    {
+      "id": "IT-07",
+      "name": "Progress Synchronization",
+      "description": "Real-time updates across multiple devices",
+      "components_involved": [
+        "ProgressTracker",
+        "WebSocket",
+        "Redis",
+        "UI",
+        "MobileAPI"
+      ],
+      "pass_criteria": [
+        "Dashboard updates within 2s on secondary device",
+        "Consistent state after network interruption",
+        "Offline progress queuing capability"
+      ]
+    },
+    {
+      "id": "IT-08",
+      "name": "Content CRUD Operations",
+      "description": "Admin content management integration",
+      "components_involved": [
+        "AdminInterface",
+        "MongoDB",
+        "ContentService",
+        "UI"
+      ],
+      "pass_criteria": [
+        "New exercises appear in UI within 1min",
+        "Content versioning maintained",
+        "Delete operations cascade properly"
+      ]
+    },
+    {
+      "id": "IT-09",
+      "name": "Stress Test: Mixed Workload",
+      "description": "Concurrent user interactions",
+      "components_involved": [
+        "AuthManager",
+        "Redis",
+        "PostgreSQL",
+        "WebSocket",
+        "AllModules"
+      ],
+      "pass_criteria": [
+        "<5% error rate at 1000 concurrent users",
+        "API response time <3s under load",
+        "Graceful degradation of non-essential features"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "AuthManager": [
+      "IT-01",
+      "IT-09"
+    ],
+    "UserProfile": [
+      "IT-01",
+      "IT-06"
+    ],
+    "VocabularyModule": [
+      "IT-02"
+    ],
+    "GrammarModule": [
+      "IT-03"
+    ],
+    "PronunciationModule": [
+      "IT-04"
+    ],
+    "ConversationModule": [
+      "IT-05"
+    ],
+    "ProgressTracker": [
+      "IT-03",
+      "IT-05",
+      "IT-06",
+      "IT-07"
+    ],
+    "GamificationEngine": [
+      "IT-05",
+      "IT-06"
+    ],
+    "AdminInterface": [
+      "IT-08"
+    ],
+    "PostgreSQL": [
+      "IT-01",
+      "IT-05",
+      "IT-09"
+    ],
+    "MongoDB": [
+      "IT-02",
+      "IT-08"
+    ],
+    "Redis": [
+      "IT-02",
+      "IT-06",
+      "IT-07",
+      "IT-09"
+    ],
+    "WebSocket": [
+      "IT-04",
+      "IT-07",
+      "IT-09"
+    ],
+    "GoogleSpeechAPI": [
+      "IT-04"
+    ],
+    "UI": [
+      "IT-01",
+      "IT-02",
+      "IT-03",
+      "IT-04",
+      "IT-05",
+      "IT-06",
+      "IT-07",
+      "IT-08"
+    ]
+  },
+  "pass_criteria": {
+    "overall": [
+      "All cross-component APIs maintain consistent data formats",
+      "90% of user-facing features work with <2s latency",
+      "Error rates <1% under normal load conditions",
+      "Data consistency between MongoDB/PostgreSQL/Redis",
+      "Real-time updates delivered within 3s window"
+    ]
+  },
+  "test_environment": {
+    "frontend": [
+      "Chrome 112+",
+      "Safari 15+",
+      "Firefox 110+"
+    ],
+    "backend": [
+      "Flask 2.3.2",
+      "Python 3.11",
+      "Gunicorn"
+    ],
+    "databases": [
+      "PostgreSQL 14",
+      "MongoDB 6.0",
+      "Redis 7.0"
+    ],
+    "network": [
+      "100Mbps LAN",
+      "Simulated 3G/4G conditions",
+      "Packet loss <0.5%"
+    ],
+    "tools": [
+      "JMeter 5.5",
+      "Postman 10.12",
+      "Selenium 4.9"
+    ]
+  },
+  "test_data": {
+    "users": [
+      {
+        "level": "A1",
+        "target": "Business English"
+      },
+      {
+        "level": "B2",
+        "target": "IELTS Preparation"
+      }
+    ],
+    "content": [
+      {
+        "type": "grammar",
+        "difficulty": 3
+      },
+      {
+        "type": "vocabulary",
+        "tags": [
+          "TOEFL",
+          "Academic"
+        ]
+      }
+    ],
+    "badges": [
+      {
+        "name": "Streak Master",
+        "condition": "7-day streak"
+      },
+      {
+        "name": "Grammar Guru",
+        "condition": "100 exercises"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "drag-drop",
+        "components": [
+          "prepositions",
+          "tenses"
+        ]
+      },
+      {
+        "type": "pronunciation",
+        "phrases": [
+          "th",
+          "vowel sounds"
+        ]
+      }
+    ]
+  }
+}

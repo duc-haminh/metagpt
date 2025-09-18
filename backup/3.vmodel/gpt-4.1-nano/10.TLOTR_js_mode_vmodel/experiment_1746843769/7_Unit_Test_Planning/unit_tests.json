@@ -1,0 +1,302 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_Character_Create",
+      "description": "Verify creation of a new character with default stats",
+      "component": "Character System",
+      "input": {
+        "name": "Frodo",
+        "role": "Hobbit",
+        "stats": {
+          "health": 100,
+          "strength": 10,
+          "agility": 15,
+          "ring_influence": 0
+        }
+      },
+      "expected_output": {
+        "character_stats": {
+          "name": "Frodo",
+          "role": "Hobbit",
+          "stats": {
+            "health": 100,
+            "strength": 10,
+            "agility": 15,
+            "ring_influence": 0
+          },
+          "status": "active"
+        }
+      }
+    },
+    {
+      "id": "TC_Location_Navigation_Valid",
+      "description": "Test moving to an accessible connected location",
+      "component": "Location Manager",
+      "input": {
+        "current_location": "Shire",
+        "move_command": "Bree"
+      },
+      "precondition": {
+        "current_location": "Shire",
+        "connected_locations": {
+          "Bree": "Bree",
+          "Rivendell": "Rivendell"
+        }
+      },
+      "expected_output": {
+        "new_location": "Bree",
+        "description": "The town of Bree, known for its inns and markets"
+      }
+    },
+    {
+      "id": "TC_Location_Navigation_Invalid",
+      "description": "Test moving to a non-connected location",
+      "component": "Location Manager",
+      "input": {
+        "current_location": "Shire",
+        "move_command": "Mordor"
+      },
+      "precondition": {
+        "current_location": "Shire",
+        "connected_locations": {
+          "Bree": "Bree",
+          "Rivendell": "Rivendell"
+        }
+      },
+      "expected_output": {
+        "error": "Invalid move: location not connected"
+      }
+    },
+    {
+      "id": "TC_Inventory_AddRemove",
+      "description": "Test adding and removing items from inventory",
+      "component": "Inventory System",
+      "input": {
+        "initial_inventory": [],
+        "add_item": {
+          "name": "Lembas Bread",
+          "type": "food",
+          "effects": {
+            "heal": 20
+          }
+        },
+        "remove_item": "Lembas Bread"
+      },
+      "expected_output": {
+        "final_inventory": [],
+        "effects_applied": "Character healed by 20"
+      }
+    },
+    {
+      "id": "TC_Combat_Calculation",
+      "description": "Verify damage calculation during combat",
+      "component": "Combat System",
+      "input": {
+        "player_attack": 15,
+        "enemy_defense": 5,
+        "enemy_health": 50
+      },
+      "expected_output": {
+        "damage_dealt": 10,
+        "enemy_health_after": 40
+      }
+    },
+    {
+      "id": "TC_Dialogue_Processing",
+      "description": "Test dialogue options and response handling",
+      "component": "Dialogue System",
+      "input": {
+        "npc_name": "Gandalf",
+        "lines": [
+          "Greetings, traveler.",
+          "Do you seek wisdom?"
+        ],
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "player_choice": "Yes"
+      },
+      "expected_output": {
+        "dialogue_text": "Greetings, traveler.",
+        "next_dialogue": "Do you seek wisdom?",
+        "story_flags": {
+          "wisdom_offered": true
+        }
+      }
+    },
+    {
+      "id": "TC_Ring_Effects",
+      "description": "Test application of ring influence on character stats",
+      "component": "Ring Mechanics",
+      "input": {
+        "character_stats": {
+          "health": 100,
+          "strength": 10,
+          "ring_influence": 0
+        },
+        "ring_effect_trigger": "apply_ring_effects"
+      },
+      "expected_output": {
+        "modified_stats": {
+          "health": 80,
+          "strength": 12,
+          "ring_influence": 10
+        },
+        "story_flags": {
+          "ring_corruption": true
+        }
+      }
+    },
+    {
+      "id": "TC_Save_Load_State",
+      "description": "Verify saving and loading game state",
+      "component": "Save/Load Manager",
+      "input": {
+        "game_state": {
+          "current_location": "Rivendell",
+          "character_stats": {
+            "health": 80,
+            "strength": 12
+          },
+          "inventory": [
+            {
+              "name": "Ring",
+              "type": "ring",
+              "effects": {}
+            }
+          ]
+        }
+      },
+      "expected_output": {
+        "save_success": true,
+        "loaded_state": {
+          "current_location": "Rivendell",
+          "character_stats": {
+            "health": 80,
+            "strength": 12
+          },
+          "inventory": [
+            {
+              "name": "Ring",
+              "type": "ring",
+              "effects": {}
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "component_coverage": {
+    "Character System": [
+      "TC_Character_Create"
+    ],
+    "Location Manager": [
+      "TC_Location_Navigation_Valid",
+      "TC_Location_Navigation_Invalid"
+    ],
+    "Inventory System": [
+      "TC_Inventory_AddRemove"
+    ],
+    "Combat System": [
+      "TC_Combat_Calculation"
+    ],
+    "Dialogue System": [
+      "TC_Dialogue_Processing"
+    ],
+    "Ring Mechanics": [
+      "TC_Ring_Effects"
+    ],
+    "Save/Load Manager": [
+      "TC_Save_Load_State"
+    ]
+  },
+  "pass_criteria": "All test cases pass without errors, with outputs matching expected results within acceptable tolerances. No critical failures or exceptions occur during testing.",
+  "test_environment": {
+    "Programming Language": "Python 3.8+",
+    "Testing Framework": "unittest or pytest",
+    "Mocking": "Use mock objects for subsystems and external dependencies",
+    "Environment": "Development machine with isolated test environment, no external network dependencies",
+    "Tools": "Code coverage tools, debugger, logging enabled"
+  },
+  "test_data": {
+    "Characters": [
+      {
+        "name": "Frodo",
+        "role": "Hobbit",
+        "stats": {
+          "health": 100,
+          "strength": 10,
+          "agility": 15,
+          "ring_influence": 0
+        }
+      }
+    ],
+    "Locations": [
+      {
+        "name": "Shire",
+        "description": "A peaceful land of hobbits",
+        "connected_locations": {
+          "Bree": "Bree"
+        }
+      },
+      {
+        "name": "Bree",
+        "description": "The town of Bree, known for its inns and markets",
+        "connected_locations": {
+          "Shire": "Shire"
+        }
+      }
+    ],
+    "Items": [
+      {
+        "name": "Lembas Bread",
+        "type": "food",
+        "effects": {
+          "heal": 20
+        }
+      },
+      {
+        "name": "Ring",
+        "type": "ring",
+        "effects": {}
+      }
+    ],
+    "Dialogues": [
+      {
+        "npc_name": "Gandalf",
+        "lines": [
+          "Greetings, traveler.",
+          "Do you seek wisdom?"
+        ],
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "Puzzles": [
+      {
+        "prompt": "Solve the riddle: What has roots as nobody sees?",
+        "solution": "Dew",
+        "hints": [
+          "It's something you find in the morning"
+        ]
+      }
+    ],
+    "GameState": {
+      "current_location": "Shire",
+      "character_stats": {
+        "health": 100,
+        "strength": 10,
+        "agility": 15,
+        "ring_influence": 0
+      },
+      "inventory": [],
+      "fellowship": [],
+      "ring_influence": 0,
+      "game_flags": {},
+      "story_progress": {}
+    }
+  }
+}

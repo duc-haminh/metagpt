@@ -1,0 +1,171 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify game grid setup and rendering",
+      "steps": [
+        "Open the game in a supported web browser",
+        "Observe the game grid area"
+      ],
+      "expected_result": "The game grid is displayed correctly, occupying the central area, with a clear grid or canvas rendering, and no visual glitches."
+    },
+    {
+      "id": "TC002",
+      "description": "Start the game using the Start button",
+      "steps": [
+        "Click the 'Start' button"
+      ],
+      "expected_result": "The game begins, the snake starts moving automatically, and the game state transitions from 'start' to 'playing'."
+    },
+    {
+      "id": "TC003",
+      "description": "Control snake movement with arrow keys",
+      "steps": [
+        "Press the arrow keys (Up, Down, Left, Right)"
+      ],
+      "expected_result": "The snake moves in the corresponding direction without delay, and movement is smooth."
+    },
+    {
+      "id": "TC004",
+      "description": "Control snake movement with WASD keys",
+      "steps": [
+        "Press W, A, S, D keys"
+      ],
+      "expected_result": "The snake moves in the corresponding direction, matching the arrow key controls."
+    },
+    {
+      "id": "TC005",
+      "description": "Food item appears and is eaten",
+      "steps": [
+        "Start the game",
+        "Observe the food item placement",
+        "Guide the snake to eat the food"
+      ],
+      "expected_result": "Food appears at a random position, and when the snake's head overlaps with it, the food disappears, and the snake grows longer, with the score increasing accordingly."
+    },
+    {
+      "id": "TC006",
+      "description": "Verify snake growth after eating food",
+      "steps": [
+        "Eat a food item"
+      ],
+      "expected_result": "The snake's length increases by one segment, and the score updates to reflect the new total."
+    },
+    {
+      "id": "TC007",
+      "description": "Collision detection with walls",
+      "steps": [
+        "Guide the snake to the boundary of the grid"
+      ],
+      "expected_result": "The game ends with a 'Game Over' state when the snake hits the wall."
+    },
+    {
+      "id": "TC008",
+      "description": "Collision detection with self",
+      "steps": [
+        "Control the snake to turn back onto itself"
+      ],
+      "expected_result": "The game ends with a 'Game Over' state when the snake collides with its own body."
+    },
+    {
+      "id": "TC009",
+      "description": "Score display updates correctly",
+      "steps": [
+        "Eat multiple food items"
+      ],
+      "expected_result": "The score display updates accurately after each food is eaten, reflecting the total points."
+    },
+    {
+      "id": "TC010",
+      "description": "Pause and resume functionality",
+      "steps": [
+        "Start the game",
+        "Click the 'Pause' button",
+        "Observe the game halts movement",
+        "Click the 'Resume' button"
+      ],
+      "expected_result": "The game pauses when 'Pause' is clicked and resumes movement when 'Resume' is clicked, maintaining the current game state."
+    },
+    {
+      "id": "TC011",
+      "description": "Game over state and restart",
+      "steps": [
+        "Play until collision occurs",
+        "Observe the game over message",
+        "Click the 'Reset' button"
+      ],
+      "expected_result": "The game resets to the initial start state, ready for a new game."
+    },
+    {
+      "id": "TC012",
+      "description": "Difficulty increases as score increases",
+      "steps": [
+        "Play the game and accumulate points",
+        "Observe the snake's speed increasing at predefined score thresholds"
+      ],
+      "expected_result": "The snake's movement speed increases as the score reaches certain milestones, making the game more challenging."
+    },
+    {
+      "id": "TC013",
+      "description": "Responsive UI layout",
+      "steps": [
+        "Resize the browser window to various sizes"
+      ],
+      "expected_result": "The game grid, score display, and control buttons adjust appropriately, maintaining usability and visual clarity."
+    },
+    {
+      "id": "TC014",
+      "description": "Cross-browser compatibility",
+      "steps": [
+        "Open the game in different browsers (Chrome, Firefox, Edge, Safari)"
+      ],
+      "expected_result": "The game functions correctly across all tested browsers without layout issues or control problems."
+    }
+  ],
+  "requirements_coverage": {
+    "Game grid setup and rendering": [
+      "TC001"
+    ],
+    "Snake movement and control handling": [
+      "TC002",
+      "TC003",
+      "TC004"
+    ],
+    "Food item generation and placement": [
+      "TC005"
+    ],
+    "Collision detection (walls and self)": [
+      "TC007",
+      "TC008"
+    ],
+    "Score tracking and display": [
+      "TC009"
+    ],
+    "Game state management (start, pause, game over)": [
+      "TC002",
+      "TC010",
+      "TC011"
+    ],
+    "Snake growth mechanics": [
+      "TC005",
+      "TC006"
+    ],
+    "Difficulty scaling based on score": [
+      "TC012"
+    ],
+    "Responsive UI design": [
+      "TC013"
+    ],
+    "Control via arrow keys and WASD": [
+      "TC003",
+      "TC004"
+    ],
+    "Responsive and cross-browser compatibility": [
+      "TC013",
+      "TC014"
+    ]
+  },
+  "pass_criteria": "The system passes acceptance testing if all test cases are executed successfully, with actual results matching expected results, and all critical requirements (P0) are verified. No major UI or functional issues remain unresolved. The game demonstrates correct control handling, accurate score tracking, proper collision detection, and responsive design across supported browsers and devices.",
+  "test_environment": "Testing should be conducted on multiple browsers including Chrome, Firefox, Edge, and Safari, on devices with different screen sizes (desktop, tablet, mobile). The environment should have a stable internet connection, and the latest stable versions of the browsers. The testing setup includes a standard desktop or laptop with a modern OS (Windows, macOS, Linux) and mobile devices as applicable. Developer tools and browser consoles should be available for debugging if needed.",
+  "test_data": "No specific external test data is required. The test involves playing the game normally, with scenarios including starting, controlling, eating food, colliding, pausing, resuming, and resetting. For consistency, testers may use predefined control sequences or play manually to verify game mechanics."
+}

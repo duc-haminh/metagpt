@@ -1,0 +1,50 @@
+{
+  "architecture_description": "The system is structured into modular components to facilitate clear separation of concerns. The core components include the GameManager, which manages overall game state, score, and progression; the GameBoard, which maintains the grid, handles collision detection, line clearing, and rendering; and the Tetrimino class, which encapsulates the properties and behaviors of individual Tetris pieces. Pygame handles rendering, user input, and timing. The main game loop orchestrates event handling, game state updates, and rendering, ensuring smooth gameplay. Data flows from user inputs to the GameManager, which updates the current Tetrimino and game state, with the GameBoard rendering the current state each frame.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": ["shape", "color", "position", "rotation"],
+      "methods": ["rotate()", "move_left()", "move_right()", "drop()"]
+    },
+    "GameBoard": {
+      "properties": ["grid", "width", "height", "current_piece"],
+      "methods": ["detect_collision()", "lock_piece()", "clear_lines()", "render()"]
+    },
+    "GameManager": {
+      "properties": ["score", "level", "game_state", "next_piece"],
+      "methods": ["start_game()", "pause_game()", "resume_game()", "update_score()", "spawn_new_piece()"]
+    }
+  },
+  "data_flow": "User inputs (move, rotate, drop) are captured via Pygame events and sent to the GameManager, which updates the current Tetrimino's position or rotation. The GameManager checks for collisions via the GameBoard. When a Tetrimino locks in place, the GameBoard updates the grid, clears completed lines, and updates the score. The next Tetrimino is prepared and displayed. The rendering process draws the grid, current Tetrimino, score, and next piece each frame. The game state transitions (playing, paused, game over) are managed by the GameManager based on game events and conditions.",
+  "pygame_setup": {
+    "window_size": "800x600 pixels",
+    "frame_rate": 60,
+    "event_handling": "Initialize Pygame, set up event loop to handle key presses for movement, rotation, drop, pause, and reset. Use Pygame's clock to regulate frame rate."
+  },
+  "game_loop": "While game is running:\n  - Handle Pygame events for user input (left/right arrow, up arrow, spacebar, pause, reset)\n  - Update current Tetrimino position based on input\n  - Check for collision; if collision occurs on move down, lock piece and spawn new\n  - Detect and clear complete lines, update score\n  - Increase game speed based on level or lines cleared\n  - Render grid, Tetrimino, score, next piece\n  - Maintain frame rate with Pygame clock",
+  "state_management": "Game states are managed via a variable (e.g., 'menu', 'playing', 'paused', 'game_over'). Transitions occur based on user input and game conditions. For example, starting the game sets state to 'playing', pausing toggles to 'paused', and game over triggers 'game_over'. The main loop checks the current state to determine behavior and rendering.",
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Implemented in Tetrimino class with move_left(), move_right(), rotate() methods; controlled via Pygame events.",
+    "Collision detection": "Handled in GameBoard.detect_collision() method, checking Tetrimino position against grid boundaries and existing blocks.",
+    "Line clearing and scoring": "Implemented in GameBoard.clear_lines() with score updates in GameManager.update_score().",
+    "Game states": "Managed in GameManager with state variable, controlling game flow.",
+    "Next Tetrimino preview": "Stored in GameManager.next_piece and rendered in the UI.",
+    "Visual polish and animations": "To be added in rendering functions, not core to initial setup.",
+    "Sound effects": "Optional, to be integrated in event responses."
+  },
+  "tetrimino_details": {
+    "I": {"shape": [[1, 1, 1, 1]], "color": "Cyan"},
+    "O": {"shape": [[1, 1], [1, 1]], "color": "Yellow"},
+    "T": {"shape": [[0, 1, 0], [1, 1, 1]], "color": "Purple"},
+    "S": {"shape": [[0, 1, 1], [1, 1, 0]], "color": "Green"},
+    "Z": {"shape": [[1, 1, 0], [0, 1, 1]], "color": "Red"},
+    "J": {"shape": [[1, 0, 0], [1, 1, 1]], "color": "Blue"},
+    "L": {"shape": [[0, 0, 1], [1, 1, 1]], "color": "Orange"}
+  },
+  "scoring_system": {
+    "single_line": 100 points,
+    "double_lines": 300 points,
+    "triple_lines": 500 points,
+    "tetris (four lines)": 800 points,
+    "additional": "Score increases with level, which speeds up the game."
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central coordinator managing game flow, user input processing, and module interactions.",
+      "responsibilities": [
+        "Dispatch commands to modules",
+        "Maintain current game state",
+        "Coordinate game progression"
+      ],
+      "inputs": [
+        "User commands",
+        "Module responses"
+      ],
+      "outputs": [
+        "Game descriptions",
+        "Game state updates"
+      ]
+    },
+    "LocationManager": {
+      "description": "Handles location data, navigation, and descriptions.",
+      "responsibilities": [
+        "Provide current location description",
+        "Manage navigation options",
+        "Update location based on player movement"
+      ],
+      "inputs": [
+        "Navigation commands"
+      ],
+      "outputs": [
+        "Location descriptions",
+        "Available options"
+      ]
+    },
+    "CharacterSystem": {
+      "description": "Manages player and NPC character attributes and progression.",
+      "responsibilities": [
+        "Create and initialize characters",
+        "Update stats based on events",
+        "Handle level-ups and experience"
+      ],
+      "inputs": [
+        "Character actions",
+        "Game events"
+      ],
+      "outputs": [
+        "Updated character stats",
+        "Progression data"
+      ]
+    },
+    "InventorySystem": {
+      "description": "Tracks items held by characters, including special items like the Ring.",
+      "responsibilities": [
+        "Add/remove items",
+        "Use items",
+        "Update inventory display"
+      ],
+      "inputs": [
+        "Item acquisition",
+        "Item usage commands"
+      ],
+      "outputs": [
+        "Inventory list",
+        "Item effects applied"
+      ]
+    },
+    "CombatSystem": {
+      "description": "Manages turn-based combat sequences.",
+      "responsibilities": [
+        "Initiate combat",
+        "Process turn actions",
+        "Calculate damage and effects",
+        "Determine victory or defeat"
+      ],
+      "inputs": [
+        "Player actions",
+        "Enemy actions"
+      ],
+      "outputs": [
+        "Updated health/stats",
+        "Combat outcome"
+      ]
+    },
+    "DialogueSystem": {
+      "description": "Handles NPC interactions and branching conversations.",
+      "responsibilities": [
+        "Present dialogue options",
+        "Process player responses",
+        "Update story flags and character states"
+      ],
+      "inputs": [
+        "Player dialogue choices"
+      ],
+      "outputs": [
+        "Dialogue text",
+        "Updated story flags"
+      ]
+    },
+    "PuzzleSystem": {
+      "description": "Provides puzzles and challenges affecting game progression.",
+      "responsibilities": [
+        "Present puzzles",
+        "Evaluate player solutions",
+        "Update game flags based on success or failure"
+      ],
+      "inputs": [
+        "Player puzzle input"
+      ],
+      "outputs": [
+        "Puzzle results",
+        "Progression updates"
+      ]
+    },
+    "SaveLoadManager": {
+      "description": "Handles serialization and deserialization of game state.",
+      "responsibilities": [
+        "Save current game state",
+        "Load saved game state"
+      ],
+      "inputs": [
+        "Save/Load commands",
+        "GameState data"
+      ],
+      "outputs": [
+        "Serialized data",
+        "Restored game state"
+      ]
+    },
+    "RingMechanics": {
+      "description": "Manages the corruption mechanics of the Ring.",
+      "responsibilities": [
+        "Apply corruption effects",
+        "Modify character stats",
+        "Trigger story consequences based on corruption level"
+      ],
+      "inputs": [
+        "Ring usage",
+        "Game events"
+      ],
+      "outputs": [
+        "Updated character stats",
+        "Story flags"
+      ]
+    },
+    "FellowshipManager": {
+      "description": "Manages party composition and fellowship dynamics.",
+      "responsibilities": [
+        "Add/remove members",
+        "Adjust combat and story parameters",
+        "Track fellowship status"
+      ],
+      "inputs": [
+        "Party change commands",
+        "Game events"
+      ],
+      "outputs": [
+        "Updated fellowship roster"
+      ]
+    },
+    "Data Models": {
+      "GameState": {
+        "description": "Aggregated snapshot of all game data.",
+        "fields": {
+          "currentLocation": "Reference to Location object",
+          "playerCharacter": "Character object",
+          "inventory": "List of Item objects",
+          "storyFlags": "Dictionary of flags",
+          "fellowship": "List of Character objects",
+          "ringCorruptionLevel": "Integer (0-100)",
+          "currentModuleStates": "Module-specific state data"
+        }
+      },
+      "Character": {
+        "description": "Represents a character, player or NPC.",
+        "fields": {
+          "name": "String",
+          "stats": "Stats object",
+          "experience": "Integer",
+          "level": "Integer",
+          "statusEffects": "List of effects"
+        }
+      },
+      "Item": {
+        "description": "Represents an item, including special items like the Ring.",
+        "fields": {
+          "name": "String",
+          "type": "Enum (e.g., weapon, potion, ring)",
+          "effects": "List of Effects",
+          "description": "String"
+        }
+      },
+      "Location": {
+        "description": "Represents a game location.",
+        "fields": {
+          "name": "String",
+          "description": "String",
+          "connections": "Map of directions to other Location objects",
+          "npcs": "List of NPC objects",
+          "items": "List of Item objects"
+        }
+      },
+      "Enemy": {
+        "description": "Represents an enemy in combat.",
+        "fields": {
+          "name": "String",
+          "stats": "Stats object",
+          "abilities": "List of abilities",
+          "loot": "List of Item objects"
+        }
+      }
+    },
+    "detailed_algorithms": {
+      "Initialization Algorithm": {
+        "steps": [
+          "Load game data from storage or defaults",
+          "Initialize all modules with starting data",
+          "Set starting location, character stats, inventory, and flags",
+          "Begin game loop"
+        ]
+      },
+      "User Input Handling": {
+        "steps": [
+          "Capture input string from UI",
+          "Parse command (e.g., move north, talk to NPC, use item)",
+          "Determine action type",
+          "Invoke corresponding module functions"
+        ]
+      },
+      "Navigation Algorithm": {
+        "steps": [
+          "Receive move command",
+          "Check current location connections for direction",
+          "Update current location if valid",
+          "Retrieve location description and options",
+          "Render description to UI"
+        ]
+      },
+      "Combat Algorithm": {
+        "steps": [
+          "Initiate combat sequence",
+          "Display combat options",
+          "Player selects action",
+          "Process player action (attack, defend, use item)",
+          "Calculate damage and update enemy/player stats",
+          "Check for victory or defeat",
+          "Repeat until combat ends"
+        ]
+      },
+      "Dialogue Algorithm": {
+        "steps": [
+          "Present NPC dialogue options",
+          "Player selects response",
+          "Update story flags based on response",
+          "Trigger subsequent dialogue or actions"
+        ]
+      },
+      "Puzzle Algorithm": {
+        "steps": [
+          "Present puzzle challenge",
+          "Receive player input",
+          "Evaluate correctness",
+          "If success, update game flags and progress",
+          "If failure, possibly retry or trigger consequences"
+        ]
+      },
+      "Save/Load Algorithm": {
+        "steps": [
+          "Serialize current GameState into a data structure",
+          "Write serialized data to disk for save",
+          "On load, read data from disk",
+          "Deserialize into GameState object",
+          "Restore module states accordingly"
+        ]
+      },
+      "Ring Mechanics Algorithm": {
+        "steps": [
+          "Monitor ring usage or events triggering corruption",
+          "Adjust corruption level based on events",
+          "Apply effects to character stats (e.g., reduce willpower, increase shadow)",
+          "Check for thresholds triggering story events",
+          "Update game flags accordingly"
+        ]
+      },
+      "Fellowship Management Algorithm": {
+        "steps": [
+          "Add or remove members based on story events",
+          "Update party composition",
+          "Adjust combat parameters (e.g., attack bonuses)",
+          "Reflect changes in story interactions"
+        ]
+      },
+      "State Transition Algorithm": {
+        "steps": [
+          "Determine current context (exploration, combat, dialogue, puzzle)",
+          "Transition to appropriate state based on user actions",
+          "Ensure proper initialization and cleanup for each state"
+        ]
+      }
+    },
+    "data_structures": {
+      "Location": {
+        "name": "String",
+        "description": "String",
+        "connections": "Map<String, Location>",
+        "npcs": "List<NPC>",
+        "items": "List<Item>"
+      },
+      "Character": {
+        "name": "String",
+        "stats": {
+          "health": "Integer",
+          "strength": "Integer",
+          "intelligence": "Integer",
+          "willpower": "Integer",
+          "shadow": "Integer"
+        },
+        "experience": "Integer",
+        "level": "Integer",
+        "statusEffects": "List<String>"
+      },
+      "Item": {
+        "name": "String",
+        "type": "Enum",
+        "effects": "List<Effect>",
+        "description": "String"
+      },
+      "Effect": {
+        "name": "String",
+        "modifier": "Function or value",
+        "duration": "Integer or indefinite"
+      },
+      "GameState": {
+        "currentLocation": "Location",
+        "playerCharacter": "Character",
+        "inventory": "List<Item>",
+        "storyFlags": "Map<String, Boolean or Integer>",
+        "fellowship": "List<Character>",
+        "ringCorruptionLevel": "Integer (0-100)",
+        "currentModuleStates": "Map<String, Object>"
+      }
+    },
+    "detailed_interfaces": {
+      "User Interface": {
+        "description": "Console-based prompts and outputs.",
+        "functions": {
+          "renderText": "Displays descriptive text to the player.",
+          "getInput": "Receives command input from the player.",
+          "showOptions": "Displays choices for navigation, dialogue, or actions.",
+          "updateDisplay": "Refreshes UI after state changes."
+        }
+      },
+      "Module APIs": {
+        "LocationManager": {
+          "getDescription": "Returns current location description.",
+          "getOptions": "Returns available navigation options."
+        },
+        "CharacterSystem": {
+          "createCharacter": "Initializes a new character.",
+          "updateStats": "Modifies character attributes."
+        },
+        "InventorySystem": {
+          "addItem": "Adds an item to inventory.",
+          "removeItem": "Removes an item.",
+          "useItem": "Uses an item, applying effects."
+        },
+        "CombatSystem": {
+          "startBattle": "Begins combat with an enemy.",
+          "processTurn": "Processes a turn in combat.",
+          "endBattle": "Concludes combat, returning outcome."
+        },
+        "DialogueSystem": {
+          "startDialogue": "Begins conversation with NPC.",
+          "selectResponse": "Processes player's dialogue choice."
+        },
+        "PuzzleSystem": {
+          "presentPuzzle": "Displays puzzle challenge.",
+          "evaluateSolution": "Checks player's answer."
+        },
+        "SaveLoadManager": {
+          "saveGame": "Serializes and saves current game state.",
+          "loadGame": "Restores game state from storage."
+        },
+        "RingMechanics": {
+          "applyCorruption": "Adjusts character stats based on ring corruption.",
+          "checkThreshold": "Triggers events at certain corruption levels."
+        },
+        "FellowshipManager": {
+          "addMember": "Adds a character to party.",
+          "removeMember": "Removes a character from party."
+        }
+      },
+      "Persistence Interface": {
+        "saveGame": "Accepts GameState object, serializes, and writes to disk.",
+        "loadGame": "Reads serialized data from disk and returns GameState object."
+      }
+    }
+  }
+}

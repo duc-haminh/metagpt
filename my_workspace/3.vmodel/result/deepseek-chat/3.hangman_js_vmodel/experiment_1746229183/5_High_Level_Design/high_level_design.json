@@ -1,0 +1,100 @@
+{
+  "component_diagram": "componentDiagram\n    HangmanGame {\n        [Word Selection Module]\n        [Game Logic Controller]\n        [User Input Handler]\n        [Visual Rendering System]\n        [Score Manager]\n        [Difficulty Manager]\n    }\n    [Word Selection Module] --> [Game Logic Controller]: Provides selected word\n    [User Input Handler] --> [Game Logic Controller]: Sends player guesses\n    [Game Logic Controller] --> [Visual Rendering System]: Sends game state updates\n    [Game Logic Controller] --> [Score Manager]: Sends game results\n    [Difficulty Manager] --> [Word Selection Module]: Provides difficulty level\n    [Visual Rendering System] --> [User Input Handler]: Receives user interactions",
+  "component_interactions": {
+    "Word Selection Module": "Provides random words based on difficulty level to Game Logic Controller. Can switch between predefined list and API sources.",
+    "Game Logic Controller": "Receives words from Word Selection Module, processes guesses from User Input Handler, manages game state, and coordinates updates to other components.",
+    "User Input Handler": "Captures player inputs (letter guesses, difficulty changes), validates them, and forwards to appropriate components (Game Logic Controller or Difficulty Manager).",
+    "Visual Rendering System": "Receives game state from Game Logic Controller and renders all UI components (hangman visual, word display, keyboard, messages). Handles animations and visual feedback.",
+    "Score Manager": "Receives game results from Game Logic Controller, persists scores to localStorage, and provides score data to Visual Rendering System for display.",
+    "Difficulty Manager": "Manages difficulty setting (stored in localStorage), notifies Word Selection Module and Game Logic Controller when difficulty changes."
+  },
+  "data_flow": {
+    "initialization": {
+      "1": "Difficulty Manager loads stored difficulty setting (default: Medium)",
+      "2": "Word Selection Module loads word list based on current difficulty",
+      "3": "Score Manager loads stored scores from localStorage",
+      "4": "Visual Rendering System initializes UI with default state"
+    },
+    "game_flow": {
+      "1": "User selects difficulty (optional) \u2192 Difficulty Manager updates setting",
+      "2": "Game Logic Controller requests new word from Word Selection Module",
+      "3": "User makes guess \u2192 User Input Handler validates and forwards to Game Logic Controller",
+      "4": "Game Logic Controller updates game state, checks win/lose conditions",
+      "5": "Game Logic Controller sends state update to Visual Rendering System",
+      "6": "If game ended, Game Logic Controller sends result to Score Manager",
+      "7": "Visual Rendering System updates all UI components based on current state"
+    },
+    "reset_flow": {
+      "1": "User requests reset \u2192 Game Logic Controller clears current game state",
+      "2": "Game Logic Controller requests new word from Word Selection Module",
+      "3": "Visual Rendering System resets UI components (except scores)"
+    }
+  },
+  "algorithms": {
+    "word_selection": {
+      "input": "Difficulty level (Easy/Medium/Hard)",
+      "steps": [
+        "Filter word list by length (Easy: 3-5, Medium: 6-8, Hard: 9+)",
+        "Randomly select word from filtered list",
+        "Return selected word in uppercase"
+      ],
+      "output": "Selected word string"
+    },
+    "guess_processing": {
+      "input": "Letter guess (a-z)",
+      "steps": [
+        "Validate input is single alphabetic character",
+        "Check if letter was previously guessed",
+        "If new guess, add to guessed letters list",
+        "Check if letter exists in current word",
+        "If incorrect, increment incorrect guess count",
+        "Check win condition (all letters guessed)",
+        "Check lose condition (max incorrect guesses reached)",
+        "Return updated game state"
+      ],
+      "output": "Game state object"
+    },
+    "score_update": {
+      "input": "Game result (win/lose)",
+      "steps": [
+        "Load current scores from localStorage",
+        "Increment win or loss counter",
+        "Update streak counter (reset on loss, increment on win)",
+        "Persist updated scores to localStorage",
+        "Return updated scores"
+      ],
+      "output": "Score object {wins, losses, streak}"
+    }
+  },
+  "interfaces": {
+    "WordSelectionModule": {
+      "getRandomWord(difficulty)": "Returns random word string based on difficulty level",
+      "setWordSource(source)": "Switches between predefined list and API source"
+    },
+    "GameLogicController": {
+      "processGuess(letter)": "Validates guess and updates game state",
+      "checkGameStatus()": "Returns current game state (active/won/lost)",
+      "getCurrentWord()": "Returns word being guessed (for end-game display)",
+      "resetGame()": "Clears current game state for new game"
+    },
+    "UserInputHandler": {
+      "handleLetterGuess(letter)": "Validates and forwards letter guesses",
+      "handleDifficultyChange(level)": "Processes difficulty selection changes",
+      "handleReset()": "Processes play-again requests"
+    },
+    "VisualRenderingSystem": {
+      "updateGameState(state)": "Receives game state and updates all UI components",
+      "showEndGameMessage(result)": "Displays win/lose message with correct word",
+      "resetUI()": "Resets visual elements for new game"
+    },
+    "ScoreManager": {
+      "updateScores(result)": "Updates and persists score records",
+      "getScores()": "Returns current score object",
+      "resetScores()": "Clears all score data"
+    },
+    "DifficultyManager": {
+      "setDifficulty(level)": "Updates and persists difficulty setting",
+      "getDifficulty()": "Returns current difficulty level"
+    }
+  }
+}

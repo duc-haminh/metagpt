@@ -1,0 +1,103 @@
+{
+  "architecture_description": "The architecture follows a layered MVC pattern with emphasis on customization capabilities. Core QR generation is handled by a dedicated class that accepts multiple style parameters, while GUI components provide live customization controls. A separate validation layer ensures color combinations and sizing maintain scannability.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Accepts content, error_correction, fg_color, bg_color, size, logo_path",
+        "save": "Handles multiple formats (PNG/JPG/SVG) with quality settings",
+        "preview": "Returns PIL Image object with current settings"
+      },
+      "properties": [
+        "current_qr",
+        "style_settings",
+        "validation_rules"
+      ]
+    },
+    "CustomizationManager": {
+      "methods": {
+        "validate_colors": "Ensures minimum contrast ratio between foreground/background",
+        "apply_size_constraints": "Enforces 200-1000px boundaries",
+        "handle_logo": "Embeds logo while maintaining central QR integrity"
+      }
+    },
+    "GUIInterface": {
+      "methods": {
+        "create_color_pickers": "HSV-based color selection widgets",
+        "update_preview": "Live refresh when any customization changes",
+        "handle_batch_styling": "Applies consistent styling across multiple QR codes"
+      },
+      "properties": [
+        "color_palette",
+        "size_slider",
+        "theme_switcher"
+      ]
+    }
+  },
+  "data_flow": {
+    "customization_process": [
+      "User adjusts color/size/logo via GUI controls",
+      "ValidationManager checks parameters against scannability rules",
+      "Approved settings sent to QRGenerator instance",
+      "Generated QR image passed to preview pane",
+      "Final output processed with Pillow/SVGlib for export"
+    ]
+  },
+  "library_setup": {
+    "qrcode": {
+      "version_range": "1-40",
+      "error_correction": "L(7%), M(15%), Q(25%), H(30%)"
+    },
+    "Pillow": {
+      "color_manipulation": "HSV/RGB conversions",
+      "image_compositing": "Logo overlay using alpha channels"
+    },
+    "tkinter": {
+      "color_chooser": "Native color picker dialog",
+      "Scale widget": "Precision size slider"
+    },
+    "svglib": {
+      "vector_export": "SVG path generation"
+    }
+  },
+  "main_workflow": {
+    "customization_steps": [
+      "1. User sets base content and error correction level",
+      "2. Color selection via hex input or palette picker",
+      "3. Size adjustment with live dimension display",
+      "4. Optional logo upload with automatic positioning",
+      "5. Real-time preview validation scan simulation",
+      "6. Format-specific export with quality options"
+    ]
+  },
+  "error_handling": {
+    "color_errors": {
+      "low_contrast": "Warn when fg/bg colors risk unscannability",
+      "invalid_hex": "Regex validation for #RRGGBB format"
+    },
+    "size_errors": {
+      "out_of_bounds": "Force-clamp values to 200-1000px range"
+    },
+    "logo_errors": {
+      "oversized_logo": "Auto-resize to 15% of QR size",
+      "opaque_background": "Add white padding under transparent logos"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Error correction selection": "QRGenerator constructor parameter"
+    },
+    "P1": {
+      "Color customization": "HSV color pickers + hex validation",
+      "Size slider": "Tkinter Scale widget with pixel labels",
+      "SVG export": "Pillow+svglib pipeline"
+    },
+    "P2": {
+      "Logo embedding": "CustomizationManager.handle_logo()",
+      "Dark/light theme": "GUIInterface.theme_switcher"
+    },
+    "User Stories": {
+      "Designer customization": "Color/size/logo workflow",
+      "Technical error levels": "QR correction parameter binding"
+    }
+  }
+}

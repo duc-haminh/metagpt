@@ -1,0 +1,205 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that selecting multiple Excel files loads them correctly into the system and updates the file list in UI.",
+      "steps": [
+        "User clicks 'Browse' and selects multiple .xlsx and .xls files.",
+        "FileManager loads each file into pandas DataFrames.",
+        "UI updates the file list display."
+      ],
+      "expected_results": [
+        "All selected files are loaded without errors.",
+        "File list in UI reflects the selected files accurately."
+      ]
+    },
+    {
+      "id": "TC2",
+      "description": "Test preview functionality for a selected Excel file.",
+      "steps": [
+        "User selects a file from the list.",
+        "User clicks 'Preview'.",
+        "DataProcessor reads the file and retrieves data.",
+        "UI displays the data in the scrollable table."
+      ],
+      "expected_results": [
+        "DataProcessor successfully reads the file.",
+        "Preview table displays correct data with proper scrolling."
+      ]
+    },
+    {
+      "id": "TC3",
+      "description": "Test merging multiple loaded Excel files.",
+      "steps": [
+        "User selects multiple files.",
+        "User clicks 'Merge Files'.",
+        "DataProcessor merges DataFrames into a single DataFrame.",
+        "UI updates to show the merged data preview."
+      ],
+      "expected_results": [
+        "DataFrames are concatenated correctly.",
+        "Merged data is displayed accurately in the preview panel."
+      ]
+    },
+    {
+      "id": "TC4",
+      "description": "Test null value handling with 'Replace with N/A' option.",
+      "steps": [
+        "User initiates null handling dialog.",
+        "Selects 'Replace with N/A' option.",
+        "DataProcessor applies fillna('N/A') to the current DataFrame.",
+        "UI updates the preview to reflect null replacements."
+      ],
+      "expected_results": [
+        "Null values are replaced with 'N/A'.",
+        "Preview displays updated data with nulls replaced."
+      ]
+    },
+    {
+      "id": "TC5",
+      "description": "Test null value handling with 'Skip Nulls' option.",
+      "steps": [
+        "User initiates null handling dialog.",
+        "Selects 'Skip Nulls' option.",
+        "DataProcessor applies dropna() to remove nulls.",
+        "UI updates the preview to show data without nulls."
+      ],
+      "expected_results": [
+        "Rows with nulls are removed.",
+        "Preview displays data with nulls skipped."
+      ]
+    },
+    {
+      "id": "TC6",
+      "description": "Test exporting merged data to an Excel file.",
+      "steps": [
+        "User clicks 'Export' button after merging data.",
+        "FileManager saves the data to specified filename.",
+        "System confirms successful save."
+      ],
+      "expected_results": [
+        "Merged data is saved correctly in an Excel file.",
+        "User receives confirmation message."
+      ]
+    },
+    {
+      "id": "TC7",
+      "description": "Verify error handling when loading an unsupported or corrupted file.",
+      "steps": [
+        "User attempts to load a corrupted or unsupported file.",
+        "FileManager encounters an error during load.",
+        "Error message is sent to UI and displayed to user."
+      ],
+      "expected_results": [
+        "Error is caught and handled gracefully.",
+        "User is notified with an appropriate message."
+      ]
+    },
+    {
+      "id": "TC8",
+      "description": "Test interaction between DataProcessor and FileManager during save operation.",
+      "steps": [
+        "DataProcessor prepares data for saving.",
+        "UI triggers save via FileManager.",
+        "FileManager writes data to disk."
+      ],
+      "expected_results": [
+        "Data is saved correctly without data loss or corruption.",
+        "System confirms successful save."
+      ]
+    },
+    {
+      "id": "TC9",
+      "description": "Test the complete data flow from file selection to data display and export.",
+      "steps": [
+        "User selects multiple files.",
+        "User previews a file.",
+        "User merges files.",
+        "User handles nulls with chosen option.",
+        "User exports the final data.",
+        "System performs each step with correct data transfer and UI updates."
+      ],
+      "expected_results": [
+        "All steps execute successfully with correct data flow.",
+        "UI reflects each operation accurately.",
+        "Final exported file contains the expected merged and processed data."
+      ]
+    }
+  ],
+  "component_coverage": {
+    "MainWindow": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8",
+      "TC9"
+    ],
+    "FileManager": [
+      "TC1",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "DataProcessor": [
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC8",
+      "TC9"
+    ],
+    "UIController": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8",
+      "TC9"
+    ]
+  },
+  "pass_criteria": [
+    "All test cases execute without critical errors.",
+    "Data is correctly loaded, processed, merged, and exported as per specifications.",
+    "Error handling mechanisms trigger appropriately and inform the user.",
+    "UI updates accurately reflect the system state after each operation.",
+    "Component interactions occur seamlessly without data loss or inconsistency."
+  ],
+  "test_environment": {
+    "hardware": "Standard desktop or laptop with minimum 8GB RAM and dual-core processor.",
+    "software": "Python 3.8+, pandas, openpyxl, xlrd, PySimpleGUI, and necessary dependencies installed.",
+    "operating_system": "Windows 10/11, macOS, or Linux with GUI support.",
+    "test_files": "Sample Excel files (.xlsx and .xls) with varied data, including nulls and corrupted files for error testing."
+  },
+  "test_data": {
+    "valid_files": [
+      "sample1.xlsx",
+      "sample2.xls",
+      "sample_with_nulls.xlsx"
+    ],
+    "invalid_files": [
+      "corrupted_file.xlsx",
+      "unsupported_format.txt"
+    ],
+    "sample_data": [
+      {
+        "file": "sample1.xlsx",
+        "content": "Tabular data with headers and multiple rows, some nulls."
+      },
+      {
+        "file": "sample2.xls",
+        "content": "Similar structure to sample1 with different data."
+      },
+      {
+        "file": "sample_with_nulls.xlsx",
+        "content": "Data containing null values in various columns."
+      }
+    ]
+  }
+}

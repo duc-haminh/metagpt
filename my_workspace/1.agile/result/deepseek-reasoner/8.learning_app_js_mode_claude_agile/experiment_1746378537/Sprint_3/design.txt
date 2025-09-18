@@ -1,0 +1,21 @@
+{
+  "architecture_description": "Client-server architecture with client-side state management for real-time progress tracking. Core components: UserProfile (handles user data and preferences), ProgressTracker (manages learning metrics and history), and ContentManager (loads exercises). Data persisted in localStorage for offline access, with optional cloud sync via REST APIs. Profile and progress components interact through a central EventBus for state synchronization.",
+  "class_diagram": "classDiagram\n    class UserProfile {\n        +String userId\n        +String username\n        +String email\n        +Date joinDate\n        +LearningPreferences prefs\n        +updateProfile()\n        +getLearningPreferences()\n    }\n\n    class ProgressTracker {\n        +Map<String, ProgressMetric> metrics\n        +recordExerciseResult()\n        +calculateStreak()\n        +generateProgressReport()\n        +syncWithStorage()\n    }\n\n    class ProgressDashboard {\n        +renderProgressWheel()\n        +updateTrendCharts()\n        +showDailySummary()\n    }\n\n    class ExerciseManager {\n        +fetchContent()\n        +handleUserResponse()\n        +provideFeedback()\n    }\n\n    UserProfile -- ProgressTracker : updates\n    ProgressTracker -- ProgressDashboard : provides data\n    ExerciseManager -- ProgressTracker : sends results\n    UserProfile -- ExerciseManager : provides preferences",
+  "data_flow": "1. User completes exercise -> ExerciseManager validates response\n2. ExerciseManager sends {userId, exerciseId, score} to ProgressTracker\n3. ProgressTracker updates localStorage:\n   - Updates daily streak counter\n   - Adds to exercise history\n   - Recalculates mastery levels\n4. Dashboard components poll ProgressTracker every 5min for updates\n5. Profile page combines UserProfile data + ProgressTracker statistics",
+  "ui_design": "Progress Tracking UI Components:\n- Progress Wheel: Central animated SVG showing daily goal completion\n- Trend Sparklines: Mini line charts for 30-day vocabulary retention & grammar accuracy\n- Achievement Badges: Profile page medals with unlock conditions\n- Session Summary Modal: Post-exercise overlay showing XP gained and streak updates\n\nProfile Components:\n- Editable Profile Card: Avatar, bio, and learning goals\n- Stats Panel: Total learned words, current streak, accuracy percentages\n- Preferences Drawer: Toggle for dark mode/feedback sounds\n\nBehavior:\n- Real-time progress updates via CustomEvents\n- Dashboard virtualization for large history datasets\n- LocalStorage fallback when offline",
+  "state_management": "State Types:\n1. Persistent State (localStorage):\n   - userProfile: {id, preferences, history}\n   - progressData: {metrics, streaks, exerciseLog}\n\n2. Session State (memory):\n   - currentExercise: {type, progress, attempts}\n   - uiState: {activeDashboardTab, selectedMetrics}\n\nUpdate Flow:\n- Immutable progress records via Object.freeze()\n- Debounced localStorage writes (300ms)\n- History capped to last 100 sessions\n- Batch updates for exercise sequences",
+  "requirements_mapping": {
+    "PRD Requirements": [
+      "User registration and progress storage (P0)": "UserProfile class + localStorage integration",
+      "Interactive progress dashboard (P1)": "ProgressDashboard component with Chart.js visualizations",
+      "Progress tracking personalization (P0)": "ProgressTracker.calculateMasteryPath() algorithm",
+      "Mobile-responsive UI": "CSS Grid layout with media queries",
+      "Self-paced learning paths": "ProgressTracker-generated recommendations in profile"
+    ],
+    "User Stories Addressed": [
+      "Measure daily improvement": "Daily streak counter & session history",
+      "Visual learning trends": "Sparkline charts & progress heatmap",
+      "Profile personalization": "Editable profile card & preference toggles"
+    ]
+  }
+}

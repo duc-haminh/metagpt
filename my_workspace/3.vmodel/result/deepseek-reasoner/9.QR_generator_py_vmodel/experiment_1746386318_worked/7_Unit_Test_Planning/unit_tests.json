@@ -1,0 +1,199 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "QR Generation with Valid Input",
+      "steps": [
+        "Provide valid ASCII data (100 characters)",
+        "Set error correction to 'M'",
+        "Generate QR code"
+      ],
+      "expected": "PIL Image (300x300) with correct data encoding",
+      "components": [
+        "QR_Code_Generator_Core"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "description": "Data Overflow Handling",
+      "steps": [
+        "Provide 600 character input",
+        "Set version to auto",
+        "Generate QR code"
+      ],
+      "expected": "Auto-select version 40 with successful generation",
+      "components": [
+        "QR_Code_Generator_Core"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "description": "Color Customization Validation",
+      "steps": [
+        "Set foreground color to #FF0000",
+        "Set background to #00FF00AA",
+        "Generate QR code"
+      ],
+      "expected": "QR code with red modules and transparent green background",
+      "components": [
+        "Customization_Manager"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "description": "SVG Output Precision",
+      "steps": [
+        "Generate SVG format QR",
+        "Inspect path coordinates"
+      ],
+      "expected": "All coordinates have <= 3 decimal places",
+      "components": [
+        "Customization_Manager",
+        "File_Exporter"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "description": "Preview Throttling",
+      "steps": [
+        "Trigger 10 rapid input changes",
+        "Measure preview updates"
+      ],
+      "expected": "Updates occur <= 2 times with 500ms debounce",
+      "components": [
+        "UI_Controller",
+        "Preview_Handler"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "description": "Batch CSV Processing",
+      "steps": [
+        "Load CSV with 100 valid rows",
+        "Execute batch process",
+        "Monitor output"
+      ],
+      "expected": "100 files generated with 100% success rate",
+      "components": [
+        "Batch_Processor"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "description": "Invalid Color Format Handling",
+      "steps": [
+        "Set background color to 'invalid_color'",
+        "Attempt generation"
+      ],
+      "expected": "Visual error indicator with validation message",
+      "components": [
+        "UI_Controller",
+        "Input_Validator"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "description": "Export Format Compatibility",
+      "steps": [
+        "Export same QR as PNG/JPG/SVG",
+        "Verify file signatures"
+      ],
+      "expected": "Correct magic numbers for each format",
+      "components": [
+        "File_Exporter"
+      ]
+    },
+    {
+      "id": "TC-009",
+      "description": "Concurrent Batch Execution",
+      "steps": [
+        "Start 2 simultaneous batches",
+        "Monitor resource usage"
+      ],
+      "expected": "Independent execution with proper thread allocation",
+      "components": [
+        "Batch_Processor"
+      ]
+    },
+    {
+      "id": "TC-010",
+      "description": "Minimum Size Enforcement",
+      "steps": [
+        "Set output size to 150px",
+        "Generate QR code"
+      ],
+      "expected": "Auto-correct to 200px output",
+      "components": [
+        "Customization_Manager"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "UI_Controller": [
+      "TC-005",
+      "TC-007"
+    ],
+    "QR_Code_Generator_Core": [
+      "TC-001",
+      "TC-002"
+    ],
+    "Customization_Manager": [
+      "TC-003",
+      "TC-004",
+      "TC-010"
+    ],
+    "Batch_Processor": [
+      "TC-006",
+      "TC-009"
+    ],
+    "File_Exporter": [
+      "TC-004",
+      "TC-008"
+    ],
+    "Input_Validator": [
+      "TC-007"
+    ]
+  },
+  "pass_criteria": {
+    "all_tests_pass": true,
+    "coverage_threshold": "100% component coverage",
+    "error_handling": "All invalid inputs handled gracefully",
+    "performance": "Generation time <500ms per QR (avg)",
+    "resource_management": "No memory leaks after batch processing"
+  },
+  "test_environment": {
+    "python_version": "3.9+",
+    "dependencies": [
+      "qrcode==7.4.2",
+      "Pillow==9.0.0",
+      "svgwrite==1.4.3"
+    ],
+    "os": [
+      "Windows 10",
+      "Ubuntu 22.04"
+    ],
+    "hardware": {
+      "min_ram": "4GB",
+      "cpu": "Dual-core 2GHz+"
+    }
+  },
+  "test_data": {
+    "valid_csv": "test_data/valid_100rows.csv",
+    "invalid_csv": "test_data/missing_headers.csv",
+    "test_strings": {
+      "min_length": "1 character",
+      "max_length": "500 ASCII characters",
+      "overflow": "600 characters"
+    },
+    "color_samples": [
+      "#FF0000",
+      "#00FF00AA",
+      "invalid_color"
+    ],
+    "output_formats": [
+      "PNG",
+      "JPG",
+      "SVG"
+    ]
+  }
+}

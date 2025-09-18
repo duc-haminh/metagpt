@@ -1,0 +1,275 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify user registration and login flow with backend authentication service",
+      "preconditions": "Backend server is running; database is accessible",
+      "steps": [
+        "Send registration request with valid user data",
+        "Receive registration success response",
+        "Send login request with registered credentials",
+        "Receive authentication token/session confirmation"
+      ],
+      "expected_results": [
+        "User is successfully registered and authenticated",
+        "Session or JWT token is issued and stored appropriately"
+      ]
+    },
+    {
+      "id": "TC002",
+      "description": "Test retrieval of vocabulary flashcards after user login",
+      "preconditions": "User is authenticated",
+      "steps": [
+        "Send request to VocabularyBuilder API for flashcards",
+        "Receive list of vocabulary words with definitions and difficulty levels"
+      ],
+      "expected_results": [
+        "Correct vocabulary data is returned",
+        "Data aligns with user's proficiency level"
+      ]
+    },
+    {
+      "id": "TC003",
+      "description": "Test grammar exercise fetch and submission with instant feedback",
+      "preconditions": "User is logged in and has access to Grammar module",
+      "steps": [
+        "Request a grammar exercise from API",
+        "Display question and options in UI",
+        "Submit user answer",
+        "Receive feedback and explanation"
+      ],
+      "expected_results": [
+        "Exercise data is correctly fetched",
+        "Feedback is accurate and provided instantly"
+      ]
+    },
+    {
+      "id": "TC004",
+      "description": "Test pronunciation practice with speech recognition and evaluation",
+      "preconditions": "SpeechRecognitionModule integrated with external API",
+      "steps": [
+        "User initiates speech recording in UI",
+        "Audio is sent to SpeechRecognitionModule",
+        "Recognition result is received",
+        "Pronunciation is evaluated against reference text",
+        "Feedback is displayed to user"
+      ],
+      "expected_results": [
+        "Speech is recognized accurately",
+        "Pronunciation evaluation is consistent with external API results",
+        "Feedback is timely and accurate"
+      ]
+    },
+    {
+      "id": "TC005",
+      "description": "Test conversation AI response generation and dialogue management",
+      "preconditions": "ConversationAI module connected to GPT-based API",
+      "steps": [
+        "User inputs a prompt in chat UI",
+        "Prompt is sent to ConversationAI",
+        "AI generates a response",
+        "Response is displayed in chat interface"
+      ],
+      "expected_results": [
+        "AI responses are relevant and contextually appropriate",
+        "Dialogue flow is maintained across multiple exchanges"
+      ]
+    },
+    {
+      "id": "TC006",
+      "description": "Verify progress analytics data collection and report generation",
+      "preconditions": "User has completed activities across modules",
+      "steps": [
+        "Activities are performed (e.g., exercises, speech practice, conversation)",
+        "Progress data is sent to ProgressAnalytics",
+        "Generate and retrieve progress report"
+      ],
+      "expected_results": [
+        "All activity data is accurately recorded",
+        "Reports reflect correct progress and activity summaries"
+      ]
+    },
+    {
+      "id": "TC007",
+      "description": "Test gamification engine awarding badges and points after activity completion",
+      "preconditions": "User completes a milestone activity",
+      "steps": [
+        "Activity completion triggers gamification update",
+        "Engine awards badges/points",
+        "User profile reflects new badges/points"
+      ],
+      "expected_results": [
+        "Badges and points are correctly awarded",
+        "User profile UI updates accordingly"
+      ]
+    },
+    {
+      "id": "TC008",
+      "description": "Test content update and publishing via AdminContentManager",
+      "preconditions": "Admin access to content management system",
+      "steps": [
+        "Admin updates content in ContentModule",
+        "Publish update",
+        "Verify content is updated in frontend"
+      ],
+      "expected_results": [
+        "Content updates are successfully saved and published",
+        "Updated content is visible in user interface"
+      ]
+    },
+    {
+      "id": "TC009",
+      "description": "Verify end-to-end interaction from frontend request to backend response for a vocabulary flashcard",
+      "preconditions": "User logged in and frontend connected to backend",
+      "steps": [
+        "User requests a vocabulary flashcard via UI",
+        "Frontend sends AJAX request to APIController",
+        "APIController routes to VocabularyBuilder",
+        "VocabularyBuilder retrieves data from database",
+        "Response is sent back through APIController to frontend",
+        "UI displays the flashcard"
+      ],
+      "expected_results": [
+        "Data flows correctly through all layers",
+        "Flashcard displays accurate word and definition"
+      ]
+    },
+    {
+      "id": "TC010",
+      "description": "Test system behavior when speech recognition API fails or returns errors",
+      "preconditions": "SpeechRecognitionModule integrated with external API",
+      "steps": [
+        "Simulate API failure or timeout during speech recognition",
+        "User attempts pronunciation practice",
+        "System handles error gracefully and notifies user"
+      ],
+      "expected_results": [
+        "Error is handled without system crash",
+        "User receives clear error message or retry option"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "User": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007",
+      "TC008",
+      "TC009",
+      "TC010"
+    ],
+    "AuthenticationService": [
+      "TC001"
+    ],
+    "ContentModule": [
+      "TC002",
+      "TC003",
+      "TC008",
+      "TC009"
+    ],
+    "VocabularyBuilder": [
+      "TC002",
+      "TC009"
+    ],
+    "GrammarExercise": [
+      "TC003"
+    ],
+    "SpeechRecognitionModule": [
+      "TC004",
+      "TC010"
+    ],
+    "ConversationAI": [
+      "TC005"
+    ],
+    "ProgressAnalytics": [
+      "TC006"
+    ],
+    "GamificationEngine": [
+      "TC007"
+    ],
+    "APIController": [
+      "TC009"
+    ],
+    "AdminContentManager": [
+      "TC008"
+    ]
+  },
+  "pass_criteria": [
+    "All test cases execute successfully with expected results",
+    "Data flows correctly between components without errors",
+    "System handles errors gracefully and provides user feedback",
+    "Content updates are reflected accurately in the UI",
+    "User activities are correctly tracked and reported",
+    "Gamification elements are awarded appropriately",
+    "Speech recognition and AI modules respond within acceptable latency"
+  ],
+  "test_environment": {
+    "servers": "Backend Flask server with connected PostgreSQL database",
+    "frontend": "Responsive web UI accessible via desktop and mobile browsers",
+    "external APIs": "Google Cloud Speech API, GPT-based conversation API",
+    "testing tools": "Postman for API testing, Selenium or Cypress for UI testing, mock API endpoints for external services",
+    "network": "Stable internet connection with simulated failure scenarios",
+    "security": "Test accounts with appropriate permissions, secure environment for data privacy"
+  },
+  "test_data": {
+    "users": [
+      {
+        "username": "testuser1",
+        "email": "test1@example.com",
+        "password": "Password123"
+      },
+      {
+        "username": "testuser2",
+        "email": "test2@example.com",
+        "password": "Password123"
+      }
+    ],
+    "content": {
+      "vocabulary": [
+        {
+          "word": "example",
+          "definition": "a representative form or pattern"
+        }
+      ],
+      "grammar": [
+        {
+          "question": "Choose the correct form",
+          "options": [
+            "is",
+            "are"
+          ],
+          "correct_answer": "is"
+        }
+      ],
+      "cultural_notes": [
+        {
+          "title": "Greetings",
+          "content": "Common greetings in English"
+        }
+      ]
+    },
+    "activities": [
+      {
+        "type": "exercise",
+        "id": 1
+      },
+      {
+        "type": "speech",
+        "id": 2
+      },
+      {
+        "type": "conversation",
+        "id": 3
+      }
+    ],
+    "badges": [
+      "Beginner",
+      "Vocabulary Master",
+      "Grammar Guru"
+    ]
+  }
+}

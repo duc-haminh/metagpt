@@ -1,0 +1,96 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description).",
+      "result": "Pass",
+      "details": "Expense was successfully added with all fields populated and displayed in the history list."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that the expense history displays all added expenses in a list or table format.",
+      "result": "Pass",
+      "details": "All added expenses were displayed in a table format, sorted by date (newest first)."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an existing expense can be edited.",
+      "result": "Pass",
+      "details": "Expense was successfully edited and updated in the history list with modified details."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that an existing expense can be deleted.",
+      "result": "Pass",
+      "details": "Expense was successfully deleted and removed from the history list."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are displayed correctly.",
+      "result": "Fail",
+      "details": "Summary statistics section did not display any visual representation of expenses by category."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the application is responsive and works on both mobile and desktop devices.",
+      "result": "Pass",
+      "details": "UI adapted correctly to different screen sizes, with proper stacking on mobile devices."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that data persists across sessions.",
+      "result": "Fail",
+      "details": "Previously added expenses were not present after reopening the application."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the interactive UI elements (buttons, forms) work as expected.",
+      "result": "Pass",
+      "details": "All buttons and form elements were interactive and functioned as intended."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 8,
+    "passed": 6,
+    "failed": 2,
+    "pass_percentage": 75.0
+  },
+  "requirements_verified": {
+    "P0": {
+      "TC1": "Pass",
+      "TC2": "Pass",
+      "TC3": "Pass",
+      "TC4": "Pass",
+      "TC6": "Pass"
+    },
+    "P1": {
+      "TC5": "Fail",
+      "TC8": "Pass"
+    },
+    "P2": {}
+  },
+  "issues_found": [
+    {
+      "test_id": "TC5",
+      "description": "Summary statistics by category are not displayed.",
+      "severity": "Medium",
+      "details": "The application does not show any visual representation (pie chart, bar graph) of expenses by category as expected."
+    },
+    {
+      "test_id": "TC7",
+      "description": "Data does not persist across sessions.",
+      "severity": "High",
+      "details": "Expenses are lost when the browser is closed and reopened, indicating a lack of local storage or database integration."
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "TC5 - Missing summary statistics",
+      "recommendation": "Implement a charting library (such as Chart.js) to visualize expense data by category. Ensure the summary section updates dynamically when new expenses are added."
+    },
+    {
+      "issue": "TC7 - Data persistence",
+      "recommendation": "Implement local storage or connect to a backend database to persist expense data. Ensure data is loaded when the application starts."
+    }
+  ]
+}

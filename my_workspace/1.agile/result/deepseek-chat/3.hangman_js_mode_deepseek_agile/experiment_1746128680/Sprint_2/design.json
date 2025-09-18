@@ -1,0 +1,40 @@
+{
+  "architecture_description": "The Hangman Game architecture is designed with a clear separation between game logic and presentation. The system consists of three main components: 1) Word Selection Component responsible for managing the word bank and selecting random words, 2) Game State Manager that handles all game rules, progress tracking, and state transitions, and 3) UI Components that render the game interface and handle user interactions. The architecture follows a unidirectional data flow where user actions trigger state updates which then propagate to the UI components for rendering.",
+  "class_diagram": "classDiagram\n    class WordSelector {\n        +wordBank: Array\n        +getRandomWord(): String\n    }\n    \n    class GameState {\n        -currentWord: String\n        -guessedLetters: Array\n        -remainingAttempts: Number\n        -score: Number\n        -gameStatus: String\n        +processGuess(letter): void\n        +resetGame(): void\n        +getDisplayWord(): String\n        +getGameStatus(): String\n    }\n    \n    class UIComponent {\n        -keyboard: HTMLElement\n        -wordDisplay: HTMLElement\n        -attemptsDisplay: HTMLElement\n        -scoreDisplay: HTMLElement\n        +render(gameState): void\n        +handleInput(callback): void\n        +updateResetButton(callback): void\n    }\n    \n    WordSelector --> GameState : provides word\n    GameState --> UIComponent : state updates\n    UIComponent --> GameState : user actions",
+  "data_flow": "1. On initialization, WordSelector provides a random word to GameState\n2. UIComponent renders initial game state (blanks for letters, full attempts)\n3. User interacts with on-screen keyboard (UIComponent)\n4. UIComponent sends guess to GameState\n5. GameState validates guess, updates internal state (guessed letters, attempts, score)\n6. GameState checks win/lose conditions and updates gameStatus if needed\n7. Updated GameState is passed to UIComponent for re-rendering\n8. Cycle repeats until game ends (win/lose)\n9. Reset action clears GameState and requests new word from WordSelector",
+  "ui_design": {
+    "word_display": "Dynamic element showing underscores for unguessed letters and revealed letters for correct guesses. Updates after each guess.",
+    "keyboard_interface": "On-screen keyboard with buttons for each letter. Disabled state for already guessed letters. Visual feedback (color change) for correct/incorrect guesses.",
+    "attempts_display": "Numerical counter showing remaining attempts (6 to 0). Visual indicator (e.g., hangman drawing) optional.",
+    "score_display": "Shows current score based on correct guesses. Increments after each correct letter.",
+    "reset_button": "Always visible button that resets all game state and starts new game.",
+    "message_area": "Displays game status messages (win/lose notifications, instructions).",
+    "behavior": "All UI components respond to state changes from GameState. Keyboard inputs are disabled when game is not in 'playing' state. Visual feedback is immediate after each guess."
+  },
+  "state_management": {
+    "states": {
+      "playing": "Active game state accepting guesses. UI updates after each interaction.",
+      "won": "Triggered when all letters are guessed correctly. Shows win message, disables input.",
+      "lost": "Triggered when attempts reach 0. Shows lose message with correct word, disables input."
+    },
+    "transitions": {
+      "initialize": "playing (with fresh state)",
+      "correct_guess": "playing (until word complete) \u2192 won",
+      "incorrect_guess": "playing (until attempts exhausted) \u2192 lost",
+      "reset": "any state \u2192 playing (with new word)"
+    },
+    "persistence": "Current game state is maintained in memory only. No persistent storage between sessions."
+  },
+  "requirements_mapping": {
+    "Player guesses letters": "Handled by UIComponent keyboard and GameState.processGuess()",
+    "Display word state": "UIComponent.wordDisplay renders GameState.getDisplayWord()",
+    "Remaining attempts": "GameState tracks attempts, UIComponent.attemptsDisplay shows count",
+    "Guessed letters": "GameState.guessedLetters array, UIComponent keyboard shows disabled buttons",
+    "User interface": "UIComponent handles all interface rendering and interactions",
+    "Reset button": "UIComponent.resetButton triggers GameState.resetGame()",
+    "Scoring system": "GameState.score property, displayed by UIComponent.scoreDisplay",
+    "Word bank": "WordSelector.wordBank contains the 50+ words",
+    "Visual feedback": "UIComponent provides color coding and status messages",
+    "New game": "Reset functionality through GameState.resetGame()"
+  }
+}

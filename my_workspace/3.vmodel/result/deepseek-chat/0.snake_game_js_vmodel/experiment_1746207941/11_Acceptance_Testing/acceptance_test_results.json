@@ -1,0 +1,114 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify snake movement using arrow keys",
+      "result": "Pass",
+      "notes": "Snake correctly responded to all arrow key inputs"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify snake movement using WASD keys",
+      "result": "Pass",
+      "notes": "Snake correctly responded to all WASD key inputs"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify random food generation",
+      "result": "Pass",
+      "notes": "Food appeared at random positions on the grid"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify snake growth when eating food",
+      "result": "Pass",
+      "notes": "Snake length increased by one segment after each food consumption"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify game over when snake hits the wall",
+      "result": "Pass",
+      "notes": "Game correctly ended when snake collided with wall"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify game over when snake hits itself",
+      "result": "Pass",
+      "notes": "Game correctly ended when snake collided with its own body"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify score tracking",
+      "result": "Pass",
+      "notes": "Score increased by 1 for each food eaten"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify game states (start, pause, game over)",
+      "result": "Fail",
+      "notes": "Pause functionality not working as expected"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify increasing difficulty as score rises",
+      "result": "Pass",
+      "notes": "Snake speed increased gradually with higher scores"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify UI layout and colors",
+      "result": "Pass",
+      "notes": "All UI elements matched design specifications"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify responsiveness on different screen sizes",
+      "result": "Fail",
+      "notes": "Layout issues observed on mobile devices"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 11,
+    "passed": 9,
+    "failed": 2,
+    "pass_percentage": 81.82
+  },
+  "requirements_verified": {
+    "Snake controlled by arrow keys or WASD": "Verified",
+    "Food items appear randomly on the grid": "Verified",
+    "Snake grows when food is eaten": "Verified",
+    "Game over when snake hits walls or itself": "Verified",
+    "Score tracking": "Verified",
+    "Game states (start, pause, game over)": "Partially Verified",
+    "Increasing difficulty as the score rises": "Verified",
+    "UI Design draft": "Partially Verified"
+  },
+  "issues_found": [
+    {
+      "test_case": "TC8",
+      "description": "Pause functionality not working",
+      "severity": "Medium",
+      "details": "Clicking pause button does not stop snake movement"
+    },
+    {
+      "test_case": "TC11",
+      "description": "Responsiveness issues on mobile",
+      "severity": "High",
+      "details": "Game grid does not scale properly on smaller screens, controls are difficult to use"
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "Pause functionality",
+      "recommendation": "Review and fix the pause button event handler and game state management logic"
+    },
+    {
+      "issue": "Mobile responsiveness",
+      "recommendation": "Implement responsive design adjustments including grid scaling and touch controls optimization"
+    },
+    {
+      "issue": "General",
+      "recommendation": "Conduct additional testing on pause functionality and mobile responsiveness after fixes are implemented"
+    }
+  ]
+}

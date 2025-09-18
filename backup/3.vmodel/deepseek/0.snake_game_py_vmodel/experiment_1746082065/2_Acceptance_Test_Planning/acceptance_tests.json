@@ -1,0 +1,79 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test snake movement with arrow keys",
+      "expected_result": "Snake moves in the direction of the pressed arrow key (up, down, left, right)."
+    },
+    {
+      "id": "TC2",
+      "description": "Test food generation on the screen",
+      "expected_result": "Food appears randomly within the playable area."
+    },
+    {
+      "id": "TC3",
+      "description": "Test snake growth when eating food",
+      "expected_result": "Snake length increases by one segment after consuming food."
+    },
+    {
+      "id": "TC4",
+      "description": "Test collision with walls",
+      "expected_result": "Game ends when the snake collides with the wall."
+    },
+    {
+      "id": "TC5",
+      "description": "Test collision with itself",
+      "expected_result": "Game ends when the snake collides with its own body."
+    },
+    {
+      "id": "TC6",
+      "description": "Test score increment after eating food",
+      "expected_result": "Score increases by 1 for each food consumed."
+    },
+    {
+      "id": "TC7",
+      "description": "Test game state transitions (start, pause, game over)",
+      "expected_result": "Game correctly transitions between start, pause, and game over states."
+    },
+    {
+      "id": "TC8",
+      "description": "Test difficulty increase with higher score",
+      "expected_result": "Snake speed increases as the score rises."
+    }
+  ],
+  "requirement_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "P1": [
+      "TC7"
+    ],
+    "P2": [
+      "TC8"
+    ]
+  },
+  "pass_criteria": {
+    "snake_movement": "Snake must move correctly in all directions.",
+    "food_generation": "Food must spawn randomly within the playable area.",
+    "snake_growth": "Snake must grow by one segment per food consumed.",
+    "collision_detection": "Game must end on wall or self-collision.",
+    "score_tracking": "Score must increment correctly.",
+    "game_states": "Game must transition between states properly.",
+    "difficulty_scaling": "Speed must increase with higher score."
+  },
+  "test_environment": {
+    "os": "Windows/Linux/macOS",
+    "software": "Python 3.8+, Pygame 2.0+",
+    "hardware": "Standard PC with keyboard input"
+  },
+  "test_data": {
+    "snake_initial_position": "Center of the screen.",
+    "food_spawn_locations": "Random coordinates within the playable grid.",
+    "score_trigger_values": "Scores at 5, 10, 15 to test difficulty scaling."
+  }
+}

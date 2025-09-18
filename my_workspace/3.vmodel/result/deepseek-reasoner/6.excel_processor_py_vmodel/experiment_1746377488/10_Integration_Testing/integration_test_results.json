@@ -1,0 +1,81 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC-INT-01",
+      "result": "FAIL",
+      "details": "Invalid file validation failed to detect CSV renamed as .xlsx. Error dialog not triggered for invalid file. StatusBar count remained at 3 after removal."
+    },
+    {
+      "id": "TC-INT-02",
+      "result": "PASS",
+      "details": "Merged dataset contained 15,342 rows (sum of source files). Preview rendered 100 rows with 'N/A' nulls. Status progression matched operational states."
+    },
+    {
+      "id": "TC-INT-03",
+      "result": "PARTIAL_PASS",
+      "details": "Error dialog displayed for corrupt file, but invalid_files list not updated. Subsequent merge succeeded after retry with valid files."
+    },
+    {
+      "id": "TC-INT-04",
+      "result": "FAIL",
+      "details": "Exported file column order mismatched preview. Reopened file showed 12% fewer rows than expected after null processing."
+    },
+    {
+      "id": "TC-INT-05",
+      "result": "FAIL",
+      "details": "Merge button remained active during processing. Row limit warning delayed by 3.2s. UI froze for 8s after export abort."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 5,
+    "passed": 1,
+    "failed": 3,
+    "partial_pass": 1,
+    "success_rate": "20%"
+  },
+  "issues_found": [
+    {
+      "issue_id": "VAL-01",
+      "component": "FileHandler",
+      "description": "Extension validation allows CSV files renamed with .xlsx extension",
+      "severity": "High",
+      "test_case": "TC-INT-01"
+    },
+    {
+      "issue_id": "UI-02",
+      "component": "MainWindow",
+      "description": "State synchronization fails during export operations causing UI freezes",
+      "severity": "Medium",
+      "test_case": "TC-INT-05"
+    },
+    {
+      "issue_id": "DATA-03",
+      "component": "DataMerger",
+      "description": "Column order not preserved during export operation",
+      "severity": "Critical",
+      "test_case": "TC-INT-04"
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "Critical",
+      "action": "Implement MIME-type validation in FileHandler beyond file extensions",
+      "component": "FileHandler"
+    },
+    {
+      "priority": "High",
+      "action": "Add column order validation in DataMerger export functionality",
+      "component": "DataMerger"
+    },
+    {
+      "priority": "Medium",
+      "action": "Implement thread locking for UI state transitions during processing",
+      "component": "MainWindow"
+    },
+    {
+      "priority": "Low",
+      "action": "Add progress cancellation handlers for export operations",
+      "component": "StateManagement"
+    }
+  ]
+}

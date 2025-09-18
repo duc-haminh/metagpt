@@ -1,0 +1,281 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_U1",
+      "description": "Test user registration with valid data",
+      "component": "UserManagementService.registerUser",
+      "input": {
+        "username": "testUser",
+        "email": "testuser@example.com",
+        "password": "ValidPass123!"
+      },
+      "expected_output": "User registered successfully with hashed password stored"
+    },
+    {
+      "id": "TC_U2",
+      "description": "Test user registration with invalid email",
+      "component": "UserManagementService.registerUser",
+      "input": {
+        "username": "testUser2",
+        "email": "invalidemail",
+        "password": "ValidPass123!"
+      },
+      "expected_output": "Validation error for email format"
+    },
+    {
+      "id": "TC_U3",
+      "description": "Test user authentication with correct credentials",
+      "component": "UserManagementService.authenticateUser",
+      "input": {
+        "username": "testUser",
+        "password": "ValidPass123!"
+      },
+      "expected_output": "JWT token issued"
+    },
+    {
+      "id": "TC_U4",
+      "description": "Test user authentication with incorrect password",
+      "component": "UserManagementService.authenticateUser",
+      "input": {
+        "username": "testUser",
+        "password": "WrongPass!"
+      },
+      "expected_output": "Authentication failed"
+    },
+    {
+      "id": "TC_V1",
+      "description": "Test vocabulary flashcard generation with spaced repetition data",
+      "component": "ExerciseGenerator.generateVocabularyFlashcard",
+      "input": {
+        "wordID": "word123",
+        "reviewInterval": 2,
+        "performanceScore": 1
+      },
+      "expected_output": "Flashcard with word and definition, scheduled for next review"
+    },
+    {
+      "id": "TC_G1",
+      "description": "Test grammar exercise generation for a specific rule",
+      "component": "ExerciseGenerator.generateGrammarExercise",
+      "input": {
+        "grammarRule": "Past tense of regular verbs"
+      },
+      "expected_output": "Fill-in-the-blank or multiple-choice questions based on past tense rules"
+    },
+    {
+      "id": "TC_S1",
+      "description": "Test speech recognition wrapper with valid audio input",
+      "component": "SpeechProcessingModule.recognizeSpeech",
+      "input": "Audio data blob",
+      "expected_output": "Transcribed text matching spoken words"
+    },
+    {
+      "id": "TC_S2",
+      "description": "Test pronunciation evaluation with reference and user phonemes",
+      "component": "SpeechProcessingModule.evaluatePronunciation",
+      "input": {
+        "referencePhonemes": [
+          "p",
+          "r",
+          "\u0259",
+          "n",
+          "\u028c",
+          "n",
+          "si\u02c8e\u026a\u0283\u0259n"
+        ],
+        "userPhonemes": [
+          "p",
+          "r",
+          "\u0259",
+          "n",
+          "\u028c",
+          "n",
+          "si\u02c8e\u026a\u0283\u0259n"
+        ]
+      },
+      "expected_output": "Score close to 100 indicating accurate pronunciation"
+    },
+    {
+      "id": "TC_A1",
+      "description": "Test AI conversation response generation with context",
+      "component": "ConversationAIEngine.generateResponse",
+      "input": {
+        "dialogueHistory": [
+          "Hello, how are you?",
+          "I'm good, thanks!"
+        ],
+        "userPrompt": "Tell me a joke."
+      },
+      "expected_output": "Contextually relevant, coherent joke response"
+    },
+    {
+      "id": "TC_P1",
+      "description": "Test progress tracking with aggregated data",
+      "component": "AnalyticsReporting.trackProgress",
+      "input": {
+        "userID": "user123",
+        "activityType": "Vocabulary",
+        "metrics": {
+          "accuracy": 85,
+          "improvement": 5,
+          "engagementTime": 120
+        }
+      },
+      "expected_output": "Progress metrics calculated and stored successfully"
+    },
+    {
+      "id": "TC_GM1",
+      "description": "Test badge awarding rule for milestone achievement",
+      "component": "GamificationService.awardBadge",
+      "input": {
+        "userID": "user123",
+        "badgeName": "Vocabulary Master",
+        "criteria": "Mastered 100 words"
+      },
+      "expected_output": "Badge assigned and user profile updated"
+    },
+    {
+      "id": "TC_DB1",
+      "description": "Test database access layer for user retrieval",
+      "component": "Database Interface",
+      "input": {
+        "query": "SELECT * FROM users WHERE userID='user123'"
+      },
+      "expected_output": "User data retrieved successfully"
+    },
+    {
+      "id": "TC_API1",
+      "description": "Test API endpoint for user registration",
+      "component": "RESTful API Endpoints.Authentication.POST /api/register",
+      "input": {
+        "body": {
+          "username": "newUser",
+          "email": "newuser@example.com",
+          "password": "SecurePass456!"
+        }
+      },
+      "expected_output": "HTTP 200 OK with success message"
+    }
+  ],
+  "component_coverage": {
+    "UserManagementService": [
+      "TC_U1",
+      "TC_U2",
+      "TC_U3",
+      "TC_U4"
+    ],
+    "ContentDeliveryEngine": [],
+    "ExerciseGenerator": [
+      "TC_V1",
+      "TC_G1"
+    ],
+    "SpeechProcessingModule": [
+      "TC_S1",
+      "TC_S2"
+    ],
+    "ConversationAIEngine": [
+      "TC_A1"
+    ],
+    "AnalyticsReporting": [
+      "TC_P1"
+    ],
+    "GamificationService": [
+      "TC_GM1"
+    ],
+    "Database Interface": [
+      "TC_DB1"
+    ],
+    "RESTful API Endpoints": [
+      "TC_API1"
+    ]
+  },
+  "pass_criteria": "All test cases pass without errors, outputs match expected results, and no critical bugs are identified.",
+  "test_environment": {
+    "Operating System": "Windows 10 / macOS / Linux",
+    "Programming Language": "JavaScript/TypeScript or relevant language",
+    "Testing Framework": "Jest, Mocha, or equivalent",
+    "Mocking Tools": "Sinon.js or equivalent",
+    "Database": "Test PostgreSQL instance with test data",
+    "External APIs": "Mocked API responses for Speech API and GPT API",
+    "Environment Variables": "API keys, database credentials, JWT secret keys",
+    "Network": "Stable internet connection for API calls"
+  },
+  "test_data": {
+    "User Data": [
+      {
+        "userID": "user123",
+        "username": "testUser",
+        "email": "testuser@example.com",
+        "password": "ValidPass123!",
+        "profile": {
+          "name": "Test User",
+          "preferences": {
+            "learningGoals": "Improve vocabulary",
+            "preferredContent": "Vocabulary, Grammar",
+            "notificationSettings": true
+          }
+        },
+        "progress": {
+          "vocabScores": {},
+          "grammarScores": {},
+          "pronunciationScores": {},
+          "conversationLogs": []
+        },
+        "badges": [],
+        "points": 0
+      }
+    ],
+    "Content Data": [
+      {
+        "contentID": "content123",
+        "title": "Basic Vocabulary",
+        "type": "Vocabulary",
+        "difficulty": "Easy",
+        "contentData": {},
+        "tags": [
+          "basic",
+          "vocabulary"
+        ],
+        "version": 1,
+        "status": "Published"
+      }
+    ],
+    "Exercise Data": [
+      {
+        "exerciseID": "exercise123",
+        "type": "Vocabulary",
+        "contentID": "content123",
+        "questions": [
+          {
+            "question": "Translate 'apple'",
+            "type": "flashcard"
+          }
+        ],
+        "correctAnswers": [
+          "apple"
+        ],
+        "difficulty": "Easy"
+      }
+    ],
+    "Dialogue Data": [
+      {
+        "dialogueID": "dialogue123",
+        "userID": "user123",
+        "history": [
+          "Hello!",
+          "Hi!"
+        ],
+        "context": "Greeting"
+      }
+    ],
+    "Badge Data": [
+      {
+        "badgeID": "badge123",
+        "name": "Vocabulary Master",
+        "description": "Mastered 100 words",
+        "criteria": "Mastered 100 words",
+        "dateEarned": "2023-10-01T10:00:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "component_specs": {
+    "SnakeGame": {
+      "description": "Main game controller that orchestrates all other components. Manages the game loop and state transitions.",
+      "methods": {
+        "initialize": "Sets up all components, creates initial game state",
+        "startGame": "Begins the game loop",
+        "pauseGame": "Pauses the game loop",
+        "restartGame": "Resets all components to initial state",
+        "update": "Main game loop iteration",
+        "handleInput": "Processes user input for direction changes"
+      },
+      "dependencies": ["Grid", "Snake", "Food", "GameState", "UI", "InputHandler"]
+    },
+    "Grid": {
+      "description": "2D game board representation with cell management capabilities.",
+      "methods": {
+        "createGrid": "Initializes grid with specified dimensions",
+        "isValidPosition": "Checks if coordinates are within grid bounds",
+        "generateFoodPosition": "Returns random valid position not occupied by snake",
+        "getCellState": "Returns content of specified cell (empty, snake, food)"
+      },
+      "properties": {
+        "width": "Number of horizontal cells",
+        "height": "Number of vertical cells",
+        "cellSize": "Pixel dimensions of each cell"
+      }
+    },
+    "Snake": {
+      "description": "Manages snake movement, growth and collision detection.",
+      "methods": {
+        "createInitialSnake": "Sets up starting snake segments",
+        "move": "Updates snake position based on current direction",
+        "grow": "Adds new segment without removing tail",
+        "checkCollision": "Detects wall and self collisions",
+        "changeDirection": "Updates movement direction if valid",
+        "getHeadPosition": "Returns coordinates of snake head",
+        "getSegments": "Returns array of all segment positions"
+      },
+      "properties": {
+        "direction": "Current movement direction (up, down, left, right)",
+        "segments": "Array of cell coordinates occupied by snake",
+        "growthPending": "Flag indicating if snake should grow next move"
+      }
+    },
+    "Food": {
+      "description": "Manages food position and generation.",
+      "methods": {
+        "generateNewPosition": "Creates new random food position",
+        "getPosition": "Returns current food coordinates",
+        "isEaten": "Checks if food is at specified position"
+      },
+      "properties": {
+        "position": "Current food coordinates (x,y)"
+      }
+    },
+    "GameState": {
+      "description": "Tracks and manages game state transitions.",
+      "methods": {
+        "setState": "Updates current game state",
+        "getState": "Returns current state",
+        "reset": "Returns to initial state",
+        "addScore": "Increments score by specified amount",
+        "getScore": "Returns current score"
+      },
+      "properties": {
+        "currentState": "One of: READY, PLAYING, PAUSED, GAME_OVER",
+        "score": "Current player score"
+      }
+    },
+    "UI": {
+      "description": "Handles all visual rendering and user interface elements.",
+      "methods": {
+        "render": "Draws current game state to canvas",
+        "updateScore": "Updates score display",
+        "showGameOver": "Displays game over message",
+        "toggleControls": "Shows/hides control elements based on game state"
+      },
+      "properties": {
+        "canvas": "Reference to game canvas element",
+        "ctx": "Canvas 2D rendering context",
+        "scoreElement": "DOM element for score display"
+      }
+    },
+    "InputHandler": {
+      "description": "Captures and processes user input.",
+      "methods": {
+        "setupListeners": "Initializes keyboard and touch event handlers",
+        "handleKeyDown": "Processes keyboard input",
+        "handleTouch": "Processes touch input",
+        "getCurrentDirection": "Returns last received valid direction"
+      },
+      "properties": {
+        "currentDirection": "Last valid input direction",
+        "touchAreas": "References to on-screen touch controls"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "snake_movement": {
+      "description": "Processes snake movement and growth",
+      "steps": [
+        "1. Store current head position",
+        "2. Calculate new head position based on direction:",
+        "   - UP: y -= 1",
+        "   - DOWN: y += 1",
+        "   - LEFT: x -= 1",
+        "   - RIGHT: x += 1",
+        "3. Add new head to beginning of segments array",
+        "4. If not growing, remove last segment from array",
+        "5. If growing, set growthPending to false",
+        "6. Return new segments array"
+      ],
+      "edge_cases": [
+        "Prevent 180-degree direction changes",
+        "Handle grid wrapping if implemented",
+        "Ensure growth is processed before next move"
+      ]
+    },
+    "food_generation": {
+      "description": "Generates valid food position",
+      "steps": [
+        "1. Create empty array of valid positions",
+        "2. Iterate through all grid cells:",
+        "   a. Check if cell is not occupied by snake",
+        "   b. Add valid coordinates to array",
+        "3. If valid positions exist:",
+        "   a. Select random position from array",
+        "   b. Return selected position",
+        "4. If no valid positions (snake fills grid):",
+        "   a. Trigger game over state",
+        "   b. Return null"
+      ],
+      "optimizations": [
+        "Cache empty cells between generations",
+        "Use weighted random for more strategic placement"
+      ]
+    },
+    "collision_detection": {
+      "description": "Detects various collision types",
+      "steps": [
+        "1. Get current head position",
+        "2. Wall collision check:",
+        "   a. Compare head x with grid boundaries",
+        "   b. Compare head y with grid boundaries",
+        "3. Self collision check:",
+        "   a. Iterate through snake segments (skip head)",
+        "   b. Compare each segment position with head",
+        "4. Food collision check:",
+        "   a. Compare head position with food position",
+        "5. Return collision type or null"
+      ],
+      "return_values": {
+        "wall": "Head outside grid boundaries",
+        "self": "Head overlaps any body segment",
+        "food": "Head overlaps food position",
+        "null": "No collision detected"
+      }
+    },
+    "game_loop": {
+      "description": "Main game processing cycle",
+      "steps": [
+        "1. Process any pending input changes",
+        "2. Move snake to new position",
+        "3. Check for collisions:",
+        "   a. If wall or self collision: trigger game over",
+        "   b. If food collision:",
+        "      i. Increment score",
+        "      ii. Set growth flag",
+        "      iii. Generate new food",
+        "4. Update game speed based on score",
+        "5. Render updated game state",
+        "6. Schedule next iteration based on current speed"
+      ],
+      "timing": {
+        "initial_speed": "200ms between updates",
+        "speed_increase": "Decrease delay by 5ms every 5 foods",
+        "min_speed": "50ms minimum update delay"
+      }
+    }
+  },
+  "data_structures": {
+    "Position": {
+      "description": "2D coordinate representation",
+      "structure": {
+        "x": "integer (grid column)",
+        "y": "integer (grid row)"
+      },
+      "methods": {
+        "equals": "Compares with another position",
+        "copy": "Returns new position with same coordinates"
+      }
+    },
+    "SnakeSegments": {
+      "description": "Collection of positions representing snake body",
+      "structure": "Array of Position objects",
+      "ordering": "Head is always segments[0], tail is last element",
+      "methods": {
+        "addHead": "Inserts new position at array start",
+        "removeTail": "Removes and returns last array element",
+        "contains": "Checks if position exists in array"
+      }
+    },
+    "GameState": {
+      "description": "Enumeration of possible game states",
+      "values": [
+        "READY: Initial state before game starts",
+        "PLAYING: Active game state",
+        "PAUSED: Game temporarily stopped",
+        "GAME_OVER: End state with final score"
+      ],
+      "transitions": {
+        "READY -> PLAYING: Start game",
+        "PLAYING -> PAUSED: Pause game",
+        "PAUSED -> PLAYING: Resume game",
+        "PLAYING -> GAME_OVER: Collision detected",
+        "GAME_OVER -> READY: Restart game"
+      }
+    },
+    "Direction": {
+      "description": "Enumeration of movement directions",
+      "values": [
+        "UP: Negative y movement",
+        "DOWN: Positive y movement",
+        "LEFT: Negative x movement",
+        "RIGHT: Positive x movement"
+      ],
+      "restrictions": {
+        "UP -> DOWN: Invalid",
+        "DOWN -> UP: Invalid",
+        "LEFT -> RIGHT: Invalid",
+        "RIGHT -> LEFT: Invalid"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "user_input": {
+      "keyboard": {
+        "description": "Keyboard input handling",
+        "key_mappings": {
+          "ArrowUp/W": "UP direction",
+          "ArrowDown/S": "DOWN direction",
+          "ArrowLeft/A": "LEFT direction",
+          "ArrowRight/D": "RIGHT direction",
+          "Space": "Pause/resume toggle",
+          "Enter": "Start/restart game"
+        },
+        "requirements": [
+          "Debounce rapid key presses",
+          "Ignore invalid direction changes"
+        ]
+      },
+      "touch": {
+        "description": "Touch input handling for mobile",
+        "controls": {
+          "up_button": "UP direction",
+          "down_button": "DOWN direction",
+          "left_button": "LEFT direction",
+          "right_button": "RIGHT direction",
+          "center_button": "Pause/resume toggle"
+        },
+        "requirements": [
+          "Visual feedback on touch",
+          "Minimum touch target size (48x48px)"
+        ]
+      }
+    },
+    "rendering": {
+      "canvas": {
+        "description": "Game board rendering specifications",
+        "elements": {
+          "grid": {
+            "color": "#CCCCCC",
+            "lineWidth": 1
+          },
+          "snake": {
+            "head": {
+              "color": "#006600",
+              "style": "rounded"
+            },
+            "body": {
+              "color": "#00AA00",
+              "style": "square"
+            }
+          },
+          "food": {
+            "color": "#FF0000",
+            "style": "circle",
+            "radius": "80% of cell size"
+          }
+        },
+        "methods": {
+          "clear": "Clears entire canvas",
+          "drawCell": "Renders specific cell content",
+          "drawGrid": "Renders grid lines"
+        }
+      },
+      "ui_elements": {
+        "score": {
+          "format": "Score: {points}",
+          "styles": {
+            "font": "20px Arial",
+            "color": "#333333",
+            "alignment": "right"
+          }
+        },
+        "game_over": {
+          "message": "Game Over! Final Score: {points}",
+          "styles": {
+            "font": "30px Arial",
+            "color": "#FF0000",
+            "background": "rgba(255,255,255,0.8)"
+          }
+        }
+      }
+    },
+    "game_controls": {
+      "public_methods": {
+        "startGame": {
+          "description": "Transitions from READY to PLAYING state",
+          "parameters": "none",
+          "effects": [
+            "Resets game state",
+            "Begins game loop",
+            "Hides start button"
+          ]
+        },
+        "pauseGame": {
+          "description": "Toggles between PLAYING and PAUSED states",
+          "parameters": "none",
+          "effects": [
+            "Stops/resumes game loop",
+            "Updates pause button text"
+          ]
+        },
+        "restartGame": {
+          "description": "Resets game to initial state",
+          "parameters": "none",
+          "effects": [
+            "Resets all components",
+            "Returns to READY state",
+            "Shows start button"
+          ]
+        },
+        "handleInput": {
+          "description": "Processes directional input",
+          "parameters": "direction (UP|DOWN|LEFT|RIGHT)",
+          "effects": [
+            "Updates snake direction if valid",
+            "Stores input for next game loop"
+          ]
+        }
+      }
+    },
+    "state_management": {
+      "events": {
+        "stateChanged": {
+          "description": "Triggered when game state changes",
+          "parameters": "newState (GameState enum)",
+          "listeners": ["UI", "SnakeGame"]
+        },
+        "scoreUpdated": {
+          "description": "Triggered when score increases",
+          "parameters": "points (integer)",
+          "listeners": ["UI"]
+        },
+        "gameOver": {
+          "description": "Triggered when collision ends game",
+          "parameters": "finalScore (integer)",
+          "listeners": ["UI", "GameState"]
+        }
+      }
+    }
+  }
+}

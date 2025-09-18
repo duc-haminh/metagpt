@@ -1,0 +1,135 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Add valid expense entry with all required fields",
+      "expected_result": "Expense appears in history list with correct details; category statistics update"
+    },
+    {
+      "id": "TC2",
+      "description": "Attempt to submit expense with invalid/missing fields",
+      "expected_result": "Form shows validation errors; entry not added to history"
+    },
+    {
+      "id": "TC3",
+      "description": "Filter expenses by category using UI controls",
+      "expected_result": "Only expenses from selected category appear in history list"
+    },
+    {
+      "id": "TC4",
+      "description": "Edit existing expense entry via UI",
+      "expected_result": "Modified values reflect in history list and statistics"
+    },
+    {
+      "id": "TC5",
+      "description": "Delete expense entry via UI",
+      "expected_result": "Entry removed from history list and statistics update"
+    },
+    {
+      "id": "TC6",
+      "description": "Reload application after data changes",
+      "expected_result": "All expense entries persist with correct values"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify summary statistics calculations",
+      "expected_result": "Category totals match manual sum of corresponding entries"
+    },
+    {
+      "id": "TC8",
+      "description": "Test responsive layout across screen sizes",
+      "expected_result": "UI adapts to mobile/desktop resolutions without visual breaks"
+    }
+  ],
+  "requirements_coverage": {
+    "P0: Add new expenses with category, amount, date, and description": [
+      "TC1",
+      "TC2"
+    ],
+    "P0: Display expense history in scrollable list": [
+      "TC1",
+      "TC3",
+      "TC6"
+    ],
+    "P0: Edit/delete existing expenses": [
+      "TC4",
+      "TC5"
+    ],
+    "P0: Responsive design": [
+      "TC8"
+    ],
+    "P0: Data persistence using localStorage": [
+      "TC6"
+    ],
+    "P1: Summary statistics (total per category)": [
+      "TC1",
+      "TC4",
+      "TC5",
+      "TC7"
+    ],
+    "P1: Predefined expense categories": [
+      "TC1",
+      "TC3"
+    ],
+    "P1: Input validation": [
+      "TC2"
+    ]
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass",
+    "optional": "90%+ of P1 test cases pass",
+    "critical_issues": "No defects preventing core functionality (add/view/edit expenses)"
+  },
+  "test_environment": {
+    "devices": [
+      "Desktop (1920x1080)",
+      "Mobile (360x640)",
+      "Tablet (768x1024)"
+    ],
+    "browsers": [
+      "Chrome 120+",
+      "Firefox 115+",
+      "Safari 16+"
+    ],
+    "storage": "LocalStorage enabled",
+    "network": "Offline mode required for persistence tests"
+  },
+  "test_data": {
+    "valid_expenses": [
+      {
+        "amount": "50.00",
+        "category": "Food",
+        "date": "2024-03-01",
+        "description": "Lunch"
+      },
+      {
+        "amount": "30.00",
+        "category": "Transportation",
+        "date": "2024-03-02",
+        "description": "Taxi"
+      }
+    ],
+    "invalid_expenses": [
+      {
+        "amount": "abc",
+        "category": "",
+        "date": "invalid",
+        "description": ""
+      }
+    ],
+    "edit_operation": {
+      "original": {
+        "amount": "100.00",
+        "category": "Hotel",
+        "date": "2024-03-03",
+        "description": "Booking"
+      },
+      "modified": {
+        "amount": "120.00",
+        "category": "Hotel",
+        "date": "2024-03-04",
+        "description": "Updated booking"
+      }
+    }
+  }
+}

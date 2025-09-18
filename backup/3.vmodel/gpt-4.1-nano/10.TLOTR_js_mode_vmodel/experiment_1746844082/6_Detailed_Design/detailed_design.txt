@@ -1,0 +1,415 @@
+{
+  "component_specs": {
+    "LocationManager": {
+      "Purpose": "Manage current location data, handle movement between locations, and provide location descriptions.",
+      "Responsibilities": [
+        "Maintain a map of interconnected locations.",
+        "Update current location based on user commands.",
+        "Provide descriptive data for the current location.",
+        "Handle special location events or puzzles."
+      ],
+      "Inputs": [
+        "User commands for movement (e.g., 'go north').",
+        "Game events triggering location changes."
+      ],
+      "Outputs": [
+        "Current location object.",
+        "Location description text."
+      ],
+      "Dependencies": ["Location data structures", "GameState"]
+    },
+    "CharacterSystem": {
+      "Purpose": "Manage player and NPC attributes, skills, and progression.",
+      "Responsibilities": [
+        "Create and initialize characters with attributes and skills.",
+        "Update attributes based on game events.",
+        "Handle character progression and skill improvements.",
+        "Interact with InventorySystem for item effects."
+      ],
+      "Inputs": [
+        "Player commands affecting character state.",
+        "Combat outcomes.",
+        "Story events."
+      ],
+      "Outputs": [
+        "Updated character attributes and skills.",
+        "Character status reports."
+      ],
+      "Dependencies": ["Character data structures", "InventorySystem", "GameState"]
+    },
+    "InventorySystem": {
+      "Purpose": "Track and manage items held by characters, including special items like the Ring.",
+      "Responsibilities": [
+        "Add, remove, and transfer items.",
+        "Query item properties.",
+        "Handle item effects on character attributes.",
+        "Manage item properties such as name, description, weight, and special mechanics."
+      ],
+      "Inputs": [
+        "Commands to pick up, drop, use, or examine items.",
+        "Item acquisition during events."
+      ],
+      "Outputs": [
+        "Updated inventory list.",
+        "Item property data."
+      ],
+      "Dependencies": ["Item data structures", "CharacterSystem"]
+    },
+    "CombatEngine": {
+      "Purpose": "Handle turn-based combat sequences between player and enemies.",
+      "Responsibilities": [
+        "Initiate combat when triggered.",
+        "Manage turn order and actions.",
+        "Calculate damage, apply effects, and update health.",
+        "Check for victory or defeat conditions.",
+        "Apply ring effects dynamically during combat."
+      ],
+      "Inputs": [
+        "Player commands (attack, defend, use item).",
+        "Enemy actions.",
+        "Status effects."
+      ],
+      "Outputs": [
+        "Combat state updates.",
+        "Health and status reports.",
+        "Victory/defeat notifications."
+      ],
+      "Dependencies": ["Enemy data structures", "CharacterSystem", "Ring mechanics"]
+    },
+    "DialogueSystem": {
+      "Purpose": "Manage conversations with NPCs, branching storylines, and choices.",
+      "Responsibilities": [
+        "Present dialogue options.",
+        "Process player selections.",
+        "Branch story paths based on choices.",
+        "Update story flags and character relationships."
+      ],
+      "Inputs": [
+        "Player dialogue choices.",
+        "NPC dialogue scripts."
+      ],
+      "Outputs": [
+        "Dialogue text and options.",
+        "Updated story state."
+      ],
+      "Dependencies": ["NPC data structures", "Story flags"]
+    },
+    "RingMechanics": {
+      "Purpose": "Implement the mechanics of the One Ring, including corruption and influence.",
+      "Responsibilities": [
+        "Monitor ring corruption level.",
+        "Apply attribute modifications based on corruption.",
+        "Trigger story events or endings at thresholds.",
+        "Handle ring effects during combat and exploration."
+      ],
+      "Inputs": [
+        "Ring usage events.",
+        "Player actions affecting the ring.",
+        "Combat and exploration outcomes."
+      ],
+      "Outputs": [
+        "Modified character attributes.",
+        "Ring corruption status.",
+        "Event triggers."
+      ],
+      "Dependencies": ["CharacterSystem", "GameState"]
+    },
+    "GameState": {
+      "Purpose": "Central repository of all game data for persistence and state management.",
+      "Responsibilities": [
+        "Serialize and deserialize game data.",
+        "Maintain current location, character stats, inventory, story flags, and puzzle states.",
+        "Provide data for save/load operations."
+      ],
+      "Inputs": [
+        "Game events and actions.",
+        "Save/load commands."
+      ],
+      "Outputs": [
+        "Serialized JSON data.",
+        "Restored game state."
+      ],
+      "Dependencies": ["SaveLoadManager"]
+    },
+    "SaveLoadManager": {
+      "Purpose": "Handle saving and loading game states to persistent storage.",
+      "Responsibilities": [
+        "Serialize GameState to JSON.",
+        "Write JSON to file for saving.",
+        "Read JSON from file for loading.",
+        "Deserialize JSON into GameState."
+      ],
+      "Inputs": [
+        "Save command.",
+        "Load command."
+      ],
+      "Outputs": [
+        "Updated GameState."
+      ],
+      "Dependencies": ["GameState"]
+    },
+    "UIRenderer": {
+      "Purpose": "Render all textual and visual game information, capture user input.",
+      "Responsibilities": [
+        "Display location descriptions, inventory, dialogue, combat states, menus.",
+        "Capture user commands and choices.",
+        "Provide visual cues (colors, formatting)."
+      ],
+      "Inputs": [
+        "Game data from components.",
+        "User input commands."
+      ],
+      "Outputs": [
+        "User commands forwarded to GameEngine.",
+        "Visual display updates."
+      ],
+      "Dependencies": ["UserInput"]
+    }
+  },
+  "detailed_algorithms": {
+    "CommandParsing": {
+      "Description": "Tokenize raw user input, identify command type and parameters, map to game actions.",
+      "Steps": [
+        "Receive raw input string.",
+        "Normalize input (lowercase, trim).",
+        "Split into tokens.",
+        "Identify command keyword (e.g., 'go', 'examine', 'talk', 'attack').",
+        "Validate parameters (e.g., direction, item name).",
+        "Map to internal action codes.",
+        "Return structured command object."
+      ],
+      "Example": {
+        "Input": "Go north",
+        "Output": {"action": "move", "direction": "north"}
+      }
+    },
+    "LocationExploration": {
+      "Description": "Display current location description and available actions.",
+      "Steps": [
+        "Retrieve current location object from LocationManager.",
+        "Display location description text.",
+        "List available exits and points of interest.",
+        "Highlight interactive objects or NPCs."
+      ]
+    },
+    "CombatSequence": {
+      "Description": "Manage turn-based combat flow.",
+      "Steps": [
+        "Initiate combat; determine turn order (player first or enemy).",
+        "While combat ongoing:",
+        "  - If player's turn:",
+        "    - Present options (attack, defend, use item).",
+        "    - Process chosen action, calculate damage, update health.",
+        "  - If enemy's turn:",
+        "    - Select enemy action (attack, special move).",
+        "    - Apply effects, update health.",
+        "  - Check for victory or defeat.",
+        "  - Apply ring effects if active.",
+        "End combat when victory or defeat condition met."
+      ]
+    },
+    "DialogueHandling": {
+      "Description": "Present dialogue options and process choices.",
+      "Steps": [
+        "Display NPC dialogue text.",
+        "List available response options.",
+        "Capture player choice.",
+        "Update story flags and relationships based on choice.",
+        "Branch to next dialogue node or story event."
+      ]
+    },
+    "PuzzleEvaluation": {
+      "Description": "Present puzzle challenge, verify solution.",
+      "Steps": [
+        "Display puzzle description or challenge.",
+        "Accept player input (e.g., answer, code).",
+        "Verify input against correct solution.",
+        "If correct:",
+        "  - Update puzzle state as solved.",
+        "  - Trigger subsequent events.",
+        "Else:",
+        "  - Provide feedback, allow retry."
+      ]
+    },
+    "SaveLoad": {
+      "Serialization": {
+        "Method": "Convert GameState object into JSON string.",
+        "Process": [
+          "Traverse all components' data.",
+          "Create a nested JSON structure representing current state.",
+          "Write JSON string to file."
+        ]
+      },
+      "Deserialization": {
+        "Method": "Read JSON string from file and reconstruct GameState.",
+        "Process": [
+          "Read JSON data.",
+          "Parse JSON into data structures.",
+          "Populate GameState and components accordingly."
+        ]
+      }
+    },
+    "RingMechanics": {
+      "Monitoring": "Track ring corruption level after each relevant event.",
+      "ApplyingEffects": [
+        "Modify character attributes (e.g., increase stealth, decrease willpower).",
+        "Trigger story events at specific thresholds (e.g., corruption warnings, endings)."
+      ],
+      "EventTriggers": [
+        "Corruption surpasses 50%: minor effects.",
+        "Corruption surpasses 80%: major effects, possible story endings."
+      ]
+    },
+    "StateUpdate": {
+      "Description": "Update GameState after each user action.",
+      "Steps": [
+        "Validate action and update relevant component data.",
+        "Check for special conditions (e.g., victory, death, puzzle solved).",
+        "Propagate changes to UIRenderer for display.",
+        "Save state if autosave is enabled."
+      ]
+    }
+  },
+  "data_structures": {
+    "Location": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "exits": {"north": "LocationID", "south": "LocationID", ...},
+      "points_of_interest": ["NPC", "Item", "Puzzle"],
+      "events": ["EventID"]
+    },
+    "Character": {
+      "name": "String",
+      "attributes": {
+        "strength": "Int",
+        "dexterity": "Int",
+        "willpower": "Int",
+        "perception": "Int",
+        "charisma": "Int"
+      },
+      "skills": {
+        "swordsmanship": "Int",
+        "archery": "Int",
+        "persuasion": "Int",
+        "stealth": "Int"
+      },
+      "inventory": ["ItemID"],
+      "status": {
+        "health": "Int",
+        "mana": "Int",
+        "stamina": "Int",
+        "effects": ["StatusEffect"]
+      },
+      "relationship_flags": {"NPCID": "relation_value"}
+    },
+    "Item": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "properties": {
+        "weight": "Float",
+        "value": "Int",
+        "effects": ["Effect"]
+      }
+    },
+    "Enemy": {
+      "id": "String",
+      "name": "String",
+      "stats": {
+        "health": "Int",
+        "attack": "Int",
+        "defense": "Int",
+        "speed": "Int"
+      },
+      "behaviors": ["Aggressive", "Defensive"],
+      "loot": ["ItemID"]
+    },
+    "GameState": {
+      "current_location": "LocationID",
+      "player": "Character",
+      "npc_states": {"NPCID": "State"},
+      "inventory": ["ItemID"],
+      "story_flags": {"flag_name": "Boolean or value"},
+      "puzzle_states": {"puzzle_id": "State"},
+      "ring": {
+        "corruption_level": "Float",
+        "effects": ["Effect"]
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "LocationManager": {
+      "Methods": {
+        "getCurrentLocation()": "Returns current Location object.",
+        "moveTo(direction)": "Updates current location based on direction; returns success/failure.",
+        "getLocationDescription()": "Returns description string of current location.",
+        "triggerEvent(eventID)": "Activates location-specific events or puzzles."
+      }
+    },
+    "CharacterSystem": {
+      "Methods": {
+        "createCharacter(name, attributes, skills)": "Initializes a new character.",
+        "updateAttributes(updates)": "Modifies attributes based on events.",
+        "levelUp(skill)": "Increases skill level.",
+        "applyItemEffects(item)": "Adjusts attributes based on item properties."
+      }
+    },
+    "InventorySystem": {
+      "Methods": {
+        "addItem(itemID)": "Adds item to inventory.",
+        "removeItem(itemID)": "Removes item.",
+        "useItem(itemID)": "Uses item, applying effects.",
+        "examineItem(itemID)": "Returns item description and properties."
+      }
+    },
+    "CombatEngine": {
+      "Methods": {
+        "startCombat(enemyID)": "Begins combat with specified enemy.",
+        "playerAction(actionType, targetID)": "Processes player's move.",
+        "enemyAction()": "Determines and executes enemy move.",
+        "updateHealth(targetID, amount)": "Adjusts health points.",
+        "checkVictory()": "Returns true if combat ends with victory.",
+        "applyRingEffects()": "Modifies combat parameters based on ring state."
+      }
+    },
+    "DialogueSystem": {
+      "Methods": {
+        "startDialogue(npcID)": "Begins conversation with NPC.",
+        "presentOptions(options)": "Displays choices to player.",
+        "selectOption(choiceID)": "Processes player's dialogue choice.",
+        "branchStory(choice)": "Updates story flags and story path."
+      }
+    },
+    "RingMechanics": {
+      "Methods": {
+        "monitorRing()": "Checks current corruption level.",
+        "applyEffects()": "Modifies attributes based on corruption.",
+        "triggerEventAtThreshold(threshold)": "Activates story events at specific corruption levels."
+      }
+    },
+    "GameState": {
+      "Methods": {
+        "serialize()": "Converts entire game state to JSON.",
+        "deserialize(jsonData)": "Restores game state from JSON.",
+        "updateState(updates)": "Apply incremental updates."
+      }
+    },
+    "SaveLoadManager": {
+      "Methods": {
+        "saveGame()": "Serialize and write game state to file.",
+        "loadGame()": "Read file and deserialize game state."
+      }
+    },
+    "UIRenderer": {
+      "Methods": {
+        "renderLocation(description, options)": "Display location info and options.",
+        "renderInventory(items)": "Display inventory list.",
+        "renderDialogue(text, options)": "Show dialogue and choices.",
+        "renderCombatStatus(status)": "Display combat info.",
+        "renderMenus(menuOptions)": "Show menu options.",
+        "captureUserInput()": "Get user command or choice."
+      }
+    }
+  }
+}

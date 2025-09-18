@@ -1,0 +1,87 @@
+{
+  "component_diagram": "componentDiagram\n    components:\n        UserManagementService\n        ContentDeliveryEngine\n        ExerciseGenerator\n        SpeechProcessingModule\n        ConversationAIEngine\n        AnalyticsReporting\n        GamificationService\n        AdminConsole\n\n    UserManagementService --> PostgreSQL: Stores/retrieves\n    ContentDeliveryEngine --> MongoDB: Content storage\n    ExerciseGenerator --> ContentDeliveryEngine: Gets exercises\n    SpeechProcessingModule --> GoogleCloudAPIs: Speech-to-text\n    ConversationAIEngine --> DialogFlow: NLP processing\n    AnalyticsReporting --> Redis: Cached metrics\n    GamificationService --> UserManagementService: User progress\n    AdminConsole --> ContentDeliveryEngine: Manages content\n    UserManagementService -- ConversationAIEngine: User preferences",
+  "component_interactions": {
+    "UserManagementService": "Handles authentication and profiles. Integrates with GamificationService for progress tracking. Provides user data to other components",
+    "ContentDeliveryEngine": "Serves learning materials from MongoDB. Collaborates with ExerciseGenerator to assemble lesson plans",
+    "ExerciseGenerator": "Creates personalized exercises using content rules and user level from UserManagementService",
+    "SpeechProcessingModule": "Processes audio via WebSocket, uses Google APIs. Sends results to AnalyticsReporting",
+    "ConversationAIEngine": "Maintains chat sessions via WebSocket. Combines NLP results with user history from Redis",
+    "AnalyticsReporting": "Aggregates data from all modules. Generates reports using PostgreSQL history and Redis cache",
+    "GamificationService": "Listens for ProgressTracker events. Awards badges based on rules. Updates leaderboards in Redis",
+    "AdminConsole": "Manages content lifecycle through ContentDeliveryEngine. Monitors system metrics via AnalyticsReporting"
+  },
+  "data_flow": {
+    "authentication": {
+      "source": "UI",
+      "destination": "UserManagementService",
+      "protocol": "REST/HTTPS",
+      "data": "JWT token, user profile"
+    },
+    "exercise_delivery": {
+      "source": "ExerciseGenerator",
+      "destination": "UI",
+      "protocol": "WebSocket",
+      "data": "JSON exercise templates with multimedia"
+    },
+    "speech_analysis": {
+      "source": "Browser microphone",
+      "destination": "SpeechProcessingModule",
+      "protocol": "WebSocket",
+      "data": "Opus audio stream + metadata"
+    },
+    "progress_sync": {
+      "source": "All modules",
+      "destination": "AnalyticsReporting",
+      "protocol": "REST/Webhook",
+      "data": "Protobuf-encoded metrics"
+    },
+    "content_update": {
+      "source": "AdminConsole",
+      "destination": "MongoDB",
+      "protocol": "GraphQL",
+      "data": "BSON documents with versioning"
+    }
+  },
+  "algorithms": {
+    "spaced_repetition": "Adapts SM-2 algorithm with proficiency factors:\n1. Calculate interval = previous_interval * ease_factor\n2. Adjust ease_factor based on exercise performance\n3. Reschedule based on user's local timezone",
+    "pronunciation_scoring": "1. Convert speech to phoneme sequence\n2. Compare with reference using Levenshtein distance\n3. Apply prosody analysis on pitch contours\n4. Generate composite score (0-100)",
+    "adaptive_learning_path": "1. Cluster users by skill matrix\n2. Match to content difficulty levels\n3. Adjust path weights using exponential decay\n4. Fallback to A/B test groups for new content",
+    "badge_allocation": "1. Monitor event stream for trigger patterns\n2. Check cooldown periods\n3. Apply combinatorial logic for tiered badges\n4. Atomic transaction to award badges"
+  },
+  "interfaces": {
+    "REST_API": {
+      "purpose": "Core CRUD operations",
+      "endpoints": [
+        "/auth/login (POST)",
+        "/exercises/{type} (GET)",
+        "/progress (PUT)"
+      ],
+      "protocol": "HTTPS/JSON"
+    },
+    "WebSocket_API": {
+      "purpose": "Real-time interactions",
+      "channels": [
+        "pronunciation-feedback",
+        "ai-chat",
+        "live-progress"
+      ],
+      "protocol": "wss/Protobuf"
+    },
+    "Admin_API": {
+      "purpose": "Content management",
+      "endpoints": [
+        "/content/lessons (GraphQL)",
+        "/system/metrics (SSE)"
+      ],
+      "protocol": "HTTPS/GraphQL"
+    },
+    "Integration_API": {
+      "purpose": "Third-party services",
+      "endpoints": [
+        "Google Speech-to-Text",
+        "DialogFlow NLP"
+      ],
+      "protocol": "gRPC"
+    }
+  }
+}

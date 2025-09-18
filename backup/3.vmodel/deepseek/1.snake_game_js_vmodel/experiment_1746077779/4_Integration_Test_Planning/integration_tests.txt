@@ -1,0 +1,145 @@
+Here is the detailed integration test plan in JSON format:
+
+{
+  "test_case": [
+    {
+      "id": "TC1",
+      "description": "Test game initialization and start screen rendering",
+      "steps": [
+        "Initialize the game engine",
+        "Verify the start screen is displayed with the title and start button"
+      ],
+      "expected_result": "Start screen is rendered correctly with all elements visible"
+    },
+    {
+      "id": "TC2",
+      "description": "Test game start transition from start screen to play state",
+      "steps": [
+        "Click the start button",
+        "Verify the game transitions to PLAY state",
+        "Verify the game canvas is rendered with snake and food"
+      ],
+      "expected_result": "Game transitions to PLAY state and game elements are rendered"
+    },
+    {
+      "id": "TC3",
+      "description": "Test snake movement and input handling",
+      "steps": [
+        "Start the game",
+        "Press arrow keys to change direction",
+        "Verify the snake moves in the correct direction"
+      ],
+      "expected_result": "Snake responds to input and moves correctly"
+    },
+    {
+      "id": "TC4",
+      "description": "Test collision detection with food",
+      "steps": [
+        "Start the game",
+        "Move snake to collide with food",
+        "Verify the snake grows and score increments"
+      ],
+      "expected_result": "Snake grows and score increases on food collision"
+    },
+    {
+      "id": "TC5",
+      "description": "Test collision detection with walls",
+      "steps": [
+        "Start the game",
+        "Move snake to collide with wall",
+        "Verify game transitions to GAME_OVER state"
+      ],
+      "expected_result": "Game ends on wall collision"
+    },
+    {
+      "id": "TC6",
+      "description": "Test collision detection with self",
+      "steps": [
+        "Start the game",
+        "Move snake to collide with its own body",
+        "Verify game transitions to GAME_OVER state"
+      ],
+      "expected_result": "Game ends on self collision"
+    },
+    {
+      "id": "TC7",
+      "description": "Test pause functionality",
+      "steps": [
+        "Start the game",
+        "Press pause button",
+        "Verify game transitions to PAUSE state",
+        "Press resume button",
+        "Verify game returns to PLAY state"
+      ],
+      "expected_result": "Game pauses and resumes correctly"
+    },
+    {
+      "id": "TC8",
+      "description": "Test score tracking and display",
+      "steps": [
+        "Start the game",
+        "Collect food multiple times",
+        "Verify score increments correctly",
+        "Verify score is displayed properly"
+      ],
+      "expected_result": "Score increments and displays correctly"
+    },
+    {
+      "id": "TC9",
+      "description": "Test game over screen and restart",
+      "steps": [
+        "Trigger game over condition",
+        "Verify game over screen is displayed",
+        "Click restart button",
+        "Verify game returns to start screen"
+      ],
+      "expected_result": "Game over screen displays and restart works"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": ["TC1", "TC2", "TC7", "TC9"],
+    "Renderer": ["TC1", "TC2", "TC3", "TC4", "TC5", "TC6", "TC7", "TC8", "TC9"],
+    "InputHandler": ["TC3"],
+    "CollisionSystem": ["TC4", "TC5", "TC6"],
+    "StateManager": ["TC1", "TC2", "TC5", "TC6", "TC7", "TC9"],
+    "Snake": ["TC3", "TC4", "TC5", "TC6"],
+    "Food": ["TC4"],
+    "ScoreManager": ["TC8"]
+  },
+  "pass_criteria": {
+    "general": "All test cases must pass with expected results",
+    "specific": [
+      "Game transitions between states correctly",
+      "All game elements render properly",
+      "Input is processed correctly",
+      "Collisions are detected accurately",
+      "Score updates properly",
+      "Game responds to pause/restart commands"
+    ]
+  },
+  "test_environment": {
+    "hardware": "Standard PC or mobile device",
+    "software": [
+      "Operating System: Windows 10/11, macOS, or Android/iOS",
+      "Browser (if web-based): Chrome, Firefox, Safari",
+      "Development environment (if applicable)"
+    ],
+    "dependencies": [
+      "All game components must be integrated",
+      "No external network dependencies required"
+    ]
+  },
+  "test_data": {
+    "game_configuration": "Default 20x20 grid",
+    "test_inputs": [
+      "Arrow key presses",
+      "Mouse clicks for UI buttons",
+      "Touch inputs (for mobile)"
+    ],
+    "expected_outputs": [
+      "Rendered game elements",
+      "Score values",
+      "Game state transitions"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "architecture_description": "The GUI architecture follows a Model-View-Controller pattern using Tkinter. The Model (QRGenerator) handles QR logic, View (Tkinter widgets) manages display, and Controller (GUI class methods) mediates interactions. Features real-time preview through observer pattern, input validation decorators, and separated batch processing thread.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": [
+        "generate(content, size, fg_color, bg_color, error_correction)",
+        "save(image, format, path)",
+        "preview(image, max_size)"
+      ]
+    },
+    "GUIApp": {
+      "methods": [
+        "__init__(root)",
+        "_setup_layout()",
+        "_create_input_panel()",
+        "_create_preview_panel()",
+        "_handle_generate()",
+        "_update_preview()",
+        "_validate_input()"
+      ],
+      "attributes": [
+        "root: Tkinter.Tk",
+        "input_text: Text",
+        "error_level: StringVar",
+        "size_slider: Scale",
+        "fg_color_picker: Button",
+        "preview_label: Label"
+      ]
+    }
+  },
+  "data_flow": [
+    "User input \u2192 GUI input fields \u2192 Input validation \u2192 QRGenerator",
+    "Generation parameters \u2192 QR code creation \u2192 PIL Image object \u2192 Preview panel resizing",
+    "Save request \u2192 Format validation \u2192 Filesystem output",
+    "Batch file \u2192 Background thread \u2192 Multiple QRGenerator instances"
+  ],
+  "library_setup": {
+    "qrcode": {
+      "purpose": "QR code matrix generation with error correction",
+      "version": "7.4+",
+      "gui_integration": "QRCodeBuilder passed to PIL via make_image()"
+    },
+    "Pillow": {
+      "purpose": "Image processing for preview and export",
+      "version": "9.5+",
+      "gui_integration": "ImageTk for Tkinter-compatible preview images"
+    },
+    "tkinter": {
+      "purpose": "GUI widget creation and layout management",
+      "version": "Python built-in",
+      "components": [
+        "Frame containers for panel separation",
+        "Scale widget for size adjustment",
+        "ColorChooser for customization"
+      ]
+    }
+  },
+  "main_workflow": {
+    "steps": [
+      "User enters text/URL or loads batch file",
+      "Input validator checks content length/format",
+      "QR parameters collected from UI controls",
+      "Preview updated on parameter change via throttled callback",
+      "Generate button renders final version",
+      "Save dialog handles format selection and path validation"
+    ],
+    "real-time_preview": "Debounced 500ms update after any parameter change, scaled to fit preview panel"
+  },
+  "error_handling": {
+    "input_errors": {
+      "empty_content": "Disables generate button, shows red border",
+      "invalid_url": "Tooltip warning with syntax examples"
+    },
+    "generation_errors": {
+      "data_overflow": "Warns when content exceeds version capacity",
+      "color_contrast": "Checks WCAG AA compliance threshold"
+    },
+    "save_errors": {
+      "invalid_path": "Auto-correction of forbidden characters",
+      "format_mismatch": "Converts unsupported extensions"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Text input": "GUIApp._create_input_panel()",
+      "Preview window": "preview_label with ImageTk",
+      "Error correction": "error_level dropdown (L/M/Q/H)"
+    },
+    "P1": {
+      "Color customization": "fg_color_picker with ColorChooser",
+      "Size slider": "size_slider (200-1000px)",
+      "Batch processing": "Threaded _handle_batch() method"
+    },
+    "P2": {
+      "Dark theme": "ttk.Style theme switcher",
+      "Responsive layout": "PanedWindow resizing bindings"
+    }
+  }
+}

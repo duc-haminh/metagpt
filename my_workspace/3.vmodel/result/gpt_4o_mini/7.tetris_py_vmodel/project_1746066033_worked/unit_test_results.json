@@ -1,0 +1,120 @@
+{
+  "Test_Cases": {
+    "TetrominoModule": {
+      "ShapeValidation": [
+        {
+          "test_case": "Verify all tetromino shapes are defined correctly.",
+          "expected": "All shapes should match the predefined coordinates and colors."
+        }
+      ],
+      "RotationValidation": [
+        {
+          "test_case": "Test rotation of 'T' tetromino.",
+          "expected": "Coordinates should change correctly without causing collisions."
+        }
+      ]
+    },
+    "BoardModule": {
+      "PlacementValidation": [
+        {
+          "test_case": "Place 'I' tetromino at the top center.",
+          "expected": "Tetromino should occupy the correct grid positions."
+        }
+      ],
+      "LineClearingValidation": [
+        {
+          "test_case": "Clear a full line after placing tetrominos.",
+          "expected": "The line should be cleared and the above lines should shift down."
+        }
+      ]
+    },
+    "ScoreModule": {
+      "ScoringValidation": [
+        {
+          "test_case": "Score after clearing one line.",
+          "expected": "Score should increase by 100 points."
+        }
+      ],
+      "LevelUpValidation": [
+        {
+          "test_case": "Level up after reaching 1000 points.",
+          "expected": "Level should increase correctly."
+        }
+      ]
+    },
+    "CollisionDetectionModule": {
+      "BoundaryValidation": [
+        {
+          "test_case": "Move 'L' tetromino to the left edge.",
+          "expected": "Tetromino should not exceed grid boundaries."
+        }
+      ],
+      "PieceCollisionValidation": [
+        {
+          "test_case": "Place 'O' tetromino on top of another.",
+          "expected": "No overlapping should occur."
+        }
+      ]
+    },
+    "GameStateModule": {
+      "StateTransitionValidation": [
+        {
+          "test_case": "Transition from 'Start' to 'Playing'.",
+          "expected": "State should change correctly."
+        }
+      ]
+    },
+    "LevelModule": {
+      "SpeedValidation": [
+        {
+          "test_case": "Increase speed at level 2.",
+          "expected": "Speed should be higher than at level 1."
+        }
+      ]
+    }
+  },
+  "Test_Results": {
+    "TetrominoModule": {
+      "ShapeValidation": "Pass",
+      "RotationValidation": "Pass"
+    },
+    "BoardModule": {
+      "PlacementValidation": "Pass",
+      "LineClearingValidation": "Fail"
+    },
+    "ScoreModule": {
+      "ScoringValidation": "Pass",
+      "LevelUpValidation": "Pass"
+    },
+    "CollisionDetectionModule": {
+      "BoundaryValidation": "Pass",
+      "PieceCollisionValidation": "Fail"
+    },
+    "GameStateModule": {
+      "StateTransitionValidation": "Pass"
+    },
+    "LevelModule": {
+      "SpeedValidation": "Pass"
+    }
+  },
+  "Defects": [
+    {
+      "module": "BoardModule",
+      "issue": "Line clearing does not shift down correctly."
+    },
+    {
+      "module": "CollisionDetectionModule",
+      "issue": "Tetrominos can overlap when placed."
+    }
+  ],
+  "Coverage_Analysis": {
+    "total_lines": 150,
+    "covered_lines": 120,
+    "coverage_percentage": 80
+  },
+  "Recommendations": [
+    "Fix the line clearing logic to ensure lines shift down correctly.",
+    "Implement stricter collision detection to prevent overlapping of tetrominos.",
+    "Increase unit test coverage to include edge cases for tetromino rotations."
+  ]
+}

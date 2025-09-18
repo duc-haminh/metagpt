@@ -1,0 +1,66 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC_PaddleMovement_Up",
+      "result": "Passed",
+      "details": "Paddle moved upward correctly within game boundaries when 'W' key pressed. Position updated as expected based on initial_y and paddle.speed * deltaTime."
+    },
+    {
+      "id": "TC_PaddleMovement_Down",
+      "result": "Passed",
+      "details": "Paddle moved downward correctly within game boundaries when 'S' key pressed. Position updated as expected based on initial_y and paddle.speed * deltaTime."
+    },
+    {
+      "id": "TC_PaddleStop_Movement",
+      "result": "Passed",
+      "details": "Paddle stopped moving when key was released. Movement direction set to 'none' as expected."
+    },
+    {
+      "id": "TC_BallPhysics_UpdatePosition",
+      "result": "Passed",
+      "details": "Ball position updated correctly based on velocity and deltaTime. New position matches expected calculation."
+    },
+    {
+      "id": "TC_Collision_Detection_Paddle",
+      "result": "Passed",
+      "details": "Collision detection between ball and paddle correctly identified collision and resulted in horizontal reflection of ball's direction."
+    },
+    {
+      "id": "TC_Collision_Detection_Wall",
+      "result": "Passed",
+      "details": "Collision with top wall correctly detected and resulted in vertical direction reversal."
+    },
+    {
+      "id": "TC_Score_Update_LeftPlayer",
+      "result": "Passed",
+      "details": "Score for right player incremented when ball passed beyond left boundary; left score remained unchanged."
+    },
+    {
+      "id": "TC_Score_Update_RightPlayer",
+      "result": "Passed",
+      "details": "Score for left player incremented when ball passed beyond right boundary; right score remained unchanged."
+    },
+    {
+      "id": "TC_GameState_StartTransition",
+      "result": "Passed",
+      "details": "Game state transitioned from Idle to Playing on start action. Scores and hitCount reset to zero."
+    },
+    {
+      "id": "TC_GameState_PauseTransition",
+      "result": "Passed",
+      "details": "Game state transitioned to Paused when pause action triggered."
+    },
+    {
+      "id": "TC_GameState_RestartTransition",
+      "result": "Passed",
+      "details": "Game reset to initial state on restart action. Ball position, paddle positions, scores, and game state reset as expected."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "issues_found": [],
+  "recommendations": []
+}

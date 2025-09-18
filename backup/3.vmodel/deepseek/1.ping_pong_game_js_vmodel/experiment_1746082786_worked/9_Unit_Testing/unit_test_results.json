@@ -1,0 +1,84 @@
+{
+  "test_executed": [
+    {
+      "id": "TC1",
+      "description": "Test PaddleController.movePaddle() with upward movement",
+      "result": "PASS",
+      "details": "Paddle moved upward by its speed value as expected."
+    },
+    {
+      "id": "TC2",
+      "description": "Test PaddleController.movePaddle() with downward movement",
+      "result": "PASS",
+      "details": "Paddle moved downward by its speed value as expected."
+    },
+    {
+      "id": "TC3",
+      "description": "Test PaddleController.getPosition()",
+      "result": "PASS",
+      "details": "Returned the correct paddle position."
+    },
+    {
+      "id": "TC4",
+      "description": "Test BallPhysics.moveBall() with positive velocity",
+      "result": "PASS",
+      "details": "Ball position updated correctly based on velocity."
+    },
+    {
+      "id": "TC5",
+      "description": "Test BallPhysics.resetBall()",
+      "result": "PASS",
+      "details": "Ball reset to center with default velocity."
+    },
+    {
+      "id": "TC6",
+      "description": "Test CollisionDetection.checkWallCollision() with top wall",
+      "result": "PASS",
+      "details": "Ball reversed vertical direction when hitting top wall."
+    },
+    {
+      "id": "TC7",
+      "description": "Test CollisionDetection.checkPaddleCollision() with left paddle",
+      "result": "PASS",
+      "details": "Ball reversed horizontal direction when hitting paddle."
+    },
+    {
+      "id": "TC8",
+      "description": "Test ScoreManager.updateScore() on right wall collision",
+      "result": "PASS",
+      "details": "Player1 score increased by 1 when ball hit right wall."
+    },
+    {
+      "id": "TC9",
+      "description": "Test GameEngine state transition from START to PLAYING",
+      "result": "PASS",
+      "details": "Game transitioned to PLAYING state on ENTER press."
+    },
+    {
+      "id": "TC10",
+      "description": "Test GameEngine state transition from PLAYING to GAME_OVER",
+      "result": "PASS",
+      "details": "Game transitioned to GAME_OVER when winning score reached."
+    },
+    {
+      "id": "TC11",
+      "description": "Test SoundManager.playCollisionSound() on paddle hit",
+      "result": "PASS",
+      "details": "Correct sound played on paddle collision."
+    },
+    {
+      "id": "TC12",
+      "description": "Test ball speed increase after multiple paddle hits",
+      "result": "PASS",
+      "details": "Ball speed increased appropriately and stayed below max cap."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "pass_percentage": 100
+  },
+  "issues_found": [],
+  "recommendations": "All tests passed successfully. No issues found. Continue with the current implementation."
+}

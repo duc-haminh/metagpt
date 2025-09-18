@@ -1,0 +1,184 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "responsibilities": "Manages core game logic including snake movement, collision detection, food consumption, score updates, and difficulty adjustments.",
+      "methods": [
+        "initialize()",
+        "startGame()",
+        "pauseGame()",
+        "resumeGame()",
+        "stopGame()",
+        "update()",
+        "moveSnake()",
+        "checkCollisions()",
+        "generateFood()",
+        "increaseDifficulty()",
+        "getGameState()"
+      ],
+      "attributes": {
+        "snake": "Instance of Snake class",
+        "food": "Instance of Food class",
+        "score": "Integer",
+        "gameState": "Enum (START, PLAYING, PAUSED, GAME_OVER)",
+        "speed": "Integer (milliseconds per move)"
+      }
+    },
+    "UI": {
+      "responsibilities": "Render game grid, score, and status screens; handle visual updates based on game state.",
+      "methods": [
+        "renderGrid()",
+        "updateScore()",
+        "showStartScreen()",
+        "showGameOverScreen()",
+        "showPauseScreen()",
+        "updateSnakePosition()",
+        "updateFoodPosition()",
+        "update()"
+      ],
+      "attributes": {
+        "canvas": "HTML Canvas element",
+        "context": "Canvas rendering context",
+        "scoreDisplay": "HTMLElement or Canvas text element",
+        "statusDisplay": "HTMLElement for game status"
+      }
+    },
+    "InputHandler": {
+      "responsibilities": "Capture keyboard events and translate them into game commands.",
+      "methods": [
+        "initialize()",
+        "onKeyDown(event)",
+        "getDirection()"
+      ],
+      "attributes": {
+        "currentDirection": "Enum (UP, DOWN, LEFT, RIGHT)"
+      }
+    },
+    "StateController": {
+      "responsibilities": "Manage game state transitions and control the game loop execution.",
+      "methods": [
+        "changeState(newState)",
+        "handleUserInput()",
+        "pause()",
+        "resume()",
+        "reset()"
+      ],
+      "attributes": {
+        "currentState": "Enum (START, PLAYING, PAUSED, GAME_OVER)"
+      }
+    },
+    "Snake": {
+      "responsibilities": "Maintain snake's body segments, handle movement, growth, and self-collision detection.",
+      "methods": [
+        "initialize()",
+        "move(direction)",
+        "grow()",
+        "checkSelfCollision()",
+        "getPositions()"
+      ],
+      "attributes": {
+        "body": "Array of coordinate objects {x, y}",
+        "direction": "Enum (UP, DOWN, LEFT, RIGHT)"
+      }
+    },
+    "Food": {
+      "responsibilities": "Manage food position and regeneration.",
+      "methods": [
+        "generatePosition(occupiedPositions)",
+        "getPosition()"
+      ],
+      "attributes": {
+        "position": "Coordinate object {x, y}"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "SnakeMovement": {
+      "description": "Move the snake's head forward in the current direction, shift body segments, and handle growth.",
+      "steps": [
+        "Calculate new head position based on current direction.",
+        "Insert new position at the beginning of the body array.",
+        "Remove last segment unless the snake has just eaten food.",
+        "Update the snake's body array."
+      ]
+    },
+    "CollisionDetection": {
+      "description": "Detect collisions with walls or self.",
+      "steps": [
+        "Check if head position is outside grid boundaries.",
+        "Check if head position overlaps with any other body segment.",
+        "Return true if collision detected, else false."
+      ]
+    },
+    "FoodGeneration": {
+      "description": "Place food at a random unoccupied position within the grid.",
+      "steps": [
+        "Generate random x and y within grid bounds.",
+        "Verify position is not occupied by snake segments.",
+        "Repeat until a valid position is found.",
+        "Set food position to the valid coordinate."
+      ]
+    },
+    "DifficultyScaling": {
+      "description": "Adjust game speed or introduce obstacles based on score thresholds.",
+      "steps": [
+        "Monitor current score.",
+        "If score reaches predefined thresholds, increase speed or add obstacles.",
+        "Update game parameters accordingly."
+      ]
+    },
+    "StateTransition": {
+      "description": "Change game states based on user input or game events.",
+      "steps": [
+        "On user input, change currentState to START, PLAYING, PAUSED, or GAME_OVER.",
+        "Trigger corresponding actions such as starting or stopping the game loop.",
+        "Update UI to reflect new state."
+      ]
+    }
+  },
+  "data_structures": {
+    "Coordinate": {
+      "x": "Integer",
+      "y": "Integer"
+    },
+    "Snake": {
+      "body": "Array of Coordinate objects, with the first element as the head.",
+      "direction": "Enum (UP, DOWN, LEFT, RIGHT)"
+    },
+    "Food": {
+      "position": "Coordinate"
+    },
+    "GameState": {
+      "state": "Enum (START, PLAYING, PAUSED, GAME_OVER)"
+    }
+  },
+  "detailed_interfaces": {
+    "UI": {
+      "renderGrid": "Render the entire game grid with snake and food positions.",
+      "updateScore": "Display current score.",
+      "showStartScreen": "Display start menu or instructions.",
+      "showGameOverScreen": "Display game over message and final score.",
+      "showPauseScreen": "Display pause overlay.",
+      "updateSnakePosition": "Update snake's position visually.",
+      "updateFoodPosition": "Update food's position visually.",
+      "update": "Refresh the entire UI based on current game state."
+    },
+    "InputHandler": {
+      "initialize": "Attach event listeners for keyboard inputs.",
+      "onKeyDown": "Handle key press events, update direction.",
+      "getDirection": "Return current direction based on last input."
+    },
+    "GameEngine": {
+      "initialize": "Set initial game parameters and create snake and food objects.",
+      "startGame": "Begin game loop timer.",
+      "pauseGame": "Pause game loop timer.",
+      "resumeGame": "Resume game loop timer.",
+      "stopGame": "Stop game loop and reset game state.",
+      "update": "Perform one iteration of game logic: move snake, check collisions, update UI.",
+      "moveSnake": "Advance snake based on current direction.",
+      "checkCollisions": "Detect wall or self collisions.",
+      "generateFood": "Create new food at random position.",
+      "increaseDifficulty": "Adjust speed or obstacles based on score.",
+      "getGameState": "Return current game state object."
+    }
+  }
+}

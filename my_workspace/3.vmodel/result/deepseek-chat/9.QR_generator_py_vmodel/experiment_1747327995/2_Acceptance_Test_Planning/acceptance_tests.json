@@ -1,0 +1,186 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify QR code generation from text input",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field (e.g., 'Hello World')",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "A QR code is generated and displayed in the preview pane"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify QR code generation from URL input",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter a URL in the input field (e.g., 'https://example.com')",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "A QR code is generated and displayed in the preview pane"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify QR code size customization",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Adjust the size slider to a specific value (e.g., 10)",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "The generated QR code matches the specified size"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify QR code color customization",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Select a custom color for the QR code (e.g., red)",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "The generated QR code matches the specified color"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify error correction level customization",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Select an error correction level (e.g., 'High')",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "The generated QR code has the specified error correction level"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify QR code preview functionality",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "The QR code is displayed in the preview pane before saving"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify saving QR code in PNG format",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Click the 'Generate' button",
+        "Click the 'Save' button and select PNG format",
+        "Choose a save location and confirm"
+      ],
+      "expected_result": "The QR code is saved as a PNG file in the specified location"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify saving QR code in JPG format",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Click the 'Generate' button",
+        "Click the 'Save' button and select JPG format",
+        "Choose a save location and confirm"
+      ],
+      "expected_result": "The QR code is saved as a JPG file in the specified location"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify saving QR code in SVG format",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter text in the input field",
+        "Click the 'Generate' button",
+        "Click the 'Save' button and select SVG format",
+        "Choose a save location and confirm"
+      ],
+      "expected_result": "The QR code is saved as an SVG file in the specified location"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify batch generation from file input",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Click the 'Batch Generate' button",
+        "Select a file containing multiple text entries (one per line)",
+        "Choose an output directory",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "A QR code is generated and saved for each entry in the input file"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify error handling for empty input",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Leave the input field empty",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "An appropriate error message is displayed, and no QR code is generated"
+    },
+    {
+      "id": "TC12",
+      "description": "Verify error handling for invalid URL",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Enter an invalid URL (e.g., 'not_a_url')",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "An appropriate error message is displayed, and no QR code is generated"
+    },
+    {
+      "id": "TC13",
+      "description": "Verify error handling for invalid file input in batch generation",
+      "steps": [
+        "Launch the QR Code Generator application",
+        "Click the 'Batch Generate' button",
+        "Select an invalid file (e.g., a binary file)",
+        "Click the 'Generate' button"
+      ],
+      "expected_result": "An appropriate error message is displayed, and no QR codes are generated"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC7",
+      "TC11",
+      "TC12"
+    ],
+    "P1": [
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC8",
+      "TC9"
+    ],
+    "P2": [
+      "TC10",
+      "TC13"
+    ]
+  },
+  "pass_criteria": {
+    "must_have": "All P0 test cases must pass",
+    "should_have": "At least 80% of P1 test cases should pass",
+    "could_have": "At least 50% of P2 test cases could pass"
+  },
+  "test_environment": {
+    "os": "Windows 10/11, macOS 10.15+, Ubuntu 20.04+",
+    "python_version": "Python 3.8+",
+    "libraries": "qrcode, pillow",
+    "display": "Minimum 1024x768 resolution"
+  },
+  "test_data": {
+    "text_input": "Sample text inputs including alphanumeric characters and special symbols",
+    "url_input": "Valid URLs (http://, https://) and invalid URL formats",
+    "batch_file": "Text file with multiple lines of text/URLs (one per line), invalid file formats",
+    "color_values": "Valid color names and hex codes",
+    "size_values": "Range of valid size values (1-20)",
+    "error_correction_levels": "All available error correction levels (L, M, Q, H)"
+  }
+}

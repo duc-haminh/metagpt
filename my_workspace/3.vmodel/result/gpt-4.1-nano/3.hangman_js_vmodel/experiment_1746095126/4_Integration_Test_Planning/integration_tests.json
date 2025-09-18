@@ -1,0 +1,165 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify that starting a new game fetches a word from WordManager and initializes game state correctly.",
+      "steps": [
+        "Set difficulty level via UI.",
+        "Click 'Play Again' button."
+      ],
+      "expected_results": [
+        "WordManager selects a new word based on difficulty.",
+        "Game initializes guessedLetters, incorrectLetters, remainingAttempts, and gameStatus.",
+        "UI displays the word with underscores, hangman at stage 0, and enabled alphabet buttons."
+      ]
+    },
+    {
+      "id": "TC002",
+      "description": "Test that clicking an alphabet button triggers Game.makeGuess() and updates game state accordingly.",
+      "steps": [
+        "Start a new game.",
+        "Click a letter button (e.g., 'A')."
+      ],
+      "expected_results": [
+        "Game processes the guess, updates guessedLetters.",
+        "If correct, UI updates the displayed word with the guessed letter revealed.",
+        "If incorrect, incorrectLetters list updates, hangman visual advances one stage.",
+        "Button disables after click."
+      ]
+    },
+    {
+      "id": "TC003",
+      "description": "Verify that incorrect guesses decrement remainingAttempts and update HangmanVisual.",
+      "steps": [
+        "Start a new game.",
+        "Make incorrect guesses until remainingAttempts reach 0."
+      ],
+      "expected_results": [
+        "remainingAttempts decreases with each incorrect guess.",
+        "HangmanVisual.renderStage() updates the hangman drawing accordingly.",
+        "When remainingAttempts is 0, game status updates to 'lost'.",
+        "Lose message displays, score updates if applicable."
+      ]
+    },
+    {
+      "id": "TC004",
+      "description": "Check that winning condition triggers win message and score update.",
+      "steps": [
+        "Start a new game.",
+        "Guess all remaining correct letters to complete the word."
+      ],
+      "expected_results": [
+        "Game.checkWin() returns true.",
+        "UI displays 'You Win!' message.",
+        "ScoreManager.incrementScore() updates score.",
+        "Score persists in localStorage."
+      ]
+    },
+    {
+      "id": "TC005",
+      "description": "Ensure that game over due to maximum incorrect guesses triggers lose message and score update.",
+      "steps": [
+        "Start a new game.",
+        "Make incorrect guesses until remainingAttempts is 0."
+      ],
+      "expected_results": [
+        "Game.checkLoss() returns true.",
+        "UI displays 'Game Over!' message.",
+        "Score may be updated if scoring rules apply.",
+        "Game resets upon clicking 'Play Again'."
+      ]
+    },
+    {
+      "id": "TC006",
+      "description": "Test that changing difficulty updates WordManager and affects subsequent word selection.",
+      "steps": [
+        "Change difficulty level via UI.",
+        "Start a new game."
+      ],
+      "expected_results": [
+        "DifficultyManager.setDifficulty() updates currentLevel.",
+        "WordManager fetches or selects a word appropriate for the difficulty.",
+        "Game initializes with a new word fitting the difficulty parameters."
+      ]
+    },
+    {
+      "id": "TC007",
+      "description": "Verify that the visual hangman updates correctly in response to game state changes.",
+      "steps": [
+        "Start a new game.",
+        "Make incorrect guesses to progress through hangman stages."
+      ],
+      "expected_results": [
+        "HangmanVisual.renderStage() is called with correct stage number.",
+        "Visual representation matches the number of incorrect guesses."
+      ]
+    },
+    {
+      "id": "TC008",
+      "description": "Test the interaction between ScoreManager and localStorage for score persistence across sessions.",
+      "steps": [
+        "Complete a game to update score.",
+        "Refresh the page or restart the application."
+      ],
+      "expected_results": [
+        "ScoreManager.loadScore() retrieves score from localStorage on startup.",
+        "Score displayed matches the persisted score."
+      ]
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006"
+    ],
+    "WordManager": [
+      "TC001",
+      "TC006"
+    ],
+    "UIController": [
+      "TC001",
+      "TC002",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007"
+    ],
+    "ScoreManager": [
+      "TC004",
+      "TC005",
+      "TC008"
+    ],
+    "DifficultyManager": [
+      "TC006"
+    ],
+    "HangmanVisual": [
+      "TC003",
+      "TC007"
+    ]
+  },
+  "pass_criteria": [
+    "All test cases execute without errors.",
+    "Game components correctly interact, with accurate updates to game state, UI, and visual elements.",
+    "Score persists correctly across sessions.",
+    "Difficulty levels influence word selection as intended.",
+    "Visual hangman updates correspond to game progress.",
+    "Game correctly detects win/loss conditions and displays appropriate messages."
+  ],
+  "test_environment": [
+    "Web browser with JavaScript enabled (latest versions of Chrome, Firefox, Edge).",
+    "Local server environment or static file hosting.",
+    "Access to localStorage for score persistence.",
+    "Developer tools for debugging and monitoring console logs.",
+    "Optional: API endpoint if fetching words dynamically."
+  ],
+  "test_data": [
+    "Predefined list of words categorized by difficulty levels.",
+    "Mock API responses for word fetching (if applicable).",
+    "Test user interactions: clicking alphabet buttons, changing difficulty, restarting game.",
+    "Sample localStorage data for score persistence testing."
+  ]
+}

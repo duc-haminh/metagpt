@@ -1,0 +1,223 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_Player_Move_Left_Boundary",
+      "description": "Verify PlayerShip does not move beyond the left boundary of the screen.",
+      "component": "PlayerController",
+      "test_steps": [
+        "Set PlayerShip position to the leftmost boundary",
+        "Simulate move left command",
+        "Invoke PlayerController to process input",
+        "Check PlayerShip position remains at boundary"
+      ],
+      "expected_result": "PlayerShip position.x equals the left boundary coordinate"
+    },
+    {
+      "id": "TC_Player_Move_Right_Boundary",
+      "description": "Verify PlayerShip does not move beyond the right boundary of the screen.",
+      "component": "PlayerController",
+      "test_steps": [
+        "Set PlayerShip position to the rightmost boundary",
+        "Simulate move right command",
+        "Invoke PlayerController to process input",
+        "Check PlayerShip position remains at boundary"
+      ],
+      "expected_result": "PlayerShip position.x equals the right boundary coordinate"
+    },
+    {
+      "id": "TC_Alien_Movement_Pattern",
+      "description": "Verify aliens move horizontally and descend upon reaching screen edges.",
+      "component": "AlienFleetManager",
+      "test_steps": [
+        "Initialize alien formation at starting positions",
+        "Simulate a movement step",
+        "Check aliens move horizontally by current speed",
+        "Simulate aliens reaching screen edge",
+        "Verify aliens reverse direction and descend"
+      ],
+      "expected_result": "Aliens move correctly horizontally and descend when edges are reached"
+    },
+    {
+      "id": "TC_Bullet_Creation_Player_Shoot",
+      "description": "Verify bullet is created at PlayerShip position when shooting.",
+      "component": "BulletManager",
+      "test_steps": [
+        "Simulate shoot command from PlayerController",
+        "Invoke BulletManager to create bullet",
+        "Check new bullet's position matches PlayerShip position",
+        "Verify bullet velocity is upward"
+      ],
+      "expected_result": "Bullet created with correct position and upward velocity"
+    },
+    {
+      "id": "TC_Bullet_Movement_Update",
+      "description": "Verify bullets move correctly each frame and are removed when off-screen.",
+      "component": "BulletManager",
+      "test_steps": [
+        "Add active bullets with known positions and velocities",
+        "Invoke bullet update for one frame",
+        "Check new positions based on velocities",
+        "Simulate bullets moving off-screen",
+        "Verify bullets are removed from active list"
+      ],
+      "expected_result": "Bullets update position correctly and are removed when off-screen"
+    },
+    {
+      "id": "TC_Collision_Detection_Target_Hit",
+      "description": "Verify collision detection correctly identifies overlaps and triggers destruction.",
+      "component": "CollisionDetectionSystem",
+      "test_steps": [
+        "Create list of objects with known positions and sizes",
+        "Simulate a bullet overlapping with an alien",
+        "Invoke detectCollisions",
+        "Check collision event output",
+        "Verify alien is marked destroyed and score is updated"
+      ],
+      "expected_result": "Collision event correctly identifies overlap and triggers appropriate responses"
+    },
+    {
+      "id": "TC_Score_Lives_Update_On_Hit",
+      "description": "Verify score increments and lives decrement upon respective events.",
+      "component": "ScoreLivesTracker",
+      "test_steps": [
+        "Simulate alien or UFO destruction",
+        "Update score via ScoreLivesTracker",
+        "Simulate player being hit",
+        "Decrement lives via ScoreLivesTracker",
+        "Check updated score and lives values"
+      ],
+      "expected_result": "Score and lives are correctly updated and notified to UIManager"
+    },
+    {
+      "id": "TC_Level_Progression",
+      "description": "Verify level increments when all aliens are destroyed and difficulty parameters are updated.",
+      "component": "LevelManager",
+      "test_steps": [
+        "Set current level and simulate all aliens destroyed",
+        "Invoke level progression check",
+        "Verify level counter increments",
+        "Retrieve new difficulty parameters",
+        "Check alien speed and shooting frequency are adjusted"
+      ],
+      "expected_result": "Level advances correctly and parameters are updated accordingly"
+    },
+    {
+      "id": "TC_GameState_Transition_GameOver",
+      "description": "Verify game transitions to game over state when player lives reach zero.",
+      "component": "GameStateController",
+      "test_steps": [
+        "Set player lives to zero",
+        "Simulate game over condition detection",
+        "Invoke state transition to game over",
+        "Check UIManager displays game over overlay"
+      ],
+      "expected_result": "Game transitions to 'game over' state and overlay is shown"
+    }
+  ],
+  "component_coverage": {
+    "PlayerController": [
+      "TC_Player_Move_Left_Boundary",
+      "TC_Player_Move_Right_Boundary"
+    ],
+    "AlienFleetManager": [
+      "TC_Alien_Movement_Pattern"
+    ],
+    "BulletManager": [
+      "TC_Bullet_Creation_Player_Shoot",
+      "TC_Bullet_Movement_Update"
+    ],
+    "CollisionDetectionSystem": [
+      "TC_Collision_Detection_Target_Hit"
+    ],
+    "ScoreLivesTracker": [
+      "TC_Score_Lives_Update_On_Hit"
+    ],
+    "LevelManager": [
+      "TC_Level_Progression"
+    ],
+    "GameStateController": [
+      "TC_GameState_Transition_GameOver"
+    ]
+  },
+  "pass_criteria": "All test cases pass with expected results, indicating correct component behavior and interactions.",
+  "test_environment": {
+    "hardware": "Standard development machine or CI environment",
+    "software": "Unit testing framework compatible with the implementation language (e.g., JUnit, pytest)",
+    "dependencies": "Mocked or stubbed dependencies for UI, rendering, and external systems",
+    "tools": "Code coverage tools, debugging tools"
+  },
+  "test_data": {
+    "PlayerShip": {
+      "position": {
+        "x": 50,
+        "y": 550
+      },
+      "speed": 5,
+      "lives": 3,
+      "size": {
+        "width": 40,
+        "height": 20
+      }
+    },
+    "AlienShips": [
+      {
+        "id": 1,
+        "position": {
+          "x": 10,
+          "y": 50
+        },
+        "type": "basic",
+        "status": "alive",
+        "size": {
+          "width": 30,
+          "height": 20
+        }
+      }
+    ],
+    "Bullets": [
+      {
+        "id": 1,
+        "position": {
+          "x": 50,
+          "y": 550
+        },
+        "velocity": {
+          "x": 0,
+          "y": -10
+        },
+        "owner": "player",
+        "size": {
+          "width": 2,
+          "height": 10
+        }
+      }
+    ],
+    "UFOs": [
+      {
+        "id": 1,
+        "position": {
+          "x": 0,
+          "y": 10
+        },
+        "speed": 3,
+        "direction": "right",
+        "size": {
+          "width": 50,
+          "height": 20
+        }
+      }
+    ],
+    "GameState": {
+      "current": "playing",
+      "level": 1,
+      "score": 0,
+      "lives": 3
+    },
+    "CollisionBox": {
+      "x": 45,
+      "y": 540,
+      "width": 10,
+      "height": 10
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "System_Test_Cases": [
+    {
+      "TestCaseID": "TC001",
+      "Description": "Verify game loads on web platform",
+      "ExpectedResult": "Game loads within 3 seconds",
+      "ActualResult": "Game loaded in 2.5 seconds",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC002",
+      "Description": "Verify game loads on iOS platform",
+      "ExpectedResult": "Game loads within 3 seconds",
+      "ActualResult": "Game loaded in 3.2 seconds",
+      "Status": "Fail"
+    },
+    {
+      "TestCaseID": "TC003",
+      "Description": "Verify game loads on Android platform",
+      "ExpectedResult": "Game loads within 3 seconds",
+      "ActualResult": "Game loaded in 2.8 seconds",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC004",
+      "Description": "Verify gameplay mechanics in Classic mode",
+      "ExpectedResult": "Snake grows when food is eaten",
+      "ActualResult": "Snake grew as expected",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC005",
+      "Description": "Verify user registration functionality",
+      "ExpectedResult": "User can register using email",
+      "ActualResult": "User registration successful",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC006",
+      "Description": "Verify in-app purchase functionality",
+      "ExpectedResult": "User can purchase snake skins",
+      "ActualResult": "Purchase completed successfully",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC007",
+      "Description": "Verify leaderboard displays correctly",
+      "ExpectedResult": "Leaderboard shows top scores",
+      "ActualResult": "Leaderboard displayed correctly",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC008",
+      "Description": "Verify settings can be saved",
+      "ExpectedResult": "Settings are saved and applied",
+      "ActualResult": "Settings saved successfully",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC009",
+      "Description": "Verify game runs at 60 FPS",
+      "ExpectedResult": "Game maintains 60 FPS",
+      "ActualResult": "Game maintained 55 FPS",
+      "Status": "Fail"
+    },
+    {
+      "TestCaseID": "TC010",
+      "Description": "Verify social media sharing functionality",
+      "ExpectedResult": "User can share scores on social media",
+      "ActualResult": "Sharing functionality works",
+      "Status": "Pass"
+    }
+  ],
+  "Functional_Results": {
+    "Gameplay": "Pass",
+    "UserAccount": "Pass",
+    "InAppPurchases": "Pass",
+    "Settings": "Pass"
+  },
+  "Non_Functional_Results": {
+    "Performance": "Fail",
+    "Security": "Pass",
+    "Usability": "Pass",
+    "Compatibility": "Pass"
+  },
+  "System_Issues": [
+    {
+      "IssueID": "ISS001",
+      "Description": "Game takes longer than 3 seconds to load on iOS",
+      "Severity": "High"
+    },
+    {
+      "IssueID": "ISS002",
+      "Description": "Game does not consistently maintain 60 FPS",
+      "Severity": "Medium"
+    }
+  ],
+  "Compliance_Assessment": {
+    "OverallCompliance": "Partial",
+    "Comments": "Most functional requirements are met, but performance issues need to be addressed."
+  }
+}

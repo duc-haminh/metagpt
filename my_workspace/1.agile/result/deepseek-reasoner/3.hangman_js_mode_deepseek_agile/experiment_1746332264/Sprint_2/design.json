@@ -1,0 +1,42 @@
+{
+  "architecture_description": "The architecture focuses on decoupling game logic from UI components while maintaining real-time state synchronization. Core components include a GameStateManager for tracking progress, WordSelector for handling word bank operations, and dedicated UI controllers for visual representation. State changes propagate through observer patterns to update displays.",
+  "class_diagram": "classDiagram\n    class WordSelector {\n      +wordBank: string[]\n      +loadWords()\n      +getRandomWord(): string\n    }\n    class GameStateManager {\n      -currentWord: string\n      -guessedLetters: Set<string>\n      -attemptsLeft: number\n      -score: number\n      -status: GameStatus\n      +handleGuess(letter: string)\n      +resetGame()\n      +checkWinCondition(): boolean\n    }\n    class UI_WordDisplay {\n      +updateDisplay(maskedWord: string)\n    }\n    class UI_Keyboard {\n      +disableLetter(letter: string)\n      +highlightLetter(letter: string, isCorrect: boolean)\n    }\n    GameStateManager --> WordSelector : uses\n    UI_WordDisplay --> GameStateManager : observes\n    UI_Keyboard --> GameStateManager : notifies",
+  "data_flow": "1. Initialization: WordSelector loads word bank -> GameStateManager initializes with random word\n2. Player input: UI_Keyboard sends guess -> GameStateManager validates/updates state\n3. State changes trigger:\n   - UI_WordDisplay updates masked word\n   - UI_Keyboard updates button states\n   - UI_Counters refresh attempts/score\n4. Win/lose detection -> GameStateManager updates status -> UI shows final message",
+  "ui_design": {
+    "WordDisplay": "Dynamic element showing underscores/letters using CSS transitions for updates",
+    "VirtualKeyboard": "Grid of buttons (A-Z) with:\n- Click handlers for guesses\n- Visual states (active/inactive/correct/wrong)\n- Disabled state after use",
+    "AttemptsCounter": "Visual indicator (number + progress bar) with animations on wrong guesses",
+    "ScoreDisplay": "Persistent counter with increment animations",
+    "GameStatusBanner": "Overlay modal showing win/lose messages with replay button",
+    "ResetButton": "Prominent control with confirmation dialog and animation feedback"
+  },
+  "state_management": {
+    "states": {
+      "PLAYING": "Active guessing state with:\n- Enabled keyboard\n- Live counters\n- Interactive controls",
+      "WON": "Freeze inputs, show celebration animation\nPersist score update\nHighlight correct word",
+      "LOST": "Disable inputs, reveal word\nShow defeat message\nOffer replay option"
+    },
+    "transitions": {
+      "reset": "WON/LOST -> PLAYING: New word, clear guesses, reset counters",
+      "correctGuess": "Check win condition -> transition to WON if completed",
+      "wrongGuess": "Decrement attempts -> transition to LOST if attempts=0"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Word selection": "WordSelector class with random selection",
+      "Game progress": "GameStateManager tracks attempts/guesses",
+      "Core loop": "UI_Keyboard -> GameStateManager -> UI updates flow"
+    },
+    "P1": {
+      "On-screen keyboard": "UI_Keyboard component with stateful buttons",
+      "Score tracking": "GameStateManager.score + UI_ScoreDisplay"
+    },
+    "DisplayRequirements": {
+      "Word blanks": "UI_WordDisplay dynamic masking",
+      "Attempts counter": "UI_Counters section",
+      "Guessed letters": "UI_Keyboard button states",
+      "Reset button": "Dedicated UI control with handler"
+    }
+  }
+}

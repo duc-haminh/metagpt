@@ -1,0 +1,66 @@
+**Deployment Document for Ping Pong Game**  
+
+### **1. Deployment Checklist**  
+- [ ] Verify all game assets (graphics, audio, scripts) are correctly packaged.  
+- [ ] Confirm server/cloud hosting environment is configured (if applicable).  
+- [ ] Ensure database (if used) is properly set up and accessible.  
+- [ ] Validate network connectivity for multiplayer functionality (if applicable).  
+- [ ] Test game installation on target platforms (Windows, macOS, web).  
+- [ ] Check that all dependencies (e.g., game engine, libraries) are installed.  
+- [ ] Verify backup of previous version (if updating an existing deployment).  
+
+### **2. Deployment Process**  
+1. **Pre-Deployment**  
+   - Package the game build (executable, assets, configuration files).  
+   - Upload the build to the target deployment server or distribution platform (Steam, web host, etc.).  
+   - Run a final smoke test on the deployed build.  
+
+2. **Deployment Execution**  
+   - For web: Deploy to a web server (e.g., AWS, Netlify) and configure domain settings.  
+   - For desktop: Distribute via installer (e.g., .exe, .dmg) or digital storefront.  
+   - For mobile: Publish to app stores (Google Play, Apple App Store).  
+
+3. **Post-Deployment**  
+   - Verify game accessibility (URL, download link, store listing).  
+   - Monitor server logs for errors (if applicable).  
+   - Confirm multiplayer matchmaking (if applicable).  
+
+### **3. Rollback Plan**  
+- **If deployment fails:**  
+  - Revert to the previous stable version (if available).  
+  - Disable new deployment and redirect users to the old version.  
+  - Investigate logs to identify the issue before re-deploying.  
+- **If critical bugs are found post-deployment:**  
+  - Issue a hotfix patch or rollback to the last stable version.  
+  - Notify users of temporary downtime if necessary.  
+
+### **4. Maintenance Plan**  
+- **Regular Updates:**  
+  - Patch bugs and optimize performance monthly.  
+  - Add new features quarterly (if planned).  
+- **Server Maintenance (if applicable):**  
+  - Schedule downtime for updates (announce in advance).  
+  - Monitor server health (CPU, memory, network usage).  
+- **User Support:**  
+  - Provide a bug-reporting channel (email, Discord, GitHub Issues).  
+  - Address critical issues within 24 hours.  
+
+### **5. User Documentation**  
+- **Basic Controls:**  
+  - Left Paddle: **W (up), S (down)**  
+  - Right Paddle: **Arrow Keys (↑, ↓)**  
+  - Pause: **P**  
+  - Quit: **ESC**  
+- **Game Rules:**  
+  - Score by making the ball pass the opponent’s paddle.  
+  - First to **10 points** wins.  
+- **Troubleshooting:**  
+  - If the game crashes, restart and check for updates.  
+  - Ensure audio is enabled for sound effects.  
+
+**Final Notes:**  
+- All deployment steps should be logged for auditing.  
+- Test the game on multiple devices before public release.  
+- Keep backups of all versions for emergency rollback.  
+
+(No JSON formatting applied as per request.)

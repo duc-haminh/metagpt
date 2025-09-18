@@ -1,0 +1,165 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test BirdController.handle_input with space bar press",
+      "component": "BirdController",
+      "steps": [
+        "Simulate space bar press",
+        "Call handle_input with space bar key code",
+        "Verify bird's velocity is updated with flap force"
+      ],
+      "expected_result": "Bird's y-velocity increases (flap force applied)"
+    },
+    {
+      "id": "TC2",
+      "description": "Test BirdController.update_position with gravity",
+      "component": "BirdController",
+      "steps": [
+        "Set initial bird position and velocity",
+        "Call update_position",
+        "Verify position changes according to physics"
+      ],
+      "expected_result": "Bird's y-position decreases (falls due to gravity)"
+    },
+    {
+      "id": "TC3",
+      "description": "Test PipeGenerator.generate_pipe",
+      "component": "PipeGenerator",
+      "steps": [
+        "Call generate_pipe",
+        "Verify new pipe pair is created with random gap"
+      ],
+      "expected_result": "New pipe pair with valid properties is generated"
+    },
+    {
+      "id": "TC4",
+      "description": "Test PipeGenerator.update_pipes",
+      "component": "PipeGenerator",
+      "steps": [
+        "Create list of pipes at known positions",
+        "Call update_pipes",
+        "Verify all pipes move left by correct amount"
+      ],
+      "expected_result": "All pipes' x-positions decrease (move left)"
+    },
+    {
+      "id": "TC5",
+      "description": "Test CollisionDetector.check_collision with ground",
+      "component": "CollisionDetector",
+      "steps": [
+        "Position bird at ground level",
+        "Call check_collision",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Returns true (collision detected)"
+    },
+    {
+      "id": "TC6",
+      "description": "Test CollisionDetector.check_collision with pipe",
+      "component": "CollisionDetector",
+      "steps": [
+        "Position bird overlapping with pipe",
+        "Call check_collision",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Returns true (collision detected)"
+    },
+    {
+      "id": "TC7",
+      "description": "Test ScoreManager.update_score when passing pipe",
+      "component": "ScoreManager",
+      "steps": [
+        "Set initial score to 0",
+        "Simulate bird passing pipe",
+        "Call update_score",
+        "Verify score increments by 1"
+      ],
+      "expected_result": "Score increases from 0 to 1"
+    },
+    {
+      "id": "TC8",
+      "description": "Test PhysicsEngine.apply_gravity",
+      "component": "PhysicsEngine",
+      "steps": [
+        "Set initial y-velocity to 0",
+        "Call apply_gravity on bird",
+        "Verify y-velocity increases downward"
+      ],
+      "expected_result": "Bird's y-velocity becomes negative (downward)"
+    },
+    {
+      "id": "TC9",
+      "description": "Test PhysicsEngine.apply_movement",
+      "component": "PhysicsEngine",
+      "steps": [
+        "Set initial position and velocity",
+        "Call apply_movement",
+        "Verify position updates correctly"
+      ],
+      "expected_result": "Position changes by velocity * time delta"
+    },
+    {
+      "id": "TC10",
+      "description": "Test GameLoop update triggers all components",
+      "component": "GameLoop",
+      "steps": [
+        "Mock all component update methods",
+        "Call GameLoop.update",
+        "Verify all component updates were called"
+      ],
+      "expected_result": "All component update methods are called once"
+    },
+    {
+      "id": "TC11",
+      "description": "Test game state transition to game over",
+      "component": "GameLoop",
+      "steps": [
+        "Simulate collision condition",
+        "Verify is_game_over flag becomes true"
+      ],
+      "expected_result": "Game state transitions to game over"
+    }
+  ],
+  "component_coverage": {
+    "GameLoop": ["TC10", "TC11"],
+    "BirdController": ["TC1", "TC2"],
+    "PipeGenerator": ["TC3", "TC4"],
+    "CollisionDetector": ["TC5", "TC6"],
+    "ScoreManager": ["TC7"],
+    "PhysicsEngine": ["TC8", "TC9"]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "coverage": "All components have at least one associated test case",
+    "boundary": "Edge cases (e.g., maximum score, minimum positions) are tested",
+    "performance": "Physics calculations complete within frame time budget"
+  },
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": [
+      "Unit testing framework (e.g., pytest)",
+      "Mocking library",
+      "Game development environment"
+    ],
+    "dependencies": [
+      "All game components initialized",
+      "Test doubles for rendering system"
+    ]
+  },
+  "test_data": {
+    "bird_positions": [
+      {"x": 100, "y": 300, "velocity_y": 0},
+      {"x": 100, "y": 0, "velocity_y": -5}
+    ],
+    "pipe_configurations": [
+      {"x": 400, "y": 0, "width": 50, "height": 300, "gap": 150},
+      {"x": -100, "y": 0, "width": 50, "height": 200, "gap": 200}
+    ],
+    "score_values": [0, 1, 9999],
+    "game_states": [
+      {"score": 0, "is_game_over": false, "pipes": [], "bird": {"position": {"x": 100, "y": 300}}},
+      {"score": 10, "is_game_over": true, "pipes": [pipe1], "bird": {"position": {"x": 100, "y": 0}}}
+    ]
+  }
+}

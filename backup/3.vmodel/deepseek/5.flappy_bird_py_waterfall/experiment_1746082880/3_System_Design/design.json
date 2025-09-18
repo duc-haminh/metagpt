@@ -1,0 +1,75 @@
+{
+  "architecture_description": "The Flappy Bird game architecture is designed using a modular approach with Pygame for 2D rendering and game loop management. The system comprises several key components: a Game class managing the main loop and state transitions, a Bird class handling player-controlled movement and physics, a PipeManager class for generating and scrolling pipes, a CollisionSystem for detecting collisions, a ScoreManager for tracking and displaying scores, and a UIManager for rendering all UI elements. The architecture follows an object-oriented design to encapsulate responsibilities and ensure clean separation of concerns.",
+  "class_diagram": "classDiagram\n    class Game {\n        +screen_width: int\n        +screen_height: int\n        +clock: pygame.time.Clock\n        +run()\n        +handle_events()\n        +update()\n        +draw()\n    }\n    class Bird {\n        +x_pos: int\n        +y_pos: int\n        +velocity: float\n        +gravity: float\n        +flap_strength: float\n        +image: pygame.Surface\n        +update()\n        +flap()\n        +draw()\n    }\n    class PipeManager {\n        +pipes: list\n        +scroll_speed: float\n        +gap_size: int\n        +spawn_timer: int\n        +update()\n        +generate_pipe()\n        +draw()\n    }\n    class CollisionSystem {\n        +check_collision(bird, pipes, ground): bool\n    }\n    class ScoreManager {\n        +score: int\n        +font: pygame.font\n        +increment_score()\n        +reset()\n        +draw()\n    }\n    class UIManager {\n        +background: pygame.Surface\n        +ground: pygame.Surface\n        +game_over_screen: pygame.Surface\n        +draw_background()\n        +draw_ground()\n        +draw_game_over()\n    }\n    Game --> Bird\n    Game --> PipeManager\n    Game --> CollisionSystem\n    Game --> ScoreManager\n    Game --> UIManager",
+  "data_flow": "1. The Game class initializes all components and manages the main game loop.\n2. User input (space bar) is captured by the Game class and passed to the Bird instance to trigger flapping.\n3. The Bird class updates its position based on gravity and velocity, providing y-position data to the CollisionSystem.\n4. The PipeManager continuously generates new pipes and scrolls them leftward, providing pipe positions to both the CollisionSystem and the rendering system.\n5. The CollisionSystem checks for collisions between the bird and pipes/ground, sending collision events back to the Game class for state transition.\n6. The ScoreManager tracks successful pipe passes, receiving triggers from the PipeManager when pipes are cleared.\n7. The UIManager receives data from all components to render the current game state, including bird position, pipe positions, and score display.\n8. During the game over state, the UIManager displays the final score and restart prompt, with input handled by the Game class.",
+  "ui_design": {
+    "main_game_screen": {
+      "dimensions": "400x600 pixels",
+      "background": "Blue gradient sky with static cloud sprites",
+      "elements": {
+        "bird": "Animated 32x32 pixel sprite with flapping wings animation (3 frame animation cycle)",
+        "pipes": "Green rectangular pipes with 150px gap, width of 60px, scrolling from right to left",
+        "ground": "Brown textured strip at bottom 100px of screen with scrolling texture",
+        "score_display": "White, bold font (size 36) centered at top of screen"
+      }
+    },
+    "game_over_screen": {
+      "elements": {
+        "game_over_text": "Red 'GAME OVER' text centered on screen (size 48)",
+        "final_score": "White 'Score: X' text below game over text (size 36)",
+        "restart_prompt": "Gray 'Press SPACE to restart' text at bottom center (size 24)"
+      },
+      "behavior": "Appears immediately upon collision, overlaying semi-transparent dark rectangle over game screen"
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing title screen",
+        "transitions": "Space bar press -> PLAYING"
+      },
+      "PLAYING": {
+        "description": "Active game state with bird control and pipe movement",
+        "transitions": "Collision detected -> GAME_OVER"
+      },
+      "GAME_OVER": {
+        "description": "End state showing final score",
+        "transitions": "Space bar press -> PLAYING (reset all game objects)"
+      }
+    },
+    "implementation": "The Game class maintains a state variable that controls which update/draw methods are called. State transitions are triggered by events (collisions or user input) and reset relevant game objects when transitioning between states."
+  },
+  "requirements_mapping": {
+    "P0_requirements": {
+      "Bird control via space bar": "Implemented in Bird class with flap() method triggered by keyboard events",
+      "Scrolling pipes from right to left": "PipeManager class handles generation and scrolling with update() method",
+      "Collision detection": "CollisionSystem class with check_collision() method testing bird against pipes and ground",
+      "Score tracking": "ScoreManager class increments score when pipes are passed and displays current score",
+      "Game over state": "Game class manages state transition to GAME_OVER on collision and provides restart functionality"
+    },
+    "P1_requirements": {
+      "Increasing difficulty": "PipeManager adjusts scroll_speed and gap_size based on ScoreManager's current score",
+      "Colorful UI elements": "UIManager implements colorful sprites for all game elements",
+      "Animated bird flapping": "Bird class includes animation frames and cycling logic in draw() method"
+    },
+    "P2_requirements": {
+      "Background music": "Not implemented in core architecture but would be handled by AudioSystem class",
+      "High score tracking": "Would extend ScoreManager to persist scores between sessions",
+      "Multiple bird skins": "Would require Bird class to support sprite swapping and skin selection UI"
+    }
+  },
+  "physics_parameters": {
+    "gravity": "0.4 pixels/frame\u00b2 applied continuously to bird",
+    "flap_strength": "-8 pixels/frame upward velocity on flap",
+    "terminal_velocity": "10 pixels/frame downward maximum",
+    "pipe_scroll_speed": "Initial 2 pixels/frame, increases by 0.1 per 5 points scored",
+    "pipe_spawn_rate": "Every 150 frames (2.5 seconds at 60fps)"
+  },
+  "screen_dimensions": {
+    "width": 400,
+    "height": 600,
+    "ground_height": 100,
+    "pipe_gap": 150,
+    "pipe_width": 60
+  }
+}

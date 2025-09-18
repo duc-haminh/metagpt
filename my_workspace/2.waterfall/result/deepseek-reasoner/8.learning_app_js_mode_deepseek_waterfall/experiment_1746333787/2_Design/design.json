@@ -1,0 +1,81 @@
+{
+  "architecture_description": "Three-tier architecture with client-server separation. Frontend: Progressive Web App (HTML/CSS/JS) using MVC pattern. Backend: REST API (Node.js/Express) with PostgreSQL database. Key components: Authentication service, Content delivery network for audio, Local storage for flashcards, Real-time progress sync, Gamification engine. Third-party integrations: Web Audio API, Speech recognition API (optional), Firebase Auth.",
+  "class_diagram": "classDiagram\n    class UserManager {\n        +register()\n        +login()\n        +updateProfile()\n    }\n    class FlashcardSystem {\n        +createDeck()\n        +scheduleReview()\n        +trackProgress()\n    }\n    class GrammarModule {\n        +loadLesson()\n        +generateQuiz()\n        +checkAnswers()\n    }\n    class ListeningExercise {\n        +playAudio()\n        +showTranscript()\n        +validateComprehension()\n    }\n    class SpeakingPractice {\n        +recordAudio()\n        +analyzePronunciation()\n        +saveRecording()\n    }\n    class ProgressTracker {\n        +updateMetrics()\n        +generateReport()\n        +syncAcrossDevices()\n    }\n    class GamificationManager {\n        +awardPoints()\n        +unlockBadge()\n        +updateLeaderboard()\n    }\n    UserManager -- ProgressTracker\n    FlashcardSystem -- ProgressTracker\n    GrammarModule -- ProgressTracker\n    ListeningExercise -- ProgressTracker\n    SpeakingPractice -- ProgressTracker\n    ProgressTracker -- GamificationManager",
+  "data_flow": "1. Authentication: Credentials \u2192 Firebase Auth \u2192 JWT Token\n2. Flashcards: User input \u2192 Spaced Repetition Algorithm (LocalStorage) \u2192 Sync with Backend\n3. Grammar: Lesson requests \u2192 CDN \u2192 Interactive Quiz Engine\n4. Listening: Audio streaming \u2192 Web Audio API \u2192 Transcript Comparison\n5. Speaking: Voice recording \u2192 Web Audio API \u2192 Temporary Storage \u2192 Cloud Storage\n6. Progress: Session data \u2192 Analytics Engine \u2192 PostgreSQL\n7. Gamification: Event triggers \u2192 Rules Engine \u2192 Real-time Updates",
+  "ui_design": {
+    "Header": {
+      "Components": [
+        "Logo",
+        "Navigation Menu",
+        "User Avatar",
+        "Points Counter"
+      ],
+      "Behavior": "Collapsible menu on mobile, persistent login state, animated badge notifications"
+    },
+    "Learning Modules": {
+      "Flashcards": {
+        "Layout": "Card stack with progress bar",
+        "Interactions": "Click to flip, swipe gestures for navigation, timer-based reviews"
+      },
+      "Grammar": {
+        "Layout": "Split-view with lesson text/examples",
+        "Interactions": "Expandable code samples, drag-and-drop exercises, instant quiz feedback"
+      },
+      "Listening": {
+        "Layout": "Audio player with waveform visualization",
+        "Interactions": "Speed control, transcript overlay, comprehension check popups"
+      },
+      "Speaking": {
+        "Layout": "Mic button with VU meter",
+        "Interactions": "Record/playback toggle, pronunciation score display, comparison waveform"
+      }
+    },
+    "Dashboard": {
+      "Components": [
+        "Streak Calendar",
+        "Skill Radar Chart",
+        "Activity Timeline"
+      ],
+      "Behavior": "Animated chart updates, drill-down navigation, export as PDF"
+    },
+    "Gamification": {
+      "Badges": "Animated SVG with unlock effects",
+      "Leaderboard": "Live updating list with social sharing buttons",
+      "Notifications": "Slide-in toast messages for achievements"
+    }
+  },
+  "state_management": {
+    "Client-Side": {
+      "Session": "JWT in localStorage",
+      "Flashcards": "IndexedDB with sync queue",
+      "UI State": "Redux store for navigation/theme/progress",
+      "Media": "Web Audio API context preservation"
+    },
+    "Server-Side": {
+      "User Profiles": "PostgreSQL with encryption",
+      "Progress Data": "Time-series database partition",
+      "Content Metadata": "Redis cache for frequent access"
+    },
+    "Sync Mechanism": "Background service worker with conflict resolution using last-write-win strategy"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Authentication": "UserManager class + Firebase integration",
+      "Flashcards": "FlashcardSystem with IndexedDB",
+      "Grammar": "GrammarModule + CDN content delivery",
+      "Responsive": "CSS Grid layout + mobile-first media queries"
+    },
+    "P1": {
+      "Listening": "Web Audio API implementation",
+      "Voice Recording": "SpeakingPractice class + MediaRecorder API",
+      "Progress": "ProgressTracker + Charts.js integration",
+      "Points": "GamificationManager event listeners"
+    },
+    "P2": {
+      "Leaderboard": "Redis sorted sets + WebSocket updates",
+      "Speech Analysis": "Web Speech API integration",
+      "Interactive Grammar": "Rule-based exercise generator",
+      "Custom Lessons": "UserContentManager subclass"
+    }
+  }
+}

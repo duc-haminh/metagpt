@@ -1,0 +1,103 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC-001",
+      "name": "Valid User Login",
+      "status": "Passed",
+      "actual_result": "Received 200 OK with valid JWT in body and cookie",
+      "timestamp": "2024-02-22T09:15:23Z"
+    },
+    {
+      "id": "TC-002",
+      "name": "Grammar Exercise Generation",
+      "status": "Failed",
+      "actual_result": "Generated exercise contained 3 options instead of 4, missing Markov chain distractors",
+      "timestamp": "2024-02-22T09:17:45Z"
+    },
+    {
+      "id": "TC-003",
+      "name": "Pronunciation Scoring",
+      "status": "Passed",
+      "actual_result": "Composite score calculated correctly using weighted formula (82.4 score returned)",
+      "timestamp": "2024-02-22T09:20:11Z"
+    },
+    {
+      "id": "TC-004",
+      "name": "Spaced Repetition Scheduling",
+      "status": "Passed",
+      "actual_result": "Calculated interval: 2.847 days with UTC offset adjustment",
+      "timestamp": "2024-02-22T09:22:59Z"
+    },
+    {
+      "id": "TC-005",
+      "name": "Badge Allocation",
+      "status": "Passed",
+      "actual_result": "DailyStreak badge awarded after 5 consecutive days",
+      "timestamp": "2024-02-22T09:25:34Z"
+    },
+    {
+      "id": "TC-006",
+      "name": "Database Schema Compliance",
+      "status": "Passed",
+      "actual_result": "UserProfile table matches UUID PK and ENUM constraints",
+      "timestamp": "2024-02-22T09:28:02Z"
+    },
+    {
+      "id": "TC-007",
+      "name": "API Rate Limiting",
+      "status": "Passed",
+      "actual_result": "Received 429 status on 6th request with Retry-After: 60 header",
+      "timestamp": "2024-02-22T09:30:17Z"
+    },
+    {
+      "id": "TC-008",
+      "name": "Content Version Control",
+      "status": "Passed",
+      "actual_result": "Schema version 2.1 confirmed with valid Protobuf encoding",
+      "timestamp": "2024-02-22T09:33:45Z"
+    },
+    {
+      "id": "TC-009",
+      "name": "WebSocket Audio Handling",
+      "status": "Passed",
+      "actual_result": "Feedback latency: 483ms with 4401 error for noisy sample",
+      "timestamp": "2024-02-22T09:36:29Z"
+    },
+    {
+      "id": "TC-010",
+      "name": "Token Expiration",
+      "status": "Passed",
+      "actual_result": "Received 401 Unauthorized with 'Token expired' message",
+      "timestamp": "2024-02-22T09:38:54Z"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 9,
+    "failed": 1,
+    "success_rate": "90%"
+  },
+  "issues_found": [
+    {
+      "test_id": "TC-002",
+      "severity": "High",
+      "description": "Exercise generator failed to produce required 4 options with Markov chain-based distractors. Only 3 options generated with basic random selection.",
+      "component": "ExerciseGenerator",
+      "error_details": "Missing implementation of Markov chain distractor generation algorithm in options selection logic"
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "ExerciseGenerator",
+      "action": "Implement n-gram analysis module for distractor generation using Redis-stored error patterns",
+      "priority": "Critical",
+      "estimated_effort": "3 developer-days"
+    },
+    {
+      "component": "Quality Assurance",
+      "action": "Add validation check for exercise structure in CI/CD pipeline",
+      "priority": "Medium",
+      "estimated_effort": "1 developer-day"
+    }
+  ]
+}

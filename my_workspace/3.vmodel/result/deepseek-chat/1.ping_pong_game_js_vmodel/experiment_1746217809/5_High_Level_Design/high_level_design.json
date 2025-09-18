@@ -1,0 +1,58 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        Main Game Loop\n        State Management\n    }\n    component PaddleControllers {\n        Keyboard Input\n        Paddle Movement\n    }\n    component BallPhysics {\n        Position Update\n        Speed Management\n    }\n    component CollisionDetection {\n        Paddle Collision\n        Wall Collision\n    }\n    component ScoreManager {\n        Score Tracking\n        Score Display\n    }\n    component SoundManager {\n        Sound Effects\n        Audio Playback\n    }\n    GameEngine --> PaddleControllers\n    GameEngine --> BallPhysics\n    GameEngine --> CollisionDetection\n    GameEngine --> ScoreManager\n    GameEngine --> SoundManager\n    CollisionDetection --> BallPhysics\n    CollisionDetection --> PaddleControllers\n    CollisionDetection --> ScoreManager\n    CollisionDetection --> SoundManager",
+  "component_interactions": {
+    "GameEngine": "Orchestrates the game loop, manages game states, and coordinates all other components. It initializes the game, handles pause/resume functionality, and triggers rendering.",
+    "PaddleControllers": "Handles user input for paddle movement. Communicates with GameEngine to update paddle positions and with CollisionDetection to check for ball collisions.",
+    "BallPhysics": "Manages the ball's position, velocity, and speed. Interacts with CollisionDetection to adjust trajectory upon collisions and with GameEngine for position updates.",
+    "CollisionDetection": "Checks for collisions between the ball and paddles or walls. Notifies BallPhysics for trajectory changes, ScoreManager for score updates, and SoundManager for sound effects.",
+    "ScoreManager": "Tracks and displays player scores. Receives notifications from CollisionDetection when a player scores and updates the display accordingly.",
+    "SoundManager": "Plays sound effects for paddle hits and scoring events. Triggered by CollisionDetection upon relevant collisions."
+  },
+  "data_flow": {
+    "user_input": "Keyboard events are captured by PaddleControllers and sent to GameEngine to update paddle positions.",
+    "ball_movement": "GameEngine requests BallPhysics to update the ball's position each frame. BallPhysics returns the new position to GameEngine for rendering.",
+    "collision_checks": "GameEngine sends ball and paddle positions to CollisionDetection. If a collision is detected, CollisionDetection sends updates to BallPhysics (for trajectory), ScoreManager (for scoring), and SoundManager (for sounds).",
+    "score_updates": "ScoreManager receives scoring events from CollisionDetection, updates the scores, and sends the new scores to GameEngine for display.",
+    "sound_playback": "SoundManager receives play commands from CollisionDetection and plays the appropriate sound effects.",
+    "state_transitions": "GameEngine manages game states (START, PLAYING, PAUSED, GAME_OVER) based on user input and game events, controlling which components are active."
+  },
+  "algorithms": {
+    "game_loop": "1. Process user input\n2. Update game objects (paddles, ball)\n3. Check for collisions\n4. Update scores if necessary\n5. Play sound effects if triggered\n6. Render all objects\n7. Repeat until game state changes",
+    "collision_detection": "1. Check ball against top/bottom walls: reverse Y direction if colliding\n2. Check ball against paddles: reverse X direction and adjust angle based on hit position\n3. Check ball against left/right walls: increment opponent's score and reset ball if colliding",
+    "ball_movement": "1. Update position using current velocity (dx, dy)\n2. Apply speed multiplier based on hit count\n3. Cap maximum speed to maintain playability",
+    "paddle_movement": "1. Listen for keyboard input (W/S, Up/Down)\n2. Update paddle position within canvas bounds\n3. Smooth movement with constant speed",
+    "score_management": "1. Listen for scoring events\n2. Increment appropriate player's score\n3. Check for winning condition\n4. Update display with new scores"
+  },
+  "interfaces": {
+    "user_input": {
+      "description": "Keyboard interface for controlling paddles",
+      "controls": "Player 1: W (up), S (down)\nPlayer 2: ArrowUp (up), ArrowDown (down)\nEscape: Pause game"
+    },
+    "rendering": {
+      "description": "Canvas rendering interface",
+      "elements": [
+        "Paddles: rectangular elements",
+        "Ball: circular element",
+        "Scores: text elements",
+        "UI screens: start/pause/game over menus"
+      ]
+    },
+    "audio": {
+      "description": "Sound effects interface",
+      "sounds": [
+        "Paddle hit sound",
+        "Scoring sound"
+      ]
+    },
+    "state_management": {
+      "description": "Game state interface",
+      "transitions": [
+        "Start -> Playing (play button)",
+        "Playing -> Paused (escape key)",
+        "Paused -> Playing (resume button)",
+        "Playing -> Game Over (win condition)",
+        "Game Over -> Start (play again button)"
+      ]
+    }
+  }
+}

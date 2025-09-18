@@ -1,0 +1,71 @@
+{
+  "architecture_description": "The system uses a component-based architecture with Pygame's event loop driving game states. Core components include:\n1. Game Engine: Manages the game loop, state transitions, and component coordination\n2. Physics System: Handles gravity, velocity, and collision detection using AABB (Axis-Aligned Bounding Box)\n3. Procedural Pipeline: Generates and manages moving pipes with dynamic spacing\n4. UI Controller: Manages screen transitions, score display, and input handling\n5. Audio System: Central sound manager with channel allocation for concurrent effects\n6. Difficulty Manager: Adjusts scroll speed and gap sizes based on score progression\n\nAll components communicate through the main Game class which orchestrates frame updates, event processing, and rendering order.",
+  "class_diagram": "classDiagram\n    class Game {\n        -bird: Bird\n        -pipes_manager: PipesManager\n        -physics_engine: PhysicsEngine\n        -ui_manager: UIManager\n        -sound_manager: SoundManager\n        -score: int\n        -state: str\n        +run()\n        -handle_events()\n        -update()\n        -draw()\n    }\n    class Bird {\n        -position: Vector2\n        -velocity: float\n        -gravity: float\n        -flap_strength: float\n        -sprite: Surface\n        +flap()\n        +update()\n    }\n    class PipesManager {\n        -pipes: list\n        -scroll_speed: float\n        -gap_size: int\n        -last_pipe_x: int\n        +generate_pipe()\n        +update()\n        +reset()\n    }\n    class PhysicsEngine {\n        -gravity: float\n        -ground_y: int\n        +apply_gravity(obj)\n        +check_collision(obj1, obj2) bool\n    }\n    class UIManager {\n        -fonts: dict\n        -buttons: dict\n        -backgrounds: dict\n        +draw_start_screen()\n        +draw_game_over()\n        +update_score_display()\n    }\n    class SoundManager {\n        -sounds: dict\n        +play_sound(name)\n        +load_sounds()\n    }\n    Game o-- Bird\n    Game o-- PipesManager\n    Game o-- PhysicsEngine\n    Game o-- UIManager\n    Game o-- SoundManager\n    PipesManager -- PhysicsEngine : uses\n    Bird -- PhysicsEngine : uses",
+  "data_flow": "1. User input (space/mouse) -> Game.handle_events() updates Bird.velocity\n2. PhysicsEngine applies gravity to Bird.position each frame\n3. PipesManager generates new pipes and updates their positions\n4. PhysicsEngine checks Bird vs Pipe/Ground collisions -> triggers game over\n5. Score increments when pipe center passes bird X position\n6. Difficulty Manager adjusts PipesManager.scroll_speed based on score\n7. UIManager receives score updates and state changes\n8. SoundManager receives event triggers from collisions/actions\n9. All positional data -> UIManager for rendering\n10. Frame buffer updates at 60 FPS through Pygame.display",
+  "ui_design": {
+    "Start Screen": {
+      "Elements": [
+        "Title Text: 'Flappy Bird' (48pt, centered)",
+        "Instruction Text: 'Press SPACE or CLICK to start' (24pt)",
+        "Parallax Background: 3 layered scrolling clouds"
+      ],
+      "Behavior": "Waits for any input, transitions to Playing state"
+    },
+    "Playing Screen": {
+      "Elements": [
+        "Score Display: Top-right counter (32pt white with black outline)",
+        "Bird: Animated sprite with 3-frame flapping cycle",
+        "Pipes: Green rectangles with gradient effect",
+        "Ground: Scrolling brown platform with collision"
+      ],
+      "Behavior": "Real-time updates, score increments with pipe passing"
+    },
+    "Game Over Screen": {
+      "Elements": [
+        "Modal Box: Semi-transparent overlay",
+        "Final Score: Large centered text",
+        "High Score: Display below final score",
+        "Restart Button: Green rectangular button with hover effect",
+        "Quit Button: Red rectangular button"
+      ],
+      "Behavior": "Mouse interaction, button clicks change state or exit"
+    }
+  },
+  "state_management": {
+    "States": [
+      "START",
+      "PLAYING",
+      "GAME_OVER"
+    ],
+    "Transitions": {
+      "START -> PLAYING": "Space/Mouse press",
+      "PLAYING -> GAME_OVER": "Collision detected",
+      "GAME_OVER -> START": "Restart button click",
+      "GAME_OVER -> EXIT": "Quit button click"
+    },
+    "State Data": {
+      "PLAYING": "Persists score, pipe positions, and difficulty level",
+      "GAME_OVER": "Captures final score and high score comparison"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Bird controls": "Bird.flap() called on input events",
+      "Pipe generation": "PipesManager.generate_pipe() with random heights",
+      "Gravity": "PhysicsEngine.apply_gravity() with delta-time",
+      "Score tracking": "Game.score increments in update()",
+      "Basic UI": "UIManager handles all text rendering"
+    },
+    "P1": {
+      "Dynamic difficulty": "PipesManager.scroll_speed += score//10",
+      "Sound effects": "SoundManager plays loaded WAV files",
+      "Game Over UI": "UIManager.draw_game_over() with buttons",
+      "Mouse support": "Game.handle_events() processes MOUSEBUTTONDOWN"
+    },
+    "P2": {
+      "Background music": "SoundManager plays looping OGG",
+      "Bird animation": "Bird.sprite cycles through Surface array",
+      "High-score": "UIManager stores/loads from .txt file"
+    }
+  }
+}

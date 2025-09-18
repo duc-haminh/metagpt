@@ -1,0 +1,45 @@
+{
+  "architecture_description": "The Snake Game architecture is designed to be modular, with clear separation between game logic, rendering, and user interface. The core components include the Game Engine (handling game states and rules), Snake Controller (managing snake movement and growth), Food Generator (placing food randomly), Score Manager (tracking and displaying scores), and UI Manager (handling game screens and user inputs). The architecture emphasizes efficient state management for game states (playing, game over) and real-time score tracking.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        -gameState: string\n        -score: number\n        +startGame()\n        +endGame()\n        +updateScore(points: number)\n        +getGameState()\n    }\n    class SnakeController {\n        -snakeBody: array\n        -direction: string\n        +move()\n        +grow()\n        +checkCollision()\n    }\n    class FoodGenerator {\n        -foodPosition: object\n        +generateFood()\n    }\n    class ScoreManager {\n        -currentScore: number\n        -highScore: number\n        +updateScore(points: number)\n        +getCurrentScore()\n        +getHighScore()\n        +saveHighScore()\n    }\n    class UIManager {\n        -activeScreen: string\n        +renderGameScreen()\n        +renderGameOverScreen()\n        +updateScoreDisplay()\n    }\n    GameEngine -- ScoreManager: updates\n    GameEngine -- UIManager: notifies state changes\n    GameEngine -- SnakeController: controls\n    GameEngine -- FoodGenerator: controls\n    SnakeController -- FoodGenerator: interacts",
+  "data_flow": "1. User inputs (arrow keys) are captured by the UIManager and passed to the SnakeController.\n2. SnakeController updates snake position and checks for collisions, notifying GameEngine if a collision occurs.\n3. When the snake eats food, FoodGenerator generates new food, and ScoreManager updates the score via GameEngine.\n4. GameEngine manages game state transitions (playing \u2192 game over) and triggers UI updates through UIManager.\n5. ScoreManager persists high scores to local storage and updates the UI score display via UIManager.",
+  "ui_design": {
+    "GameScreen": {
+      "Canvas": "Renders snake segments and food pixels using a grid system. Updates every frame based on game state.",
+      "ScoreDisplay": "Shows current score in real-time. Positioned at the top center with a fixed font size.",
+      "Controls": "Hidden on desktop (keyboard controls). On mobile, displays directional buttons that emit arrow key events."
+    },
+    "GameOverScreen": {
+      "Message": "Modal overlay with 'Game Over' text and final score displayed prominently.",
+      "RestartButton": "Button that resets all game states and hides the overlay when clicked."
+    }
+  },
+  "state_management": {
+    "GameStates": {
+      "PLAYING": "Active game with running timer. Accepts user input and updates game objects.",
+      "GAME_OVER": "Freezes all objects. Displays overlay with score and restart option.",
+      "PAUSED": "Optional state (not in MVP) where game halts temporarily."
+    },
+    "ScoreTracking": {
+      "CurrentScore": "Incremented by fixed value per food eaten. Reset on game restart.",
+      "HighScore": "Persisted in localStorage. Updated only when current score exceeds it."
+    },
+    "Transitions": {
+      "PLAYING \u2192 GAME_OVER": "Triggered by collision detection in SnakeController.",
+      "GAME_OVER \u2192 PLAYING": "Triggered by restart button click, which resets all managers."
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "ScoreDisplay": "Implemented via ScoreManager and UIManager rendering",
+      "GameStates": "Handled by GameEngine's state machine with UI feedback",
+      "CollisionDetection": "SnakeController triggers GameEngine state change"
+    },
+    "P1": {
+      "GameOverScreen": "UIManager renders overlay with dynamic score display",
+      "DifficultyIncrease": "GameEngine adjusts game speed based on ScoreManager data"
+    },
+    "P2": {
+      "HighScoreSystem": "ScoreManager handles localStorage persistence"
+    }
+  }
+}

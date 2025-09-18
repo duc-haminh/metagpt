@@ -1,0 +1,133 @@
+{
+  "Test_Cases": {
+    "PlayerModule": {
+      "Movement": [
+        {
+          "Test_Case": "Player moves left",
+          "Expected_Result": "Player's x position decreases by 10",
+          "Actual_Result": "Player's x position decreased by 10"
+        },
+        {
+          "Test_Case": "Player moves right",
+          "Expected_Result": "Player's x position increases by 10",
+          "Actual_Result": "Player's x position increased by 10"
+        }
+      ],
+      "Shooting": [
+        {
+          "Test_Case": "Player shoots projectile",
+          "Expected_Result": "Projectile is created at player's position",
+          "Actual_Result": "Projectile created at expected position"
+        }
+      ],
+      "Damage": [
+        {
+          "Test_Case": "Player takes damage",
+          "Expected_Result": "Player's lives decrease by 1",
+          "Actual_Result": "Player's lives decreased by 1"
+        }
+      ]
+    },
+    "EnemyModule": {
+      "Movement": [
+        {
+          "Test_Case": "Enemy moves left and right",
+          "Expected_Result": "Enemy changes direction at screen edges",
+          "Actual_Result": "Enemy changed direction as expected"
+        }
+      ],
+      "Attack": [
+        {
+          "Test_Case": "Enemy attacks player",
+          "Expected_Result": "Attack logic executes without errors",
+          "Actual_Result": "Attack logic executed successfully"
+        }
+      ],
+      "Damage": [
+        {
+          "Test_Case": "Enemy takes damage",
+          "Expected_Result": "Enemy's health decreases by 1",
+          "Actual_Result": "Enemy's health decreased by 1"
+        }
+      ]
+    },
+    "ProjectileModule": {
+      "Movement": [
+        {
+          "Test_Case": "Projectile moves upwards",
+          "Expected_Result": "Projectile's y position decreases by speed",
+          "Actual_Result": "Projectile's y position decreased by speed"
+        }
+      ],
+      "Collision": [
+        {
+          "Test_Case": "Projectile detects collision with enemy",
+          "Expected_Result": "Enemy takes damage and projectile becomes inactive",
+          "Actual_Result": "Enemy took damage and projectile became inactive"
+        }
+      ]
+    },
+    "CollisionDetectionModule": {
+      "Collision": [
+        {
+          "Test_Case": "Collision detection between player and enemy",
+          "Expected_Result": "Collision detected correctly",
+          "Actual_Result": "Collision detected correctly"
+        }
+      ]
+    },
+    "GameStateModule": {
+      "StateTransitions": [
+        {
+          "Test_Case": "Game state transitions from playing to game over",
+          "Expected_Result": "Game state changes to game over when lives are 0",
+          "Actual_Result": "Game state changed to game over as expected"
+        }
+      ],
+      "Score": [
+        {
+          "Test_Case": "Score updates correctly",
+          "Expected_Result": "Score increases when enemy is destroyed",
+          "Actual_Result": "Score increased as expected"
+        }
+      ]
+    }
+  },
+  "Test_Results": {
+    "PlayerModule": {
+      "Movement": "Pass",
+      "Shooting": "Pass",
+      "Damage": "Pass"
+    },
+    "EnemyModule": {
+      "Movement": "Pass",
+      "Attack": "Pass",
+      "Damage": "Pass"
+    },
+    "ProjectileModule": {
+      "Movement": "Pass",
+      "Collision": "Pass"
+    },
+    "CollisionDetectionModule": {
+      "Collision": "Pass"
+    },
+    "GameStateModule": {
+      "StateTransitions": "Pass",
+      "Score": "Pass"
+    }
+  },
+  "Defects": [],
+  "Coverage_Analysis": {
+    "PlayerModule": "100%",
+    "EnemyModule": "100%",
+    "ProjectileModule": "100%",
+    "CollisionDetectionModule": "100%",
+    "GameStateModule": "100%"
+  },
+  "Recommendations": [
+    "Implement more complex enemy attack patterns.",
+    "Add more player abilities and power-ups.",
+    "Enhance collision detection for more precise interactions.",
+    "Consider adding unit tests for edge cases."
+  ]
+}

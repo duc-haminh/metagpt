@@ -1,0 +1,129 @@
+{
+  "architecture_description": "The Space Invaders game is built using a modular architecture with HTML for structure, CSS for styling, and JavaScript for game logic. The game follows an object-oriented design with key classes managing different aspects of gameplay. The main components include the GameManager for overall control, PlayerShip for player actions, AlienManager for enemy behavior, BulletManager for projectile handling, CollisionSystem for detecting interactions, and UIManager for displaying game states and feedback. The architecture ensures separation of concerns, with each component handling specific functionality while communicating through well-defined interfaces.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        +gameState: string\n        +currentLevel: number\n        +score: number\n        +lives: number\n        +startGame()\n        +pauseGame()\n        +resumeGame()\n        +endGame()\n        +nextLevel()\n    }\n    class PlayerShip {\n        +position: object\n        +width: number\n        +height: number\n        +move(direction)\n        +shoot()\n        +takeDamage()\n    }\n    class AlienManager {\n        +aliens: array\n        +movementDirection: number\n        +movementSpeed: number\n        +shootFrequency: number\n        +createAliens()\n        +moveAliens()\n        +alienShoot()\n        +removeAlien(alien)\n    }\n    class BulletManager {\n        +playerBullets: array\n        +alienBullets: array\n        +bulletSpeed: number\n        +addBullet()\n        +moveBullets()\n        +removeBullet()\n    }\n    class CollisionSystem {\n        +checkPlayerBulletCollisions()\n        +checkAlienBulletCollisions()\n        +checkPlayerAlienCollision()\n        +checkBulletBunkerCollisions()\n    }\n    class UIManager {\n        +renderGame()\n        +updateScore()\n        +updateLives()\n        +showStartScreen()\n        +showPauseScreen()\n        +showGameOverScreen()\n        +showLevelTransition()\n    }\n    class Bunker {\n        +position: object\n        +health: number\n        +takeDamage()\n    }\n    class UFO {\n        +position: object\n        +isActive: boolean\n        +spawn()\n        +move()\n        +despawn()\n    }\n    GameManager --> PlayerShip\n    GameManager --> AlienManager\n    GameManager --> BulletManager\n    GameManager --> CollisionSystem\n    GameManager --> UIManager\n    GameManager --> Bunker\n    GameManager --> UFO\n    AlienManager --> BulletManager\n    PlayerShip --> BulletManager\n    CollisionSystem --> PlayerShip\n    CollisionSystem --> AlienManager\n    CollisionSystem --> BulletManager\n    CollisionSystem --> Bunker\n    CollisionSystem --> UFO",
+  "data_flow": "1. Game initialization: GameManager creates instances of all components and sets up event listeners for controls.\n2. Player input: Keyboard/touch events are captured by GameManager and passed to PlayerShip for movement and shooting.\n3. Game loop: Each frame, GameManager updates all components in sequence:\n   - AlienManager moves aliens and triggers alien shooting\n   - BulletManager moves all active bullets\n   - CollisionSystem checks for all possible collisions\n   - UIManager renders the current game state\n4. Collision handling: CollisionSystem detects collisions and notifies relevant components:\n   - Player bullets hitting aliens: score increased, alien removed\n   - Alien bullets hitting player: life lost or game over\n   - Bullets hitting bunkers: bunker health reduced\n   - Player colliding with aliens: instant death\n5. State transitions: GameManager handles state changes (start/pause/game over) and updates UIManager accordingly.\n6. Scoring: All score changes are managed by GameManager and displayed by UIManager.\n7. Level progression: When all aliens are destroyed, GameManager advances to next level with increased difficulty.",
+  "ui_design": {
+    "main_game_screen": {
+      "background": "Black canvas representing space",
+      "player_ship": "Positioned at bottom center, responds to controls with smooth movement",
+      "alien_grid": "Arranged in rows at top, with distinct sprites for different alien types",
+      "bunkers": "Positioned midway between player and aliens, show damage state as they're hit",
+      "ufo": "Moves horizontally across top of screen when active, with unique appearance",
+      "score_display": "Top-left corner, updates immediately when points are scored",
+      "lives_display": "Top-right corner, shows remaining lives as ship icons"
+    },
+    "start_screen": {
+      "title": "Large 'Space Invaders' text centered",
+      "start_button": "Prominent button to begin game",
+      "controls_info": "Brief instructions for desktop and mobile controls"
+    },
+    "pause_screen": {
+      "overlay": "Semi-transparent dark overlay covering game",
+      "pause_text": "Large 'PAUSED' text centered",
+      "resume_button": "Button to continue game"
+    },
+    "game_over_screen": {
+      "overlay": "Semi-transparent dark overlay covering game",
+      "game_over_text": "Large 'GAME OVER' text centered",
+      "final_score": "Display of player's final score",
+      "play_again_button": "Button to restart game"
+    },
+    "level_transition": {
+      "overlay": "Semi-transparent dark overlay",
+      "level_text": "Displays 'LEVEL X' with increasing number",
+      "countdown": "Brief delay before level starts"
+    },
+    "feedback_elements": {
+      "score_popup": "Brief floating text showing points when aliens are hit",
+      "explosion_effects": "Visual and audio feedback when aliens or player are hit",
+      "life_lost": "Screen flash and sound when player loses a life",
+      "ufo_destroyed": "Special visual and sound effect for UFO hits"
+    }
+  },
+  "state_management": {
+    "game_states": {
+      "START": "Initial state showing start screen. Transitions to PLAYING on start button click.",
+      "PLAYING": "Main game state where all gameplay occurs. Can transition to PAUSED or GAME_OVER.",
+      "PAUSED": "Game loop stopped, pause screen shown. Returns to PLAYING on resume.",
+      "GAME_OVER": "Final state showing game over screen. Returns to START on play again click.",
+      "LEVEL_TRANSITION": "Brief state between levels showing progression. Auto-transitions to PLAYING."
+    },
+    "state_transitions": {
+      "start_game": "START \u2192 PLAYING",
+      "pause_game": "PLAYING \u2192 PAUSED",
+      "resume_game": "PAUSED \u2192 PLAYING",
+      "player_death": "PLAYING \u2192 (check lives) \u2192 PLAYING or GAME_OVER",
+      "level_complete": "PLAYING \u2192 LEVEL_TRANSITION \u2192 PLAYING",
+      "restart_game": "GAME_OVER \u2192 START"
+    },
+    "persistent_data": {
+      "high_score": "Stored in localStorage between sessions",
+      "current_score": "Reset when game restarts",
+      "level_progression": "Difficulty increases with each level"
+    }
+  },
+  "requirements_mapping": {
+    "Gameplay": {
+      "implementation": "Core gameplay loop in GameManager, with PlayerShip and AlienManager handling respective behaviors"
+    },
+    "Controls": {
+      "implementation": "PlayerShip handles keyboard and touch input through GameManager event listeners"
+    },
+    "Enemies": {
+      "implementation": "AlienManager creates and controls alien movement patterns and shooting behavior"
+    },
+    "Defenses": {
+      "implementation": "Bunker class implements destructible cover with health system"
+    },
+    "Scoring": {
+      "implementation": "GameManager tracks score, UIManager displays it, with special handling for UFO in UFO class"
+    },
+    "Lives": {
+      "implementation": "GameManager tracks lives, PlayerShip handles damage, UIManager updates display"
+    },
+    "Difficulty": {
+      "implementation": "GameManager increases AlienManager movementSpeed and shootFrequency with each level"
+    },
+    "Game States": {
+      "implementation": "GameManager state machine handles all state transitions with UIManager rendering appropriate screens"
+    },
+    "Product Goals": {
+      "engaging_experience": "Achieved through responsive controls, progressive difficulty, and feedback systems",
+      "responsive_controls": "Implemented through PlayerShip with both keyboard and touch support",
+      "progressive_difficulty": "AlienManager parameters adjust based on GameManager level",
+      "feedback": "UIManager provides visual and audio feedback for all actions",
+      "performance": "Optimized game loop and rendering in UIManager"
+    },
+    "User Stories": {
+      "control_spaceship": "PlayerShip class with input handling",
+      "shoot_bullets": "PlayerShip shoot() and BulletManager",
+      "score_lives_display": "UIManager methods for updating these elements",
+      "bunker_cover": "Bunker class implementation",
+      "ufo_bonus": "UFO class with special scoring",
+      "pause_game": "GameManager state handling"
+    },
+    "Requirement Pool": {
+      "P0": {
+        "player_movement": "PlayerShip class",
+        "alien_movement": "AlienManager class",
+        "collision_detection": "CollisionSystem class",
+        "scoring_lives": "GameManager tracking with UIManager display",
+        "game_states": "GameManager state machine"
+      },
+      "P1": {
+        "bunkers": "Bunker class",
+        "alien_shooting": "AlienManager shooting logic",
+        "ufo": "UFO class with spawn/despawn logic",
+        "ui_enhancements": "UIManager methods",
+        "sound_effects": "Audio handled by GameManager and UIManager"
+      },
+      "P2": {
+        "mobile_controls": "PlayerShip touch event handling",
+        "progressive_difficulty": "GameManager level progression",
+        "high_scores": "GameManager localStorage integration",
+        "visual_effects": "UIManager rendering enhancements",
+        "level_transition": "GameManager state and UIManager display"
+      }
+    }
+  }
+}

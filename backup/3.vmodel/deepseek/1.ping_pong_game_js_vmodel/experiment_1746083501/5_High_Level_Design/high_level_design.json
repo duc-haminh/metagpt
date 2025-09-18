@@ -1,0 +1,47 @@
+{
+  "component_diagram": {
+    "description": "Mermaid.js syntax for component diagram",
+    "content": "graph TD\n  A[Game Engine] --> B[Paddle Controllers]\n  A --> C[Ball Physics]\n  A --> D[Collision Detection]\n  A --> E[Score Manager]\n  A --> F[Sound Manager]\n  B --> D\n  C --> D\n  D --> E\n  D --> F"
+  },
+  "component_interactions": {
+    "description": "Description of how components interact",
+    "content": [
+      "The Game Engine orchestrates the overall game flow, initializing and managing all other components.",
+      "Paddle Controllers handle user input (keyboard events) and update paddle positions.",
+      "Ball Physics manages the ball's movement, including speed and direction.",
+      "Collision Detection checks for interactions between the ball and paddles or walls, triggering bounce mechanics and score updates.",
+      "Score Manager tracks and displays player scores, updating when the ball passes a paddle.",
+      "Sound Manager plays audio effects for events like paddle hits and scoring."
+    ]
+  },
+  "data_flow": {
+    "description": "Detailed data flow description",
+    "content": [
+      "User input (keyboard events) is captured by Paddle Controllers and sent to the Game Engine.",
+      "The Game Engine updates paddle positions and passes them to Collision Detection.",
+      "Ball Physics calculates the ball's new position and sends it to Collision Detection.",
+      "Collision Detection checks for collisions and notifies the Score Manager and Sound Manager if a score or hit occurs.",
+      "The Game Engine renders the updated game state (paddles, ball, scores) on the canvas."
+    ]
+  },
+  "algorithms": {
+    "description": "High-level algorithms for key functions",
+    "content": {
+      "Game Loop": "1. Process input. 2. Update paddle positions. 3. Update ball position. 4. Check collisions. 5. Render frame. 6. Repeat.",
+      "Collision Detection": "1. Check ball-wall collision (top/bottom bounds). 2. Check ball-paddle collision (left/right paddles). 3. If collision, reverse ball direction (dx/dy) and trigger effects.",
+      "Score Update": "1. Check if ball passes left/right paddle. 2. Increment opponent's score. 3. Reset ball position. 4. Check for game over condition.",
+      "Paddle Movement": "1. Listen for W/S or arrow key presses. 2. Update paddle y-position within canvas bounds. 3. Prevent paddle from moving beyond top/bottom edges."
+    }
+  },
+  "interfaces": {
+    "description": "Description of system interfaces",
+    "content": {
+      "Game Engine": "Exposes methods for starting, pausing, and resetting the game. Manages the game loop and coordinates between components.",
+      "Paddle Controllers": "Listens for keyboard input (W/S, arrow keys) and updates paddle positions.",
+      "Ball Physics": "Manages ball movement (x, y, dx, dy) and speed adjustments.",
+      "Collision Detection": "Provides collision checks between ball and paddles/walls. Triggers bounce and score updates.",
+      "Score Manager": "Manages player scores and displays them on the UI.",
+      "Sound Manager": "Plays sound effects for paddle hits and scoring events."
+    }
+  }
+}

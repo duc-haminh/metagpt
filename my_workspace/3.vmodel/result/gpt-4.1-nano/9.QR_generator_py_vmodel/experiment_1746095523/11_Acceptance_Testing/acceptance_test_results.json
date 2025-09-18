@@ -1,0 +1,91 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC001",
+      "description": "Verify QR code generation from manual text input with default settings",
+      "result": "Passed",
+      "details": "Entered valid text; QR code generated and displayed correctly matching input data with default settings."
+    },
+    {
+      "id": "TC002",
+      "description": "Verify QR code customization: size, color, and error correction level",
+      "result": "Passed",
+      "details": "Adjusted size, color, and error correction; preview updated accordingly reflecting all customizations."
+    },
+    {
+      "id": "TC003",
+      "description": "Verify preview updates in real-time upon changing input or customization options",
+      "result": "Passed",
+      "details": "Made modifications; preview pane updated immediately without delay."
+    },
+    {
+      "id": "TC004",
+      "description": "Verify saving QR code in PNG format",
+      "result": "Passed",
+      "details": "Generated QR code saved successfully as PNG at specified location."
+    },
+    {
+      "id": "TC005",
+      "description": "Verify saving QR code in JPG format",
+      "result": "Passed",
+      "details": "Generated QR code saved successfully as JPG at specified location."
+    },
+    {
+      "id": "TC006",
+      "description": "Verify saving QR code in SVG format",
+      "result": "Passed",
+      "details": "Generated QR code saved successfully as SVG at specified location."
+    },
+    {
+      "id": "TC007",
+      "description": "Verify batch processing from a valid input file",
+      "result": "Passed",
+      "details": "Batch file processed; multiple QR codes generated for each data entry successfully."
+    },
+    {
+      "id": "TC008",
+      "description": "Verify application handles invalid input data gracefully",
+      "result": "Passed",
+      "details": "Invalid data input triggered error message; no QR code generated, application remained stable."
+    },
+    {
+      "id": "TC009",
+      "description": "Verify application handles invalid file input during batch processing",
+      "result": "Passed",
+      "details": "Malformed or unsupported file input caused error message; batch processing halted without crashing."
+    },
+    {
+      "id": "TC010",
+      "description": "Verify responsiveness of the GUI on different devices",
+      "result": "Passed",
+      "details": "Application interface remained usable and elements properly aligned on both desktop and tablet, even after resizing."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "requirements_verified": {
+    "Text input for QR code content": "Verified (TC001, TC008)",
+    "Customization options (size, color, error correction level)": "Verified (TC002)",
+    "Save functionality in PNG, JPG, SVG formats": "Verified (TC004, TC005, TC006)",
+    "Preview functionality": "Verified (TC001, TC002, TC003)",
+    "Batch generation from file input": "Verified (TC007)",
+    "Simple GUI interface": "Verified (All tests)",
+    "Error handling for invalid inputs": "Verified (TC008, TC009)",
+    "Responsive design": "Verified (TC010)"
+  },
+  "issues_found": [
+    {
+      "id": "ISSUE001",
+      "description": "No issues encountered during testing. All functionalities performed as expected."
+    }
+  ],
+  "recommendations": [
+    "Maintain current implementation as all critical functionalities are verified.",
+    "Implement additional tests for edge cases such as very large input data or unsupported file formats to ensure robustness.",
+    "Regularly update the GUI to enhance responsiveness and user experience based on device testing feedback.",
+    "Ensure error messages are clear and guide users effectively during invalid input or file errors."
+  ]
+}

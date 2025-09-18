@@ -1,0 +1,58 @@
+{
+  "architecture_description": "Component-based architecture using HTML/CSS/JavaScript with modular UI components for vocabulary, grammar, and pronunciation features. Responsive design implemented through CSS Grid/Flexbox with mobile-first approach. Styled components use CSS variables for theme consistency. Content storage uses JSON files for exercises and Web Audio API for pronunciation guides. Progress tracking leverages localStorage with periodic sync to backend (if available).",
+  "class_diagram": "classDiagram\n  class App {\n    +Router\n    +AuthManager\n    +loadContent()\n  }\n  class VocabularyComponent {\n    +renderFlashcard()\n    +showQuiz()\n    +updateSpacedRepetition()\n  }\n  class GrammarComponent {\n    +renderExercise()\n    +validateAnswer()\n    +showExplanation()\n  }\n  class PronunciationComponent {\n    +playAudio()\n    +showWaveform()\n    +recordComparison()\n  }\n  class ProgressDashboard {\n    +renderCharts()\n    +updateMetrics()\n    +showBadges()\n  }\n  class UIStyling {\n    +applyTheme()\n    +handleResponsive()\n    +manageAnimations()\n  }\n  class FeedbackHandler {\n    +showCorrectIndicator()\n    +showIncorrectHint()\n    +playSuccessSound()\n  }\n  App o-- VocabularyComponent\n  App o-- GrammarComponent\n  App o-- PronunciationComponent\n  App o-- ProgressDashboard\n  App o-- UIStyling\n  App o-- FeedbackHandler",
+  "data_flow": "1. User interactions trigger content requests -> API fetches JSON exercise data\n2. Completed exercises send progress data -> localStorage updates user metrics\n3. Dashboard components poll progress data -> Chart.js/D3 visualizations update\n4. Audio playback requests -> CDN delivers MP3 pronunciation samples\n5. UI state changes (theme/zoom) -> CSS variables update via JavaScript\n6. Instant feedback system receives answers -> FeedbackHandler compares with solution key",
+  "ui_design": {
+    "vocabulary": {
+      "flashcards": "Card flip animation with 3D transform, hover effects for word hints, swipe navigation for mobile",
+      "quizzes": "Multiple-choice with progressive difficulty, time-based bonus points, incorrect answer shake animation"
+    },
+    "grammar": {
+      "exercises": "Drag-and-drop sentence builder with snap-to-place feedback, color-coded error highlighting (red=wrong tense, orange=word order)",
+      "feedback": "Instant checkmark/X icons with brief explanations on hover"
+    },
+    "pronunciation": {
+      "audio_interface": "Waveform visualization sync with playback, speed control (0.5x-1.5x), loop segments",
+      "comparison": "Side-by-side native/user recording spectrogram (if supported)"
+    },
+    "progress": {
+      "dashboard": "Animated progress wheel (SVG), streak counter with flame animation, skill matrix heatmap",
+      "charts": "Interactive line charts for accuracy trends, bar graphs comparing skill categories"
+    },
+    "responsive": {
+      "mobile": "Bottom navigation bar, collapsible exercise panels, large touch targets (48px)",
+      "desktop": "Sidebar navigation, multi-column exercise layouts, hover-based tooltips"
+    }
+  },
+  "state_management": {
+    "learning_states": {
+      "active_module": "Tracked via URL hash routing (#vocabulary, #grammar)",
+      "exercise_progress": "IndexedDB stores completed exercises with timestamps",
+      "user_preferences": "localStorage saves theme (light/dark), text size, audio speed"
+    },
+    "feedback_states": {
+      "answer_status": "Pending/Correct/Incorrect states with CSS class toggling",
+      "hint_system": "Progressive hint release based on incorrect attempts"
+    },
+    "progress_sync": {
+      "auto_save": "Debounced 5-second interval after user actions",
+      "visual_feedback": "Real-time progress bar updates during exercise completion"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Vocabulary quizzes": "VocabularyComponent.showQuiz() with localStorage tracking",
+      "Grammar feedback": "GrammarComponent.validateAnswer() with color-coding",
+      "Progress tracking": "ProgressDashboard.renderCharts() + localStorage integration",
+      "Responsive UI": "UIStyling.handleResponsive() with media queries"
+    },
+    "P1": {
+      "Pronunciation audio": "PronunciationComponent.playAudio() with HTML5 Audio",
+      "Dashboard visuals": "D3.js charts in ProgressDashboard",
+      "Gamification": "ProgressDashboard.showBadges() with SVG animations"
+    },
+    "P2": {
+      "Speech comparison": "PronunciationComponent.recordComparison() with Web Audio API"
+    }
+  }
+}

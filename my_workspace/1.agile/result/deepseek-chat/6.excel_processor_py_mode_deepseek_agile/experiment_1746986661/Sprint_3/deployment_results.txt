@@ -1,0 +1,104 @@
+{
+  "tests_performed": [
+    {
+      "name": "File reading (.xlsx and .xls)",
+      "description": "Tested reading both .xlsx and .xls file formats to ensure compatibility."
+    },
+    {
+      "name": "Data display in UI",
+      "description": "Verified that the UI correctly displays the content of Excel files in a scrollable table."
+    },
+    {
+      "name": "File merging functionality",
+      "description": "Tested merging multiple Excel files into a single file, ensuring data integrity."
+    },
+    {
+      "name": "Null value handling",
+      "description": "Tested the options to replace null values with 'N/A' or skip them during merging."
+    }
+  ],
+  "results": [
+    {
+      "name": "File reading (.xlsx and .xls)",
+      "status": "Pass",
+      "details": "Successfully read both .xlsx and .xls files without errors."
+    },
+    {
+      "name": "Data display in UI",
+      "status": "Pass",
+      "details": "Data was displayed correctly in the scrollable table for both file formats."
+    },
+    {
+      "name": "File merging functionality",
+      "status": "Fail",
+      "details": "Merging failed when attempting to combine files with different sheet structures."
+    },
+    {
+      "name": "Null value handling",
+      "status": "Pass",
+      "details": "Null values were correctly replaced with 'N/A' or skipped based on user selection."
+    }
+  ],
+  "issues_found": [
+    {
+      "issue": "Merging files with different sheet structures fails",
+      "severity": "High",
+      "details": "The application crashes when attempting to merge files that have different numbers of sheets or sheet names."
+    },
+    {
+      "issue": "No progress indicators during merge operations",
+      "severity": "Medium",
+      "details": "The UI does not provide any feedback during lengthy merge operations, making it unclear if the application is still processing."
+    },
+    {
+      "issue": "Limited error handling for corrupt files",
+      "severity": "Medium",
+      "details": "The application does not handle corrupt Excel files gracefully and may crash."
+    }
+  ],
+  "recommendations": [
+    "Implement better error handling for files with different structures during merging.",
+    "Add progress indicators or status messages during lengthy operations.",
+    "Improve error handling for corrupt or invalid Excel files.",
+    "Consider adding a feature to align sheets by name during merging."
+  ],
+  "prd_compliance": {
+    "overall": "Mostly Compliant",
+    "details": [
+      {
+        "requirement": "Read and display Excel files",
+        "status": "Fully Compliant",
+        "notes": "Supports both .xlsx and .xls formats as specified."
+      },
+      {
+        "requirement": "Merge multiple Excel files",
+        "status": "Partially Compliant",
+        "notes": "Basic merging works but fails with files of different structures."
+      },
+      {
+        "requirement": "User-friendly UI",
+        "status": "Mostly Compliant",
+        "notes": "UI is intuitive but lacks progress indicators."
+      },
+      {
+        "requirement": "Display full content",
+        "status": "Fully Compliant",
+        "notes": "Scrollable table works as expected."
+      },
+      {
+        "requirement": "Handle null values",
+        "status": "Fully Compliant",
+        "notes": "Both replacement and skipping options work correctly."
+      }
+    ]
+  },
+  "manual_test_instructions": [
+    "Launch the application and verify that the UI appears with all expected elements (file selection buttons, preview button, merge button, null handling options).",
+    "Test file selection by browsing for both .xlsx and .xls files. Verify they are added to the file list.",
+    "Select a file and click the Preview button. Verify the data appears correctly in the scrollable table.",
+    "Select multiple files and click the Merge button. Verify the merged data appears in the table.",
+    "Test the null value handling by selecting files with null values and choosing different handling options before merging.",
+    "Attempt to save the merged file and verify it creates a valid Excel file.",
+    "Test edge cases: try merging files with different structures, opening corrupt files, and very large files."
+  ]
+}

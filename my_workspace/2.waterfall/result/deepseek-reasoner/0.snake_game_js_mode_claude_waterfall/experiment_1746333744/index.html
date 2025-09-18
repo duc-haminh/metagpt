@@ -1,0 +1,46 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div id="score-display" class="score-display">Score: 0 | High: 0</div>
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Overlays -->
+        <div id="welcome-overlay" class="overlay welcome">
+            <h1>SNAKE</h1>
+            <button id="start-btn" class="btn">Start Game</button>
+            <div class="controls-hint">Use arrow keys or WASD to move</div>
+        </div>
+        
+        <div id="pause-overlay" class="overlay paused hidden">
+            <h2>PAUSED</h2>
+            <button id="resume-btn" class="btn">Resume</button>
+        </div>
+        
+        <div id="gameover-overlay" class="overlay gameover hidden">
+            <h2>GAME OVER</h2>
+            <div id="final-score"></div>
+            <button id="restart-btn" class="btn">Play Again</button>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls hidden">
+            <div class="d-pad">
+                <button class="dir-btn up">↑</button>
+                <button class="dir-btn left">←</button>
+                <button class="dir-btn down">↓</button>
+                <button class="dir-btn right">→</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

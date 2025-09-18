@@ -1,0 +1,164 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description)",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Fill in the amount field with a valid number",
+        "Select a category from the dropdown",
+        "Enter a valid date",
+        "Add a description",
+        "Click the 'Add Expense' button"
+      ],
+      "expected_result": "The new expense is added to the expense history list with all entered details correctly displayed"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that an expense can be edited",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Add a new expense",
+        "Click on the expense in the history list to edit",
+        "Modify the amount, category, date, or description",
+        "Save the changes"
+      ],
+      "expected_result": "The expense details are updated in the history list with the new values"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an expense can be deleted",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Add a new expense",
+        "Click on the expense in the history list to delete",
+        "Confirm the deletion"
+      ],
+      "expected_result": "The expense is removed from the history list"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the expense history is displayed correctly",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Add multiple expenses with different categories and dates",
+        "Navigate to the expense history section"
+      ],
+      "expected_result": "All added expenses are displayed in the history list with correct details, sorted by date (newest first)"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are accurate",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Add several expenses with different categories and amounts",
+        "Navigate to the summary statistics section"
+      ],
+      "expected_result": "The summary statistics correctly display the total amount spent per category, and the percentages are calculated accurately"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the application is responsive on different devices",
+      "steps": [
+        "Open the Expense Tracker application on a desktop browser",
+        "Resize the browser window to mobile dimensions",
+        "Check the layout and functionality"
+      ],
+      "expected_result": "The UI adapts to the smaller screen size, all elements are accessible, and functionality remains intact"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that data persists between sessions",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Add a new expense",
+        "Close the browser",
+        "Reopen the application"
+      ],
+      "expected_result": "The previously added expense is still present in the history list"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the interactive UI elements work as expected",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Click on all buttons and interactive elements (Add, Edit, Delete, etc.)"
+      ],
+      "expected_result": "All interactive elements respond to user actions as intended, with appropriate feedback (e.g., buttons change state when clicked)"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Add new expenses with amount, category, date, and description": [
+        "TC1"
+      ],
+      "View expense history": [
+        "TC4"
+      ],
+      "Edit and delete expenses": [
+        "TC2",
+        "TC3"
+      ],
+      "Responsive design": [
+        "TC6"
+      ]
+    },
+    "P1": {
+      "Summary statistics by category": [
+        "TC5"
+      ],
+      "Interactive UI with clickable elements": [
+        "TC8"
+      ]
+    },
+    "P2": {
+      "Advanced filtering and sorting of expenses": [],
+      "Export data to CSV": []
+    }
+  },
+  "pass_criteria": {
+    "description": "The system passes acceptance testing if all P0 test cases pass, at least 80% of P1 test cases pass, and there are no critical defects (e.g., data loss, application crashes). All test cases must be executed, and any failures must be documented and reviewed.",
+    "metrics": {
+      "P0_pass_rate": "100%",
+      "P1_pass_rate": "80%",
+      "critical_defects": "0"
+    }
+  },
+  "test_environment": {
+    "hardware": [
+      "Desktop computer with minimum 1920x1080 resolution",
+      "Mobile device or emulator with minimum 320x568 resolution"
+    ],
+    "software": [
+      "Latest versions of Chrome, Firefox, Safari, and Edge browsers",
+      "iOS and Android browsers for mobile testing"
+    ],
+    "other": [
+      "Internet connection for initial load (if any external resources are used)",
+      "Local storage enabled in browsers"
+    ]
+  },
+  "test_data": {
+    "description": "Test data will include various expense entries with different amounts, categories, dates, and descriptions. Categories will include Food, Transportation, and Hotel. Amounts will range from small (e.g., 5) to large (e.g., 1000). Dates will include past, present, and future dates (future dates should be rejected). Descriptions will vary in length and content.",
+    "examples": [
+      {
+        "amount": "50",
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Dinner at restaurant"
+      },
+      {
+        "amount": "200",
+        "category": "Transportation",
+        "date": "2023-10-02",
+        "description": "Taxi to airport"
+      },
+      {
+        "amount": "1000",
+        "category": "Hotel",
+        "date": "2023-10-03",
+        "description": "Weekend stay at luxury hotel"
+      }
+    ]
+  }
+}

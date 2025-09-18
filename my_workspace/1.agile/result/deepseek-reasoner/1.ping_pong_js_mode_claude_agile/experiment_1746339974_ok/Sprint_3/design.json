@@ -1,0 +1,57 @@
+{
+  "architecture_description": "The architecture follows a component-based design with centralized state management. Core systems include: GameManager (state/score coordination), PhysicsEngine (collision detection), UIManager (score/state display), and InputHandler (control routing). Score tracking is maintained through GameManager with validation rules, while game states follow a finite state machine pattern.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        -currentState: GameState\n        -playerScore: number\n        -aiScore: number\n        +handleGameState()\n        +updateScores()\n        +resetGame()\n    }\n    class PhysicsEngine {\n        -ballPosition: Vector2D\n        -ballVelocity: Vector2D\n        +detectPaddleCollision()\n        +calculateScoreZone()\n    }\n    class UIManager {\n        -scoreDisplay: HTMLElement\n        -stateOverlay: HTMLElement\n        +updateScoreDisplay()\n        +showStateMessage()\n    }\n    class ScoreManager {\n        -maxScore: number\n        +checkWinCondition()\n    }\n    GameManager -- PhysicsEngine: Consults collision data\n    GameManager -- UIManager: Notifies state/score changes\n    GameManager -- ScoreManager: Delegates win checks\n    PhysicsEngine --> GameManager: Scores changes events",
+  "data_flow": "1. PhysicsEngine detects ball exiting play area \u2192 triggers score event to GameManager\n2. GameManager validates/updates scores \u2192 pushes new values to UIManager\n3. ScoreManager checks win conditions \u2192 notifies GameManager to trigger game over\n4. User interacts with state buttons \u2192 InputHandler routes events \u2192 GameManager changes state \u2192 UIManager updates UI\n5. Game state transitions automatically update physics calculations and UI displays",
+  "ui_design": {
+    "ScoreDisplay": {
+      "element": "top-bar counters",
+      "behavior": "Updates via GameManager events, flashes on change, resets on new game"
+    },
+    "StateButtons": {
+      "elements": [
+        "StartBtn",
+        "PauseBtn",
+        "RestartBtn"
+      ],
+      "behavior": "Context-sensitive visibility (Start hidden during play), dispatches state change events to GameManager"
+    },
+    "StateOverlay": {
+      "element": "centered message box",
+      "behavior": "Displays 'Playing'/'Paused'/'Game Over' states with animation, dismisses on game start"
+    }
+  },
+  "state_management": {
+    "states": [
+      "START_SCREEN",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "transitions": {
+      "START_GAME": "START_SCREEN \u2192 PLAYING",
+      "PAUSE_GAME": "PLAYING \u2194 PAUSED",
+      "SCORE_CHANGE": "PLAYING \u2192 (check win condition \u2192 GAME_OVER)",
+      "RESTART": "GAME_OVER \u2192 START_SCREEN"
+    },
+    "persistence": {
+      "scores": "Reset on START_SCREEN transition",
+      "state": "Stored in GameManager boolean flags",
+      "win_condition": "Best-of-11 matches tracked until restart"
+    }
+  },
+  "requirements_mapping": {
+    "PRD_P0": {
+      "Score system": "GameManager.score + UIManager.updateScoreDisplay",
+      "State control": "GameManager.stateMachine + UI StateButtons"
+    },
+    "PRD_P1": {
+      "Pause/Restart": "State transition handlers in GameManager",
+      "Game Over state": "ScoreManager win checks + overlay UI"
+    },
+    "UserStories": {
+      "Competitive progress": "Persistent score display with win tracking",
+      "Game state control": "Dedicated state buttons with visual feedback",
+      "Replayability": "Full state reset functionality on restart"
+    }
+  }
+}

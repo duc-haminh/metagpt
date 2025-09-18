@@ -1,0 +1,132 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Character creation with valid point distribution",
+      "steps": [
+        "Initialize character creation",
+        "Assign stats: Might=5, Agility=3, Intellect=4, Willpower=2, Charisma=1",
+        "Apply racial modifiers (+2 Might, +2 Willpower, -1 Charisma)",
+        "Calculate derived stats"
+      ],
+      "expected": {
+        "total_points": 15,
+        "racial_modifiers_applied": true,
+        "health": (5+2 + 2+2)*5
+      }
+    },
+    {
+      "id": "TC2",
+      "description": "Location path validation with faction requirements",
+      "steps": [
+        "Set faction reputation: Elves=45 (required 50)",
+        "Attempt movement to Rivendell",
+        "Verify path availability"
+      ],
+      "expected": {
+        "movement_allowed": false,
+        "failure_reason": "Insufficient faction reputation"
+      }
+    },
+    {
+      "id": "TC3",
+      "description": "Inventory transfer with weight limits",
+      "steps": [
+        "Initialize inventory (Might=8, corruption=0)",
+        "Add item (20 lbs) to backpack",
+        "Transfer item to chest container"
+      ],
+      "expected": {
+        "max_capacity": 100 + (8*10),
+        "transfer_success": true,
+        "new_weight": 20
+      }
+    },
+    {
+      "id": "TC4",
+      "description": "Combat damage calculation with corruption",
+      "steps": [
+        "Set attacker stats: AtkRoll=15, WeaponMod=3, corruption=40",
+        "Set defender DefRoll=10",
+        "Calculate damage"
+      ],
+      "expected": {
+        "damage": ((15-10)*3) + (40*0.75)
+      }
+    },
+    {
+      "id": "TC5",
+      "description": "Dialogue option filtering by corruption level",
+      "steps": [
+        "Set player corruption=150",
+        "Load dialogue tree with corruption_mask=0x80",
+        "Check available options"
+      ],
+      "expected": {
+        "visible_options": 2,
+        "corruption_specific_option_visible": true
+      }
+    },
+    {
+      "id": "TC6",
+      "description": "Corruption threshold crossing event",
+      "steps": [
+        "Initialize corruption=299",
+        "Add 2 corruption points",
+        "Check active effects"
+      ],
+      "expected": {
+        "new_level": 301,
+        "critical_effect_triggered": true
+      }
+    },
+    {
+      "id": "TC7",
+      "description": "Save/load integrity verification",
+      "steps": [
+        "Create test GameState",
+        "Save to slot 1",
+        "Modify save file bytes",
+        "Attempt load"
+      ],
+      "expected": {
+        "save_success": true,
+        "tamper_detected": true
+      }
+    }
+  ],
+  "component_coverage": {
+    "CharacterSystem": ["TC1"],
+    "LocationManager": ["TC2"],
+    "InventorySystem": ["TC3"],
+    "CombatEngine": ["TC4"],
+    "DialogueSystem": ["TC5"],
+    "RingCorruptionMechanics": ["TC6"],
+    "SaveLoadManager": ["TC7"]
+  },
+  "pass_criteria": {
+    "all_tests_pass": true,
+    "code_coverage": ">=80% line coverage",
+    "performance": "<100ms per core game operation",
+    "data_integrity": "100% save/load validation success"
+  },
+  "test_environment": {
+    "os": "Linux/Windows 10+",
+    "tools": ["Jest 29+", "JUnit 5", "Postman 10+"],
+    "game_build": "v1.0.0-unittest",
+    "special_requirements": ["Node.js 18+", "Python 3.11+ for AI tests"]
+  },
+  "test_data": {
+    "preconfigured_characters": [
+      {
+        "name": "TestHero",
+        "stats": {"Might": 8, "Willpower": 5},
+        "corruption": 40
+      }
+    ],
+    "location_graph": "test_middle_earth_graph.xml",
+    "item_library": "test_items.json",
+    "encounter_tables": "test_encounters.csv",
+    "corruption_thresholds": "test_corruption_events.json"
+  }
+}

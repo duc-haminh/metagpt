@@ -1,0 +1,152 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "description": "Player ship movement with keyboard controls",
+      "expected_result": "Ship moves left/right smoothly within screen boundaries using arrow keys"
+    },
+    {
+      "id": "TC-02",
+      "description": "Player ship movement with touch controls",
+      "expected_result": "Ship follows finger/swipe movements within screen boundaries on mobile devices"
+    },
+    {
+      "id": "TC-03",
+      "description": "Player ship boundary constraints",
+      "expected_result": "Ship cannot move beyond left/right canvas edges"
+    },
+    {
+      "id": "TC-04",
+      "description": "Player laser firing mechanism",
+      "expected_result": "Spacebar/tap produces upward-moving yellow laser that destroys aliens on contact"
+    },
+    {
+      "id": "TC-05",
+      "description": "Alien grid movement patterns",
+      "expected_result": "Aliens move horizontally in unison, descend on screen edge contact, and accelerate after each wave"
+    },
+    {
+      "id": "TC-06",
+      "description": "Alien projectile collision",
+      "expected_result": "Red enemy lasers destroy player ship on contact and deduct lives"
+    },
+    {
+      "id": "TC-07",
+      "description": "Score tracking system",
+      "expected_result": "Points increase correctly for different aliens/UFOs with visible UI updates"
+    },
+    {
+      "id": "TC-08",
+      "description": "Lives system functionality",
+      "expected_result": "Life counter decreases on hit, game over screen appears after 3 losses"
+    },
+    {
+      "id": "TC-09",
+      "description": "Bunker damage states",
+      "expected_result": "Cyan bunkers show visual degradation and become unusable after 3 projectile hits"
+    },
+    {
+      "id": "TC-10",
+      "description": "UFO spawning behavior",
+      "expected_result": "Purple UFO appears randomly at top with unique movement pattern, awards bonus points when destroyed"
+    },
+    {
+      "id": "TC-11",
+      "description": "Difficulty progression",
+      "expected_result": "Alien movement speed increases by 15% after each completed wave"
+    },
+    {
+      "id": "TC-12",
+      "description": "Game state transitions",
+      "expected_result": "Proper screen displays for Start (title), Pause (overlay), and Game Over (score+retry) states"
+    },
+    {
+      "id": "TC-13",
+      "description": "Cross-browser performance",
+      "expected_result": "Consistent 60fps gameplay on Chrome, Firefox, Safari, and Edge"
+    },
+    {
+      "id": "TC-14",
+      "description": "Mobile responsiveness",
+      "expected_result": "Canvas scales appropriately on screens from 320px to 1920px width with touch controls"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Player ship movement": [
+        "TC-01",
+        "TC-02",
+        "TC-03"
+      ],
+      "Alien grid movement patterns": [
+        "TC-05"
+      ],
+      "Projectile collision detection": [
+        "TC-04",
+        "TC-06"
+      ],
+      "Score/lives system": [
+        "TC-07",
+        "TC-08"
+      ],
+      "Game state management": [
+        "TC-12"
+      ]
+    },
+    "P1": {
+      "Destructible bunkers": [
+        "TC-09"
+      ],
+      "Alien shooting mechanics": [
+        "TC-06"
+      ],
+      "UFO spawn system": [
+        "TC-10"
+      ],
+      "Difficulty progression": [
+        "TC-11"
+      ]
+    },
+    "P2": {
+      "Mobile-optimized controls": [
+        "TC-14"
+      ],
+      "Performance requirements": [
+        "TC-13"
+      ]
+    }
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass",
+    "optional": "\u226590% P1 and \u226580% P2 test cases pass",
+    "performance": "Consistent 60fps on mid-tier devices, \u22645% frame drops",
+    "compatibility": "Functional on all major browsers and 3 mobile device types",
+    "defects": "No critical bugs affecting core gameplay mechanics"
+  },
+  "test_environment": {
+    "platforms": [
+      "Windows 10",
+      "macOS Monterey",
+      "iOS 15",
+      "Android 12"
+    ],
+    "browsers": [
+      "Chrome 115+",
+      "Firefox 110+",
+      "Safari 16+",
+      "Edge 110+"
+    ],
+    "devices": [
+      "Desktop (1920x1080)",
+      "Tablet (1024x768)",
+      "Mobile (360x640)"
+    ],
+    "network": "Unrestricted broadband connection"
+  },
+  "test_data": {
+    "preconfigured_levels": "Wave progression data for speed testing",
+    "score_calibration": "Known point values for each alien type/UFO",
+    "collision_coordinates": "Predefined collision scenarios for hit detection",
+    "device_profiles": "Performance baselines for target hardware configurations"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "component_specs": {
+    "LocationManager": {
+      "location_graph": "Directed graph with nodes representing 300+ Middle-earth locations",
+      "pathfinding": "Dijkstra's algorithm for shortest path calculations with terrain difficulty weights",
+      "movement_validation": "Checks available paths and faction-controlled territory access",
+      "encounter_system": "Per-location encounter tables with time-of-day modifiers and corruption influence"
+    },
+    "CharacterSystem": {
+      "creation": "Point-buy system for base stats (Might, Agility, Intellect, Willpower, Charisma)",
+      "progression": "XP thresholds with level-based attribute caps and corruption-induced stat distortion",
+      "relationship_matrix": "N x N matrix tracking fellowship dynamics with modifier caps [-100, 100]",
+      "corruption_mechanics": "Exponential growth model with sin^2(corruption_level) for resistance checks"
+    },
+    "InventorySystem": {
+      "container_system": "Nested containers with combined weight limit (base 100 lbs + 10 x Might)",
+      "ring_influence": "Carry capacity multiplier = 1 - (corruption_level / 200)",
+      "item_degradation": "Weapon condition system with corruption-based rust probability",
+      "special_slots": "Dedicated ring slot with auto-equip prevention mechanics"
+    },
+    "CombatEngine": {
+      "initiative_system": "d20 + Agility + (corruption_level / 10)",
+      "action_economy": "AP system with 3 base actions + Willpower/5 bonus actions",
+      "damage_calculation": "[(AtkRoll - DefRoll) * WeaponMod] + (corruption * 0.75)",
+      "status_effects": "Stacking debuff system with duration = severity * Willpower check"
+    },
+    "DialogueSystem": {
+      "tree_structure": "XML-defined dialogue graphs with 8-layer nested branches",
+      "option_filtering": "Bitmask checks against player race/corruption/story flags",
+      "persuasion_model": "3-round minigame with cumulative DC adjustments",
+      "consequence_chaining": "Delayed flag activation through event scheduler"
+    },
+    "SaveLoadManager": {
+      "serialization": "Differential saving with Base64 + zlib compression",
+      "versioning": "Semantic versioning with backward-compatibility shims",
+      "security": "AES-256 encryption with per-save initialization vectors",
+      "validation": "CRC-32 checksum + critical state integrity verification"
+    },
+    "UIRenderer": {
+      "layout_engine": "Terminal-responsive 3-column format (60/20/20 chars)",
+      "color_system": "ANSI 256-color palette with themeable configuration",
+      "input_processing": "Fuzzy command matching with context-aware suggestions",
+      "state_observer": "Dirty flag system for partial UI updates"
+    },
+    "RingCorruptionMechanics": {
+      "corruption_tracking": "Hidden counter with event-driven increases (10-500 scale)",
+      "resistance_checks": "Daily Willpower save DC = 10 + (corruption / 25)",
+      "corruption_effects": "Non-linear modifiers table (0-100: minor, 101-300: major, 301-500: critical)",
+      "purification_events": "Rare counter-decrease opportunities through story choices"
+    }
+  },
+  "detailed_algorithms": {
+    "location_movement": [
+      "1. Validate path existence in location_graph",
+      "2. Check faction reputation requirements",
+      "3. Roll for random encounter (base 25% + 1% per corruption level)",
+      "4. Update GameState.player_location",
+      "5. Trigger location_entry_events"
+    ],
+    "character_creation": [
+      "1. Distribute 15 attribute points across 5 core stats (min 3, max 9)",
+      "2. Select racial modifiers (+2 to two stats, -2 to one stat)",
+      "3. Calculate derived stats: Health = (Might + Willpower) * 5",
+      "4. Initialize corruption resistance = Willpower * 3"
+    ],
+    "combat_round": [
+      "1. Sort combatants by initiative score",
+      "2. For each combatant:",
+      "   a. Select action from available AP budget",
+      "   b. Resolve targeting through collision raycasting (for area effects)",
+      "   c. Apply probabilistic status effects using binomial distribution",
+      "3. Update morale scores using damage_taken^1.3 formula",
+      "4. Check for surrender/retreat conditions"
+    ],
+    "dialogue_tree": [
+      "1. Load NPC-specific dialogue XML",
+      "2. Prune branches using player state bitmask",
+      "3. Calculate visible options through AND/OR logic gates",
+      "4. Apply real-time personality matrix adjustments",
+      "5. Generate response through Markov chain-based NPC answer generation"
+    ],
+    "inventory_transaction": [
+      "1. Check container weight limits with corruption modifiers",
+      "2. Verify item compatibility (magic items require corruption check)",
+      "3. Process transaction through atomic swap system",
+      "4. Update character stats for equipped items",
+      "5. Trigger inventory_event_hooks"
+    ],
+    "corruption_update": [
+      "1. Calculate daily increase = base 1 + (ring_equipped * 3)",
+      "2. Apply resistance reduction: corruption += max(0, increase - Willpower/5)",
+      "3. Check threshold crossings for corruption events",
+      "4. Update stat modifiers using piecewise function",
+      "5. Schedule next corruption check with exponential backoff"
+    ],
+    "save_optimization": [
+      "1. Create state delta from last save point",
+      "2. Serialize using protocol buffers schema",
+      "3. Compress with zlib level 9",
+      "4. Encrypt using AES-256-GCM",
+      "5. Write header with version and CRC"
+    ]
+  },
+  "data_structures": {
+    "LocationNode": {
+      "id": "UUID",
+      "name": "string",
+      "description": "string[3] (clean/corrupted/alternative versions)",
+      "edges": "Map<UUID, PathCost>",
+      "encounter_table": "WeightedTable<EncounterType>"
+    },
+    "CharacterData": {
+      "base_stats": "Map<StatType, int>",
+      "derived_stats": "Map<StatType, float>",
+      "relationships": "Map<CharacterID, int>(-100 to 100)",
+      "corruption_state": "{ level: int, resistance: float, last_check: timestamp }"
+    },
+    "InventoryState": {
+      "containers": "List<Container>",
+      "equipped": "Map<SlotType, ItemID>",
+      "weight": "{ current: float, max: float }",
+      "currency": "Map<CoinType, int>"
+    },
+    "CombatState": {
+      "participants": "List<Combatant>",
+      "initiative_order": "PriorityQueue<Combatant>",
+      "action_points": "Map<Combatant, int>",
+      "status_effects": "List<Effect>"
+    },
+    "DialogueNode": {
+      "node_id": "UUID",
+      "text": "string",
+      "options": "List<DialogueOption>",
+      "triggers": "List<StoryFlag>"
+    },
+    "GameState": {
+      "location_data": "PlayerLocationContext",
+      "party": "List<CharacterData>",
+      "inventory": "InventoryState",
+      "story_flags": "BitSet(2048)",
+      "time_state": "{ current: timestamp, moon_phase: int }"
+    },
+    "CorruptionState": {
+      "current_level": "int",
+      "resistance_factor": "float",
+      "threshold_events": "List<CorruptionEvent>",
+      "active_effects": "List<CorruptionEffect>"
+    },
+    "UILayout": {
+      "main_panel": "TextBuffer",
+      "status_panel": "FormattedText",
+      "input_history": "RingBuffer<string>",
+      "color_profile": "Map<ElementType, ANSICode>"
+    }
+  },
+  "detailed_interfaces": {
+    "ILocationService": {
+      "MoveToLocation(location_id: UUID)": "Returns { success: bool, encounter_triggered: bool, new_description: string }",
+      "GetCurrentDescription(corruption_level: int)": "Returns formatted string with dynamic elements"
+    },
+    "ICombatService": {
+      "StartCombat(participants: List<CharacterID>)": "Returns CombatState object",
+      "ResolveAction(attacker: CharacterID, action: CombatAction)": "Returns CombatResult with damage/status updates"
+    },
+    "IDialogueService": {
+      "StartConversation(npc_id: CharacterID)": "Returns DialogueState with current node and valid options",
+      "SelectOption(choice_index: int)": "Returns { next_node: DialogueNode, relationship_delta: int, flags_set: List<StoryFlag> }"
+    },
+    "IPersistenceService": {
+      "SaveGame(slot: int)": "Returns { success: bool, checksum: string }",
+      "LoadGame(slot: int)": "Returns { success: bool, loaded_state: GameState, warnings: List<string> }"
+    },
+    "IInputHandler": {
+      "ProcessCommand(raw_input: string)": "Returns { command: CommandObject, parse_success: bool, suggestions: List<string> }",
+      "GetHelpContext()": "Returns Map<CommandType, string>"
+    },
+    "ICharacterManager": {
+      "LevelUp(stat_choices: Map<StatType, int>)": "Returns updated CharacterData",
+      "ApplyCorruptionEffects(character_id: CharacterID)": "Returns stat adjustments"
+    },
+    "IInventoryManager": {
+      "TransferItem(item_id: UUID, from: ContainerID, to: ContainerID)": "Returns { success: bool, new_weight: float }",
+      "EquipItem(item_id: UUID)": "Returns { success: bool, replaced_item: UUID }"
+    }
+  }
+}

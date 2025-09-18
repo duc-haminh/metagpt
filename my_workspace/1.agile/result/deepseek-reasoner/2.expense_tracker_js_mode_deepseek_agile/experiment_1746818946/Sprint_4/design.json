@@ -1,0 +1,61 @@
+{
+  "architecture_description": "Client-side MVC architecture with localStorage persistence, focusing on dashboard visualization and reporting capabilities. Components are decoupled with Model managing expense data, View handling chart rendering, and Controller mediating interactions. Data visualization leverages Chart.js for reactive updates based on filtered localStorage datasets.",
+  "class_diagram": "classDiagram\n    class ExpenseModel {\n        +getExpenses(dateRange)\n        +getCategoryBreakdown()\n        +getMonthlyTrends()\n        +saveToLocalStorage()\n    }\n    class DashboardView {\n        +renderPieChart(data)\n        +renderBarChart(data)\n        +handleViewToggle()\n    }\n    class ReportView {\n        +generateTimeReport(period)\n        +exportPDF()\n    }\n    class ChartRenderer {\n        +createChart(canvasId, config)\n        +updateChartData()\n    }\n    class BudgetMonitor {\n        +checkThresholds()\n        +triggerNotifications()\n    }\n    class ExpenseController {\n        -currentFilter\n        +handleFilterChange()\n        +handleDateRangeSelect()\n    }\n    ExpenseModel -- ExpenseController: Provides data\n    DashboardView -- ChartRenderer: Delegates rendering\n    ExpenseController -- DashboardView: Updates view state\n    ExpenseController -- ReportView: Initiates report generation\n    BudgetMonitor -- ExpenseModel: Monitors data changes",
+  "data_flow": "1. User interactions (filter changes/date picks) \u2192 Controller updates currentFilter state\n2. Controller requests filtered data from ExpenseModel via getExpenses()\n3. Model queries localStorage, applies filters, returns serialized JSON\n4. Controller passes processed data to DashboardView\n5. DashboardView invokes ChartRenderer with chart-specific data formatting\n6. ChartRenderer updates DOM canvas elements with new charts\n7. BudgetMonitor observes Model changes during CRUD operations, triggers browser notifications when thresholds breached\n8. Report generation initiates data export via Model \u2192 transforms to CSV/PDF formats",
+  "ui_design": {
+    "components": [
+      {
+        "name": "ChartToggler",
+        "behavior": "Switches between pie/bar charts via button group. Stores preference in localStorage"
+      },
+      {
+        "name": "DateRangeSelector",
+        "behavior": "Dropdown with preset periods (Week/Month/Quarter). Updates Controller's filter state"
+      },
+      {
+        "name": "LivePreviewGrid",
+        "behavior": "Shows raw expense data below charts. Updates reactively during filtering"
+      },
+      {
+        "name": "SummaryHeader",
+        "behavior": "Displays current period's total spending vs budget. Updates after data changes"
+      },
+      {
+        "name": "ReportExportPanel",
+        "behavior": "Modal with format options (PDF/CSV). Triggers blob download on submission"
+      }
+    ],
+    "visual_behavior": "Charts animate on data updates. Grid rows highlight on hover. Empty states show instructional illustrations when no data"
+  },
+  "state_management": {
+    "data_state": "Single source of truth in localStorage via ExpenseModel. All reads/writes go through model methods",
+    "filter_state": "Controller maintains current date range/category filters as JS object. Persisted to sessionStorage",
+    "ui_state": "Chart type preference and dark mode flag stored in localStorage. View components observe state changes via event listeners"
+  },
+  "requirements_mapping": {
+    "PRD_Original_Requirements": [
+      {
+        "requirement": "Interactive dashboard with pie/bar charts",
+        "implementation": "DashboardView + ChartRenderer using Chart.js library"
+      },
+      {
+        "requirement": "Time-based reports (weekly/monthly)",
+        "implementation": "ReportView with dateRangeSelector component and period aggregation in Model"
+      },
+      {
+        "requirement": "Budget thresholds with alerts",
+        "implementation": "BudgetMonitor class with scheduled checks against localStorage data"
+      }
+    ],
+    "PRD_UI_Design": [
+      {
+        "element": "Main area with toggleable views",
+        "implementation": "ChartToggler component with CSS grid layout"
+      },
+      {
+        "element": "Sparklines for weekly progress",
+        "implementation": "Inline Chart.js line charts in LivePreviewGrid"
+      }
+    ]
+  }
+}

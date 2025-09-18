@@ -1,0 +1,65 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine\n    component PlayerShipController\n    component AlienFleetManager\n    component BulletManager\n    component CollisionSystem\n    component ScoreTracker\n    component LevelManager\n    component GameStateController\n\n    GameEngine --> PlayerShipController: Updates position\n    GameEngine --> AlienFleetManager: Triggers movement updates\n    GameEngine --> BulletManager: Processes projectile logic\n    GameEngine --> CollisionSystem: Requests collision checks\n    GameEngine --> ScoreTracker: Notifies score changes\n    GameEngine --> LevelManager: Checks difficulty scaling\n    GameEngine --> GameStateController: Manages state transitions\n    PlayerShipController --> BulletManager: Spawns player projectiles\n    AlienFleetManager --> BulletManager: Spawns alien projectiles\n    CollisionSystem --> ScoreTracker: Reports hit events\n    CollisionSystem --> GameStateController: Notifies life changes\n    LevelManager --> AlienFleetManager: Adjusts movement speed",
+  "component_interactions": {
+    "GameEngine": "Orchestrates game loop sequence: input processing -> entity updates -> collision detection -> rendering",
+    "PlayerShipController": "Receives normalized input from InputHandler, updates ship position, triggers firing through BulletManager",
+    "AlienFleetManager": "Manages alien formation movement using sine-wave pattern, handles UFO spawning, coordinates alien shooting logic",
+    "BulletManager": "Maintains separate pools for player/alien projectiles, handles projectile lifetime and movement calculations",
+    "CollisionSystem": "Performs AABB checks between relevant entity groups, dispatches collision events to affected systems",
+    "ScoreTracker": "Maintains score counter and life count, interfaces with UIManager for display updates",
+    "LevelManager": "Monitors kill counter to increase alien speed and spawn UFOs at intervals",
+    "GameStateController": "Implements state machine transitions, pauses/resumes game loop, manages overlay visibility"
+  },
+  "data_flow": {
+    "input_processing": "Raw input events -> InputHandler normalization -> PlayerShipController movement/fire commands",
+    "entity_updates": "GameEngine requests position updates from AlienFleetManager and BulletManager each frame",
+    "collision_checks": "CollisionSystem receives entity lists -> performs AABB tests -> emits score/life updates -> triggers destruction events",
+    "ui_updates": "ScoreTracker pushes changes -> UIManager updates DOM elements and canvas overlays",
+    "state_transitions": "GameStateController receives events (0 lives, pause) -> updates state -> notifies GameEngine to modify loop behavior",
+    "difficulty_scaling": "LevelManager monitors ScoreTracker kill count -> adjusts AlienFleetManager movement speed parameters"
+  },
+  "algorithms": {
+    "alien_movement": "Horizontal sine-wave pattern with vertical descent on screen edge contact. Speed increases based on LevelManager multipliers",
+    "collision_detection": "AABB checks between projectile bounding boxes and target entities. Optimized using spatial partitioning for active entities",
+    "bullet_management": "Object pooling with LRU strategy. Projectiles moved using deltaTime-based calculations with separate speed profiles",
+    "ufo_spawning": "Poisson process with increasing probability based on game time. Spawns at random screen edge with unique movement pattern",
+    "difficulty_scaling": "Linear speed increase every 10 kills + exponential speed multiplier after each level clear",
+    "game_loop": "Fixed timestep (16ms) loop: processInput() -> update() -> detectCollisions() -> render() -> handleStateTransitions()"
+  },
+  "interfaces": {
+    "PlayerShipController": {
+      "move(direction: [-1, 1])": "Updates ship position within screen bounds",
+      "fire()": "Requests projectile spawn from BulletManager",
+      "getPosition()": "Returns current ship coordinates for collision checks"
+    },
+    "AlienFleetManager": {
+      "spawnWave()": "Creates new alien formation",
+      "updatePositions(deltaTime)": "Calculates movement pattern adjustments",
+      "getActiveAliens()": "Returns list of aliens for collision checks"
+    },
+    "BulletManager": {
+      "addProjectile(owner, position, direction)": "Spawns new projectile",
+      "pruneOffscreen()": "Removes projectiles outside play area",
+      "getProjectiles()": "Returns active projectiles for collision/rendering"
+    },
+    "CollisionSystem": {
+      "checkPlayerCollisions()": "Alien projectiles vs player ship",
+      "checkAlienCollisions()": "Player projectiles vs aliens",
+      "checkEnvironmentCollisions()": "Projectiles vs bunkers/UFO"
+    },
+    "ScoreTracker": {
+      "addScore(points)": "Updates score with UI notification",
+      "loseLife()": "Decrements lives counter, checks game over",
+      "reset()": "Restores default values on new game"
+    },
+    "LevelManager": {
+      "getDifficultyMultiplier()": "Returns current speed scaling factor",
+      "checkUfoSpawn()": "Determines if UFO should spawn"
+    },
+    "GameStateController": {
+      "transitionTo(state)": "Validates and executes state changes",
+      "isStateActive(state)": "Returns current state verification",
+      "persistScore()": "Maintains score between pauses"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify word selection from predefined list",
+      "steps": [
+        "Start the game",
+        "Check the word to be guessed"
+      ],
+      "expected_result": "The word is selected from the predefined list and displayed as underscores (one per letter)"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify letter guessing interface",
+      "steps": [
+        "Start the game",
+        "Guess a letter by clicking on the keyboard interface"
+      ],
+      "expected_result": "The guessed letter is processed, and the UI updates to show if the letter is correct or incorrect"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify correct letter display",
+      "steps": [
+        "Start the game",
+        "Guess a correct letter"
+      ],
+      "expected_result": "The correct letter is revealed in the word display, replacing the corresponding underscore"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify incorrect letter display",
+      "steps": [
+        "Start the game",
+        "Guess an incorrect letter"
+      ],
+      "expected_result": "The incorrect letter is added to the list of incorrectly guessed letters"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify hangman drawing stages",
+      "steps": [
+        "Start the game",
+        "Make incorrect guesses one by one"
+      ],
+      "expected_result": "The hangman visual updates with each incorrect guess, showing the appropriate stage of drawing (up to 6 incorrect guesses)"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify win condition",
+      "steps": [
+        "Start the game",
+        "Guess all letters correctly before making 6 incorrect guesses"
+      ],
+      "expected_result": "The game displays a win message and updates the score"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify lose condition",
+      "steps": [
+        "Start the game",
+        "Make 6 incorrect guesses without guessing the word"
+      ],
+      "expected_result": "The game displays a lose message and reveals the hidden word"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify score tracking",
+      "steps": [
+        "Start the game",
+        "Win or lose the game",
+        "Check the score display"
+      ],
+      "expected_result": "The score is updated and displayed correctly based on the game outcome"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify difficulty levels",
+      "steps": [
+        "Select a difficulty level (easy, medium, hard)",
+        "Start the game",
+        "Check the word length and complexity"
+      ],
+      "expected_result": "The word length and complexity correspond to the selected difficulty level"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify play again option",
+      "steps": [
+        "Complete a game (win or lose)",
+        "Click the 'Play Again' button"
+      ],
+      "expected_result": "A new game starts with a new word, resetting the hangman visual and guessed letters"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify UI responsiveness",
+      "steps": [
+        "Open the game on different devices (desktop, tablet, mobile)",
+        "Resize the browser window"
+      ],
+      "expected_result": "The UI adapts to different screen sizes and remains functional and visually appealing"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Word selection from a predefined list": [
+        "TC1"
+      ],
+      "Letter guessing interface": [
+        "TC2"
+      ],
+      "Visual representation of hangman (stages of drawing)": [
+        "TC5"
+      ],
+      "Limited number of incorrect guesses (6)": [
+        "TC5",
+        "TC7"
+      ],
+      "Display of correctly guessed letters": [
+        "TC3"
+      ],
+      "Display of incorrectly guessed letters": [
+        "TC4"
+      ],
+      "Win/lose conditions": [
+        "TC6",
+        "TC7"
+      ],
+      "Option to play again": [
+        "TC10"
+      ]
+    },
+    "P1": {
+      "Score tracking": [
+        "TC8"
+      ],
+      "Difficulty levels (easy, medium, hard)": [
+        "TC9"
+      ]
+    },
+    "P2": {
+      "Fetch words from an API": [],
+      "Animations for hangman drawing": [],
+      "Sound effects for correct/incorrect guesses": []
+    }
+  },
+  "pass_criteria": {
+    "functional": "All P0 test cases must pass with 100% success rate",
+    "non_functional": "P1 test cases should pass with at least 80% success rate; P2 test cases are optional for initial acceptance",
+    "ui": "UI responsiveness (TC11) must pass on all tested devices"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Safari latest"
+    ],
+    "devices": [
+      "Desktop (1280x720)",
+      "Tablet (768x1024)",
+      "Mobile (375x667)"
+    ],
+    "os": [
+      "Windows 10",
+      "macOS latest",
+      "iOS latest",
+      "Android latest"
+    ]
+  },
+  "test_data": {
+    "predefined_word_list": [
+      "apple",
+      "banana",
+      "cherry",
+      "date",
+      "elderberry"
+    ],
+    "difficulty_levels": {
+      "easy": "3-4 letter words",
+      "medium": "5-6 letter words",
+      "hard": "7+ letter words"
+    }
+  }
+}

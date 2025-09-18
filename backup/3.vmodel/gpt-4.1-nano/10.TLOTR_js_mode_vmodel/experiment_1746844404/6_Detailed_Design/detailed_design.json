@@ -1,0 +1,281 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central coordinator managing game flow, user input processing, and component interactions.",
+      "methods": {
+        "start()": "Initialize game state, load resources, and begin main loop.",
+        "load()": "Load saved game data into GameState.",
+        "save()": "Serialize current GameState to persistent storage.",
+        "mainLoop()": "Continuously render current state, process user input, and invoke component actions."
+      }
+    },
+    "LocationManager": {
+      "description": "Handles current location data, navigation, and location-specific events.",
+      "methods": {
+        "getCurrentLocation()": "Retrieve data about the current location, including description and options.",
+        "navigate(destination)": "Validate and update currentLocation to the chosen destination, trigger location entry events.",
+        "loadLocations()": "Load all location data from resources or files into memory."
+      },
+      "data": {
+        "locations": "Dictionary or list of Location objects with attributes like name, description, connected locations, events, puzzles."
+      }
+    },
+    "CharacterSystem": {
+      "description": "Manages player and NPC characters, dialogues, and fellowship interactions.",
+      "methods": {
+        "interact(character)": "Initiate interaction with an NPC or character.",
+        "manageDialogue(npc)": "Handle branching dialogues, choices, and relationship updates.",
+        "manageFellowship(action)": "Add or remove members, manage fellowship dynamics."
+      },
+      "data": {
+        "player": "Character object with attributes like name, attributes, skills, health.",
+        "npcCharacters": "List of NPCs with dialogue trees and relationship status.",
+        "fellowship": "List of current members, their statuses, and relationships."
+      }
+    },
+    "InventorySystem": {
+      "description": "Tracks items, manages addition, removal, usage, and inventory display.",
+      "methods": {
+        "addItem(item)": "Add specified item to inventory.",
+        "removeItem(item)": "Remove specified item from inventory.",
+        "useItem(item)": "Apply item's effect, update inventory.",
+        "getInventory()": "Return current list of items."
+      },
+      "data": {
+        "items": "List or dictionary of Item objects with properties like name, description, effects."
+      }
+    },
+    "CombatEngine": {
+      "description": "Handles turn-based combat sequences between Player and Enemy.",
+      "methods": {
+        "initiateCombat(enemy)": "Start combat with specified enemy.",
+        "processTurn(attacker, defender, action)": "Apply attack, defense, or special move, update health.",
+        "resolveCombat()": "Determine victory or defeat, handle post-combat events."
+      },
+      "data": {
+        "player": "Player object with health, attributes, status effects.",
+        "enemy": "Enemy object with health, attack patterns, status effects."
+      }
+    },
+    "DialogueSystem": {
+      "description": "Manages branching conversations with NPCs, response choices, and consequences.",
+      "methods": {
+        "startDialogue(npc)": "Begin dialogue session with specified NPC.",
+        "chooseResponse(responseId)": "Process player's selected response, update story variables.",
+        "endDialogue()": "Terminate dialogue session."
+      },
+      "data": {
+        "currentDialogue": "Dialogue tree node with text, options, and effects.",
+        "dialogueStates": "Track progress and flags within dialogues."
+      }
+    },
+    "RingMechanics": {
+      "description": "Monitors and applies effects related to the One Ring's corruption influence.",
+      "methods": {
+        "applyCorruption()": "Increase corruption level based on time or events.",
+        "checkEffects()": "Evaluate current corruption level, apply effects to Player attributes, trigger consequences."
+      },
+      "data": {
+        "ringCorruptionLevel": "Numeric value representing current corruption severity.",
+        "effects": "List of effects triggered at various thresholds."
+      }
+    },
+    "GameState": {
+      "description": "Holds all persistent game data for saving/loading and state management.",
+      "attributes": {
+        "currentLocation": "Identifier of current location.",
+        "playerAttributes": "Attributes like health, strength, wisdom, ring influence.",
+        "inventory": "Current items held.",
+        "fellowship": "Current fellowship members and statuses.",
+        "ringCorruptionLevel": "Current corruption severity.",
+        "puzzles": "States of puzzles encountered and solved.",
+        "dialogueStates": "Progress flags for dialogues.",
+        "saveData": "Serialized data for persistence."
+      }
+    },
+    "UIRenderer": {
+      "description": "Handles all text-based rendering of game descriptions, options, dialogues, combat, and inventory.",
+      "methods": {
+        "renderLocation()": "Display location description and options.",
+        "displayOptions()": "Show available actions to the player.",
+        "showDialogue()": "Render dialogue text and response choices.",
+        "showCombat()": "Display combat stats, options, and ongoing battle info.",
+        "promptUser()": "Capture user input and validate."
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Main Loop": {
+      "steps": [
+        "Render current location via UIRenderer.",
+        "Display options and prompt user.",
+        "Capture user input.",
+        "Process input: determine action type (move, interact, fight, use item, save, load).",
+        "Update GameState accordingly.",
+        "If moving, invoke LocationManager.navigate().",
+        "If interacting, invoke CharacterSystem or Puzzle logic.",
+        "If combat, invoke CombatEngine.initiateCombat().",
+        "Apply RingMechanics.checkEffects().",
+        "Loop back to rendering."
+      ]
+    },
+    "Navigation Algorithm": {
+      "steps": [
+        "Validate selected destination against current location connections.",
+        "If valid, update GameState.currentLocation.",
+        "Trigger location entry events (e.g., puzzles, NPCs).",
+        "Render new location."
+      ]
+    },
+    "Dialogue Algorithm": {
+      "steps": [
+        "Start dialogue with NPC.",
+        "Display dialogue text and options.",
+        "Await user response.",
+        "Process response: update story variables, relationships.",
+        "Determine if dialogue continues or ends.",
+        "Return to main loop."
+      ]
+    },
+    "Combat Algorithm": {
+      "steps": [
+        "Initiate combat, set turn to Player.",
+        "While both alive:",
+        "Display combat stats.",
+        "Prompt Player for action (attack, defend, use item, flee).",
+        "Process Player action, update Enemy health/status.",
+        "Switch turn to Enemy.",
+        "Enemy performs action, update Player health/status.",
+        "Check for victory or defeat.",
+        "On victory, award items/experience; on defeat, trigger game over."
+      ]
+    },
+    "Puzzle Algorithm": {
+      "steps": [
+        "Present puzzle description.",
+        "Accept user input for solution.",
+        "Validate input against puzzle solution.",
+        "If correct, update Puzzle state as solved.",
+        "Trigger subsequent events or rewards.",
+        "Return to main loop."
+      ]
+    },
+    "Save/Load Algorithm": {
+      "steps": [
+        "Serialize GameState object into JSON or binary format.",
+        "Write to file for save.",
+        "For load, read file, deserialize into GameState.",
+        "Restore all component states from GameState."
+      ]
+    },
+    "Ring Mechanics Algorithm": {
+      "steps": [
+        "Periodically (e.g., each turn), increase ringCorruptionLevel.",
+        "Check if thresholds are crossed.",
+        "Apply effects to Player attributes (e.g., health drain, hallucinations).",
+        "Trigger consequences if corruption reaches critical levels."
+      ]
+    },
+    "Fellowship Management Algorithm": {
+      "steps": [
+        "Add or remove members based on story events.",
+        "Update fellowship list and statuses.",
+        "Influence story outcomes based on fellowship composition.",
+        "Display fellowship status in UI."
+      ]
+    }
+  },
+  "data_structures": {
+    "Location": {
+      "name": "String",
+      "description": "String",
+      "connectedLocations": "List of location identifiers",
+      "events": "List of event objects (puzzles, NPCs, traps)",
+      "puzzles": "List of Puzzle objects"
+    },
+    "Character": {
+      "name": "String",
+      "attributes": {
+        "health": "Integer",
+        "strength": "Integer",
+        "wisdom": "Integer",
+        "ringInfluence": "Integer"
+      },
+      "dialogueTree": "Tree structure with dialogue nodes",
+      "relationship": "Dictionary mapping NPCs to relationship scores"
+    },
+    "Item": {
+      "name": "String",
+      "description": "String",
+      "effects": "Function or description of effect when used"
+    },
+    "Enemy": {
+      "name": "String",
+      "health": "Integer",
+      "attackPattern": "List of attack moves",
+      "statusEffects": "List of current effects"
+    },
+    "DialogueNode": {
+      "text": "String",
+      "responses": "List of Response objects",
+      "effects": "Optional effects on game variables"
+    },
+    "Response": {
+      "text": "String",
+      "nextNode": "Reference to next DialogueNode",
+      "consequences": "Effects on game state"
+    },
+    "GameState": {
+      "currentLocation": "String",
+      "playerAttributes": {
+        "health": "Integer",
+        "ringCorruption": "Integer",
+        "inventory": "List of Item",
+        "fellowship": "List of Character"
+      },
+      "puzzles": "Dictionary of puzzle IDs to states",
+      "dialogueStates": "Flags for dialogue progress",
+      "saveData": "Serialized string or object"
+    }
+  },
+  "detailed_interfaces": {
+    "User Interface": {
+      "description": "Console-based UI with color support, displaying descriptions, options, dialogues, combat, inventory.",
+      "methods": {
+        "renderLocation(location)": "Display location description and options.",
+        "displayOptions(options)": "Show list of actions for user selection.",
+        "showDialogue(dialogueNode)": "Render dialogue text and response choices.",
+        "showCombat(playerStats, enemyStats)": "Display health, options, and ongoing combat info.",
+        "showInventory(items)": "List current inventory items.",
+        "promptUser(promptText, validInputs)": "Capture and validate user input."
+      }
+    },
+    "Input Interface": {
+      "description": "Captures user commands, validates, and forwards to GameEngine.",
+      "methods": {
+        "getUserInput()": "Read input from console.",
+        "validateInput(input, options)": "Ensure input matches valid options."
+      }
+    },
+    "Data Persistence Interface": {
+      "description": "Handles saving and loading game data to/from disk.",
+      "methods": {
+        "saveGame(gameState, filename)": "Serialize and write GameState to file.",
+        "loadGame(filename)": "Read file and deserialize into GameState."
+      }
+    },
+    "Internal Module Interfaces": {
+      "description": "Method calls between components, e.g., GameEngine invoking LocationManager for navigation, CombatEngine for battles, DialogueSystem for conversations.",
+      "examples": [
+        "GameEngine calls LocationManager.navigate(destination).",
+        "GameEngine calls CombatEngine.initiateCombat(enemy).",
+        "GameEngine calls DialogueSystem.startDialogue(npc).",
+        "GameEngine updates GameState based on component outputs."
+      ]
+    },
+    "External Content Interface": {
+      "description": "APIs or data files for modular content or story expansions.",
+      "specification": "Define data schemas for new locations, characters, items, and dialogues, allowing dynamic loading and integration."
+    }
+  }
+}

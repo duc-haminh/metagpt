@@ -1,0 +1,198 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_SG_01",
+      "description": "Test SnakeGame initialization",
+      "steps": [
+        "Call initialize() method",
+        "Verify all dependencies are initialized",
+        "Check initial game state is READY"
+      ],
+      "expected_result": "All components initialized, game state is READY"
+    },
+    {
+      "id": "TC_SG_02",
+      "description": "Test game start transition",
+      "steps": [
+        "Call startGame() from READY state",
+        "Verify game state changes to PLAYING",
+        "Check game loop begins"
+      ],
+      "expected_result": "Game state is PLAYING, game loop active"
+    },
+    {
+      "id": "TC_SG_03",
+      "description": "Test game pause/resume",
+      "steps": [
+        "Start game",
+        "Call pauseGame()",
+        "Verify state changes to PAUSED",
+        "Call pauseGame() again",
+        "Verify state returns to PLAYING"
+      ],
+      "expected_result": "Game properly toggles between PLAYING and PAUSED states"
+    },
+    {
+      "id": "TC_SG_04",
+      "description": "Test game restart",
+      "steps": [
+        "Start game and make some progress",
+        "Call restartGame()",
+        "Verify state returns to READY",
+        "Check all components reset"
+      ],
+      "expected_result": "Game fully resets to initial state"
+    },
+    {
+      "id": "TC_GR_01",
+      "description": "Test grid position validation",
+      "steps": [
+        "Create grid with known dimensions",
+        "Test isValidPosition() with valid and invalid coordinates"
+      ],
+      "expected_result": "Correctly identifies valid and invalid positions"
+    },
+    {
+      "id": "TC_GR_02",
+      "description": "Test food position generation",
+      "steps": [
+        "Create grid with snake segments",
+        "Call generateFoodPosition()",
+        "Verify position is valid and not occupied"
+      ],
+      "expected_result": "Generated food position is valid and available"
+    },
+    {
+      "id": "TC_SK_01",
+      "description": "Test snake movement",
+      "steps": [
+        "Create snake with known initial position",
+        "Set direction and call move()",
+        "Verify new head position",
+        "Verify tail position updates correctly"
+      ],
+      "expected_result": "Snake moves correctly according to direction"
+    },
+    {
+      "id": "TC_SK_02",
+      "description": "Test snake growth",
+      "steps": [
+        "Set growthPending flag",
+        "Call move()",
+        "Verify segment count increases",
+        "Verify growthPending resets"
+      ],
+      "expected_result": "Snake grows by one segment when growthPending is true"
+    },
+    {
+      "id": "TC_SK_03",
+      "description": "Test direction change validation",
+      "steps": [
+        "Set initial direction",
+        "Attempt invalid opposite direction change",
+        "Attempt valid perpendicular direction change"
+      ],
+      "expected_result": "Rejects invalid direction changes, accepts valid ones"
+    },
+    {
+      "id": "TC_FD_01",
+      "description": "Test food position update",
+      "steps": [
+        "Call generateNewPosition()",
+        "Verify position changes",
+        "Verify isEaten() detects collision"
+      ],
+      "expected_result": "Food position updates correctly and collision detection works"
+    },
+    {
+      "id": "TC_GS_01",
+      "description": "Test game state transitions",
+      "steps": [
+        "Verify initial state is READY",
+        "Test all valid state transitions",
+        "Attempt invalid transitions"
+      ],
+      "expected_result": "Only valid state transitions are allowed"
+    },
+    {
+      "id": "TC_GS_02",
+      "description": "Test score management",
+      "steps": [
+        "Call addScore() with known values",
+        "Verify getScore() returns correct total",
+        "Test score reset"
+      ],
+      "expected_result": "Score increments and resets correctly"
+    },
+    {
+      "id": "TC_IH_01",
+      "description": "Test input handling",
+      "steps": [
+        "Simulate valid and invalid key presses",
+        "Verify direction changes appropriately",
+        "Test input debouncing"
+      ],
+      "expected_result": "Only valid inputs affect direction, with proper debouncing"
+    },
+    {
+      "id": "TC_UI_01",
+      "description": "Test UI rendering",
+      "steps": [
+        "Verify canvas clearing",
+        "Test grid rendering",
+        "Test snake and food rendering",
+        "Verify score display updates"
+      ],
+      "expected_result": "All visual elements render correctly"
+    },
+    {
+      "id": "TC_UI_02",
+      "description": "Test game over display",
+      "steps": [
+        "Trigger game over state",
+        "Verify game over message appears",
+        "Check final score display"
+      ],
+      "expected_result": "Game over UI displays correctly with final score"
+    }
+  ],
+  "component_coverage": {
+    "SnakeGame": ["TC_SG_01", "TC_SG_02", "TC_SG_03", "TC_SG_04"],
+    "Grid": ["TC_GR_01", "TC_GR_02"],
+    "Snake": ["TC_SK_01", "TC_SK_02", "TC_SK_03"],
+    "Food": ["TC_FD_01"],
+    "GameState": ["TC_GS_01", "TC_GS_02"],
+    "InputHandler": ["TC_IH_01"],
+    "UI": ["TC_UI_01", "TC_UI_02"]
+  },
+  "pass_criteria": {
+    "minimum_coverage": "All components must have at least 80% method coverage",
+    "success_rate": "All test cases must pass with 100% success rate",
+    "edge_cases": "All specified edge cases must be handled correctly",
+    "performance": "Game loop must maintain target frame rate under load"
+  },
+  "test_environment": {
+    "platform": "Modern web browser or Node.js with JSDOM",
+    "testing_framework": "Jest or Mocha with Chai",
+    "dependencies": "Sinon for spies/stubs, Istanbul for coverage",
+    "hardware": "Minimum 2GB RAM, modern CPU"
+  },
+  "test_data": {
+    "grid_configurations": [
+      {"width": 10, "height": 10, "cellSize": 20},
+      {"width": 20, "height": 20, "cellSize": 15}
+    ],
+    "snake_positions": [
+      {"segments": [{x:5,y:5}], "direction": "RIGHT"},
+      {"segments": [{x:3,y:3}, {x:3,y:4}], "direction": "UP"}
+    ],
+    "food_positions": [
+      {"position": {x:2,y:2}},
+      {"position": {x:8,y:8}}
+    ],
+    "input_sequences": [
+      ["ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"],
+      ["KeyW", "KeyA", "KeyS", "KeyD"]
+    ]
+  }
+}

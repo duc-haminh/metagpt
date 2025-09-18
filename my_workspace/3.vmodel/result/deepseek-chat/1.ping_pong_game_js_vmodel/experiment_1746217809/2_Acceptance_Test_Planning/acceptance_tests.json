@@ -1,0 +1,240 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify left paddle moves up when 'W' key is pressed.",
+      "steps": [
+        "Launch the game.",
+        "Press the 'W' key.",
+        "Observe the left paddle movement."
+      ],
+      "expected_result": "Left paddle moves upwards."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify left paddle moves down when 'S' key is pressed.",
+      "steps": [
+        "Launch the game.",
+        "Press the 'S' key.",
+        "Observe the left paddle movement."
+      ],
+      "expected_result": "Left paddle moves downwards."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify right paddle moves up when 'Up Arrow' key is pressed.",
+      "steps": [
+        "Launch the game.",
+        "Press the 'Up Arrow' key.",
+        "Observe the right paddle movement."
+      ],
+      "expected_result": "Right paddle moves upwards."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify right paddle moves down when 'Down Arrow' key is pressed.",
+      "steps": [
+        "Launch the game.",
+        "Press the 'Down Arrow' key.",
+        "Observe the right paddle movement."
+      ],
+      "expected_result": "Right paddle moves downwards."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify ball bounces off the left paddle.",
+      "steps": [
+        "Launch the game.",
+        "Position the left paddle to intercept the ball.",
+        "Observe the ball's trajectory after collision."
+      ],
+      "expected_result": "Ball changes direction upon hitting the left paddle."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify ball bounces off the right paddle.",
+      "steps": [
+        "Launch the game.",
+        "Position the right paddle to intercept the ball.",
+        "Observe the ball's trajectory after collision."
+      ],
+      "expected_result": "Ball changes direction upon hitting the right paddle."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify ball bounces off the top wall.",
+      "steps": [
+        "Launch the game.",
+        "Allow the ball to hit the top wall.",
+        "Observe the ball's trajectory after collision."
+      ],
+      "expected_result": "Ball changes direction upon hitting the top wall."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify ball bounces off the bottom wall.",
+      "steps": [
+        "Launch the game.",
+        "Allow the ball to hit the bottom wall.",
+        "Observe the ball's trajectory after collision."
+      ],
+      "expected_result": "Ball changes direction upon hitting the bottom wall."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify score increments for the right player when the ball passes the left paddle.",
+      "steps": [
+        "Launch the game.",
+        "Allow the ball to pass the left paddle.",
+        "Observe the right player's score."
+      ],
+      "expected_result": "Right player's score increases by 1."
+    },
+    {
+      "id": "TC10",
+      "description": "Verify score increments for the left player when the ball passes the right paddle.",
+      "steps": [
+        "Launch the game.",
+        "Allow the ball to pass the right paddle.",
+        "Observe the left player's score."
+      ],
+      "expected_result": "Left player's score increases by 1."
+    },
+    {
+      "id": "TC11",
+      "description": "Verify game starts when 'Play' button is clicked.",
+      "steps": [
+        "Launch the game.",
+        "Click the 'Play' button.",
+        "Observe the game state."
+      ],
+      "expected_result": "Game transitions from start screen to active gameplay."
+    },
+    {
+      "id": "TC12",
+      "description": "Verify game pauses when 'Pause' button is clicked.",
+      "steps": [
+        "Launch the game.",
+        "Start the game.",
+        "Click the 'Pause' button.",
+        "Observe the game state."
+      ],
+      "expected_result": "Game transitions from active gameplay to paused state."
+    },
+    {
+      "id": "TC13",
+      "description": "Verify game resumes when 'Resume' button is clicked.",
+      "steps": [
+        "Launch the game.",
+        "Start the game.",
+        "Pause the game.",
+        "Click the 'Resume' button.",
+        "Observe the game state."
+      ],
+      "expected_result": "Game transitions from paused state to active gameplay."
+    },
+    {
+      "id": "TC14",
+      "description": "Verify game over state is reached when a player reaches the winning score.",
+      "steps": [
+        "Launch the game.",
+        "Simulate a player reaching the winning score.",
+        "Observe the game state."
+      ],
+      "expected_result": "Game transitions to game over state, displaying the winner."
+    },
+    {
+      "id": "TC15",
+      "description": "Verify ball speed increases after a certain number of hits.",
+      "steps": [
+        "Launch the game.",
+        "Simulate multiple ball-paddle hits.",
+        "Observe the ball speed."
+      ],
+      "expected_result": "Ball speed increases after the predefined number of hits."
+    },
+    {
+      "id": "TC16",
+      "description": "Verify sound effect plays when ball hits a paddle.",
+      "steps": [
+        "Launch the game.",
+        "Enable sound.",
+        "Simulate ball-paddle collision.",
+        "Listen for sound effect."
+      ],
+      "expected_result": "Sound effect plays upon ball-paddle collision."
+    },
+    {
+      "id": "TC17",
+      "description": "Verify sound effect plays when a player scores.",
+      "steps": [
+        "Launch the game.",
+        "Enable sound.",
+        "Simulate a scoring event.",
+        "Listen for sound effect."
+      ],
+      "expected_result": "Sound effect plays upon scoring."
+    },
+    {
+      "id": "TC18",
+      "description": "Verify visual effect is displayed when ball is hit.",
+      "steps": [
+        "Launch the game.",
+        "Simulate ball-paddle collision.",
+        "Observe for visual effects."
+      ],
+      "expected_result": "Visual effect is displayed upon ball-paddle collision."
+    }
+  ],
+  "requirements_coverage": {
+    "Implement two paddles controlled by keyboard inputs (W/S for left, Up/Down for right).": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "Implement ball movement and bouncing off paddles and walls.": [
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "Track and display scores for both players.": [
+      "TC9",
+      "TC10"
+    ],
+    "Add game states (start, pause, game over).": [
+      "TC11",
+      "TC12",
+      "TC13",
+      "TC14"
+    ],
+    "Increase ball speed after certain number of hits.": [
+      "TC15"
+    ],
+    "Add sound effects for ball-paddle collisions and scoring.": [
+      "TC16",
+      "TC17"
+    ],
+    "Add visual effects when ball is hit.": [
+      "TC18"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results.",
+    "performance": "Game must run smoothly without noticeable lag or delays.",
+    "usability": "Controls must be responsive and intuitive.",
+    "audio_visual": "Sound effects and visual effects must trigger correctly and enhance gameplay experience."
+  },
+  "test_environment": {
+    "hardware": "Standard PC or laptop with keyboard.",
+    "software": "Modern web browser (Chrome, Firefox, Edge, Safari).",
+    "network": "No network requirements (game runs locally).",
+    "other": "Audio output enabled for sound effect testing."
+  },
+  "test_data": {
+    "keyboard_inputs": "Simulated key presses for 'W', 'S', 'Up Arrow', and 'Down Arrow'.",
+    "ball_trajectories": "Predefined ball paths to test collisions and scoring.",
+    "hit_counts": "Simulated number of hits to test ball speed increase."
+  }
+}

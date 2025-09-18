@@ -1,0 +1,171 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <h1>Expense Tracker</h1>
+        <nav>
+            <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+            <button class="nav-btn" data-view="expenses">Expenses</button>
+            <button class="nav-btn" data-view="budget">Budget</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view active-view">
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Total Spent</h3>
+                    <p id="total-spent">$0.00</p>
+                </div>
+                <div class="card">
+                    <h3>Budget Remaining</h3>
+                    <p id="budget-remaining">$0.00</p>
+                </div>
+                <div class="card">
+                    <h3>Top Category</h3>
+                    <p id="top-category">-</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="monthly-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Expenses View -->
+        <section id="expenses-view" class="view">
+            <div class="expenses-header">
+                <h2>Expense History</h2>
+                <div>
+                    <button id="add-expense-btn" class="btn-primary">Add Expense</button>
+                    <button id="toggle-filters-btn" class="btn-secondary">Filters</button>
+                </div>
+            </div>
+
+            <div id="filter-panel" class="collapsed">
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="date-from">Date From</label>
+                    <input type="date" id="date-from">
+                </div>
+                <div class="filter-group">
+                    <label for="date-to">Date To</label>
+                    <input type="date" id="date-to">
+                </div>
+                <div class="filter-group">
+                    <label for="amount-min">Amount Min</label>
+                    <input type="number" id="amount-min" placeholder="Min">
+                </div>
+                <div class="filter-group">
+                    <label for="amount-max">Amount Max</label>
+                    <input type="number" id="amount-max" placeholder="Max">
+                </div>
+                <button id="apply-filters-btn" class="btn-primary">Apply Filters</button>
+                <button id="reset-filters-btn" class="btn-secondary">Reset</button>
+            </div>
+
+            <div class="table-container">
+                <table id="expense-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="date">Date</th>
+                            <th data-sort="category">Category</th>
+                            <th data-sort="amount">Amount</th>
+                            <th data-sort="description">Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-table-body">
+                        <!-- Expenses will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="export-container">
+                <button id="export-btn" class="btn-secondary">Export to CSV</button>
+            </div>
+        </section>
+
+        <!-- Budget View -->
+        <section id="budget-view" class="view">
+            <h2>Budget Management</h2>
+            
+            <div class="budget-form">
+                <div class="form-group">
+                    <label for="monthly-budget">Monthly Budget</label>
+                    <input type="number" id="monthly-budget" placeholder="Enter budget amount">
+                </div>
+                <button id="set-budget-btn" class="btn-primary">Set Budget</button>
+            </div>
+
+            <div class="budget-progress">
+                <h3>Budget Progress</h3>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="progress-labels">
+                    <span id="spent-amount">$0</span>
+                    <span id="budget-amount">$0</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="category-chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Expense Modal -->
+    <div id="expense-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Add New Expense</h2>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label for="expense-category">Category</label>
+                    <select id="expense-category" required>
+                        <option value="">Select a category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Housing">Housing</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expense-amount">Amount</label>
+                    <input type="number" id="expense-amount" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-date">Date</label>
+                    <input type="date" id="expense-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-description">Description</label>
+                    <input type="text" id="expense-description" placeholder="Optional">
+                </div>
+                <button type="submit" class="btn-primary">Add Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

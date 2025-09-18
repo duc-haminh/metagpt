@@ -1,0 +1,420 @@
+{
+  "architecture": {
+    "overview": "The Tetris Clone system is structured into modular components to ensure maintainability, scalability, and clarity. The core components include InputHandler, GameController, Renderer, GameStateManager, ScoreManager, HighScoreManager, UIManager, and AudioManager. The system follows an event-driven architecture where user inputs trigger game actions, and the game state updates accordingly. Rendering is decoupled from game logic to facilitate smooth animations and visual updates.",
+    "components": {
+      "InputHandler": {
+        "responsibility": "Capture and process user inputs such as movement, rotation, pause, restart.",
+        "methods": [
+          "get_input()"
+        ]
+      },
+      "GameController": {
+        "responsibility": "Main orchestrator managing game flow, piece movement, collision detection, line clearing, and game over detection.",
+        "methods": [
+          "start_game()",
+          "pause_game()",
+          "resume_game()",
+          "restart_game()",
+          "update()"
+        ]
+      },
+      "Renderer": {
+        "responsibility": "Render game board, current piece, next piece, score, high scores, overlays, and UI elements.",
+        "methods": [
+          "draw_board()",
+          "draw_piece()",
+          "draw_next_piece()",
+          "draw_score()",
+          "draw_ui()",
+          "draw_overlays()"
+        ]
+      },
+      "GameStateManager": {
+        "responsibility": "Maintain current game state (playing, paused, game over), handle state transitions.",
+        "attributes": [
+          "current_state"
+        ],
+        "methods": [
+          "set_state()",
+          "get_state()"
+        ]
+      },
+      "ScoreManager": {
+        "responsibility": "Track current score, update score based on lines cleared, handle score display.",
+        "attributes": [
+          "score"
+        ],
+        "methods": [
+          "update_score(lines_cleared)",
+          "get_score()"
+        ]
+      },
+      "HighScoreManager": {
+        "responsibility": "Manage high scores, load/save from persistent storage, display high scores.",
+        "attributes": [
+          "high_scores"
+        ],
+        "methods": [
+          "load_high_scores()",
+          "save_high_scores()",
+          "add_score(score)",
+          "get_high_scores()"
+        ]
+      },
+      "UIManager": {
+        "responsibility": "Manage UI elements, themes, difficulty settings, and user preferences.",
+        "methods": [
+          "apply_theme()",
+          "set_difficulty()",
+          "get_current_theme()",
+          "get_difficulty()"
+        ]
+      },
+      "AudioManager": {
+        "responsibility": "Handle sound effects and background music.",
+        "methods": [
+          "play_sound(effect)",
+          "stop_sound()",
+          "play_music()",
+          "stop_music()"
+        ]
+      }
+    }
+  },
+  "class_diagram": {
+    "classes": {
+      "Game": {
+        "attributes": [
+          "game_board",
+          "current_piece",
+          "next_piece",
+          "score_manager",
+          "high_score_manager",
+          "game_state_manager",
+          "ui_manager",
+          "audio_manager"
+        ],
+        "methods": [
+          "initialize()",
+          "main_loop()",
+          "handle_input()",
+          "update()",
+          "render()"
+        ]
+      },
+      "Piece": {
+        "attributes": [
+          "shape",
+          "rotation",
+          "position",
+          "blocks"
+        ],
+        "methods": [
+          "move_left()",
+          "move_right()",
+          "move_down()",
+          "rotate()",
+          "get_blocks()"
+        ]
+      },
+      "GameBoard": {
+        "attributes": [
+          "grid"
+        ],
+        "methods": [
+          "check_collision(piece)",
+          "lock_piece(piece)",
+          "clear_lines()",
+          "is_game_over()"
+        ]
+      },
+      "ScoreManager": {
+        "attributes": [
+          "score"
+        ],
+        "methods": [
+          "update_score(lines_cleared)",
+          "get_score()"
+        ]
+      },
+      "HighScoreManager": {
+        "attributes": [
+          "high_scores"
+        ],
+        "methods": [
+          "load_high_scores()",
+          "save_high_scores()",
+          "add_score(score)",
+          "get_high_scores()"
+        ]
+      },
+      "UIManager": {
+        "attributes": [
+          "current_theme",
+          "difficulty_level"
+        ],
+        "methods": [
+          "apply_theme()",
+          "set_difficulty()",
+          "render_ui()"
+        ]
+      },
+      "AudioManager": {
+        "attributes": [],
+        "methods": [
+          "play_sound(effect)",
+          "play_music()"
+        ]
+      },
+      "GameStateManager": {
+        "attributes": [
+          "current_state"
+        ],
+        "methods": [
+          "set_state(state)",
+          "get_state()"
+        ]
+      }
+    }
+  },
+  "data_flow": {
+    "start": "User initiates game start via UI or input.",
+    "input_handling": "InputHandler captures user input and sends commands to GameController.",
+    "game_update": "GameController updates current piece position, checks collisions, clears lines, updates score, and checks game over.",
+    "rendering": "Renderer draws the current game state including board, active piece, next piece, scores, and overlays.",
+    "score_tracking": "ScoreManager updates score based on lines cleared; HighScoreManager updates high scores if applicable.",
+    "state_transitions": "GameStateManager manages transitions between playing, paused, and game over states.",
+    "user_interaction": "UIManager updates themes, difficulty, and displays high scores; AudioManager plays sounds based on actions."
+  },
+  "pygame_setup": {
+    "initialization": "pygame.init()",
+    "window": {
+      "size": [
+        800,
+        600
+      ],
+      "title": "Tetris Clone",
+      "background_color": "black"
+    },
+    "surfaces": {
+      "main_surface": "pygame.display.set_mode()",
+      "ui_elements": "pygame.font.Font() for text, pygame.Surface for overlays"
+    },
+    "clock": "pygame.time.Clock() for frame rate control",
+    "assets": {
+      "images": "Load block images, background images",
+      "sounds": "Load sound effects and music files"
+    }
+  },
+  "game_loop": {
+    "structure": [
+      "while running:",
+      "   handle_events()",
+      "   if game_state == 'playing':",
+      "       update_game()",
+      "   render()",
+      "   clock.tick(60)"
+    ],
+    "details": {
+      "handle_events": "Process user inputs, pause, restart, move, rotate, drop",
+      "update_game": "Move current piece down based on timer, check collisions, clear lines, update score",
+      "render": "Draw all game elements and overlays"
+    }
+  },
+  "state_management": {
+    "states": [
+      "playing",
+      "paused",
+      "game_over"
+    ],
+    "transitions": {
+      "start": "playing",
+      "pause": "paused",
+      "resume": "playing",
+      "game_over": "game_over",
+      "restart": "playing"
+    }
+  },
+  "requirements_mapping": {
+    "Game Initialization": "P0",
+    "Piece Generation": "P0",
+    "Piece Movement": "P0",
+    "Piece Rotation": "P0",
+    "Line Clearing": "P0",
+    "Game Over Detection": "P0",
+    "Score System": "P0",
+    "High Score Tracking": "P1",
+    "Pause/Resume": "P1",
+    "Game Restart": "P1",
+    "Visual Themes": "P2",
+    "Difficulty Levels": "P2",
+    "Sound Effects and Music": "P2",
+    "Multiplayer Mode": "P2"
+  },
+  "tetrimino_specifications": {
+    "I": {
+      "blocks": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "rotation_states": 2,
+      "color": "cyan"
+    },
+    "O": {
+      "blocks": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rotation_states": 1,
+      "color": "yellow"
+    },
+    "T": {
+      "blocks": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "rotation_states": 4,
+      "color": "purple"
+    },
+    "S": {
+      "blocks": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rotation_states": 2,
+      "color": "green"
+    },
+    "Z": {
+      "blocks": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "rotation_states": 2,
+      "color": "red"
+    },
+    "J": {
+      "blocks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "rotation_states": 4,
+      "color": "blue"
+    },
+    "L": {
+      "blocks": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "rotation_states": 4,
+      "color": "orange"
+    }
+  },
+  "scoring_system": {
+    "lines_cleared": {
+      "1": 100,
+      "2": 300,
+      "3": 500,
+      "4": 800
+    },
+    "additional_points": "Bonus for soft/hard drops, combos, and level multipliers.",
+    "current_score": "Updated after each line clear, displayed on UI."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test paddle movement for Player 1 using W/S keys",
+      "expected_result": "Player 1's paddle moves up when 'W' key is pressed and down when 'S' key is pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Test paddle movement for Player 2 using arrow keys",
+      "expected_result": "Player 2's paddle moves up when up arrow key is pressed and down when down arrow key is pressed"
+    },
+    {
+      "id": "TC3",
+      "description": "Test ball collision with paddles",
+      "expected_result": "Ball bounces off paddles when colliding with them"
+    },
+    {
+      "id": "TC4",
+      "description": "Test ball collision with walls",
+      "expected_result": "Ball bounces off top and bottom walls when colliding with them"
+    },
+    {
+      "id": "TC5",
+      "description": "Test scoring system when ball passes Player 1's paddle",
+      "expected_result": "Player 2's score increases when ball passes Player 1's paddle"
+    },
+    {
+      "id": "TC6",
+      "description": "Test scoring system when ball passes Player 2's paddle",
+      "expected_result": "Player 1's score increases when ball passes Player 2's paddle"
+    },
+    {
+      "id": "TC7",
+      "description": "Test game state transitions (start, pause, game over)",
+      "expected_result": "Game starts when start button is pressed, pauses when pause button is pressed, and ends when game over condition is met"
+    },
+    {
+      "id": "TC8",
+      "description": "Test ball speed increase after multiple hits",
+      "expected_result": "Ball speed increases after a set number of consecutive paddle hits"
+    },
+    {
+      "id": "TC9",
+      "description": "Test sound effects for ball hitting paddles",
+      "expected_result": "Sound effect plays when ball collides with either paddle"
+    },
+    {
+      "id": "TC10",
+      "description": "Test sound effects for scoring",
+      "expected_result": "Sound effect plays when a player scores a point"
+    },
+    {
+      "id": "TC11",
+      "description": "Test visual effects for ball hitting paddles",
+      "expected_result": "Visual effect (e.g., glow or particles) appears when ball collides with either paddle"
+    }
+  ],
+  "requirement_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "P1": [
+      "TC7",
+      "TC8"
+    ],
+    "P2": [
+      "TC9",
+      "TC10",
+      "TC11"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results",
+    "performance": "Game must respond to controls within 100ms",
+    "completeness": "All specified features must be implemented"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard",
+    "software": "Modern web browser (Chrome, Firefox, Edge)",
+    "network": "Not required (local application)"
+  },
+  "test_data": {
+    "initial_ball_position": "Center of the screen",
+    "initial_paddle_positions": "Left and right edges of the screen",
+    "initial_scores": "0 for both players"
+  }
+}

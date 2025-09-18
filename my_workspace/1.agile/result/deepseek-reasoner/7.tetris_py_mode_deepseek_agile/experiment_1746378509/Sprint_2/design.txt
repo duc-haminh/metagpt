@@ -1,0 +1,135 @@
+{
+  "architecture_description": "The architecture follows a component-based structure with clear separation between Tetrimino mechanics, grid management, and game logic. Rotation uses matrix transformations with collision checks against the GameBoard's locked blocks. The Super Rotation System (SRS) is implemented with wall kick tests to handle edge cases. Collision detection occurs at three stages: movement attempts, rotation attempts, and automatic drops.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D matrix representing piece structure",
+        "color": "RGB tuple",
+        "position": "(x,y) grid coordinates",
+        "rotation": "Current rotation state (0-3)"
+      },
+      "methods": {
+        "rotate(clockwise)": "Applies rotation matrix and stores new state",
+        "get_rotated_matrix()": "Returns hypothetical rotated shape"
+      }
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array tracking occupied cells",
+        "width": 10,
+        "height": 20,
+        "current_piece": "Active Tetrimino instance"
+      },
+      "methods": {
+        "can_move(direction)": "Checks movement against grid boundaries and collisions",
+        "can_rotate(piece)": "Validates rotated piece position using SRS offsets",
+        "lock_piece()": "Merges current piece into grid and checks line clears"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current player score",
+        "level": "Game speed level",
+        "game_state": "Enum (MENU, PLAYING, PAUSED, GAME_OVER)",
+        "next_piece": "Preview Tetrimino instance"
+      },
+      "methods": {
+        "handle_input(event)": "Processes player controls and state transitions",
+        "update_level()": "Increases game speed based on score"
+      }
+    }
+  },
+  "data_flow": {
+    "input_handling": "Player input → GameManager → Tetrimino position/rotation updates",
+    "rotation_flow": "Rotation attempt → Get rotated matrix → SRS wall kick tests → GameBoard validation → Commit or reject",
+    "collision_check": "Movement/Rotation → GameBoard grid check → Position update or lock",
+    "scoring_flow": "Line clearance → GameManager score update → Level progression → Game speed adjustment"
+  },
+  "pygame_setup": {
+    "window_size": [800, 600],
+    "frame_rate": 60,
+    "event_handling": {
+      "key_bindings": {
+        "left": "K_LEFT",
+        "right": "K_RIGHT",
+        "rotate": "K_UP",
+        "hard_drop": "K_SPACE",
+        "pause": "K_p"
+      },
+      "custom_events": {
+        "AUTO_DROP": "USEREVENT + 1 with level-based interval"
+      }
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "Process input for rotation/movement",
+      "Check GameBoard collision boundaries",
+      "Handle successful rotations with SRS offsets",
+      "Update Tetrimino position or lock to grid",
+      "Scan completed lines using row full-check",
+      "Calculate score based on lines cleared",
+      "Update level and game speed"
+    ]
+  },
+  "state_management": {
+    "states": ["MENU", "PLAYING", "PAUSED", "GAME_OVER"],
+    "transitions": {
+      "PAUSE": "PLAYING ↔ PAUSED via P key",
+      "GAME_OVER": "Triggered by collision check on spawn",
+      "RESET": "Returns to MENU state with clean grid"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Tetrimino rotation": "Tetrimino.rotate() + GameBoard.can_rotate()",
+      "Collision detection": "GameBoard.can_move()/can_rotate() methods",
+      "Line clearing": "GameBoard.lock_piece() → row scanning"
+    },
+    "P1": {
+      "Game states": "GameManager.game_state handling",
+      "Next preview": "GameManager.next_piece property"
+    }
+  },
+  "tetrimino_details": {
+    "I": {
+      "matrix": [[1,1,1,1]],
+      "color": [0, 255, 255],
+      "rotation_points": [0,1]  // Wall kick tests
+    },
+    "O": {
+      "matrix": [[1,1],[1,1]],
+      "color": [255, 255, 0]
+    },
+    "T": {
+      "matrix": [[0,1,0],[1,1,1]],
+      "color": [128, 0, 128]
+    },
+    "L": {
+      "matrix": [[0,0,1],[1,1,1]],
+      "color": [255, 165, 0]
+    },
+    "J": {
+      "matrix": [[1,0,0],[1,1,1]],
+      "color": [0, 0, 255]
+    },
+    "S": {
+      "matrix": [[0,1,1],[1,1,0]],
+      "color": [0, 255, 0]
+    },
+    "Z": {
+      "matrix": [[1,1,0],[0,1,1]],
+      "color": [255, 0, 0]
+    }
+  },
+  "scoring_system": {
+    "line_points": {
+      "1": 100,
+      "2": 300,
+      "3": 500,
+      "4": 800
+    },
+    "level_multiplier": "Score × current_level",
+    "speed_progression": "Auto-drop interval decreases every 5 levels"
+  }
+}

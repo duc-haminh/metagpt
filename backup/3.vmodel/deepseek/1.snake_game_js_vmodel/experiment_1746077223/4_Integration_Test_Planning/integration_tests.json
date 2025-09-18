@@ -1,0 +1,166 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify game initialization and start transition",
+      "steps": [
+        "Load the game in a browser",
+        "Click the Start button",
+        "Observe game state and UI updates"
+      ],
+      "expected_result": "Game transitions from START to RUNNING state, snake appears on canvas, score displays 0"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify input handling and snake movement integration",
+      "steps": [
+        "Start the game",
+        "Press arrow keys to change direction",
+        "Observe snake movement"
+      ],
+      "expected_result": "Snake changes direction according to input and moves continuously in the grid"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify food collision and scoring integration",
+      "steps": [
+        "Start the game",
+        "Manipulate snake position to collide with food",
+        "Observe score update and snake growth"
+      ],
+      "expected_result": "Score increments, snake grows by one segment, new food appears at different position"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify wall collision and game over state",
+      "steps": [
+        "Start the game",
+        "Direct snake into wall",
+        "Observe game state transition"
+      ],
+      "expected_result": "Game transitions to GAME_OVER state, game over screen appears with final score"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify self-collision and game over state",
+      "steps": [
+        "Start the game",
+        "Grow snake to minimum length for self-collision",
+        "Make snake collide with itself",
+        "Observe game state transition"
+      ],
+      "expected_result": "Game transitions to GAME_OVER state when snake collides with itself"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify pause functionality integration",
+      "steps": [
+        "Start the game",
+        "Click Pause button",
+        "Attempt to change direction",
+        "Click Pause button again"
+      ],
+      "expected_result": "Game pauses (snake stops moving, inputs ignored) and resumes correctly"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify difficulty scaling integration",
+      "steps": [
+        "Start the game",
+        "Eat multiple food items to increase score",
+        "Observe game speed"
+      ],
+      "expected_result": "Game speed increases progressively as score increases"
+    },
+    {
+      "id": "IT-008",
+      "description": "Verify UI updates during gameplay",
+      "steps": [
+        "Start the game",
+        "Perform various game actions",
+        "Observe UI elements"
+      ],
+      "expected_result": "Score display updates in real-time, buttons enable/disable according to game state"
+    },
+    {
+      "id": "IT-009",
+      "description": "Verify high score storage integration",
+      "steps": [
+        "Start the game",
+        "Achieve a score higher than previous high score",
+        "End game",
+        "Reload page"
+      ],
+      "expected_result": "High score persists between sessions and displays correctly"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007",
+      "IT-008",
+      "IT-009"
+    ],
+    "Snake": [
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005"
+    ],
+    "Food": [
+      "IT-003"
+    ],
+    "Renderer": [
+      "IT-001",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-008"
+    ],
+    "InputHandler": [
+      "IT-002",
+      "IT-006"
+    ],
+    "UIController": [
+      "IT-001",
+      "IT-006",
+      "IT-008",
+      "IT-009"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "performance": "Game responds to inputs within 100ms, rendering maintains consistent frame rate",
+    "stability": "No crashes or unexpected state transitions during extended gameplay",
+    "data_integrity": "Score and high score data persists and updates correctly"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard input",
+    "software": "Modern web browser (Chrome, Firefox, or Edge latest versions)",
+    "network": "No network requirements (offline-capable)",
+    "other": "Screen resolution 1280x720 or higher recommended"
+  },
+  "test_data": {
+    "initial_state": "Fresh browser session with cleared localStorage",
+    "game_states": [
+      "START state with default UI",
+      "RUNNING state with snake at known positions",
+      "PAUSED state during active game",
+      "GAME_OVER state with various scores"
+    ],
+    "snake_positions": [
+      "Initial position (center of grid)",
+      "Edge positions (near walls)",
+      "Positions allowing self-collision"
+    ],
+    "food_positions": [
+      "Randomly generated positions",
+      "Known positions for collision testing"
+    ]
+  }
+}

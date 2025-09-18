@@ -1,0 +1,94 @@
+**1. Test Case: Game Initialization**  
+- **Description**: Verify that the game initializes correctly with all components.  
+- **Steps**:  
+  1. Call the `initialize` function.  
+  2. Check if `gameState` is set to "running".  
+  3. Verify that `canvas`, `snake`, `food`, and `score` are properly initialized.  
+
+**2. Test Case: Snake Movement**  
+- **Description**: Ensure the snake moves correctly in the specified direction.  
+- **Steps**:  
+  1. Set `direction` to "right".  
+  2. Call `move` function.  
+  3. Verify the snake’s head position updates correctly.  
+
+**3. Test Case: Snake Growth**  
+- **Description**: Validate that the snake grows when eating food.  
+- **Steps**:  
+  1. Set the snake’s head position to match food position.  
+  2. Call `grow` function.  
+  3. Check if the snake’s length increases by 1.  
+
+**4. Test Case: Collision Detection (Wall)**  
+- **Description**: Test if the game detects wall collisions.  
+- **Steps**:  
+  1. Move the snake to the edge of the canvas.  
+  2. Call `checkCollision`.  
+  3. Verify `gameState` changes to "game over".  
+
+**5. Test Case: Collision Detection (Self)**  
+- **Description**: Test if the game detects self-collisions.  
+- **Steps**:  
+  1. Force the snake to overlap with its body.  
+  2. Call `checkCollision`.  
+  3. Verify `gameState` changes to "game over".  
+
+**6. Test Case: Food Generation**  
+- **Description**: Ensure food spawns in a valid position.  
+- **Steps**:  
+  1. Call `generate` function.  
+  2. Verify the new food position is within bounds and not on the snake.  
+
+**7. Test Case: Score Increment**  
+- **Description**: Check if the score increases when food is eaten.  
+- **Steps**:  
+  1. Set snake’s head to match food position.  
+  2. Call `increment` function.  
+  3. Verify `currentScore` increases by 1.  
+
+**8. Test Case: High Score Update**  
+- **Description**: Validate that the high score updates correctly.  
+- **Steps**:  
+  1. Set `currentScore` higher than `highScore`.  
+  2. Call `display` function.  
+  3. Verify `highScore` updates to match `currentScore`.  
+
+**9. Test Case: Game Pause/Resume**  
+- **Description**: Test the pause functionality.  
+- **Steps**:  
+  1. Pause the game.  
+  2. Verify `gameState` is "paused".  
+  3. Resume the game.  
+  4. Verify `gameState` returns to "running".  
+
+**10. Test Case: Control Key Mapping**  
+- **Description**: Ensure keyboard controls work as expected.  
+- **Steps**:  
+  1. Simulate key press (e.g., arrow keys).  
+  2. Verify `direction` updates accordingly.  
+
+### **Component Coverage**  
+| **Component**  | **Test Cases** |  
+|----------------|----------------|  
+| Game           | 1, 9          |  
+| Snake          | 2, 3, 4, 5    |  
+| Food           | 6             |  
+| Score          | 7, 8          |  
+| Controls       | 10            |  
+
+### **Pass Criteria**  
+- All test cases execute without errors.  
+- Game state updates correctly for each action.  
+- Collision detection works as expected.  
+- Score increments and high score updates properly.  
+
+### **Test Environment**  
+- **Browser**: Chrome, Firefox (latest versions)  
+- **Testing Framework**: Jest or Mocha  
+- **Dependencies**: Canvas API, DOM testing utilities  
+
+### **Test Data**  
+- **Snake Position**: `[{x: 0, y: 0}, {x: 1, y: 0}]`  
+- **Food Position**: `{x: 5, y: 5}`  
+- **Initial Score**: `0`  
+- **High Score**: `0`

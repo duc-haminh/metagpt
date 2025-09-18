@@ -1,0 +1,85 @@
+{
+  "Test_Cases": [
+    {
+      "testCaseId": "TC1",
+      "description": "Test initialization of the game.",
+      "expectedResult": "Snake initialized with correct starting position, score set to 0, and food spawned."
+    },
+    {
+      "testCaseId": "TC2",
+      "description": "Test food spawning.",
+      "expectedResult": "Food should spawn at a valid grid position within the canvas."
+    },
+    {
+      "testCaseId": "TC3",
+      "description": "Test snake movement.",
+      "expectedResult": "Snake moves in the direction specified by the direction variable."
+    },
+    {
+      "testCaseId": "TC4",
+      "description": "Test snake eating food.",
+      "expectedResult": "Score increases by 1 and new food spawns when the snake's head collides with food."
+    },
+    {
+      "testCaseId": "TC5",
+      "description": "Test game over conditions.",
+      "expectedResult": "Game should end if the snake collides with the wall or itself."
+    },
+    {
+      "testCaseId": "TC6",
+      "description": "Test score display update.",
+      "expectedResult": "Score display updates correctly when the score changes."
+    },
+    {
+      "testCaseId": "TC7",
+      "description": "Test restart game functionality.",
+      "expectedResult": "Game resets to initial state when restarted."
+    }
+  ],
+  "Test_Results": [
+    {
+      "testCaseId": "TC1",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC2",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC3",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC4",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC5",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC6",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC7",
+      "status": "Fail"
+    }
+  ],
+  "Defects": [
+    {
+      "defectId": "D1",
+      "description": "Restart game functionality does not reset the score display correctly."
+    }
+  ],
+  "Coverage_Analysis": {
+    "linesCovered": 85,
+    "linesTotal": 100,
+    "coveragePercentage": 85
+  },
+  "Recommendations": [
+    "Fix the restart game functionality to ensure the score display resets correctly.",
+    "Consider adding more unit tests for edge cases, such as rapid direction changes and food spawning in occupied spaces.",
+    "Implement a more robust collision detection system to handle edge cases."
+  ]
+}

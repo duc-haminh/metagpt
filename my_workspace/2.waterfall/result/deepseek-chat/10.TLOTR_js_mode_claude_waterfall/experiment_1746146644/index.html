@@ -1,0 +1,98 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lord of the Rings: Frodo's Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cardo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>The Lord of the Rings</h1>
+            <h2>Frodo's Journey</h2>
+        </header>
+
+        <div class="game-content">
+            <div class="text-display" id="textDisplay">
+                <!-- Story text will appear here -->
+            </div>
+
+            <div class="choice-container" id="choiceContainer">
+                <!-- Choice buttons will appear here -->
+            </div>
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <div class="inventory-section">
+                <h3>Inventory</h3>
+                <div class="inventory-items" id="inventoryItems">
+                    <!-- Inventory items will appear here -->
+                </div>
+            </div>
+
+            <div class="character-section">
+                <h3>Fellowship</h3>
+                <div class="character-status" id="characterStatus">
+                    <!-- Character status will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <button id="saveBtn">Save Game</button>
+            <button id="loadBtn">Load Game</button>
+            <button id="settingsBtn">Settings</button>
+            <button id="menuBtn">Main Menu</button>
+        </footer>
+
+        <!-- Modal Dialogs -->
+        <div class="modal" id="saveModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Save Game</h3>
+                <div class="save-slots" id="saveSlots">
+                    <!-- Save slots will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="loadModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Load Game</h3>
+                <div class="load-slots" id="loadSlots">
+                    <!-- Load slots will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Game Settings</h3>
+                <div class="setting-option">
+                    <label for="textSpeed">Text Speed:</label>
+                    <input type="range" id="textSpeed" min="1" max="10" value="5">
+                </div>
+                <div class="setting-option">
+                    <label for="volume">Volume:</label>
+                    <input type="range" id="volume" min="0" max="100" value="80">
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="gameOverModal">
+            <div class="modal-content">
+                <h3 id="gameOverTitle">Game Over</h3>
+                <div id="gameOverText"></div>
+                <button id="restartBtn">Begin New Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

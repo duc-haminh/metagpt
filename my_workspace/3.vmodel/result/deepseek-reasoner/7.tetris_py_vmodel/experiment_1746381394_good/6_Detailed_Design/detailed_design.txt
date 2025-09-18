@@ -1,0 +1,188 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Central game coordinator managing frame updates and state transitions",
+      "methods": {
+        "handle_input": {
+          "params": "event: SDL2_KeyboardEvent",
+          "function": "Routes WASD/arrow inputs to MovementController, handles pause/quit commands"
+        },
+        "update": {
+          "params": "delta_time: float",
+          "function": "Processes game logic: piece locking, line clearing, and speed-based drops"
+        },
+        "check_game_over": {
+          "params": "",
+          "function": "Verifies spawn position collision after piece lock, triggers state change"
+        },
+        "states": ["PLAYING", "PAUSED", "GAME_OVER"]
+      }
+    },
+    "TetriminoGenerator": {
+      "description": "7-bag randomizer with hold piece management",
+      "methods": {
+        "generate_bag": {
+          "params": "",
+          "function": "Shuffles [I,O,T,S,Z,J,L] pieces when current bag is empty"
+        },
+        "next_piece": {
+          "params": "",
+          "function": "Returns front of queue and generates new pieces when queue < 4"
+        }
+      },
+      "shapes": {
+        "I": [[1,1,1,1], [0,0,0,0], [0,0,0,0], [0,0,0,0]],
+        "O": [[1,1], [1,1]],
+        "T": [[0,1,0], [1,1,1], [0,0,0]],
+        "others": "Standard S/Z/J/L shapes"
+      }
+    },
+    "MovementController": {
+      "description": "Handles piece manipulation with ARS rotation system",
+      "methods": {
+        "move_horizontal": {
+          "params": "direction: int (-1/1)",
+          "function": "Applies x-axis displacement with wall collision checks"
+        },
+        "rotate": {
+          "params": "direction: int (CW/CCW)",
+          "function": "Applies rotation matrix with wall kick tests"
+        },
+        "hard_drop": {
+          "params": "",
+          "function": "Moves piece to lowest valid position immediately"
+        }
+      }
+    },
+    "CollisionDetector": {
+      "description": "Axis-aligned bounding box collision system",
+      "methods": {
+        "check_collision": {
+          "params": "piece: Tetrimino, grid: Matrix",
+          "function": "Verifies all 4x4 blocks within grid bounds and empty cells"
+        },
+        "wall_kick_tests": {
+          "params": "piece: Tetrimino, rotation: int",
+          "function": "Applies 5-position offset tests for I/J/L/S/Z/T pieces"
+        }
+      }
+    },
+    "LineClearer": {
+      "description": "Row elimination with animation delay",
+      "methods": {
+        "scan_rows": {
+          "params": "grid: Matrix",
+          "function": "Returns list of full row indices (bottom-to-top)"
+        },
+        "clear_rows": {
+          "params": "rows: list[int]",
+          "function": "Removes flagged rows after 400ms animation, shifts grid down"
+        }
+      }
+    },
+    "ScoreManager": {
+      "description": "Implements Tetris Guideline scoring",
+      "methods": {
+        "add_lines": {
+          "params": "count: int",
+          "function": "Updates total lines, calculates level progression"
+        },
+        "update_combo": {
+          "params": "",
+          "function": "Increments combo counter on consecutive line clears"
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "rotation_system": {
+      "steps": [
+        "1. Store current piece position as backup",
+        "2. Apply rotation matrix to piece shape",
+        "3. Test collision at new orientation",
+        "4. If collision: attempt wall kick offsets",
+        "5. Revert to backup position if all tests fail"
+      ],
+      "wall_kicks": {
+        "I": [[0,-2], [0,+1], [-1,-2], [+2,+1]],
+        "others": [[0,-1], [-1,-1], [+2,0], [+2,-1]]
+      }
+    },
+    "line_clear_animation": {
+      "steps": [
+        "1. Highlight complete rows for 4 frames",
+        "2. Animate row deletion with particle effect",
+        "3. Shift upper rows down by cleared line count",
+        "4. Add new empty rows at grid top"
+      ]
+    },
+    "hold_mechanic": {
+      "steps": [
+        "1. Verify hold is available (once per drop)",
+        "2. Store current piece in hold slot",
+        "3. Spawn next piece from queue",
+        "4. Reset hold availability flag"
+      ]
+    },
+    "ghost_projection": {
+      "steps": [
+        "1. Create piece copy",
+        "2. Move copy down until collision",
+        "3. Draw semi-transparent copy at final position",
+        "4. Update position each movement"
+      ]
+    }
+  },
+  "data_structures": {
+    "Tetrimino": {
+      "shape": "int[4][4] (rotation states)",
+      "color": "tuple(R,G,B)",
+      "position": {"x": "int (grid column)", "y": "int (grid row)"},
+      "rotation": "0-3 (current orientation state)"
+    },
+    "GameGrid": {
+      "matrix": "Color[20][10] (row-major order)",
+      "cell_size": "32px",
+      "spawn_pos": {"x": 4, "y": 19}
+    },
+    "ScoreData": {
+      "score": "int (current points)",
+      "level": "int (current speed level)",
+      "lines": "int (total cleared)",
+      "combo": "int (consecutive line clears)"
+    }
+  },
+  "detailed_interfaces": {
+    "public_methods": {
+      "MovementController": {
+        "handle_hard_drop()": "Immediately places piece at lowest valid position"
+      },
+      "HoldManager": {
+        "swap_hold()": "Exchanges current piece with held piece if allowed"
+      }
+    },
+    "events": {
+      "OnRotateAttempt": {
+        "payload": {
+          "success": "bool",
+          "rotation": "int",
+          "kick_offset": "(x,y)"
+        }
+      },
+      "OnHoldSwapped": {
+        "payload": {
+          "previous_piece": "TetriminoType",
+          "new_piece": "TetriminoType"
+        }
+      }
+    },
+    "data_formats": {
+      "GridMatrix": "2D array where 0=empty, 1-7=piece colors",
+      "HighScore": {
+        "entries": [
+          {"name": "str(3)", "score": "int", "lines": "int", "level": "int"}
+        ]
+      }
+    }
+  }
+}

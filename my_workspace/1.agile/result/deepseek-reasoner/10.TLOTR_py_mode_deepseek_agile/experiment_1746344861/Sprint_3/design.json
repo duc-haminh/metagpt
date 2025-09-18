@@ -1,0 +1,47 @@
+{
+  "architecture_description": "The architecture centers around a dialogue-driven interaction system with character state tracking. Core components include a Character Manager handling character metadata/relationships and a Dialogue Manager processing conversation trees. JSON-based story files enable branching narratives while maintaining performance in browser environments. UI components render character interactions through responsive dialog interfaces that adapt to device capabilities.",
+  "component_diagram": "graph TD\n    A[Game Engine] --> B[Character Manager]\n    A --> C[Dialogue Manager]\n    B --> D[Character Database]\n    C --> E[Story Files]\n    A --> F[UI Controller]\n    F --> G[Dialogue Interface]\n    F --> H[Character Portraits]\n    F --> I[Decision Buttons]\n    H --> J[Emotion States]\n    G --> K[Text Animation]",
+  "data_flow": "1. Game Engine loads character data from JSON\n2. Dialogue Manager fetches conversation tree based on story progression\n3. UI Controller renders character portrait with current emotion state\n4. Player choice triggers Dialogue Manager to update story state\n5. Character Manager modifies relationship values\n6. Updated states persist to browser storage\n7. UI animates text display and updates interactive elements",
+  "ui_design": {
+    "dialogue_interface": {
+      "desktop": "Fixed-width modal overlay with left-third character portrait (animated SVG), center-aligned text with typewriter effect, right-third choice buttons with elvish border designs",
+      "mobile": "Bottom-aligned drawer with:\n- Top: Character bust artwork\n- Middle: Scrollable text area\n- Bottom: Vertical choice stack\n- Dynamic font sizing (16px-22px)",
+      "behaviors": {
+        "portrait_animation": "Subtle hover effects on desktop, tap highlights on mobile",
+        "text_display": "Configurable typewriter speed with skip functionality",
+        "choice_selection": "Particle effect on selection, disabled state for locked options"
+      }
+    }
+  },
+  "state_management": {
+    "character_states": {
+      "storage": "IndexedDB with JSON serialization",
+      "structure": {
+        "relationships": "Nested object tracking faction reputations (e.g., {Rivendell: 45, Rohan: -10})",
+        "dialogue_progress": "Map of completed conversation branches per character",
+        "flags": "Bitmask tracking story-critical interactions"
+      }
+    },
+    "dialogue_states": {
+      "current_tree": "Active conversation ID with node path history",
+      "variables": "Contextual values for conditional dialog options",
+      "temporary_choices": "Queue for multi-stage decisions"
+    }
+  },
+  "requirements_mapping": {
+    "PRD_P0": [
+      "Character Manager implements 5+ key characters through configurable JSON templates",
+      "Dialogue system handles branching via nested story files",
+      "UI components satisfy responsive design through CSS grid/flex layouts"
+    ],
+    "PRD_P1": [
+      "Relationship system enables advanced decision consequences",
+      "Emotion states reflect story outcomes in portraits",
+      "Mobile optimization through touch event handlers"
+    ],
+    "PRD_P2": [
+      "Multi-language support via externalized string tables",
+      "Voice acting integration through Web Audio API hooks"
+    ]
+  }
+}

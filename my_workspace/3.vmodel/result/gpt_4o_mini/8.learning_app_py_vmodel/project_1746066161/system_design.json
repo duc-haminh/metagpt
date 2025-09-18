@@ -1,0 +1,219 @@
+{
+  "Architectural_Design": {
+    "HighLevelArchitecture": {
+      "DataManagementLayer": {
+        "Description": "Handles storage and retrieval of vocabulary data.",
+        "StorageFormat": "JSON",
+        "Components": [
+          "Vocabulary Storage",
+          "User Progress Storage",
+          "Settings Storage"
+        ]
+      },
+      "LearningModuleLayer": {
+        "Description": "Contains the core learning functionalities.",
+        "Components": [
+          "Flashcard System",
+          "Quiz Mode",
+          "Pronunciation Support"
+        ]
+      },
+      "UserInterfaceLayer": {
+        "Description": "Manages user interactions and displays information.",
+        "Components": [
+          "Main Dashboard",
+          "Flashcard Interface",
+          "Quiz Interface",
+          "Word Management Interface"
+        ]
+      },
+      "TextToSpeechIntegration": {
+        "Description": "Provides pronunciation support for vocabulary.",
+        "Components": [
+          "Text-to-Speech Engine"
+        ]
+      }
+    }
+  },
+  "Component_Design": {
+    "VocabularyManagerComponent": {
+      "Responsibilities": [
+        "Add new words",
+        "Edit existing words",
+        "Delete words",
+        "Categorize words"
+      ],
+      "Interfaces": [
+        "AddWordInterface",
+        "EditWordInterface",
+        "DeleteWordInterface",
+        "SearchFunctionality"
+      ]
+    },
+    "FlashcardSystemComponent": {
+      "Responsibilities": [
+        "Display flashcards",
+        "Flip cards for translations",
+        "Play audio for pronunciations"
+      ],
+      "Types": [
+        "English-Vietnamese",
+        "Vietnamese-English"
+      ]
+    },
+    "QuizGeneratorComponent": {
+      "Responsibilities": [
+        "Generate quizzes",
+        "Provide multiple choice and fill-in-the-blank questions",
+        "Give immediate feedback"
+      ],
+      "Types": [
+        "Multiple Choice",
+        "Fill-in-the-Blank"
+      ]
+    },
+    "ProgressTrackerComponent": {
+      "Responsibilities": [
+        "Track user progress",
+        "Display learning statistics",
+        "Show quiz scores"
+      ]
+    },
+    "UserInterfaceComponents": {
+      "MainDashboard": {
+        "Components": [
+          "Navigation Menu",
+          "Progress Overview",
+          "Quick Access to Flashcards and Quizzes"
+        ]
+      },
+      "FlashcardInterface": {
+        "Components": [
+          "Word Display",
+          "Translation Display",
+          "Audio Button"
+        ]
+      },
+      "QuizInterface": {
+        "Components": [
+          "Question Display",
+          "Answer Options",
+          "Input Field",
+          "Submit Button"
+        ]
+      },
+      "WordManagementInterface": {
+        "Components": [
+          "List of Words",
+          "Add/Edit/Delete Buttons",
+          "Search Functionality"
+        ]
+      }
+    }
+  },
+  "Interface_Design": {
+    "VocabularyManagerInterface": {
+      "Methods": [
+        "addWord(word, definition, example)",
+        "editWord(wordId, newDefinition, newExample)",
+        "deleteWord(wordId)",
+        "searchWords(query)"
+      ]
+    },
+    "FlashcardSystemInterface": {
+      "Methods": [
+        "displayFlashcard(wordId)",
+        "flipCard()",
+        "playAudio(wordId)"
+      ]
+    },
+    "QuizGeneratorInterface": {
+      "Methods": [
+        "generateQuiz(type)",
+        "submitAnswer(answer)",
+        "getFeedback()"
+      ]
+    },
+    "ProgressTrackerInterface": {
+      "Methods": [
+        "getProgress(userId)",
+        "getQuizScores(userId)"
+      ]
+    },
+    "UserInterfaceInterface": {
+      "Methods": [
+        "navigateTo(section)",
+        "updateProgressDisplay(progress)",
+        "showFlashcard(flashcard)",
+        "showQuiz(quiz)"
+      ]
+    }
+  },
+  "Data_Model": {
+    "VocabularyDataStructure": {
+      "Word": {
+        "id": "string",
+        "english": "string",
+        "vietnamese": "string",
+        "definition": "string",
+        "example": "string",
+        "category": "string",
+        "difficulty": "string"
+      },
+      "UserProgress": {
+        "userId": "string",
+        "wordsLearned": "array of Word IDs",
+        "quizScores": "array of scores",
+        "lastUpdated": "date"
+      },
+      "Settings": {
+        "userId": "string",
+        "preferences": {
+          "theme": "string",
+          "textSize": "string",
+          "highContrastMode": "boolean"
+        }
+      }
+    }
+  },
+  "Integration_Strategy": {
+    "ComponentIntegration": {
+      "DataManagementLayer": {
+        "IntegrationWith": [
+          "VocabularyManagerComponent",
+          "ProgressTrackerComponent"
+        ]
+      },
+      "LearningModuleLayer": {
+        "IntegrationWith": [
+          "FlashcardSystemComponent",
+          "QuizGeneratorComponent",
+          "TextToSpeechIntegration"
+        ]
+      },
+      "UserInterfaceLayer": {
+        "IntegrationWith": [
+          "VocabularyManagerComponent",
+          "FlashcardSystemComponent",
+          "QuizGeneratorComponent",
+          "ProgressTrackerComponent"
+        ]
+      }
+    }
+  },
+  "Design_Validation_Criteria": {
+    "AcceptanceCriteria": {
+      "WordManagement": "Users can successfully add, edit, and delete words.",
+      "FlashcardSystem": "Users can view and interact with flashcards without issues.",
+      "QuizMode": "Quizzes function correctly and provide accurate feedback.",
+      "ProgressTracking": "Progress is accurately recorded and displayed.",
+      "PronunciationSupport": "Text-to-speech works for all vocabulary entries.",
+      "WordCategorization": "Users can categorize and filter words effectively."
+    },
+    "LearningEffectivenessMetrics": {
+      "RetentionRate": "Measure the percentage of words retained after 1 month of use.",
+      "UserSatisfaction": "Conduct surveys to assess user satisfaction and perceived learning improvement.",
+      "QuizPerformance": "Track average scores on quizzes to evaluate knowledge acquisition."
+    }
+  }
+}

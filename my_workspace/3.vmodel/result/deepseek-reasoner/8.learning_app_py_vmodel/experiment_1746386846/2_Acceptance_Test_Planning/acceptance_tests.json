@@ -1,0 +1,109 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "User registration and authentication flow",
+      "expected_result": "New user can create account, verify email, and log in. Invalid credentials rejected with appropriate error messages."
+    },
+    {
+      "id": "TC-002",
+      "description": "Vocabulary learning module functionality",
+      "expected_result": "Users can complete flashcard sessions, see progress update in real-time, and review mastered words in history"
+    },
+    {
+      "id": "TC-003",
+      "description": "Grammar exercise generation and feedback",
+      "expected_result": "System generates appropriate difficulty exercises, provides instant feedback with explanations, and tracks error patterns"
+    },
+    {
+      "id": "TC-004",
+      "description": "Pronunciation evaluation via speech recognition",
+      "expected_result": "Speech analysis returns accuracy score >85% for native speaker samples, provides visual waveform feedback and improvement suggestions"
+    },
+    {
+      "id": "TC-005",
+      "description": "AI conversation practice session",
+      "expected_result": "Natural dialogue maintained for 5+ turns, system detects and corrects grammatical errors, provides cultural context notes when relevant"
+    },
+    {
+      "id": "TC-006",
+      "description": "Progress tracking and adaptive learning path",
+      "expected_result": "Dashboard accurately reflects completed activities, skill matrix updates within 5s of exercise completion, learning path adjusts based on performance"
+    },
+    {
+      "id": "TC-007",
+      "description": "Gamification system validation",
+      "expected_result": "Points awarded immediately after activities, badge unlocked when reaching milestones, leaderboard reflects accurate rankings"
+    },
+    {
+      "id": "TC-008",
+      "description": "Cultural context integration",
+      "expected_result": "Appropriate cultural notes appear during relevant exercises, media examples match learning content, localization settings respected"
+    },
+    {
+      "id": "TC-009",
+      "description": "Performance under load (100 concurrent users)",
+      "expected_result": "Response times <2s for 95% of requests, error rate <1%, no data corruption during peak load"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "User authentication system": [
+        "TC-001"
+      ],
+      "Interactive vocabulary flashcards": [
+        "TC-002"
+      ],
+      "Grammar exercise engine": [
+        "TC-003"
+      ],
+      "Progress tracking dashboard": [
+        "TC-006"
+      ],
+      "Basic personalized learning path": [
+        "TC-006"
+      ]
+    },
+    "P1": {
+      "Pronunciation analysis with speech recognition": [
+        "TC-004"
+      ],
+      "AI conversation interface": [
+        "TC-005"
+      ],
+      "Gamification system": [
+        "TC-007"
+      ]
+    },
+    "P2": {
+      "Cultural context learning module": [
+        "TC-008"
+      ]
+    }
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass",
+    "performance": "95% of P1 test cases and 80% of P2 test cases pass",
+    "benchmarks": {
+      "authentication_success": "\u226599% success rate",
+      "speech_recognition": "\u226585% accuracy on test phrases",
+      "system_responsiveness": "API response <1000ms under load"
+    }
+  },
+  "test_environment": {
+    "client": "Chrome/Firefox/Safari latest versions, iOS/Android devices",
+    "server": "Test environment mirroring production (Flask 2.0+, Python 3.9+, 4GB RAM)",
+    "network": "Both WiFi and 4G/LTE connections",
+    "dependencies": "Google Speech-to-Text API endpoint, NLP model server"
+  },
+  "test_data": {
+    "user_profiles": "5 predefined accounts (A0-C2 proficiency levels)",
+    "language_content": {
+      "vocabulary": "500-word core list with 3 difficulty tiers",
+      "grammar": "100 tagged exercises covering tenses/articles/prepositions",
+      "pronunciation": "50 phonetically balanced test phrases"
+    },
+    "conversation_scripts": "20 dialogue scenarios covering formal/informal contexts",
+    "cultural_artifacts": "30 media examples (images/videos) with location metadata"
+  }
+}

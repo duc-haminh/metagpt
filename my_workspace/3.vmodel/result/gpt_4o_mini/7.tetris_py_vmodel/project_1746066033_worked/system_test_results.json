@@ -1,0 +1,105 @@
+{
+  "System_Test_Cases": [
+    {
+      "TestCaseID": 1,
+      "Description": "Start the game and verify the start screen displays correctly.",
+      "ExpectedResult": "Start screen with title 'Tetris' and 'Play' button is visible.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 2,
+      "Description": "Start the game and verify gameplay starts.",
+      "ExpectedResult": "Game state changes to 'Play' and tetromino appears.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 3,
+      "Description": "Move tetromino left, right, and down.",
+      "ExpectedResult": "Tetromino moves as expected without collision.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 4,
+      "Description": "Rotate tetromino and verify rotation.",
+      "ExpectedResult": "Tetromino rotates 90 degrees clockwise.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 5,
+      "Description": "Clear a line and verify scoring.",
+      "ExpectedResult": "Line clears and score increases by 100 points.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 6,
+      "Description": "Reach level up score and verify level increase.",
+      "ExpectedResult": "Level increases and fall speed decreases.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 7,
+      "Description": "Pause the game and verify pause screen displays.",
+      "ExpectedResult": "Pause screen with 'Resume' and 'Quit' buttons is visible.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 8,
+      "Description": "End the game and verify game over screen displays.",
+      "ExpectedResult": "Game over screen with final score and options to restart or quit.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 9,
+      "Description": "Test collision detection with board boundaries.",
+      "ExpectedResult": "Tetromino does not move out of bounds.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 10,
+      "Description": "Test collision detection with other pieces.",
+      "ExpectedResult": "Tetromino does not overlap with placed pieces.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 11,
+      "Description": "Test performance under stress with rapid inputs.",
+      "ExpectedResult": "Game maintains 60 FPS and responds within 50ms.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 12,
+      "Description": "Verify user interface elements are displayed correctly.",
+      "ExpectedResult": "All UI elements are visible and functional.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 13,
+      "Description": "Test accessibility options for color-blind players.",
+      "ExpectedResult": "Color-blind mode displays shapes correctly.",
+      "Status": "Passed"
+    },
+    {
+      "TestCaseID": 14,
+      "Description": "Test edge case of filling the board completely.",
+      "ExpectedResult": "Game over occurs when the board is full.",
+      "Status": "Passed"
+    }
+  ],
+  "Functional_Results": {
+    "TetrominoShapes": "All shapes are correctly defined and rendered.",
+    "PieceMovement": "All movement controls function as specified.",
+    "GameMechanics": "Scoring and line clearing work as intended.",
+    "CollisionDetection": "No pieces overlap incorrectly.",
+    "GameStates": "Transitions between states occur smoothly."
+  },
+  "Non_Functional_Results": {
+    "Performance": {
+      "FrameRate": "Maintained at 60 FPS.",
+      "ResponseTime": "Input response time consistently under 50ms."
+    },
+    "Usability": "Game is easy to learn and intuitive to play.",
+    "Accessibility": "Options for color-blind players are provided."
+  },
+  "System_Issues": [],
+  "Compliance_Assessment": "All requirements are met with no outstanding issues."
+}

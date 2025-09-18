@@ -1,0 +1,65 @@
+{
+  "architecture_description": "The Excel Processor architecture is designed to provide a user-friendly interface for reading, merging, and handling Excel files. The system is built around four main components: ExcelReader for file reading, ExcelMerger for combining files, NullHandler for null value processing, and MainApp for UI and event management. The architecture follows a modular approach, separating concerns between file operations, data processing, and UI management to ensure maintainability and scalability. The file merging functionality is centralized in the ExcelMerger class, which leverages pandas for efficient data combination operations.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": {
+        "read_file": "Reads an Excel file and returns a pandas DataFrame.",
+        "get_sheet_names": "Returns the list of sheet names in the Excel file.",
+        "get_data": "Retrieves data from a specific sheet as a DataFrame."
+      }
+    },
+    "ExcelMerger": {
+      "methods": {
+        "merge_files": "Combines multiple DataFrames from different files into a single DataFrame.",
+        "save_merged_file": "Saves the merged DataFrame to a new Excel file."
+      }
+    },
+    "NullHandler": {
+      "methods": {
+        "replace_nulls": "Replaces null values in a DataFrame with 'N/A'.",
+        "skip_nulls": "Removes rows with null values from a DataFrame."
+      }
+    },
+    "MainApp": {
+      "methods": {
+        "setup_ui": "Initializes the PySimpleGUI window and UI elements.",
+        "handle_events": "Manages user interactions and button clicks.",
+        "update_display": "Refreshes the data display area with current DataFrame content."
+      }
+    }
+  },
+  "data_flow": "1. User selects files via the UI, triggering file path storage in the application state. 2. When preview is requested, ExcelReader reads the files and passes DataFrames to MainApp for display. 3. For merge operations, selected file paths are passed to ExcelMerger, which coordinates with ExcelReader to get DataFrames, merges them, and optionally processes null values through NullHandler. 4. The merged DataFrame is either displayed or saved, with status updates flowing back to the UI.",
+  "library_dependencies": {
+    "PySimpleGUI": "For creating the graphical user interface.",
+    "pandas": "For Excel file operations and data manipulation.",
+    "openpyxl": "For .xlsx file format support.",
+    "xlrd": "For .xls file format support."
+  },
+  "main_loop": {
+    "initialization": "MainApp sets up UI and initial state.",
+    "event_handling": {
+      "file_selection": "Updates state with selected file paths.",
+      "preview": "Triggers ExcelReader and updates display.",
+      "merge": "Coordinates ExcelMerger, NullHandler, and display update.",
+      "save": "Initiates file save operation through ExcelMerger."
+    },
+    "data_flow": "UI events trigger operations that modify application state, which in turn updates the display.",
+    "termination": "Cleanup on window close."
+  },
+  "state_management": {
+    "current_files": "List of selected file paths.",
+    "current_data": "Dictionary of DataFrames keyed by filename.",
+    "merged_data": "DataFrame holding combined data from merge operation.",
+    "null_handling": "Current null value processing method (replace/skip).",
+    "ui_state": "Track active UI elements and their states."
+  },
+  "requirements_mapping": {
+    "Read and display Excel files": "Implemented in ExcelReader and MainApp display methods.",
+    "Merge multiple Excel files": "Handled by ExcelMerger class with UI integration in MainApp.",
+    "User-friendly UI": "MainApp manages all UI components and interactions.",
+    "Display full content": "Scrollable display implemented in MainApp UI setup.",
+    "Handle null values": "NullHandler class provides required functionality.",
+    "Preview button": "Implemented in MainApp event handling.",
+    "Handle Null Values button": "Integrated into merge workflow through NullHandler."
+  }
+}

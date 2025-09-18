@@ -1,0 +1,239 @@
+{
+  "architecture_description": "The architecture is designed around a central GameManager class that orchestrates the game state, bird movement, pipe generation, and scoring. The Bird and Pipe classes encapsulate their respective behaviors and properties. The system leverages Pygame's event loop for input handling and rendering, with a focus on responsive controls and clear visual feedback. UI elements are rendered on top of the game world, with state-dependent visibility.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "velocity": {
+          "x": "float",
+          "y": "float"
+        },
+        "acceleration": {
+          "x": "float",
+          "y": "float"
+        },
+        "flap_strength": "float",
+        "rotation_angle": "float"
+      },
+      "methods": {
+        "flap": "Applies upward velocity",
+        "update": "Applies gravity and updates position",
+        "draw": "Renders bird with rotation"
+      }
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "gap_position": "float",
+        "gap_size": "float",
+        "speed": "float",
+        "width": "float",
+        "passed": "bool"
+      },
+      "methods": {
+        "update": "Moves pipe left",
+        "draw": "Renders pipe pair",
+        "is_off_screen": "Checks if pipe is off left edge"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "high_score": "int",
+        "game_state": "enum(MENU, PLAYING, PAUSED, GAME_OVER)",
+        "pipe_spawn_timer": "float",
+        "pipes": "list[Pipe]"
+      },
+      "methods": {
+        "handle_input": "Processes spacebar and pause clicks",
+        "spawn_pipe": "Generates new pipe pairs",
+        "check_collisions": "Bird vs pipes/ground",
+        "update_score": "Increments when bird passes pipe",
+        "reset_game": "Clears pipes, resets bird and score"
+      }
+    },
+    "UIManager": {
+      "properties": {
+        "font": "pygame.Font",
+        "button_rects": {
+          "start": "pygame.Rect",
+          "pause": "pygame.Rect",
+          "reset": "pygame.Rect"
+        }
+      },
+      "methods": {
+        "draw_menu": "Renders title and start button",
+        "draw_playing": "Score display and pause button",
+        "draw_paused": "Pause overlay and resume button",
+        "draw_game_over": "Score display and reset button",
+        "check_button_clicks": "Handles UI interactions"
+      }
+    }
+  },
+  "data_flow": {
+    "input": "Keyboard/click events \u2192 GameManager.handle_input \u2192 Bird.flap or state change",
+    "physics": "Game loop \u2192 Bird.update \u2192 Apply gravity and position",
+    "pipes": "Game loop \u2192 Pipe updates \u2192 Off-screen removal \u2192 GameManager.spawn_pipe",
+    "scoring": "Pipe position check \u2192 GameManager.update_score \u2192 UIManager.draw_playing",
+    "collisions": "Game loop \u2192 GameManager.check_collisions \u2192 State change to GAME_OVER",
+    "rendering": "Current state \u2192 UIManager.draw_[state] \u2192 Pygame surface blitting"
+  },
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "color_scheme": {
+      "background": [
+        135,
+        206,
+        235
+      ],
+      "bird": [
+        255,
+        215,
+        0
+      ],
+      "pipes": [
+        34,
+        139,
+        34
+      ],
+      "ui_text": [
+        255,
+        255,
+        255
+      ],
+      "buttons": [
+        74,
+        74,
+        74
+      ]
+    },
+    "event_handling": {
+      "keydown": "Spacebar triggers flap in PLAYING state",
+      "mouseclick": "Handles UI button clicks in all states"
+    },
+    "assets": {
+      "font": "pygame.font.SysFont('Arial', 32)",
+      "bird_texture": "Optional image path",
+      "pipe_texture": "Optional image path"
+    }
+  },
+  "game_loop": {
+    "structure": [
+      "Process input events",
+      "Clear screen with background color",
+      "If state is PLAYING:",
+      "  Update bird physics",
+      "  Update pipe positions",
+      "  Check for collisions",
+      "  Check for score updates",
+      "  Spawn new pipes if needed",
+      "Draw all game objects based on state",
+      "Draw UI elements for current state",
+      "Update display",
+      "Cap frame rate"
+    ],
+    "control_focus": {
+      "flap_response": "Immediate velocity change on keydown",
+      "input_priority": "UI clicks processed before game inputs",
+      "frame_independence": "Movement scaled by delta time"
+    }
+  },
+  "state_management": {
+    "states": {
+      "MENU": {
+        "transitions": {
+          "start_click \u2192 PLAYING": "GameManager.reset_game"
+        },
+        "ui_elements": [
+          "Title text",
+          "Start button"
+        ]
+      },
+      "PLAYING": {
+        "transitions": {
+          "pause_click \u2192 PAUSED": "Freeze physics",
+          "collision \u2192 GAME_OVER": "Show final score"
+        },
+        "ui_elements": [
+          "Score counter",
+          "Pause button"
+        ]
+      },
+      "PAUSED": {
+        "transitions": {
+          "resume_click \u2192 PLAYING": "Resume physics"
+        },
+        "ui_elements": [
+          "Pause text",
+          "Resume button"
+        ]
+      },
+      "GAME_OVER": {
+        "transitions": {
+          "reset_click \u2192 PLAYING": "GameManager.reset_game"
+        },
+        "ui_elements": [
+          "Final score",
+          "Reset button"
+        ]
+      }
+    },
+    "visual_feedback": {
+      "state_changes": "Button highlight on hover",
+      "bird_animation": "Rotation based on velocity",
+      "score_effect": "Brief scale animation on increment"
+    }
+  },
+  "requirements_mapping": {
+    "Bird movement": "Bird class with flap/update methods",
+    "Pipe generation": "GameManager pipe spawning",
+    "Collision detection": "GameManager.check_collisions",
+    "Scoring system": "Pipe.passed flag + GameManager",
+    "Game states": "State machine in GameManager",
+    "UI controls": "UIManager button handling",
+    "Visual polish": "Bird rotation, score animations"
+  },
+  "bird_details": {
+    "physics": {
+      "gravity": "600 px/s\u00b2 downward acceleration",
+      "flap_force": "-300 px/s upward velocity",
+      "max_velocity": "400 px/s downward cap",
+      "rotation": {
+        "upward": "-25 degree max when flapping",
+        "downward": "90 degree max when falling",
+        "speed": "200 degrees/s rotation change"
+      }
+    },
+    "controls": {
+      "primary": "Spacebar triggers flap",
+      "responsive": "Flap available every 100ms",
+      "feedback": "Visual rotation + optional sound"
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "trigger": "When bird's x > pipe's x + width",
+      "increment": "1 point per pipe pair",
+      "validation": "Only first pass counts (Pipe.passed flag)",
+      "display": {
+        "size": "48px font at top center",
+        "animation": "Brief scale-up on change",
+        "color": "White with black outline"
+      }
+    },
+    "persistence": {
+      "high_score": "Saved between game sessions",
+      "display": "Shown in GAME_OVER state"
+    }
+  }
+}

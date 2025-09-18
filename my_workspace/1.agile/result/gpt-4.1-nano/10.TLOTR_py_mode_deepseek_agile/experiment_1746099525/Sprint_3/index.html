@@ -1,0 +1,44 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Middle-earth Adventure</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="game-container">
+  <header>
+    <h1>Middle-earth Adventure</h1>
+    <div id="quest-indicator">Quests: None</div>
+  </header>
+  <main>
+    <section id="exploration-view" class="view">
+      <!-- Location visuals and hotspots will be dynamically loaded here -->
+    </section>
+    <section id="dialogue-box" class="dialogue hidden">
+      <div id="dialogue-text"></div>
+      <div id="dialogue-options"></div>
+    </section>
+    <section id="inventory-bar" class="inventory hidden">
+      <h3>Inventory</h3>
+      <div id="inventory-items"></div>
+    </section>
+    <section id="combat-interface" class="combat hidden">
+      <div id="enemy-visual"></div>
+      <div id="combat-stats">
+        <div>Player HP: <span id="player-hp">100</span></div>
+        <div>Enemy HP: <span id="enemy-hp">100</span></div>
+      </div>
+      <div id="combat-actions">
+        <button id="attack-btn">Attack</button>
+        <button id="defend-btn">Defend</button>
+        <button id="use-item-btn">Use Item</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

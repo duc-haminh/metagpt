@@ -1,0 +1,138 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify bird responds to spacebar input",
+      "steps": [
+        "Launch the game",
+        "Press the spacebar",
+        "Observe bird movement"
+      ],
+      "expected_result": "Bird moves upward when spacebar is pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify gravity affects bird when no input is given",
+      "steps": [
+        "Launch the game",
+        "Do not press any keys",
+        "Observe bird movement"
+      ],
+      "expected_result": "Bird gradually falls due to gravity"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify pipes are generated and scroll from right to left",
+      "steps": [
+        "Start the game",
+        "Observe pipe movement"
+      ],
+      "expected_result": "Pipes appear at regular intervals and move from right to left"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify score increases when bird passes through pipes",
+      "steps": [
+        "Start the game",
+        "Navigate bird through a pipe",
+        "Observe score display"
+      ],
+      "expected_result": "Score increments by 1 when bird successfully passes through a pipe"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify collision with pipe ends the game",
+      "steps": [
+        "Start the game",
+        "Navigate bird into a pipe",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to 'game over' state upon collision with pipe"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify collision with ground ends the game",
+      "steps": [
+        "Start the game",
+        "Let bird fall to the ground",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to 'game over' state upon collision with ground"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify game can be restarted after game over",
+      "steps": [
+        "Trigger game over",
+        "Press spacebar",
+        "Observe game state"
+      ],
+      "expected_result": "Game restarts from initial state when spacebar is pressed after game over"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify bird animation during flight",
+      "steps": [
+        "Start the game",
+        "Observe bird sprite"
+      ],
+      "expected_result": "Bird sprite shows wing flapping animation during flight"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify difficulty increases with score",
+      "steps": [
+        "Start the game",
+        "Navigate through multiple pipes",
+        "Observe pipe speed and spacing"
+      ],
+      "expected_result": "Pipe speed increases and/or spacing decreases as score increases"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify initial game state shows start message",
+      "steps": [
+        "Launch the game",
+        "Observe screen"
+      ],
+      "expected_result": "'Press Space to Start' message is displayed initially"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC10"
+    ],
+    "P1": [
+      "TC8",
+      "TC9"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_pass_rate": "100% of P0 test cases must pass",
+    "additional_criteria": [
+      "All critical functionality (bird control, collision detection, scoring) must work as specified",
+      "No game-breaking bugs present",
+      "Visual elements must render correctly"
+    ]
+  },
+  "test_environment": {
+    "os": "Windows 10/11 or macOS 10.15+",
+    "python_version": "3.8+",
+    "pygame_version": "2.0.0+",
+    "display": "Minimum 800x600 resolution",
+    "input_device": "Keyboard with functioning spacebar"
+  },
+  "test_data": {
+    "bird_sprite": "Animated sprite sheet for bird",
+    "pipe_images": "Top and bottom pipe sprites",
+    "background": "Game background image",
+    "font": "Score display font"
+  }
+}

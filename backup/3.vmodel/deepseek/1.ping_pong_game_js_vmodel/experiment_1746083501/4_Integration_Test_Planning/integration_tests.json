@@ -1,0 +1,129 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify paddle movement integration with game engine",
+      "steps": [
+        "Launch the game and enter PLAY state",
+        "Press 'W' key and verify left paddle moves up",
+        "Press 'S' key and verify left paddle moves down",
+        "Press 'Up Arrow' key and verify right paddle moves up",
+        "Press 'Down Arrow' key and verify right paddle moves down"
+      ],
+      "expected_result": "Paddles move vertically according to keyboard inputs without exceeding canvas boundaries"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify ball-paddle collision detection and physics",
+      "steps": [
+        "Launch game and enter PLAY state",
+        "Position paddles to intercept ball trajectory",
+        "Let ball collide with paddle",
+        "Observe ball behavior post-collision"
+      ],
+      "expected_result": "Ball reverses horizontal direction (dx) upon paddle collision while maintaining vertical component (dy)"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify wall collision and bounce physics",
+      "steps": [
+        "Launch game and enter PLAY state",
+        "Position ball to collide with top/bottom walls",
+        "Observe ball behavior post-collision"
+      ],
+      "expected_result": "Ball reverses vertical direction (dy) upon wall collision while maintaining horizontal component (dx)"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify score system integration",
+      "steps": [
+        "Launch game and reset scores",
+        "Force ball to pass left paddle boundary",
+        "Verify right player's score increments",
+        "Force ball to pass right paddle boundary",
+        "Verify left player's score increments"
+      ],
+      "expected_result": "Score display updates correctly for both players when ball passes paddle boundaries"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify game state transitions",
+      "steps": [
+        "Launch game in START state",
+        "Press start button and verify transition to PLAY state",
+        "Press ESC key and verify transition to PAUSE state",
+        "Press resume button and verify return to PLAY state",
+        "Force score to reach winning limit and verify GAME_OVER state"
+      ],
+      "expected_result": "Game transitions between all states correctly with proper UI feedback"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify audio-visual feedback integration",
+      "steps": [
+        "Enable sound effects in game settings",
+        "Trigger paddle-ball collision and verify sound plays",
+        "Trigger scoring event and verify sound plays",
+        "Verify visual feedback (ball flash) on collisions"
+      ],
+      "expected_result": "Correct audio plays for collision/score events and visual effects trigger on collisions"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify progressive difficulty integration",
+      "steps": [
+        "Launch game and track ball speed",
+        "Force 5 consecutive paddle-ball collisions",
+        "Measure ball speed after each collision"
+      ],
+      "expected_result": "Ball speed increases by defined increment after every 5 paddle hits"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "Paddle": [
+      "IT-001",
+      "IT-002"
+    ],
+    "Ball": [
+      "IT-002",
+      "IT-003",
+      "IT-007"
+    ],
+    "Score": [
+      "IT-004"
+    ],
+    "GameState": [
+      "IT-005"
+    ],
+    "Audio/Visual System": [
+      "IT-006"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All component interactions produce expected results without errors",
+    "performance": "Game maintains consistent 60fps during all test scenarios",
+    "behavioral": "State transitions and event responses match design specifications",
+    "audio-visual": "Feedback systems trigger correctly for all defined events"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard",
+    "software": "Modern web browser (Chrome v120+/Firefox v120+)",
+    "display": "Minimum 1280x720 resolution",
+    "audio": "Enabled sound output"
+  },
+  "test_data": {
+    "initial_ball_position": "Center coordinates (canvas.width/2, canvas.height/2)",
+    "paddle_boundaries": "Canvas edges minus paddle height",
+    "score_threshold": "Pre-set winning score (e.g., 11 points)",
+    "speed_increment": "Defined value for ball acceleration (e.g., +0.5px/frame)"
+  }
+}

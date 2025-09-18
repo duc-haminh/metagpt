@@ -1,0 +1,524 @@
+{
+  "TetrisCloneDesignDocument": {
+    "SystemArchitecture": {
+      "Overview": "The Tetris Clone is a modular system built using Python and Pygame, following a Model-View-Controller (MVC) pattern for separation of concerns.",
+      "Layers": {
+        "PresentationLayer": {
+          "Components": [
+            "GameWindow",
+            "UIRenderer",
+            "TetrominoRenderer",
+            "SoundPlayer"
+          ],
+          "Responsibilities": "Handles all visual rendering, user input, and audio output"
+        },
+        "ApplicationLayer": {
+          "Components": [
+            "GameController",
+            "StateManager",
+            "CollisionSystem",
+            "ScoringSystem"
+          ],
+          "Responsibilities": "Manages game logic, state transitions, and system coordination"
+        },
+        "DomainLayer": {
+          "Components": [
+            "GameBoard",
+            "Tetromino",
+            "PieceGenerator",
+            "HighScoreManager"
+          ],
+          "Responsibilities": "Contains core game entities and business logic"
+        },
+        "DataLayer": {
+          "Components": [
+            "ThemeRepository",
+            "SoundRepository",
+            "ScoreRepository"
+          ],
+          "Responsibilities": "Manages persistence of game data and assets"
+        }
+      },
+      "ComponentInteractions": {
+        "GameLoop": "Main loop coordinates between presentation and application layers",
+        "EventHandling": "Input events flow from presentation to application layer",
+        "StateUpdates": "State changes propagate from application to presentation layer"
+      }
+    },
+    "ClassDiagram": {
+      "GameWindow": {
+        "methods": [
+          "initialize()",
+          "handle_events()",
+          "render()",
+          "play_sound()"
+        ],
+        "attributes": [
+          "screen",
+          "clock",
+          "current_theme"
+        ]
+      },
+      "GameController": {
+        "methods": [
+          "start_game()",
+          "update()",
+          "handle_input()",
+          "check_collisions()",
+          "check_line_clears()",
+          "end_game()"
+        ],
+        "attributes": [
+          "game_board",
+          "current_piece",
+          "next_piece",
+          "held_piece"
+        ]
+      },
+      "GameBoard": {
+        "methods": [
+          "reset()",
+          "place_piece()",
+          "clear_lines()",
+          "is_valid_position()"
+        ],
+        "attributes": [
+          "grid",
+          "width",
+          "height"
+        ]
+      },
+      "Tetromino": {
+        "methods": [
+          "rotate()",
+          "move()",
+          "get_blocks()",
+          "clone()"
+        ],
+        "attributes": [
+          "shape_type",
+          "rotation_state",
+          "position",
+          "color"
+        ]
+      },
+      "PieceGenerator": {
+        "methods": [
+          "get_next()",
+          "get_random()"
+        ],
+        "attributes": [
+          "bag",
+          "index"
+        ]
+      },
+      "ScoringSystem": {
+        "methods": [
+          "calculate_score()",
+          "update_level()",
+          "reset()"
+        ],
+        "attributes": [
+          "score",
+          "level",
+          "lines_cleared"
+        ]
+      },
+      "StateManager": {
+        "methods": [
+          "change_state()",
+          "pause()",
+          "resume()"
+        ],
+        "attributes": [
+          "current_state",
+          "states"
+        ]
+      },
+      "HighScoreManager": {
+        "methods": [
+          "load_scores()",
+          "save_score()",
+          "is_high_score()"
+        ],
+        "attributes": [
+          "high_scores"
+        ]
+      }
+    },
+    "DataFlowDiagram": {
+      "Processes": {
+        "InputHandling": "Keyboard events \u2192 GameController",
+        "GameUpdates": "GameController \u2192 GameBoard/Tetromino updates",
+        "Rendering": "GameState \u2192 Renderer \u2192 Screen",
+        "Scoring": "Line clears \u2192 ScoringSystem \u2192 UI"
+      },
+      "DataStores": {
+        "GameState": "Current board and piece state",
+        "PlayerProgress": "Score and level data",
+        "Assets": "Theme and sound files"
+      },
+      "ExternalEntities": {
+        "Player": "Provides input, receives visual/audio output",
+        "FileSystem": "Stores high scores and preferences"
+      }
+    },
+    "PygameSetup": {
+      "Display": {
+        "Resolution": "800x600",
+        "Flags": [
+          "HWSURFACE",
+          "DOUBLEBUF"
+        ],
+        "Title": "Tetris Clone"
+      },
+      "Clock": {
+        "FPS": 60
+      },
+      "EventHandling": {
+        "SupportedEvents": [
+          "KEYDOWN",
+          "QUIT",
+          "MOUSEBUTTONDOWN"
+        ],
+        "KeyBindings": {
+          "LEFT": "Move left",
+          "RIGHT": "Move right",
+          "DOWN": "Soft drop",
+          "UP": "Rotate clockwise",
+          "z": "Rotate counter-clockwise",
+          "c": "Hold piece",
+          "p": "Pause game",
+          "ESC": "Quit"
+        }
+      },
+      "Assets": {
+        "Themes": {
+          "Default": "basic_color_scheme",
+          "Dark": "dark_mode_colors",
+          "Retro": "classic_gameboy_palette"
+        },
+        "Sounds": {
+          "Move": "move.wav",
+          "Rotate": "rotate.wav",
+          "Clear": "clear.wav",
+          "GameOver": "game_over.wav"
+        }
+      }
+    },
+    "GameLoop": {
+      "InitializationPhase": [
+        "Initialize pygame",
+        "Create game window",
+        "Load assets",
+        "Initialize game state"
+      ],
+      "MainLoop": {
+        "ProcessInput": [
+          "Handle system events",
+          "Process player input",
+          "Handle pause/resume"
+        ],
+        "Update": [
+          "Move current piece down (gravity)",
+          "Check for collisions",
+          "Handle line clears",
+          "Update score/level",
+          "Check game over"
+        ],
+        "Render": [
+          "Clear screen",
+          "Draw game board",
+          "Draw current/next/held pieces",
+          "Draw UI elements",
+          "Update display"
+        ]
+      },
+      "CleanupPhase": [
+        "Save high scores",
+        "Release resources",
+        "Quit pygame"
+      ],
+      "Timing": {
+        "FrameRate": "60 FPS",
+        "Gravity": "Initial fall speed: 1 cell per 0.5s, increases with level"
+      }
+    },
+    "StateManagement": {
+      "States": {
+        "MainMenu": {
+          "Transitions": [
+            "Gameplay",
+            "Quit"
+          ],
+          "UI": [
+            "Title",
+            "Start Button",
+            "Settings Button"
+          ]
+        },
+        "Gameplay": {
+          "Transitions": [
+            "Pause",
+            "GameOver"
+          ],
+          "Substates": [
+            "Normal",
+            "LineClearAnimation",
+            "PieceLockDelay"
+          ]
+        },
+        "Pause": {
+          "Transitions": [
+            "Gameplay",
+            "MainMenu"
+          ],
+          "UI": [
+            "Pause Menu",
+            "Resume Button"
+          ]
+        },
+        "GameOver": {
+          "Transitions": [
+            "MainMenu"
+          ],
+          "UI": [
+            "Game Over Text",
+            "Score Display",
+            "Retry Button"
+          ]
+        }
+      },
+      "TransitionLogic": {
+        "PauseTrigger": "ESC or P key during Gameplay",
+        "GameOverCondition": "New piece cannot spawn",
+        "StatePersistence": "Game state preserved during pause"
+      }
+    },
+    "RequirementsMapping": {
+      "CoreFeatures": {
+        "GameBoard": "Implemented in GameBoard class (10x20 grid)",
+        "Tetrominoes": "Seven shapes defined in Tetromino class",
+        "Movement": "Handled in GameController.handle_input()",
+        "LineClearing": "GameBoard.clear_lines() method",
+        "Scoring": "ScoringSystem with level progression",
+        "GameOver": "GameController.check_game_over()"
+      },
+      "AdditionalFeatures": {
+        "HoldPiece": "GameController.hold_piece() method",
+        "NextPiecePreview": "Rendered in UI",
+        "HighScore": "HighScoreManager class",
+        "Pause": "StateManager pause state",
+        "SoundEffects": "SoundPlayer component",
+        "Themes": "ThemeRepository and renderer support"
+      },
+      "UserStories": {
+        "US1-US6": "Core gameplay implemented in GameController",
+        "US7": "ScoringSystem.update_level()",
+        "US8": "Next piece preview in UI",
+        "US9": "Hold piece functionality",
+        "US10": "Pause state",
+        "US11": "SoundPlayer integration",
+        "US12": "Theme support",
+        "US13": "HighScoreManager"
+      }
+    },
+    "TetrominoSpecifications": {
+      "Shapes": {
+        "I": {
+          "Blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "Color": "cyan",
+          "RotationOffset": "Wall kick data"
+        },
+        "J": {
+          "Blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "blue",
+          "RotationOffset": "Standard rotation"
+        },
+        "L": {
+          "Blocks": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "orange",
+          "RotationOffset": "Standard rotation"
+        },
+        "O": {
+          "Blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "Color": "yellow",
+          "RotationOffset": "None (doesn't rotate)"
+        },
+        "S": {
+          "Blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "Color": "green",
+          "RotationOffset": "Wall kick data"
+        },
+        "T": {
+          "Blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "purple",
+          "RotationOffset": "Standard rotation"
+        },
+        "Z": {
+          "Blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "red",
+          "RotationOffset": "Wall kick data"
+        }
+      },
+      "RotationSystem": "Super Rotation System (SRS)",
+      "SpawnPosition": "Centered at top of board",
+      "ColorMapping": "Configurable through themes"
+    },
+    "ScoringSystem": {
+      "ScoreTable": {
+        "SingleLine": 100,
+        "DoubleLine": 300,
+        "TripleLine": 500,
+        "Tetris": 800,
+        "SoftDrop": 1,
+        "HardDrop": 2
+      },
+      "LevelProgression": {
+        "LinesPerLevel": 10,
+        "SpeedIncrease": "Gravity increases by 20% per level",
+        "MaxLevel": 15
+      },
+      "ScoreCalculation": {
+        "Formula": "BaseScore \u00d7 (Level + 1)",
+        "ComboBonus": "Additional 50 points per consecutive line clear"
+      },
+      "HighScore": {
+        "Storage": "JSON file",
+        "Display": "Top 10 scores",
+        "Validation": "No negative scores"
+      }
+    },
+    "PerformanceConsiderations": {
+      "Rendering": "Dirty rectangle optimization",
+      "CollisionDetection": "Efficient block position checking",
+      "Memory": "Pre-loaded assets",
+      "Threading": "Single-threaded with frame rate control"
+    },
+    "ErrorHandling": {
+      "InputErrors": "Ignore invalid key presses",
+      "FileErrors": "Default values if score file corrupt",
+      "RenderingErrors": "Fallback to simple rendering",
+      "Recovery": "Game state reset on critical errors"
+    }
+  }
+}

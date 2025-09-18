@@ -1,0 +1,84 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Test adding a new expense",
+      "result": "Pass",
+      "details": "Expense was successfully added to the list and summary statistics were updated correctly."
+    },
+    {
+      "id": "TC2",
+      "description": "Test editing an existing expense",
+      "result": "Pass",
+      "details": "Existing expense was successfully modified and changes were reflected in both the list and summary statistics."
+    },
+    {
+      "id": "TC3",
+      "description": "Test deleting an expense",
+      "result": "Pass",
+      "details": "Expense was successfully removed from the list and summary statistics were updated accordingly."
+    },
+    {
+      "id": "TC4",
+      "description": "Test category management",
+      "result": "Pass",
+      "details": "Categories were correctly displayed in the summary section and statistics showed proper category breakdown."
+    },
+    {
+      "id": "TC5",
+      "description": "Test data persistence",
+      "result": "Fail",
+      "details": "Changes made to expenses were not persisted after page refresh. Only initial test data was loaded."
+    },
+    {
+      "id": "TC6",
+      "description": "Test statistics calculation",
+      "result": "Pass",
+      "details": "All summary totals and category percentages were calculated correctly and updated when expenses were modified."
+    },
+    {
+      "id": "TC7",
+      "description": "Test responsive UI behavior",
+      "result": "Partial Pass",
+      "details": "Layout adapted correctly between desktop and mobile sizes, but some UI elements overlapped at specific tablet resolutions (768px)."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 7,
+    "passed": 5,
+    "failed": 1,
+    "partial_pass": 1,
+    "pass_percentage": 71.4
+  },
+  "issues_found": [
+    {
+      "test_case": "TC5",
+      "component": "DataStorage",
+      "severity": "High",
+      "description": "Data persistence is not working. Changes to expenses are lost when refreshing the page."
+    },
+    {
+      "test_case": "TC7",
+      "component": "UI",
+      "severity": "Medium",
+      "description": "Responsive layout has rendering issues at tablet screen size (768px) with some UI elements overlapping."
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "DataStorage",
+      "action": "Implement proper local storage or database integration to persist expense data between sessions.",
+      "priority": "High"
+    },
+    {
+      "component": "UI",
+      "action": "Review and adjust responsive breakpoints and styling specifically for tablet view (768px) to prevent element overlap.",
+      "priority": "Medium"
+    },
+    {
+      "component": "All",
+      "action": "Retest all functionality after implementing data persistence fixes to ensure no regression issues.",
+      "priority": "High"
+    }
+  ]
+}

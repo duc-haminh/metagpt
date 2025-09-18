@@ -1,0 +1,137 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify snake can be controlled using arrow keys or WASD.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Press each arrow key (up, down, left, right) and verify the snake moves in the corresponding direction.",
+        "Repeat the test using WASD keys."
+      ],
+      "expected_result": "Snake moves in the correct direction for each key press."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify food items appear randomly on the grid.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and observe the initial food position.",
+        "Move the snake to eat the food and observe the new food position."
+      ],
+      "expected_result": "New food appears at a random position on the grid after the previous food is eaten."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify snake grows when food is eaten.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and note the initial length of the snake.",
+        "Move the snake to eat the food and observe the snake's length."
+      ],
+      "expected_result": "Snake length increases by one segment after eating food."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify game ends when snake hits the wall.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and move the snake towards a wall until collision."
+      ],
+      "expected_result": "Game transitions to 'game over' state upon collision with the wall."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify game ends when snake hits itself.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and maneuver the snake to collide with its own body."
+      ],
+      "expected_result": "Game transitions to 'game over' state upon collision with itself."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify score increases when food is eaten.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and note the initial score.",
+        "Move the snake to eat the food and observe the score."
+      ],
+      "expected_result": "Score increases by a fixed amount (e.g., 10 points) after eating food."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify game states (start, pause, game over) are functional.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Click the 'Start' button and verify the game begins.",
+        "Click the 'Pause' button and verify the game pauses.",
+        "Resume the game and trigger a game over by colliding with the wall or itself."
+      ],
+      "expected_result": "Game correctly transitions between start, pause, and game over states."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify increasing difficulty as the score rises.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and eat multiple food items to increase the score.",
+        "Observe the snake's movement speed."
+      ],
+      "expected_result": "Snake movement speed increases as the score rises."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify high score is stored using localStorage.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Start the game and achieve a score higher than the previous high score.",
+        "Trigger a game over and refresh the page."
+      ],
+      "expected_result": "High score is displayed and persists after page refresh."
+    },
+    {
+      "id": "TC10",
+      "description": "Verify UI elements are present and functional.",
+      "steps": [
+        "Launch the Snake Game.",
+        "Verify the presence of the game canvas, score display, and control buttons (start, pause, restart).",
+        "Verify the controls are clearly indicated on the screen."
+      ],
+      "expected_result": "All UI elements are present, visible, and functional."
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "P1": [
+      "TC7",
+      "TC10"
+    ],
+    "P2": [
+      "TC8",
+      "TC9"
+    ]
+  },
+  "pass_criteria": {
+    "overall_pass": "All test cases must pass to consider the system as meeting the acceptance criteria.",
+    "individual_pass": "Each test case is considered passed if the actual result matches the expected result."
+  },
+  "test_environment": {
+    "browser": "Latest versions of Chrome, Firefox, and Edge",
+    "os": "Windows 10/11, macOS Monterey, Ubuntu 20.04",
+    "screen_resolution": "1920x1080",
+    "additional_requirements": "JavaScript must be enabled in the browser."
+  },
+  "test_data": {
+    "initial_snake_length": "3 segments",
+    "initial_score": "0 points",
+    "score_increment": "10 points per food",
+    "high_score_data": "Simulated high score data for verification."
+  }
+}

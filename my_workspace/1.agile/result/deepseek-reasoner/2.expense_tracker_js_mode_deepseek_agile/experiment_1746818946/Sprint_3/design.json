@@ -1,0 +1,37 @@
+{
+  "architecture_description": "Client-side MVC architecture with localStorage persistence, emphasizing category management and filtering capabilities. Core components: ExpenseManager (CRUD), CategoryTaxonomy (hierarchy/tags), FilterEngine (dynamic queries), and DashboardRenderer (visualization). Categories and tags are stored as normalized JSON structures enabling efficient filtering.",
+  "class_diagram": "classDiagram\n  class ExpenseManager {\n    +addExpense(expenseData)\n    +getFilteredExpenses(filterParams)\n    +updateCategoryMap()\n    -persistToLocalStorage()\n  }\n  class CategoryTaxonomy {\n    +categoryTree: Map\n    +userTags: Set\n    +addCustomCategory(path)\n    +mergeTags()\n  }\n  class FilterEngine {\n    +activeFilters: {}\n    +applyDateRange(start,end)\n    +toggleCategoryFilter(categoryId)\n    +addTagFilter(tag)\n    +compileFilterStack()\n  }\n  class DashboardRenderer {\n    +refreshChartData(filteredData)\n    +updateCategoryLegend(categoryMap)\n  }\n  ExpenseManager -- CategoryTaxonomy: Maintains\n  ExpenseManager -- FilterEngine: Uses\n  FilterEngine -- DashboardRenderer: Notifies",
+  "data_flow": "1. User interacts with filter UI -> FilterEngine updates activeFilters\n2. FilterEngine compiles filterStack -> ExpenseManager executes getFilteredExpenses\n3. Filtered data -> DashboardRenderer updates visualizations\n4. Category/tag changes -> CategoryTaxonomy updates -> ExpenseManager rebuilds categoryMap\n5. All changes persisted via localStorage after mutations",
+  "ui_design": {
+    "category_components": [
+      "Left panel filter section with:\n- Expandable category tree (checkbox hierarchy)\n- Tag cloud with toggleable badges\n- Date range picker with quick presets",
+      "Expense entry form:\n- Dynamic category dropdown with typeahead\n- Tag input with auto-complete from existing tags\n- Category color coding indicators",
+      "Dashboard:\n- Chart legend showing active category filters\n- Category% tooltips in pie chart slices\n- Filter status bar showing active constraints"
+    ],
+    "behaviors": [
+      "Category checkbox toggle -> immediately updates FilterEngine and refreshes dashboard",
+      "Tag click -> adds/removes from FilterEngine's tagFilters",
+      "Category search in dropdown -> queries CategoryTaxonomy tree",
+      "Date range change -> debounced FilterEngine update"
+    ]
+  },
+  "state_management": {
+    "category_state": "Normalized storage:\n- Categories: {id: {name, parent, color}}\n- Tags: {[name: string]: count}",
+    "filter_state": {
+      "active_categories": "Set of selected category IDs",
+      "selected_tags": "Array of tag strings",
+      "date_range": "{start: Date, end: Date}",
+      "persistence": "Filter state saved in localStorage for session continuity"
+    },
+    "reactivity": "Event-driven updates:\n- Filter changes dispatch 'filterUpdate' event\n- Dashboard subscribes to filteredData streams\n- Category/tag modifications trigger 'taxonomyChange' event"
+  },
+  "requirements_mapping": {
+    "PRD_requirements": [
+      "P0: Category dropdown -> Implemented via CategoryTaxonomy class and dynamic UI dropdown",
+      "P1: Custom tags management -> Handled by TagManager with localStorage persistence",
+      "P1: Date range filters -> FilterEngine dateRange methods with UI picker",
+      "User Story: Category budgets -> Budget thresholds linked to category IDs in FilterEngine",
+      "Differentiator: Custom taxonomy -> Achieved through CategoryTaxonomy's tree structure"
+    ]
+  }
+}

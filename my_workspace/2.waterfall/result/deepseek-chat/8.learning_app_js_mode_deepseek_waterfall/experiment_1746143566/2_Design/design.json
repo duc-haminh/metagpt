@@ -1,0 +1,105 @@
+{
+  "architecture_description": "The English Language Learning App follows a client-server architecture with a frontend built using HTML, CSS, and JavaScript, and a backend for handling user authentication, data storage, and business logic. The frontend is designed to be responsive and works across mobile and desktop devices. The backend uses Firebase for authentication and data storage, ensuring secure and scalable operations. The app is divided into modules for vocabulary building, grammar lessons, listening exercises, speaking practice, progress tracking, and gamification, each interacting with the backend as needed.",
+  "class_diagram": "classDiagram\n    class User {\n        +String userId\n        +String username\n        +String email\n        +String passwordHash\n        +Date joinDate\n        +getProgress()\n        +updateProgress()\n    }\n    class Flashcard {\n        +String cardId\n        +String word\n        +String definition\n        +String example\n        +String category\n        +displayCard()\n        +flipCard()\n    }\n    class GrammarLesson {\n        +String lessonId\n        +String title\n        +String content\n        +String[] examples\n        +Quiz[] quizzes\n        +displayLesson()\n        +startQuiz()\n    }\n    class ListeningExercise {\n        +String exerciseId\n        +String audioUrl\n        +String transcript\n        +String[] questions\n        +playAudio()\n        +checkAnswers()\n    }\n    class SpeakingExercise {\n        +String exerciseId\n        +String prompt\n        +String sampleResponse\n        +recordAudio()\n        +playbackAudio()\n        +provideFeedback()\n    }\n    class ProgressTracker {\n        +String userId\n        +Map<String, int> progress\n        +updateProgress()\n        +generateReport()\n    }\n    class Gamification {\n        +String userId\n        +int points\n        +String[] badges\n        +updatePoints()\n        +awardBadge()\n        +displayLeaderboard()\n    }\n    User \"1\" -- \"1\" ProgressTracker\n    User \"1\" -- \"1\" Gamification\n    User \"1\" -- \"*\" Flashcard\n    User \"1\" -- \"*\" GrammarLesson\n    User \"1\" -- \"*\" ListeningExercise\n    User \"1\" -- \"*\" SpeakingExercise",
+  "data_flow": "1. User Authentication: User credentials are sent from the frontend to the Firebase authentication service, which returns a token for session management.\n2. Vocabulary Builder: Flashcards are fetched from the backend based on user progress and displayed. User interactions (flipping cards, marking as known) are sent back to update progress.\n3. Grammar Lessons: Lesson content is loaded from the backend. Quiz responses are sent to the backend for scoring and progress updates.\n4. Listening Exercises: Audio files and transcripts are fetched from the backend. User answers to comprehension questions are sent for scoring.\n5. Speaking Practice: Voice recordings are captured via the Web Audio API, sent to the backend for storage, and analyzed for feedback.\n6. Progress Tracking: All user activities send progress data to the backend, which aggregates and returns summary data for the dashboard.\n7. Gamification: Points and badges are updated in the backend based on user activities. Leaderboard data is fetched periodically.",
+  "ui_design": {
+    "Home Page": {
+      "components": [
+        "Navigation Bar",
+        "Featured Lessons Carousel",
+        "Quick Start Button",
+        "User Profile Summary"
+      ],
+      "behavior": "Navigation bar persists across all pages. Featured lessons cycle automatically with manual controls. Quick start button begins the last unfinished lesson or a default lesson for new users."
+    },
+    "Flashcards": {
+      "components": [
+        "Card Display Area",
+        "Flip Button",
+        "Known/Unknown Buttons",
+        "Progress Indicator"
+      ],
+      "behavior": "Cards animate on flip. Known/Unknown buttons update the backend and progress indicator. Cards cycle automatically or via swipe."
+    },
+    "Grammar Lessons": {
+      "components": [
+        "Lesson Text Display",
+        "Example Tabs",
+        "Interactive Quiz",
+        "Next Lesson Button"
+      ],
+      "behavior": "Examples are toggleable tabs. Quiz questions validate answers and provide explanations. Completion triggers progress update."
+    },
+    "Listening Exercises": {
+      "components": [
+        "Audio Player",
+        "Transcript Toggle",
+        "Question Form",
+        "Submit Button"
+      ],
+      "behavior": "Audio player has standard controls. Transcript can be shown/hidden. Questions lock after submission with correct answers shown."
+    },
+    "Speaking Practice": {
+      "components": [
+        "Prompt Display",
+        "Record Button",
+        "Playback Controls",
+        "Waveform Visualizer",
+        "Feedback Display"
+      ],
+      "behavior": "Record button toggles recording state. Playback allows replaying user audio. Feedback appears after submission."
+    },
+    "Progress Tracking": {
+      "components": [
+        "Skill Level Indicators",
+        "Completion Charts",
+        "Activity Timeline",
+        "Export Button"
+      ],
+      "behavior": "Charts animate on load. Timeline allows drilling into specific activities. Export generates a PDF report."
+    },
+    "Gamification": {
+      "components": [
+        "Points Display",
+        "Badge Collection",
+        "Leaderboard Table",
+        "Achievement Notifications"
+      ],
+      "behavior": "Points update in real-time. Badges animate when earned. Leaderboard updates periodically. Notifications appear for new achievements."
+    },
+    "Authentication": {
+      "components": [
+        "Login Form",
+        "Signup Form",
+        "Social Login Buttons",
+        "Password Reset Link"
+      ],
+      "behavior": "Forms validate input in real-time. Social logins open provider windows. Successful authentication redirects to dashboard."
+    }
+  },
+  "state_management": {
+    "User Session": "Managed via Firebase Auth tokens stored in secure HTTP-only cookies. Session state includes user ID and basic profile data.",
+    "UI State": "Component-level states managed via JavaScript classes. Modal states, lesson progress, and exercise states are managed locally.",
+    "Application Data": "Vocabulary, grammar lessons, and exercises are fetched from Firebase Firestore and cached locally for performance.",
+    "Progress Tracking": "User progress is maintained in Firestore with real-time updates. Local storage caches recent progress for offline use.",
+    "Gamification": "Points and badges are managed in Firestore with optimistic updates in the UI to ensure responsiveness."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "User authentication": "Implemented via Firebase Auth with email/password and social providers.",
+      "Vocabulary builder": "Flashcard component with backend integration for word lists and progress tracking.",
+      "Grammar lessons": "Structured content delivery system with interactive quizzes.",
+      "Responsive design": "Flexible layout using CSS Grid and media queries, with touch and mouse support."
+    },
+    "P1": {
+      "Listening exercises": "Audio player component with transcript toggle and question interface.",
+      "Speaking practice": "Web Audio API integration for recording and playback with feedback system.",
+      "Progress tracking": "Dashboard with visualizations pulling from aggregated user data."
+    },
+    "P2": {
+      "Gamification": "Points system, badge awards, and leaderboard implemented with Firestore triggers.",
+      "Advanced grammar": "Extended lesson structure with complex quiz types and error analysis.",
+      "Social features": "Not implemented in initial design (future expansion)."
+    }
+  }
+}

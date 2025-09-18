@@ -1,0 +1,126 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify word selection from predefined list",
+      "result": "Pass",
+      "notes": "Word was selected from predefined list and displayed as correct number of underscores"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify letter guessing interface",
+      "result": "Pass",
+      "notes": "Keyboard interface correctly processed letter guesses and updated UI"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify correct letter display",
+      "result": "Pass",
+      "notes": "Correct letters were revealed in the word display as expected"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify incorrect letter display",
+      "result": "Pass",
+      "notes": "Incorrect letters were added to the incorrect guesses list"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify hangman drawing stages",
+      "result": "Pass",
+      "notes": "Hangman visual updated correctly with each incorrect guess (6 stages total)"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify win condition",
+      "result": "Pass",
+      "notes": "Win message displayed correctly when all letters were guessed"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify lose condition",
+      "result": "Pass",
+      "notes": "Lose message displayed and word revealed after 6 incorrect guesses"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify score tracking",
+      "result": "Fail",
+      "notes": "Score display did not update consistently across game sessions"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify difficulty levels",
+      "result": "Partial",
+      "notes": "Difficulty selection worked but word length didn't always match expected ranges"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify play again option",
+      "result": "Pass",
+      "notes": "Game reset correctly with new word and cleared previous guesses"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify UI responsiveness",
+      "result": "Pass",
+      "notes": "UI adapted well to all tested screen sizes and devices"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 11,
+    "passed": 9,
+    "failed": 1,
+    "partially_passed": 1,
+    "pass_rate": 81.8
+  },
+  "requirements_verified": {
+    "P0": {
+      "Word selection from a predefined list": "Verified",
+      "Letter guessing interface": "Verified",
+      "Visual representation of hangman (stages of drawing)": "Verified",
+      "Limited number of incorrect guesses (6)": "Verified",
+      "Display of correctly guessed letters": "Verified",
+      "Display of incorrectly guessed letters": "Verified",
+      "Win/lose conditions": "Verified",
+      "Option to play again": "Verified"
+    },
+    "P1": {
+      "Score tracking": "Not Verified",
+      "Difficulty levels (easy, medium, hard)": "Partially Verified"
+    },
+    "P2": {
+      "Fetch words from an API": "Not Tested",
+      "Animations for hangman drawing": "Not Tested",
+      "Sound effects for correct/incorrect guesses": "Not Tested"
+    }
+  },
+  "issues_found": [
+    {
+      "test_case": "TC8",
+      "description": "Score tracking inconsistency",
+      "severity": "Medium",
+      "details": "Score display did not update properly between game sessions, sometimes showing previous game's score"
+    },
+    {
+      "test_case": "TC9",
+      "description": "Difficulty level word length mismatch",
+      "severity": "Low",
+      "details": "Some words in medium difficulty were shorter than expected 5-6 letters"
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "Score tracking inconsistency",
+      "recommendation": "Implement proper score reset function when starting new game and ensure score updates are atomic"
+    },
+    {
+      "issue": "Difficulty level word length mismatch",
+      "recommendation": "Review word list categorization and implement additional validation for word length by difficulty level"
+    },
+    {
+      "issue": "General",
+      "recommendation": "Consider adding visual feedback for letter button presses to improve user experience"
+    }
+  ]
+}

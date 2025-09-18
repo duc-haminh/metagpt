@@ -1,0 +1,68 @@
+{
+  "architecture_description": "The system follows a layered architecture with clear separation between core QR generation logic, image processing, and interface layers. The application is structured into four main components: 1) QR Generation Core (qrcode library based), 2) Image Processing Module (Pillow integration), 3) GUI Interface (Tkinter implementation), and 4) CLI Interface (argparse based). All components share a common configuration manager that handles settings persistence and state synchronization between interfaces.",
+  "class_diagram": "classDiagram\n    class QRGeneratorCore {\n        +version: int\n        +error_correction: str\n        +border_size: int\n        +generate(data: str) -> QRCode\n        +apply_settings(version, ecl, border)\n    }\n    class QRDecorator {\n        +base_image: Image\n        +apply_colors(fg: hex, bg: hex) -> Image\n        +add_logo(logo_path: str) -> Image\n        +resize(output_size: int) -> Image\n    }\n    class ImageHandler {\n        +save_format: str\n        +resolution_multiplier: int\n        +save(image: Image, path: str)\n        +validate_colors(fg, bg) -> bool\n    }\n    class GUIApplication {\n        -current_config: dict\n        -preview_image: Image\n        +update_preview()\n        +save_settings_preset()\n    }\n    class CLIInterface {\n        +parse_arguments() -> dict\n        +process_batch(csv_path: str)\n    }\n    QRGeneratorCore --|> QRDecorator : Extends\n    QRDecorator --|> ImageHandler : Uses\n    GUIApplication --> QRGeneratorCore : Contains\n    GUIApplication --> ImageHandler : Contains\n    CLIInterface --> QRGeneratorCore : Contains\n    CLIInterface --> ImageHandler : Contains",
+  "data_flow": "1. User input received through GUI components or CLI parameters\n2. Input validation and configuration merging with default settings\n3. QRGeneratorCore creates base QR code with specified version/error correction\n4. QRDecorator applies colors, logo, and resizing\n5. ImageHandler converts to final format and applies resolution scaling\n6. Output file saved to specified location\n7. GUI updates preview panel after each configuration change\n8. Batch processing (CLI) iterates through CSV rows, repeating steps 3-6\n9. History tracking stores previous 10 configurations in memory",
+  "ui_design": {
+    "main_window": "Tkinter root window with responsive grid layout (3 columns)",
+    "input_column": {
+      "text_input": "ScrolledText widget with UTF-8 support and 5000 char limit",
+      "batch_upload": "File entry with drag-drop support (.csv only)",
+      "logo_upload": "Image preview thumbnail with clear button (max 200x200px)"
+    },
+    "customization_column": {
+      "color_pickers": "Dual color wells with hex validation and preset swatches",
+      "size_slider": "Scale widget with real-time px label update",
+      "error_correction": "Radio button group (L/M/Q/H) with capacity indicators",
+      "border_control": "Spinbox (0-10) with live border preview",
+      "version_selector": "Combobox (1-40) with auto-capacity estimation"
+    },
+    "preview_column": {
+      "main_preview": "Canvas with mousewheel zoom (10-400%)",
+      "history_tray": "Scrollable list of last 10 generated QR thumbnails",
+      "export_controls": "Format toggle (PNG/JPEG quality slider), resolution multiplier (1-5x)"
+    },
+    "behavior": {
+      "real_time_update": "500ms debounce on all input changes",
+      "error_handling": "Modal dialogs for validation errors",
+      "preview_rendering": "Background thread generation with loading spinner"
+    }
+  },
+  "state_management": {
+    "gui_state": {
+      "current_config": "JSON object storing all active settings (persisted to .conf file)",
+      "history_stack": "Circular buffer of previous configurations (max 10)",
+      "system_settings": "Stored in user home directory (color presets, default paths)"
+    },
+    "cli_state": {
+      "session_state": "Ephemeral storage for batch processing progress",
+      "error_log": "Persisted failed operations to timestamped log file"
+    },
+    "synchronization": "GUI and CLI share common configuration schema via JSON marshaling"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Core QR generation": "QRGeneratorCore class",
+      "GUI preview": "GUIApplication preview_column components",
+      "CLI output": "CLIInterface parse_arguments method",
+      "PNG/JPEG export": "ImageHandler save_format property",
+      "Version control": "QRGeneratorCore version property"
+    },
+    "P1": {
+      "Color customization": "QRDecorator apply_colors method",
+      "Error correction": "QRGeneratorCore error_correction property",
+      "Batch processing": "CLIInterface process_batch method",
+      "Logo embedding": "QRDecorator add_logo method",
+      "Border size": "QRGeneratorCore border_size property"
+    },
+    "P2": {
+      "Preview history": "GUIApplication history_stack implementation",
+      "Color validator": "ImageHandler validate_colors method",
+      "Template saving": "gui_state system_settings persistence"
+    },
+    "Non-functional": {
+      "Cross-platform": "Tkinter base and argparse implementation",
+      "Performance": "Background threading in GUI preview",
+      "Compatibility": "QRCode library validation suite integration"
+    }
+  }
+}

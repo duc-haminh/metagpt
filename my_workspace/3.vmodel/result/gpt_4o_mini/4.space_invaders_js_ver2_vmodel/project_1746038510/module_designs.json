@@ -1,0 +1,180 @@
+{
+  "Module_Specifications": {
+    "PlayerModule": {
+      "Description": "Handles player movement and shooting mechanics.",
+      "Attributes": {
+        "Position": "Vector2",
+        "Size": "50x20",
+        "Lives": 3,
+        "Score": 0
+      },
+      "Methods": [
+        {
+          "Name": "MoveLeft",
+          "Description": "Moves the player ship to the left."
+        },
+        {
+          "Name": "MoveRight",
+          "Description": "Moves the player ship to the right."
+        },
+        {
+          "Name": "Shoot",
+          "Description": "Fires a projectile from the player ship."
+        },
+        {
+          "Name": "TakeDamage",
+          "Description": "Decreases player lives when hit by an enemy."
+        }
+      ]
+    },
+    "EnemyModule": {
+      "Description": "Handles enemy formation and movement patterns.",
+      "Attributes": {
+        "Position": "Vector2",
+        "Size": "Variable",
+        "Health": 1,
+        "MovementPattern": "Horizontal/Vertical"
+      },
+      "Methods": [
+        {
+          "Name": "Move",
+          "Description": "Moves enemies according to their defined pattern."
+        },
+        {
+          "Name": "Attack",
+          "Description": "Initiates an attack on the player."
+        },
+        {
+          "Name": "TakeDamage",
+          "Description": "Reduces enemy health when hit by a projectile."
+        }
+      ]
+    },
+    "ProjectileModule": {
+      "Description": "Handles projectile movement and collision detection.",
+      "Attributes": {
+        "Position": "Vector2",
+        "Size": "5x5",
+        "Speed": "2 units per second"
+      },
+      "Methods": [
+        {
+          "Name": "Move",
+          "Description": "Updates the position of the projectile."
+        },
+        {
+          "Name": "CheckCollision",
+          "Description": "Checks if the projectile collides with any game objects."
+        }
+      ]
+    },
+    "CollisionDetectionModule": {
+      "Description": "Detects collisions between game objects.",
+      "Methods": [
+        {
+          "Name": "BoundingBoxCollision",
+          "Description": "Checks for collisions using bounding box method."
+        }
+      ]
+    },
+    "GameStateModule": {
+      "Description": "Manages the current state of the game.",
+      "Attributes": {
+        "CurrentState": "Start/Play/GameOver",
+        "Score": 0,
+        "Level": 1
+      },
+      "Methods": [
+        {
+          "Name": "StartGame",
+          "Description": "Initializes the game state to start."
+        },
+        {
+          "Name": "EndGame",
+          "Description": "Finalizes the game state when the game is over."
+        },
+        {
+          "Name": "RestartGame",
+          "Description": "Resets the game state for a new game."
+        },
+        {
+          "Name": "UpdateScore",
+          "Description": "Updates the player's score."
+        }
+      ]
+    }
+  },
+  "Algorithms": {
+    "EnemyMovementAlgorithm": {
+      "Description": "Defines how enemies move in a formation.",
+      "Pseudocode": "For each enemy in the formation, move according to the defined pattern. If at edge of screen, change direction."
+    },
+    "CollisionDetectionAlgorithm": {
+      "Description": "Detects collisions between objects using bounding boxes.",
+      "Pseudocode": "If (objectA.x < objectB.x + objectB.width && objectA.x + objectA.width > objectB.x && objectA.y < objectB.y + objectB.height && objectA.y + objectA.height > objectB.y) return true;"
+    },
+    "GameLoopTimingAlgorithm": {
+      "Description": "Controls the timing of the game loop.",
+      "Pseudocode": "Set lastTime = currentTime. Calculate deltaTime = currentTime - lastTime. Update game state based on deltaTime. Render graphics. Set lastTime = currentTime."
+    }
+  },
+  "Data_Structures": {
+    "Vector2": {
+      "Description": "Represents a 2D vector for positions and movements.",
+      "Attributes": [
+        "x: float",
+        "y: float"
+      ]
+    },
+    "GameObject": {
+      "Description": "Base structure for all game objects.",
+      "Attributes": [
+        "Position: Vector2",
+        "Size: Vector2",
+        "IsActive: boolean"
+      ]
+    },
+    "ScoreEntry": {
+      "Description": "Represents a high score entry.",
+      "Attributes": [
+        "PlayerName: string",
+        "Score: int",
+        "Date: DateTime"
+      ]
+    }
+  },
+  "Module_Test_Criteria": {
+    "PlayerModule": {
+      "Criteria": [
+        "Player can move left and right as expected.",
+        "Player can shoot projectiles.",
+        "Player takes damage correctly."
+      ]
+    },
+    "EnemyModule": {
+      "Criteria": [
+        "Enemies move according to their defined patterns.",
+        "Enemies can attack the player.",
+        "Enemies take damage correctly."
+      ]
+    },
+    "ProjectileModule": {
+      "Criteria": [
+        "Projectiles move at the correct speed.",
+        "Projectiles detect collisions accurately."
+      ]
+    },
+    "CollisionDetectionModule": {
+      "Criteria": [
+        "Collision detection works for all game objects.",
+        "Bounding box checks are accurate."
+      ]
+    },
+    "GameStateModule": {
+      "Criteria": [
+        "Game state transitions are smooth.",
+        "Score updates correctly reflect player actions."
+      ]
+    }
+  }
+}

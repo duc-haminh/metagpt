@@ -1,0 +1,148 @@
+{
+  "architecture_description": "The architecture for the Flappy Bird Clone is designed around a main game loop that manages game states, handles user input, updates game objects (bird and pipes), and renders the display. The system focuses on pipe generation and collision detection, with pipes being generated at regular intervals and scrolling from right to left. Collision detection is handled by checking the bird's position against the pipes and the ground. The game uses Pygame for rendering and event handling, with a fixed frame rate for smooth gameplay.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": 100,
+          "y": 300
+        },
+        "velocity": 0,
+        "gravity": 0.5,
+        "flap_strength": -10,
+        "width": 40,
+        "height": 30
+      },
+      "methods": [
+        "flap()",
+        "update()",
+        "draw()"
+      ]
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "gap_height": 150,
+        "pipe_width": 70,
+        "scroll_speed": -3,
+        "top_height": 0,
+        "bottom_height": 0,
+        "passed": false
+      },
+      "methods": [
+        "update()",
+        "draw()",
+        "is_off_screen()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": 0,
+        "game_state": "menu",
+        "difficulty_level": 1,
+        "pipe_spawn_timer": 0,
+        "pipe_spawn_interval": 1500
+      },
+      "methods": [
+        "spawn_pipe()",
+        "check_collisions()",
+        "update_score()",
+        "increase_difficulty()"
+      ]
+    }
+  },
+  "data_flow": {
+    "input": "Player input (space bar or mouse click) triggers the bird's flap method, altering its velocity.",
+    "update": "The game loop updates the bird's position based on velocity and gravity, and updates pipe positions based on scroll speed. The GameManager checks for collisions and updates the score.",
+    "render": "The game loop draws the bird, pipes, and score to the screen based on their current positions and states."
+  },
+  "pygame_setup": {
+    "window_size": {
+      "width": 400,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": {
+      "keydown": "Space bar triggers bird flap",
+      "mouse_click": "Left mouse button triggers bird flap",
+      "quit": "Closing the window exits the game"
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "Handle events (flap input, quit)",
+      "Update game objects (bird, pipes)",
+      "Generate new pipes at intervals",
+      "Check for collisions (bird vs pipes, bird vs ground)",
+      "Update score when bird passes a pipe",
+      "Increase difficulty based on score",
+      "Render all objects to the screen",
+      "Cap frame rate to 60 FPS"
+    ]
+  },
+  "state_management": {
+    "menu": {
+      "description": "Displays title and instructions, waits for player input to start game",
+      "transitions": "Space bar or mouse click changes state to 'playing'"
+    },
+    "playing": {
+      "description": "Main game state where bird and pipes are active",
+      "transitions": "Collision changes state to 'game_over'"
+    },
+    "game_over": {
+      "description": "Displays final score and option to restart",
+      "transitions": "Space bar or mouse click changes state to 'menu'"
+    }
+  },
+  "requirements_mapping": {
+    "pipe_generation": {
+      "P0": "Implemented in GameManager.spawn_pipe() with adjustable intervals",
+      "P2": "Difficulty progression increases pipe spawn rate"
+    },
+    "collision_detection": {
+      "P0": "Implemented in GameManager.check_collisions() for pipes and ground",
+      "P1": "Visual feedback provided on collision"
+    }
+  },
+  "bird_details": {
+    "physics": {
+      "gravity": "Constant downward acceleration (0.5 pixels/frame)",
+      "flap": "Instant upward velocity change (-10 pixels/frame)",
+      "terminal_velocity": "Maximum downward speed (10 pixels/frame)"
+    },
+    "controls": {
+      "input_methods": [
+        "Space bar",
+        "Mouse click"
+      ],
+      "response": "Immediate velocity change on input"
+    },
+    "collision_box": {
+      "width": 40,
+      "height": 30,
+      "offset": {
+        "x": 5,
+        "y": 5
+      }
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "point_value": "1 point per pipe pair passed",
+      "scoring_condition": "When bird's x position passes pipe's x position",
+      "tracking": "Score increments only once per pipe pair",
+      "display": "Large white numbers at top center of screen"
+    },
+    "difficulty": {
+      "progression": "Every 5 points increases difficulty",
+      "effects": [
+        "Pipe scroll speed increases by 0.5 pixels/frame",
+        "Pipe spawn interval decreases by 100ms (minimum 800ms)",
+        "Pipe gap height decreases by 5 pixels (minimum 100 pixels)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "architecture_description": "The Hangman Game architecture is designed to be modular, with clear separation between the game logic and user interface components. The system uses HTML for structure, CSS for styling, and JavaScript for dynamic behavior. The UI is built around a main game area that displays the current word state, an on-screen keyboard for input, visual feedback elements (attempts counter, score display), and game control buttons. The architecture follows an event-driven model where user interactions trigger updates to both the game state and UI components.",
+  "class_diagram": "classDiagram\n    class HangmanGame {\n        +wordBank: Array\n        +currentWord: String\n        +guessedLetters: Array\n        +remainingAttempts: Number\n        +score: Number\n        +selectRandomWord()\n        +processGuess(letter)\n        +resetGame()\n    }\n    \n    class GameUI {\n        +wordDisplay: HTMLElement\n        +keyboard: HTMLElement\n        +attemptsDisplay: HTMLElement\n        +scoreDisplay: HTMLElement\n        +resetButton: HTMLElement\n        +updateWordDisplay()\n        +updateKeyboard()\n        +updateAttemptsDisplay()\n        +updateScoreDisplay()\n        +showWinState()\n        +showLoseState()\n    }\n    \n    HangmanGame -- GameUI : updates",
+  "data_flow": "1. User interacts with on-screen keyboard or physical keyboard\n2. GameUI captures the input and passes it to HangmanGame\n3. HangmanGame processes the guess, updates game state (guessedLetters, remainingAttempts, score)\n4. HangmanGame notifies GameUI of state changes\n5. GameUI updates all visual components:\n   - wordDisplay shows correctly guessed letters\n   - keyboard disables used letters\n   - attemptsDisplay shows remaining attempts\n   - scoreDisplay updates current score\n6. If game is won/lost, GameUI shows appropriate end-state visuals",
+  "ui_design": {
+    "main_game_area": {
+      "description": "Central container displaying the current word state with underscores for unguessed letters and revealed letters for correct guesses",
+      "behavior": "Updates after each guess to reflect correct letters in their positions"
+    },
+    "keyboard_interface": {
+      "description": "Visual keyboard with A-Z buttons, styled to match game theme",
+      "behavior": "Buttons disable after being clicked. Correct guesses highlight green, incorrect highlight red. Accepts both on-screen clicks and physical keyboard input"
+    },
+    "attempts_counter": {
+      "description": "Numerical display showing remaining attempts (starts at 6)",
+      "behavior": "Decrements after each incorrect guess. Changes color when low (<=2)"
+    },
+    "score_display": {
+      "description": "Numerical display showing current score",
+      "behavior": "Increments when letters are guessed correctly. Animates on update"
+    },
+    "reset_button": {
+      "description": "Prominent button labeled 'New Game'",
+      "behavior": "Resets all game state and UI when clicked. Has hover/focus states"
+    },
+    "feedback_elements": {
+      "description": "Visual indicators for game state (win/lose messages, hangman drawing)",
+      "behavior": "Appears when game ends. Win shows confetti, lose shows sad face"
+    }
+  },
+  "state_management": {
+    "playing": {
+      "description": "Active game state",
+      "ui_behavior": "All controls active, real-time updates to displays"
+    },
+    "won": {
+      "description": "Player guessed all letters",
+      "ui_behavior": "Disables keyboard, shows win message, highlights word, plays celebration animation"
+    },
+    "lost": {
+      "description": "Player exhausted attempts",
+      "ui_behavior": "Disables keyboard, shows lose message, reveals full word, shows hangman graphic"
+    },
+    "transitions": {
+      "new_game": "Reset all states to initial values",
+      "correct_guess": "Update word display, increment score",
+      "incorrect_guess": "Update attempts counter, update keyboard"
+    }
+  },
+  "requirements_mapping": {
+    "Player guesses letters": "Implemented via keyboard interface (both on-screen and physical)",
+    "Display word state": "Main game area shows blanks/letters",
+    "Remaining attempts": "Attempts counter display",
+    "Guessed letters": "Keyboard highlights used letters",
+    "User-friendly interface": "Clean layout with intuitive controls",
+    "Reset button": "Prominent reset control",
+    "Scoring system": "Score display with increment logic",
+    "Word bank": "Handled by HangmanGame class",
+    "Visual feedback": "Color coding, animations, and end-state messages"
+  }
+}

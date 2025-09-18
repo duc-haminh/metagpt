@@ -1,0 +1,60 @@
+{
+  "architecture_description": "The architecture for the English Learning App is designed to be modular, scalable, and user-centric, focusing on progress tracking and user profile management. The backend is built with a RESTful API serving learning content and tracking user progress, while the frontend is a responsive web application built with HTML, CSS, and JavaScript. The system uses a relational database to store user profiles, progress data, and learning content. Key components include the User Profile Manager, Progress Tracker, Content Delivery System, and Feedback Engine. These components work together to provide a seamless learning experience with real-time progress updates and personalized feedback.",
+  "class_diagram": "classDiagram\n    class User {\n        +String userId\n        +String username\n        +String email\n        +String learningLevel\n        +Date joinDate\n        +updateProfile()\n        +getProfile()\n    }\n    class ProgressTracker {\n        +String userId\n        +Map<String, int> vocabularyProgress\n        +Map<String, int> grammarProgress\n        +Map<String, int> pronunciationProgress\n        +updateProgress()\n        +getProgressSummary()\n    }\n    class LearningContent {\n        +String contentId\n        +String type (vocabulary/grammar/pronunciation)\n        +String difficulty\n        +String data (JSON)\n        +getContent()\n    }\n    class FeedbackEngine {\n        +String userId\n        +String exerciseId\n        +String feedback\n        +generateFeedback()\n    }\n    User \"1\" -- \"1\" ProgressTracker: tracks\n    User \"1\" -- \"*\" LearningContent: accesses\n    ProgressTracker \"1\" -- \"*\" LearningContent: references\n    FeedbackEngine \"1\" -- \"1\" ProgressTracker: uses",
+  "data_flow": "1. User data flows from the frontend to the backend during registration/login, stored in the User table. 2. Learning content (vocabulary, grammar, pronunciation) is fetched from the Content Delivery System based on user level and progress. 3. During exercises, user responses are sent to the Feedback Engine for evaluation. 4. Progress Tracker receives updates from completed exercises and updates the user's progress metrics. 5. The frontend retrieves progress data to display in dashboards and charts. 6. All data exchanges use JSON format over HTTPS.",
+  "ui_design": {
+    "ProgressDashboard": {
+      "components": [
+        "ProgressChart (bar/line graphs)",
+        "AchievementBadges",
+        "SkillMeters (vocabulary/grammar/pronunciation)",
+        "CompletionPercentage"
+      ],
+      "behavior": "Auto-updates after each completed exercise. Charts show progress over time (days/weeks). Badges animate when earned. Skill meters fill progressively."
+    },
+    "UserProfile": {
+      "components": [
+        "AvatarSelector",
+        "LevelIndicator",
+        "PersonalInfoForm",
+        "LearningPreferences",
+        "AccountSettings"
+      ],
+      "behavior": "Editable fields with instant save feedback. Level indicator shows current proficiency. Preferences toggle between learning modes."
+    },
+    "ExerciseFeedback": {
+      "components": [
+        "Correct/IncorrectIndicator",
+        "ExplanationPanel",
+        "ProgressUpdateToast",
+        "NextButton"
+      ],
+      "behavior": "Instant visual feedback on answer submission. Detailed explanations appear for grammar exercises. Toast notification shows XP gained."
+    }
+  },
+  "state_management": {
+    "UserSession": "JWT tokens maintain authenticated state across sessions",
+    "LearningProgress": "Stored in database with local caching for offline access. Progress states include: NOT_STARTED, IN_PROGRESS, COMPLETED, MASTERED",
+    "ExerciseStates": {
+      "Vocabulary": "TRACKS: words learned, test scores, retention rate",
+      "Grammar": "TRACKS: concepts mastered, error patterns, exercise completion",
+      "Pronunciation": "TRACKS: attempts, accuracy scores, recording history"
+    },
+    "UIStates": "Manages active learning module, current exercise, feedback visibility, and progress animation states"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "User registration and login": "Implemented in User class and authentication flow",
+      "Progress tracking dashboard": "ProgressTracker class with UI components in ProgressDashboard",
+      "Responsive UI": "UI design accounts for mobile/desktop breakpoints"
+    },
+    "P1": {
+      "Pronunciation guides": "LearningContent type with audio data, tracked in pronunciationProgress",
+      "Progress tracking": "Core functionality of ProgressTracker with visualizations"
+    },
+    "P2": {
+      "Offline access": "Progress states cached locally, synced when online",
+      "Advanced speech recognition": "Future extension point in FeedbackEngine"
+    }
+  }
+}

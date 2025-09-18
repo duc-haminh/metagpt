@@ -1,0 +1,153 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify snake movement using arrow keys",
+      "steps": [
+        "Launch the game",
+        "Press the up arrow key",
+        "Observe snake movement direction"
+      ],
+      "expected_result": "Snake moves upwards when the up arrow key is pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify snake movement in all directions",
+      "steps": [
+        "Launch the game",
+        "Press each arrow key (up, down, left, right)",
+        "Observe snake movement direction for each key press"
+      ],
+      "expected_result": "Snake changes direction correctly for each arrow key press"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify food appears randomly on screen",
+      "steps": [
+        "Launch the game",
+        "Observe initial food position",
+        "Move snake to eat food",
+        "Observe new food position"
+      ],
+      "expected_result": "New food appears at a random location not occupied by the snake"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify snake growth when eating food",
+      "steps": [
+        "Launch the game",
+        "Note initial snake length",
+        "Move snake to eat food",
+        "Observe snake length"
+      ],
+      "expected_result": "Snake length increases by 1 segment after eating food"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify score increases when eating food",
+      "steps": [
+        "Launch the game",
+        "Note initial score",
+        "Move snake to eat food",
+        "Observe score"
+      ],
+      "expected_result": "Score increases by 1 point after eating food"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify game over when snake hits wall",
+      "steps": [
+        "Launch the game",
+        "Move snake towards wall until collision",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to game over state when snake hits wall"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify game over when snake hits itself",
+      "steps": [
+        "Launch the game",
+        "Grow snake to at least 4 segments",
+        "Make snake collide with its own body",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to game over state when snake hits itself"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify game state transitions (start -> play -> pause -> play -> game over)",
+      "steps": [
+        "Launch the game",
+        "Start game from start screen",
+        "Pause game during play",
+        "Resume game from pause",
+        "Trigger game over condition",
+        "Observe all state transitions"
+      ],
+      "expected_result": "Game correctly transitions through all defined states"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify increasing difficulty with score",
+      "steps": [
+        "Launch the game",
+        "Note initial snake speed",
+        "Eat multiple food items to increase score",
+        "Observe snake speed"
+      ],
+      "expected_result": "Snake speed increases as score gets higher"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify score display is visible and updates correctly",
+      "steps": [
+        "Launch the game",
+        "Verify score display is visible",
+        "Eat food items",
+        "Observe score updates"
+      ],
+      "expected_result": "Score is always visible and updates immediately when food is eaten"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify UI colors and visual feedback",
+      "steps": [
+        "Launch the game",
+        "Observe all UI elements",
+        "Eat food and trigger collisions",
+        "Observe visual feedback"
+      ],
+      "expected_result": "UI uses vibrant colors and provides clear visual feedback for all game events"
+    }
+  ],
+  "requirements_coverage": {
+    "Snake controlled by arrow keys": ["TC1", "TC2"],
+    "Food items appear randomly on the screen": ["TC3"],
+    "Snake grows when food is eaten": ["TC4"],
+    "Game over when snake hits walls or itself": ["TC6", "TC7"],
+    "Score tracking": ["TC5", "TC10"],
+    "Game states (start, pause, game over)": ["TC8"],
+    "Increasing difficulty as the score rises": ["TC9"],
+    "Colorful UI with score display": ["TC10", "TC11"]
+  },
+  "pass_criteria": {
+    "must_pass": ["TC1", "TC2", "TC3", "TC4", "TC5", "TC6", "TC7", "TC8"],
+    "should_pass": ["TC9", "TC10", "TC11"],
+    "acceptance_threshold": "All must_pass test cases must pass, and at least 80% of should_pass test cases must pass"
+  },
+  "test_environment": {
+    "os": "Windows 10/11 or macOS 10.15+",
+    "python_version": "Python 3.8+",
+    "pygame_version": "Pygame 2.0+",
+    "display": "Minimum 1024x768 resolution",
+    "input_device": "Keyboard with arrow keys"
+  },
+  "test_data": {
+    "initial_snake_position": "Center of game area",
+    "initial_snake_length": 3 segments,
+    "initial_snake_direction": "Right",
+    "initial_score": 0,
+    "food_characteristics": "10x10 pixel square, distinct color from snake"
+  }
+}

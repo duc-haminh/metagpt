@@ -1,0 +1,163 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify adding a new expense updates UI, in-memory data, and localStorage correctly",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Fill in the expense form with valid data (amount, category, date, description)",
+        "Click the 'Add Expense' button"
+      ],
+      "expected_results": [
+        "Expense appears in the expense list UI",
+        "In-memory expense list includes the new expense",
+        "localStorage data is updated to include the new expense",
+        "Summary section reflects the new total and category breakdown"
+      ]
+    },
+    {
+      "id": "TC2",
+      "description": "Verify editing an existing expense updates UI, in-memory data, and localStorage",
+      "steps": [
+        "Select an existing expense and click 'Edit'",
+        "Modify expense details in the form",
+        "Click the 'Save' or 'Update' button"
+      ],
+      "expected_results": [
+        "Expense list UI reflects updated details",
+        "In-memory expense list shows the updated expense",
+        "localStorage data is updated accordingly",
+        "Summary section updates to reflect changes"
+      ]
+    },
+    {
+      "id": "TC3",
+      "description": "Verify deleting an expense removes it from UI, in-memory data, and localStorage",
+      "steps": [
+        "Click the 'Delete' button on an expense",
+        "Confirm deletion if prompted"
+      ],
+      "expected_results": [
+        "Expense is removed from the expense list UI",
+        "In-memory expense list no longer contains the deleted expense",
+        "localStorage data no longer includes the deleted expense",
+        "Summary section updates to reflect the removal"
+      ]
+    },
+    {
+      "id": "TC4",
+      "description": "Verify data persistence across sessions",
+      "steps": [
+        "Add, edit, or delete expenses",
+        "Refresh the browser or restart the application"
+      ],
+      "expected_results": [
+        "Expenses persist and are correctly loaded from localStorage on app load",
+        "UI displays the persisted expenses",
+        "Summary statistics are accurate based on persisted data"
+      ]
+    },
+    {
+      "id": "TC5",
+      "description": "Verify summary statistics update correctly after data changes",
+      "steps": [
+        "Add multiple expenses across different categories",
+        "Edit or delete some expenses"
+      ],
+      "expected_results": [
+        "Summary section displays correct total expenses",
+        "Category breakdown reflects current data accurately",
+        "Statistics update immediately after each change"
+      ]
+    },
+    {
+      "id": "TC6",
+      "description": "Verify UI responsiveness and interaction between components",
+      "steps": [
+        "Resize browser window to mobile view",
+        "Interact with expense form, list, and summary",
+        "Use touch controls on mobile simulation"
+      ],
+      "expected_results": [
+        "UI layout adapts to different screen sizes",
+        "All interactive elements are accessible and functional",
+        "Data flow between UI and data model remains consistent"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "UIController": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC5",
+      "TC6"
+    ],
+    "ExpenseManager": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "Expense": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "localStorage": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "SummaryDisplay": [
+      "TC5"
+    ],
+    "ResponsiveLayout": [
+      "TC6"
+    ]
+  },
+  "pass_criteria": [
+    "All test cases execute successfully with expected results",
+    "Expenses are correctly added, edited, and deleted across UI, in-memory data, and localStorage",
+    "Data persists correctly across sessions",
+    "Summary statistics are accurate and update in real-time",
+    "UI layout adapts correctly to different screen sizes and devices"
+  ],
+  "test_environment": {
+    "browser": "Latest Chrome, Firefox, Edge, or Safari",
+    "OS": "Windows 10/11, macOS, Linux, or mobile OS for responsiveness testing",
+    "tools": "Browser developer tools, localStorage inspection tools",
+    "network": "Offline mode for local testing, no network required",
+    "device": "Desktop and mobile devices or emulators"
+  },
+  "test_data": [
+    {
+      "amount": 50,
+      "category": "Food",
+      "date": "2024-04-01",
+      "description": "Groceries"
+    },
+    {
+      "amount": 20,
+      "category": "Transportation",
+      "date": "2024-04-02",
+      "description": "Bus fare"
+    },
+    {
+      "amount": 150,
+      "category": "Hotel",
+      "date": "2024-04-03",
+      "description": "Weekend stay"
+    },
+    {
+      "amount": 75,
+      "category": "Food",
+      "date": "2024-04-04",
+      "description": "Dining out"
+    }
+  ]
+}

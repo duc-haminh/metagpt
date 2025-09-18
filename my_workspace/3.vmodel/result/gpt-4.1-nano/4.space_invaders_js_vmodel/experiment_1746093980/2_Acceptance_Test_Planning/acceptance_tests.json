@@ -1,0 +1,160 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify player can control the spaceship using arrow keys on desktop",
+      "steps": [
+        "Load the game on a desktop browser",
+        "Use left and right arrow keys to move the spaceship",
+        "Observe the spaceship's movement"
+      ],
+      "expected_result": "The spaceship moves smoothly left and right in response to arrow key presses without lag or unintended movement"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify player can control the spaceship using touch controls on mobile",
+      "steps": [
+        "Load the game on a mobile device",
+        "Use on-screen control buttons or touch gestures to move the spaceship",
+        "Observe the spaceship's movement"
+      ],
+      "expected_result": "The spaceship responds accurately to touch controls, moving left and right as intended"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify shooting mechanic with spacebar or touch button",
+      "steps": [
+        "While controlling the spaceship, press the spacebar (desktop) or tap the shoot button (mobile)",
+        "Observe the bullet being fired from the spaceship"
+      ],
+      "expected_result": "A bullet is fired immediately, traveling upward, and can destroy aliens upon collision"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify alien movement pattern (side-to-side and descent)",
+      "steps": [
+        "Start the game",
+        "Observe the top rows of aliens",
+        "Watch their movement over time"
+      ],
+      "expected_result": "Aliens move horizontally side-to-side, and when reaching screen edges, descend gradually downward"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify alien shooting at random intervals",
+      "steps": [
+        "Start the game and observe alien behavior",
+        "Monitor for alien projectiles being fired at irregular intervals"
+      ],
+      "expected_result": "Aliens shoot projectiles unpredictably at random intervals, adding challenge"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify collision detection between player bullets and aliens",
+      "steps": [
+        "Fire bullets towards alien rows",
+        "Ensure bullets collide with aliens",
+        "Observe alien destruction and score increment"
+      ],
+      "expected_result": "Bullets destroy aliens upon collision, and the score updates accordingly"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify collision detection between alien bullets and player ship",
+      "steps": [
+        "Allow aliens to shoot bullets",
+        "Observe if any alien bullets hit the player ship",
+        "Check for life decrement and visual feedback"
+      ],
+      "expected_result": "Player loses a life upon being hit, with appropriate visual and audio feedback"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify bunkers provide cover and are destructible",
+      "steps": [
+        "Start the game",
+        "Fire bullets or alien projectiles at bunkers",
+        "Observe bunker damage and destruction over hits"
+      ],
+      "expected_result": "Bunkers absorb hits and gradually destruct, providing cover until destroyed"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify score and lives display updates correctly",
+      "steps": [
+        "Play the game, destroying aliens and getting hit",
+        "Observe the score and lives HUD elements"
+      ],
+      "expected_result": "Score increases appropriately for destroyed aliens; lives decrease upon hits; display updates in real-time"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify game state transitions (start, pause, game over)",
+      "steps": [
+        "Start the game and verify gameplay begins",
+        "Pause the game and verify gameplay halts",
+        "Trigger game over condition (e.g., lives reach zero) and verify game over screen appears"
+      ],
+      "expected_result": "Game transitions correctly between start, pause, and game over states with appropriate UI overlays"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify UFO bonus appears intermittently and grants extra points",
+      "steps": [
+        "Play the game over multiple levels",
+        "Observe for UFO appearance",
+        "Shoot the UFO and verify bonus points are awarded"
+      ],
+      "expected_result": "UFO appears at intervals, and shooting it grants bonus points, adding to total score"
+    },
+    {
+      "id": "TC12",
+      "description": "Verify difficulty increases with level progression",
+      "steps": [
+        "Complete initial levels",
+        "Observe alien speed, shooting frequency, and other parameters as levels increase"
+      ],
+      "expected_result": "Alien movement speed and shooting rate increase with each level, maintaining challenge"
+    }
+  ],
+  "requirements_coverage": {
+    "Player ship control via keyboard and touch": [
+      "TC1",
+      "TC2"
+    ],
+    "Alien movement and descent pattern": [
+      "TC4"
+    ],
+    "Shooting mechanics for player and aliens": [
+      "TC3",
+      "TC6",
+      "TC7"
+    ],
+    "Bunkers as destructible cover": [
+      "TC8"
+    ],
+    "Score and lives tracking": [
+      "TC9"
+    ],
+    "Game states management (start, pause, game over)": [
+      "TC10"
+    ],
+    "Alien shooting at random intervals": [
+      "TC5"
+    ],
+    "UFO bonus appearance": [
+      "TC11"
+    ],
+    "Difficulty scaling with levels": [
+      "TC12"
+    ],
+    "Responsive UI design for desktop and mobile": [
+      "TC1",
+      "TC2",
+      "TC10"
+    ]
+  },
+  "pass_criteria": "All test cases pass with expected results, indicating the game functions correctly across controls, gameplay mechanics, UI updates, and state transitions. No critical bugs or issues remain unresolved. The game provides a smooth, engaging experience consistent with the product requirements.",
+  "test_environment": "Testing should be conducted on multiple devices including desktop browsers (Chrome, Firefox, Edge) and mobile devices (iOS and Android smartphones and tablets). The environment should have a stable internet connection, modern browsers supporting HTML5 Canvas, and audio capabilities enabled. Testing should include both keyboard and touch input methods, with screen sizes ranging from small mobile screens to large desktop monitors. Developer tools should be available for debugging if needed.",
+  "test_data": "No specific external test data is required. Test scenarios involve gameplay actions such as moving, shooting, and observing game responses. Predefined game levels and configurations are used to verify progression and difficulty scaling. Testers may use standard game controls and observe scoring, lives, and game state changes during gameplay."
+}

@@ -1,0 +1,66 @@
+{
+  "architecture_description": "Client-side MVC architecture with browser-native technologies. Components: GameManager (controller), WordManager (model), UIRenderer (view). Data persistence through localStorage. Decoupled modules communicate through custom events. Progressive enhancement strategy with fallback to static word list when API unavailable.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        -currentWord: string\n        -guessedLetters: array\n        -incorrectCount: number\n        -score: number\n        +startNewGame()\n        +processGuess(letter)\n        +checkWinCondition()\n        +updateScore()\n    }\n    class WordManager {\n        -wordList: array\n        +fetchWord(difficulty)\n        +getRandomWord()\n    }\n    class UIRenderer {\n        -canvasElement: HTMLCanvasElement\n        +updateHangman(stage)\n        +updateWordDisplay(maskedWord)\n        +highlightKeyboard(letter, status)\n        +showGameOver(message)\n    }\n    class ScoreManager {\n        +saveScore(difficulty, score)\n        +getHighScores()\n        +resetScores()\n    }\n    GameManager --> WordManager : fetches\n    GameManager --> UIRenderer : updates\n    GameManager --> ScoreManager : persists\n    UIRenderer --> GameManager : event listeners",
+  "data_flow": "1. User selects difficulty -> WordManager fetches appropriate word\n2. GameManager initializes game state with word\n3. UIRenderer displays initial empty word slots\n4. User input (keyboard/virtual click) -> GameManager validates guess\n5. GameManager updates guessedLetters/incorrectCount\n6. UIRenderer updates display based on new state\n7. On win/lose -> ScoreManager persists results\n8. UI displays updated score and restart option",
+  "ui_design": {
+    "Header": {
+      "Title": "Fixed position h1 with drop shadow",
+      "ScoreDisplay": "Right-aligned badge showing current session score with pulse animation on update"
+    },
+    "MainArea": {
+      "HangmanCanvas": "SVG-based drawing with 6 path groups (body parts) controlled via CSS classes. Each incorrect guess reveals next part with CSS transition",
+      "WordDisplay": "Flex container with centered underscore elements that flip to letters using rotateX animation",
+      "VirtualKeyboard": "Grid layout buttons (6 columns) with :disabled states and color-coded feedback (green=correct, red=incorrect)",
+      "IncorrectLetters": "Floating label below word display showing red-bordered letters with shake animation on new entries"
+    },
+    "Footer": {
+      "DifficultySelector": "Material-style dropdown with difficulty-specific badges (Easy: green, Medium: orange, Hard: red)",
+      "RestartButton": "Circular FAB button with hover scale effect. Disabled during active gameplay"
+    },
+    "ResponsiveRules": [
+      "Mobile: Single-column layout with canvas scaling",
+      "Tablet: Right panel stacks below canvas",
+      "Desktop: Split-screen layout with 40/60 ratio"
+    ]
+  },
+  "state_management": {
+    "GameState": {
+      "active": "boolean (game in progress)",
+      "word": "encrypted string",
+      "guessed": "array of letters",
+      "incorrectRemaining": "number (6 - incorrectCount)",
+      "difficulty": "enum (easy/medium/hard)"
+    },
+    "Persistence": {
+      "scores": "localStorage key 'hangmanScores' storing JSON {easy: {wins, losses}, ...}",
+      "lastDifficulty": "localStorage key 'lastDifficulty' for session continuity"
+    },
+    "Transitions": {
+      "newGame": "Resets state except persisted scores",
+      "win": "Triggers confetti animation + score increment",
+      "lose": "Reveals word with fade-in animation",
+      "restart": "Partial reset maintaining difficulty choice"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "WordSelection": "WordManager class with fetch/fallback",
+      "LetterValidation": "GameManager.processGuess() method",
+      "HangmanVisual": "UIRenderer.updateHangman() with SVG stages",
+      "Win/Lose": "GameManager.checkWinCondition() + UI modal",
+      "Restart": "Footer button binding to GameManager.reset()"
+    },
+    "P1": {
+      "Difficulty": "Word length ranges (easy:4-5, medium:6-7, hard:8+)",
+      "ScoreTracking": "ScoreManager class with localStorage",
+      "ResponsiveUI": "CSS grid layouts with media queries",
+      "LetterFeedback": "Virtual keyboard color coding + incorrect list"
+    },
+    "P2": {
+      "APIIntegration": "WordManager.fetchWord() with timeout fallback",
+      "Animations": "CSS keyframes for element transitions",
+      "SocialSharing": "Not implemented (future extension)",
+      "SoundEffects": "Web Audio API hooks commented in code"
+    }
+  }
+}

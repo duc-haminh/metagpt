@@ -1,0 +1,61 @@
+{
+  "architecture_description": "The Expense Tracker application follows a client-side architecture built with HTML, CSS, and JavaScript. The application is divided into several key components: 1) Data Model - manages expense data and interactions with local storage, 2) UI Components - handles all user interface elements and their behavior, 3) Data Visualization - manages charts and graphs for expense analysis, 4) Budget Manager - tracks and reports on budget status, and 5) Export Manager - handles data export functionality. The architecture is designed to be modular, with clear separation of concerns between data management, presentation, and user interaction layers.",
+  "class_diagram": "classDiagram\n    class Expense {\n        +String id\n        +String category\n        +Number amount\n        +Date date\n        +String description\n        +constructor(category, amount, date, description)\n        +getFormattedDate() String\n    }\n    \n    class ExpenseManager {\n        +Expense[] expenses\n        +addExpense(expense) void\n        +deleteExpense(id) void\n        +updateExpense(id, newData) void\n        +getExpenses() Expense[]\n        +getExpensesByCategory(category) Expense[]\n        +getExpensesByDateRange(startDate, endDate) Expense[]\n        +getTotalExpenses() Number\n    }\n    \n    class LocalStorageManager {\n        +saveExpenses(expenses) void\n        +loadExpenses() Expense[]\n        +clearExpenses() void\n    }\n    \n    class BudgetManager {\n        +Number budget\n        +setBudget(amount) void\n        +getBudget() Number\n        +getRemainingBudget() Number\n        +getBudgetStatus() String\n    }\n    \n    class DataVisualization {\n        +renderCategoryChart() void\n        +renderTimeSeriesChart() void\n        +renderBudgetChart() void\n        +updateCharts() void\n    }\n    \n    class ExportManager {\n        +exportToCSV() void\n        +generateCSVData() String\n    }\n    \n    class UI {\n        +renderExpenseTable() void\n        +renderAddExpenseForm() void\n        +renderFilterControls() void\n        +renderBudgetControls() void\n        +handleFormSubmit() void\n        +handleFilterChange() void\n        +updateUI() void\n    }\n    \n    ExpenseManager --> LocalStorageManager\n    ExpenseManager --> BudgetManager\n    UI --> ExpenseManager\n    UI --> DataVisualization\n    UI --> ExportManager\n    DataVisualization --> ExpenseManager\n    BudgetManager --> ExpenseManager\n    ExportManager --> ExpenseManager",
+  "data_flow": "1. User adds new expense through UI form -> UI sends data to ExpenseManager -> ExpenseManager validates and stores expense -> ExpenseManager updates LocalStorageManager -> UI updates table and charts\n2. User applies filters -> UI requests filtered data from ExpenseManager -> ExpenseManager returns filtered expenses -> UI updates table and DataVisualization updates charts\n3. User sets budget -> UI updates BudgetManager -> BudgetManager calculates budget status -> UI displays budget information\n4. User exports data -> UI calls ExportManager -> ExportManager gets data from ExpenseManager -> ExportManager generates and downloads CSV file\n5. On app load -> LocalStorageManager loads saved expenses -> ExpenseManager initializes with saved data -> UI renders all components with initial data",
+  "ui_design": {
+    "add_expense_form": {
+      "description": "Form with fields for category (dropdown), amount (number input), date (date picker), and description (text input). Includes validation for required fields and numeric amount. On submit, adds expense and clears form.",
+      "behavior": "Validates inputs, shows error messages for invalid data, submits to ExpenseManager on success"
+    },
+    "expense_table": {
+      "description": "Sortable table displaying all expenses with columns for category, amount, date, and description. Includes delete button for each row.",
+      "behavior": "Updates dynamically when expenses change, supports sorting by column, confirms before deletion"
+    },
+    "filter_controls": {
+      "description": "Set of controls including category dropdown, date range picker, and amount range slider for filtering expenses",
+      "behavior": "Applies filters in real-time as they change, updates both table and charts"
+    },
+    "budget_section": {
+      "description": "Displays current budget, total expenses, remaining budget, and visual budget status indicator",
+      "behavior": "Updates when expenses change or budget is modified, shows warning when approaching budget limit"
+    },
+    "charts_section": {
+      "description": "Three chart components: 1) Pie chart of expenses by category, 2) Bar chart of expenses over time, 3) Budget vs actual comparison chart",
+      "behavior": "Updates when data changes, supports tooltips and interactive elements"
+    },
+    "export_button": {
+      "description": "Button to export current view of expense data to CSV file",
+      "behavior": "Triggers CSV generation and download, shows success notification"
+    },
+    "responsive_layout": {
+      "mobile": "Single column layout with collapsible sections, hamburger menu for navigation, larger touch targets",
+      "tablet": "Two column layout with filters in sidebar, medium-sized UI elements",
+      "desktop": "Three column layout with persistent filters and charts, compact UI elements"
+    }
+  },
+  "state_management": {
+    "expense_data": "Managed by ExpenseManager class, persisted in LocalStorageManager, acts as single source of truth",
+    "filter_state": "Tracked by UI component, applied to ExpenseManager queries, does not persist between sessions",
+    "budget_state": "Managed by BudgetManager class, persisted in local storage along with expenses",
+    "ui_state": "Includes which components are visible/expanded, current sort column/direction, managed by UI class",
+    "chart_state": "Maintained by DataVisualization class, includes current chart types and time periods being displayed"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Add expense with category, amount, and date": "Implemented in add_expense_form UI component and ExpenseManager class",
+      "View expense history in a table": "Implemented in expense_table UI component",
+      "Filter expenses by category, date, or amount": "Implemented in filter_controls UI component and ExpenseManager query methods",
+      "Calculate total expenses and track budget": "Implemented in BudgetManager class and budget_section UI component",
+      "Local storage for data persistence": "Implemented in LocalStorageManager class",
+      "Responsive design for mobile and desktop": "Implemented in responsive_layout UI design"
+    },
+    "P1": {
+      "Data visualization (charts/graphs)": "Implemented in DataVisualization class and charts_section UI component",
+      "Export data to CSV": "Implemented in ExportManager class and export_button UI component"
+    },
+    "P2": {
+      "Advanced filtering options": "Could be added as future enhancement to filter_controls",
+      "Multi-user support": "Would require significant architecture changes including server component"
+    }
+  }
+}

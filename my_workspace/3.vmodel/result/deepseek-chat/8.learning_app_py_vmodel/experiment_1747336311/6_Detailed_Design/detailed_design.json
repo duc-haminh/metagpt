@@ -1,0 +1,380 @@
+{
+  "component_specs": {
+    "Web_Frontend": {
+      "modules": {
+        "Dashboard": "Responsive dashboard displaying user progress, recommendations, and quick access to all modules. Built with React using Chart.js for visualizations.",
+        "Vocabulary_Module": "Interactive flashcards, word lists, and quizzes with spaced repetition scheduling. Includes audio playback and image associations.",
+        "Grammar_Module": "Rule explanations with contextual examples, interactive exercises with immediate feedback, and progress tracking per grammar point.",
+        "Pronunciation_Module": "Real-time speech analysis with waveform visualization, phoneme-level feedback, and comparison tools with native speaker models.",
+        "Conversation_Module": "Chat-like interface with AI partner, topic selection, and post-conversation analysis highlighting strengths/weaknesses."
+      },
+      "tech_stack": "React 18, Redux Toolkit, Web Audio API, Socket.IO, Material-UI"
+    },
+    "API_Gateway": {
+      "routes": {
+        "Auth_Router": "Handles all authentication requests with rate limiting (100 req/min). JWT validation for protected routes.",
+        "Content_Router": "Routes content requests with caching headers (max-age=3600). Versioned endpoints for content updates.",
+        "Exercise_Router": "Load-balanced exercise requests with priority queuing for premium users.",
+        "Speech_Router": "WebSocket endpoint for real-time audio streaming with compression.",
+        "Conversation_Router": "Maintains conversation state with sticky sessions for dialog continuity."
+      },
+      "tech_stack": "Nginx, Kong API Gateway, Redis rate limiting"
+    },
+    "User_Management": {
+      "services": {
+        "Auth_Service": "OAuth 2.0 implementation with JWT (HS256). Password hashing with Argon2id (3 iterations, 64MB memory).",
+        "Profile_Service": "Manages user metadata, preferences, and learning goals. GDPR-compliant data handling.",
+        "Session_Manager": "Redis-backed session store with 30-minute TTL renewal. Tracks active devices with geolocation."
+      },
+      "tech_stack": "Spring Boot, Redis, Java JWT"
+    },
+    "Content_Delivery": {
+      "services": {
+        "Vocabulary_Service": "Manages 50,000+ word database with CEFR levels, collocations, and multilingual definitions.",
+        "Grammar_Service": "Structured grammar points (500+) with dependency graphs for progressive learning paths.",
+        "Media_Service": "CDN-integrated delivery of audio/video assets with adaptive bitrate streaming."
+      },
+      "tech_stack": "Node.js, PostgreSQL, Cloudflare CDN"
+    },
+    "Exercise_Generator": {
+      "services": {
+        "Grammar_Engine": "Rule-based generator creating 15+ exercise types (gap fill, reordering, error correction) with parameterized difficulty.",
+        "Spaced_Repetition": "Adaptive scheduler adjusting intervals based on response time and confidence metrics.",
+        "Difficulty_Calculator": "Dynamic difficulty using Elo-like rating system with content complexity factors."
+      },
+      "tech_stack": "Python 3.9, NumPy, SciPy"
+    },
+    "Speech_Processing": {
+      "services": {
+        "Audio_Capture": "WebRTC-based capture with noise suppression (RNNoise). 16kHz/16bit PCM encoding.",
+        "Speech_Recognition": "Dual-mode: on-device Vosk for basic, cloud ASR (Google) for premium users.",
+        "Pronunciation_Scoring": "Phoneme-level scoring (0-100) with formant analysis and stress pattern detection."
+      },
+      "tech_stack": "WebRTC, Vosk, Google Speech API"
+    },
+    "Conversation_AI": {
+      "services": {
+        "Dialog_Manager": "Maintains conversation state with 10-turn memory using attention mechanisms.",
+        "Response_Generator": "Hybrid approach: template-based for beginners, GPT-3.5 for advanced learners.",
+        "Context_Analyzer": "Real-time assessment of vocabulary level, grammatical errors, and fluency metrics."
+      },
+      "tech_stack": "Rasa, GPT-3.5 API, spaCy"
+    },
+    "Analytics": {
+      "services": {
+        "Progress_Tracker": "Timeseries database of all learning events with rollup aggregations (daily/weekly).",
+        "Recommendation_Engine": "Content-based filtering with knowledge gap analysis using exponential decay (halflife=7d).",
+        "Reporting_Service": "Generates PDF/CSV reports with A/B testing metrics for adaptive learning paths."
+      },
+      "tech_stack": "TimescaleDB, Apache Spark"
+    },
+    "Gamification": {
+      "services": {
+        "Achievement_Service": "200+ unlockable achievements with progressive levels (bronze/silver/gold).",
+        "Badge_Awarder": "Real-time event processing with complex condition evaluation (streaks, mastery).",
+        "Leaderboard": "Weekly/monthly rankings with anti-cheat validation and percentile grouping."
+      },
+      "tech_stack": "Kafka, Redis Sorted Sets"
+    },
+    "Admin_Console": {
+      "services": {
+        "User_Management": "Bulk operations with audit logging. Role-based access control (5 permission levels).",
+        "Content_Management": "WYSIWYG editor with version history and scheduled publishing.",
+        "System_Monitoring": "Integrated with Prometheus alerts (PagerDuty integration)."
+      },
+      "tech_stack": "React Admin, Keycloak"
+    }
+  },
+  "detailed_algorithms": {
+    "authentication_flow": {
+      "steps": [
+        "1. Frontend sends email/password to /auth/login",
+        "2. API Gateway validates payload structure",
+        "3. Auth Service verifies credentials against Argon2id hash",
+        "4. Session Manager creates Redis entry with user agent fingerprint",
+        "5. JWT issued (exp=24h) with roles in claims",
+        "6. Subsequent requests validated via Redis session check"
+      ],
+      "security": "CSRF tokens, HTTPS mandatory, password complexity enforcement (zxcvbn score >=3)"
+    },
+    "spaced_repetition": {
+      "algorithm": "Adapted SM-2 with difficulty factor (DF):",
+      "formula": "next_review = previous_interval * (1 + (3 - DF) * 0.5)",
+      "parameters": {
+        "DF_calculation": "weighted average of: response_time (40%), confidence_score (30%), error_count (30%)",
+        "initial_interval": "4 hours for DF=3, 1 day for DF=2, 3 days for DF=1",
+        "maximum_interval": "90 days cap with 10% random variance"
+      }
+    },
+    "grammar_exercise_generation": {
+      "process": [
+        "1. Query user's mastery level for target grammar point (0-100)",
+        "2. Select exercise type based on complexity matrix",
+        "3. Generate 3-5 distractors using: common errors (50%), semantic similarity (30%), random (20%)",
+        "4. Apply difficulty modifiers: sentence length, clause count, vocabulary level",
+        "5. Validate through grammar checker (LanguageTool)"
+      ],
+      "example": "Present perfect exercises for level B1: gap-fill with 8-12 word sentences, 1 subordinate clause, A2 vocabulary"
+    },
+    "pronunciation_scoring": {
+      "metrics": [
+        "Phoneme accuracy (DTW distance to model)",
+        "Speech rate (syllables/sec vs native benchmark)",
+        "Pitch contour correlation (Pearson r)",
+        "Pause frequency (unnatural gaps)",
+        "Stress pattern match (dynamic programming)"
+      ],
+      "scoring": "Composite score = 0.5*phoneme + 0.2*rate + 0.15*pitch + 0.1*pause + 0.05*stress"
+    },
+    "conversation_response": {
+      "pipeline": [
+        "1. Intent classification (BERT-based, 50+ intents)",
+        "2. Error detection (spaCy dependency parser)",
+        "3. Context embedding (Sentence-BERT)",
+        "4. Response generation: templates for A1-A2, GPT-3.5 for B1+",
+        "5. Safety filtering (Perspective API)",
+        "6. Complexity adjustment (Flesch-Kincaid targeting user level \u00b10.5)"
+      ]
+    },
+    "progress_tracking": {
+      "calculations": {
+        "vocabulary": "Known words = \u03a3(1 - e^(-encounters/3)) for all words with score >70",
+        "grammar": "Mastery per topic = 100 * (correct - 0.5*errors) / attempts (min 10)",
+        "pronunciation": "30-day rolling average of daily practice scores",
+        "fluency": "Words/minute in conversation with <2s pauses"
+      }
+    },
+    "gamification_rules": {
+      "achievement_types": [
+        "Streaks: consecutive days (3/7/30)",
+        "Milestones: words learned (100/500/1000)",
+        "Mastery: grammar points completed (10/25/50)",
+        "Challenge: pronunciation scores >90 (5/15/30)"
+      ],
+      "scoring": "XP = vocabulary * 0.4 + grammar * 0.3 + pronunciation * 0.2 + fluency * 0.1"
+    }
+  },
+  "data_structures": {
+    "User_Schema": {
+      "User": {
+        "user_id": "UUIDv4",
+        "email": "string(254) unique",
+        "password_hash": "argon2id string",
+        "cefr_level": "enum(A1,A2,B1,B2,C1,C2)",
+        "learning_goals": "string[]",
+        "preferences": "JSONB"
+      },
+      "Session": {
+        "session_id": "UUIDv7",
+        "user_id": "FK",
+        "device_fingerprint": "sha256",
+        "geoip": "point",
+        "expires_at": "timestamptz"
+      }
+    },
+    "Content_Schemas": {
+      "Vocabulary": {
+        "word_id": "serial",
+        "lemma": "string",
+        "cefr_level": "enum",
+        "definitions": "JSONB[]",
+        "collocations": "string[]",
+        "audio_url": "string"
+      },
+      "Grammar_Point": {
+        "grammar_id": "serial",
+        "title": "string",
+        "explanation": "text",
+        "dependencies": "int[]",
+        "difficulty_score": "int(1-5)"
+      }
+    },
+    "Exercise_Schemas": {
+      "Exercise": {
+        "exercise_id": "UUID",
+        "type": "enum(gap_fill,reordering,...)",
+        "content": "JSONB",
+        "target_grammar": "int[]",
+        "target_vocab": "int[]",
+        "difficulty": "float"
+      },
+      "Attempt": {
+        "attempt_id": "UUIDv7",
+        "user_id": "FK",
+        "exercise_id": "FK",
+        "response": "JSONB",
+        "score": "float",
+        "time_taken": "interval"
+      }
+    },
+    "Analytics_Schemas": {
+      "Progress_Snapshot": {
+        "snapshot_id": "UUIDv7",
+        "user_id": "FK",
+        "date": "date",
+        "metrics": "JSONB"
+      },
+      "Recommendation": {
+        "recommendation_id": "UUID",
+        "user_id": "FK",
+        "content_type": "enum",
+        "content_ids": "int[]",
+        "priority": "int",
+        "expires_at": "timestamptz"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "API_Endpoints": {
+      "auth": {
+        "POST /auth/login": {
+          "request": {
+            "email": "string",
+            "password": "string",
+            "device_id": "string"
+          },
+          "response": {
+            "token": "JWT",
+            "user_id": "UUID",
+            "cefr_level": "string"
+          }
+        }
+      },
+      "vocabulary": {
+        "GET /vocabulary/next": {
+          "params": {
+            "limit": "number",
+            "cefr_range": "string"
+          },
+          "response": {
+            "words": "Word[]",
+            "next_review": "timestamp"
+          }
+        }
+      },
+      "grammar": {
+        "POST /grammar/exercise": {
+          "request": {
+            "grammar_point": "number",
+            "difficulty": "number"
+          },
+          "response": {
+            "exercise": "Exercise",
+            "attempt_id": "UUID"
+          }
+        }
+      },
+      "speech": {
+        "WS /speech/stream": {
+          "protocol": "WebSocket",
+          "messages": {
+            "audio": "base64",
+            "score": "float",
+            "feedback": "string[]"
+          }
+        }
+      },
+      "conversation": {
+        "POST /conversation/start": {
+          "response": {
+            "session_id": "UUID",
+            "topic": "string"
+          }
+        }
+      }
+    },
+    "Database_Schema": {
+      "tables": [
+        {
+          "name": "users",
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "uuid",
+              "pk": true
+            },
+            {
+              "name": "email",
+              "type": "varchar(254)",
+              "unique": true
+            },
+            {
+              "name": "password_hash",
+              "type": "varchar(97)"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamptz",
+              "default": "now()"
+            }
+          ]
+        },
+        {
+          "name": "vocabulary_progress",
+          "columns": [
+            {
+              "name": "progress_id",
+              "type": "serial",
+              "pk": true
+            },
+            {
+              "name": "user_id",
+              "type": "uuid",
+              "fk": "users.user_id"
+            },
+            {
+              "name": "word_id",
+              "type": "integer",
+              "fk": "vocabulary.word_id"
+            },
+            {
+              "name": "score",
+              "type": "numeric(5,2)"
+            },
+            {
+              "name": "next_review",
+              "type": "timestamptz"
+            }
+          ],
+          "indexes": [
+            "(user_id, next_review)"
+          ]
+        }
+      ]
+    },
+    "External_Integrations": {
+      "Speech_API": {
+        "interface": {
+          "recognize": {
+            "input": "base64 audio (16kHz PCM)",
+            "output": {
+              "text": "string",
+              "confidence": "float",
+              "words": "array{word, start, end}"
+            }
+          }
+        },
+        "providers": [
+          "Google",
+          "AWS",
+          "Vosk"
+        ]
+      },
+      "Conversation_AI": {
+        "interface": {
+          "generate_response": {
+            "input": {
+              "history": "array{role, content}",
+              "user_level": "string"
+            },
+            "output": {
+              "response": "string",
+              "feedback": "object",
+              "metrics": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

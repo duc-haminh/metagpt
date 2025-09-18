@@ -1,0 +1,50 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lord of the Rings: Frodo's Journey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="title-header">
+            <div class="elvish-script">~* The Ring's Journey *~</div>
+            <button class="menu-button" onclick="GameEngine.toggleMenu()">☰</button>
+        </header>
+        
+        <div class="main-content">
+            <div class="text-panel" aria-live="polite">
+                <div id="main-text"></div>
+            </div>
+            
+            <div class="choices-panel">
+                <div id="choices"></div>
+            </div>
+        </div>
+
+        <div class="inventory-panel">
+            <div class="inventory-header" onclick="UIManager.toggleInventory()">
+                🎒 Inventory <span id="item-count">0</span>
+            </div>
+            <div id="inventory-items" class="inventory-items"></div>
+        </div>
+
+        <div class="save-indicator">
+            <div id="save-icon">💍</div>
+            <span id="save-time"></span>
+        </div>
+
+        <div id="menu-overlay" class="menu-overlay">
+            <div class="menu-content">
+                <button onclick="GameEngine.saveGame()">Save Journey</button>
+                <button onclick="GameEngine.loadGame()">Continue Journey</button>
+                <button onclick="GameEngine.startNewGame()">New Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify that user input via keyboard/touch correctly moves the Player ship and triggers shooting, and that these actions update the game state accordingly.",
+      "preconditions": "Game is in 'Start' or 'Playing' state.",
+      "steps": [
+        "Simulate keyboard/touch input for move left, move right, and shoot.",
+        "Observe Player ship movement and bullet creation.",
+        "Check game state updates for position and active bullets."
+      ],
+      "expected_results": [
+        "Player ship moves left/right as per input.",
+        "Bullets are instantiated and move upward from Player position.",
+        "Game state reflects the actions without errors."
+      ]
+    },
+    {
+      "id": "TC002",
+      "description": "Ensure that Player bullets collide with aliens and update scores and alien states appropriately.",
+      "preconditions": "Player has bullets on screen; aliens are within collision range.",
+      "steps": [
+        "Fire bullets towards alien fleet.",
+        "Allow game to update and process collisions.",
+        "Verify collision detection triggers and updates alien and score states."
+      ],
+      "expected_results": [
+        "Collided aliens are marked as destroyed or damaged.",
+        "Score increases based on destroyed aliens.",
+        "Bullets are removed upon collision."
+      ]
+    },
+    {
+      "id": "TC003",
+      "description": "Verify that alien bullets collide with the Player ship and reduce lives accordingly.",
+      "preconditions": "Aliens are shooting bullets; Player is active on screen.",
+      "steps": [
+        "Allow aliens to shoot bullets at Player.",
+        "Simulate collision between alien bullets and Player ship.",
+        "Observe game state updates for lives and game over conditions."
+      ],
+      "expected_results": [
+        "Player ship detects collision and loses a life.",
+        "Game UI updates lives count.",
+        "If lives reach zero, game transitions to 'GameOver' state."
+      ]
+    },
+    {
+      "id": "TC004",
+      "description": "Test collision detection between bullets and bunkers, ensuring bunker damage states update correctly.",
+      "preconditions": "Bunkers are present; bullets are in motion towards bunkers.",
+      "steps": [
+        "Fire bullets from Player and aliens towards bunkers.",
+        "Allow game to process collisions.",
+        "Check bunker damage states and visual updates."
+      ],
+      "expected_results": [
+        "Bunkers show damage after being hit.",
+        "Bullets are removed upon collision.",
+        "Bunkers remain destructible until damage threshold."
+      ]
+    },
+    {
+      "id": "TC005",
+      "description": "Verify that the game state transitions correctly from 'Start' to 'Playing', 'Paused', and 'GameOver' based on user actions and game events.",
+      "preconditions": "Game is initialized.",
+      "steps": [
+        "Start the game from the start screen.",
+        "Pause the game during play.",
+        "Resume the game from pause.",
+        "Simulate game over condition (e.g., player loses all lives)."
+      ],
+      "expected_results": [
+        "Game transitions to 'Playing' after start.",
+        "Game pauses and UI overlay appears when paused.",
+        "Game resumes correctly after unpause.",
+        "Game transitions to 'GameOver' upon losing all lives, with appropriate UI overlay."
+      ]
+    },
+    {
+      "id": "TC006",
+      "description": "Ensure that the UFO appears intermittently, moves across the top, and can be shot to increase score.",
+      "preconditions": "Game is in 'Playing' state.",
+      "steps": [
+        "Wait for UFO to appear based on timing logic.",
+        "Observe UFO movement across the top of the screen.",
+        "Simulate shooting the UFO.",
+        "Verify score increases accordingly."
+      ],
+      "expected_results": [
+        "UFO appears at scheduled intervals.",
+        "UFO moves smoothly across the top.",
+        "Shooting the UFO destroys it and updates score with bonus points."
+      ]
+    },
+    {
+      "id": "TC007",
+      "description": "Test level progression and difficulty scaling, verifying increased alien speed and shooting frequency.",
+      "preconditions": "Player completes current level or triggers level change.",
+      "steps": [
+        "Advance to next level.",
+        "Observe alien movement speed and shooting behavior.",
+        "Verify that difficulty parameters are scaled appropriately."
+      ],
+      "expected_results": [
+        "Alien speed increases with level.",
+        "Alien shooting frequency increases.",
+        "Game difficulty scales smoothly without errors."
+      ]
+    }
+  ],
+  "component_coverage": {
+    "Game Engine": [
+      "TC001",
+      "TC005",
+      "TC006",
+      "TC007"
+    ],
+    "Input Handler": [
+      "TC001"
+    ],
+    "Renderer": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC006"
+    ],
+    "Collision Detector": [
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC006"
+    ],
+    "UI Manager": [
+      "TC001",
+      "TC005",
+      "TC006",
+      "TC007"
+    ],
+    "Player": [
+      "TC001",
+      "TC002",
+      "TC003"
+    ],
+    "Alien": [
+      "TC002",
+      "TC004",
+      "TC007"
+    ],
+    "Bullet": [
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC006"
+    ],
+    "Bunker": [
+      "TC004"
+    ],
+    "UFO": [
+      "TC006"
+    ],
+    "Data Flow": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007"
+    ]
+  },
+  "pass_criteria": "All test cases execute successfully with expected interactions between components, no critical errors or inconsistencies observed, and game states transition correctly. Visual and functional behaviors match specifications, ensuring seamless integration of all modules.",
+  "test_environment": {
+    "hardware": "Desktop and mobile devices with modern browsers (Chrome, Firefox, Edge, Safari).",
+    "software": "Web server hosting the game, latest versions of Chrome, Firefox, Edge, Safari.",
+    "tools": "Browser developer tools for debugging, network monitoring, and performance profiling.",
+    "network": "Stable internet connection for loading resources and testing responsiveness."
+  },
+  "test_data": {
+    "user_inputs": [
+      {
+        "type": "keyboard",
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "Space"
+        ]
+      },
+      {
+        "type": "touch",
+        "zones": [
+          "left",
+          "right",
+          "shoot"
+        ]
+      }
+    ],
+    "initial_game_state": "Game loaded at start screen with default settings.",
+    "test_scenarios": [
+      "Simulated rapid firing and movement commands.",
+      "Alien fleet positioned for collision testing.",
+      "Bunkers with predefined damage thresholds.",
+      "UFO appearance timing set for testing."
+    ],
+    "score_thresholds": "Various scores to verify scoring system updates correctly."
+  }
+}

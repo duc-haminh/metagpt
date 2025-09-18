@@ -1,0 +1,209 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "purpose": "Central controller managing game flow and component coordination",
+      "dependencies": [
+        "GameState",
+        "Snake",
+        "Food",
+        "CollisionSystem",
+        "InputHandler",
+        "UIManager"
+      ],
+      "methods": {
+        "startGame": "Initializes all components and starts game loop",
+        "stopGame": "Stops game loop and cleans up resources",
+        "update": "Main game loop processor calling movement, collision checks and state updates",
+        "handleInput": "Receives normalized input from InputHandler and delegates to Snake"
+      },
+      "events": {
+        "state_change": "Emits game state transitions (RUNNING/PAUSED/GAME_OVER)",
+        "score_update": "Triggers on food consumption with new score value"
+      }
+    },
+    "CanvasRenderer": {
+      "purpose": "Handles all visual rendering operations",
+      "dependencies": [
+        "GameState"
+      ],
+      "methods": {
+        "drawGrid": "Renders game grid with configurable cell size",
+        "drawSnake": "Draws snake body with head differentiation and smooth animations",
+        "drawFood": "Renders food item with particle effects",
+        "clearCanvas": "Prepares canvas for new frame",
+        "applyOverlay": "Handles pause/game-over screen effects"
+      }
+    },
+    "Snake": {
+      "purpose": "Manages snake state and movement logic",
+      "dependencies": [
+        "GameState"
+      ],
+      "properties": {
+        "body": "Array of grid positions with Z-index ordering",
+        "direction": "Current heading (UP/DOWN/LEFT/RIGHT)",
+        "pendingGrowth": "Counter for queued body extensions"
+      },
+      "methods": {
+        "changeDirection": "Validates and applies new heading",
+        "move": "Calculates new positions and updates body array",
+        "grow": "Increments pending growth counter"
+      }
+    },
+    "CollisionSystem": {
+      "purpose": "Detects and classifies collisions",
+      "dependencies": [
+        "GameState"
+      ],
+      "methods": {
+        "checkWallCollision": "Verifies head position against grid boundaries",
+        "checkSelfCollision": "Compares head position with body segments",
+        "checkFoodCollision": "Tests proximity between head and food",
+        "detectAll": "Performs collision checks in priority order"
+      }
+    },
+    "HighScoreManager": {
+      "purpose": "Handles persistent score storage",
+      "methods": {
+        "load": "Retrieves high score from localStorage",
+        "save": "Writes new high score with timestamp validation",
+        "compare": "Evaluates current score against historical best"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "game_loop": [
+      "1. Calculate time delta since last frame",
+      "2. Accumulate time in frame budget",
+      "3. While accumulatedTime >= FRAME_INTERVAL:",
+      "   a. Process input queue",
+      "   b. Update snake position",
+      "   c. Detect collisions",
+      "   d. Handle food consumption if needed",
+      "   e. Subtract FRAME_INTERVAL from accumulatedTime",
+      "4. Interpolate positions for smooth rendering",
+      "5. Render current state",
+      "6. Request next animation frame"
+    ],
+    "touch_detection": [
+      "1. Record touchStart (x,y) coordinates",
+      "2. On touchEnd, calculate deltaX and deltaY",
+      "3. Determine dominant axis (abs(deltaX) vs abs(deltaY))",
+      "4. Compare against SWIPE_THRESHOLD (min 30px)",
+      "5. Map to direction:",
+      "   - Right: deltaX > 0 on X-dominant",
+      "   - Left: deltaX < 0 on X-dominant",
+      "   - Down: deltaY > 0 on Y-dominant",
+      "   - Up: deltaY < 0 on Y-dominant",
+      "6. Apply direction change if valid (prevent 180\u00b0 turns)"
+    ],
+    "food_spawn": [
+      "1. Generate random (x,y) within grid bounds",
+      "2. Create exclusion zone around snake head (3x3 radius)",
+      "3. Check against all snake body segments",
+      "4. If collision detected, increment retry counter and repeat",
+      "5. After 3 failed attempts, expand exclusion zone",
+      "6. Store valid position with timestamp in GameState"
+    ]
+  },
+  "data_structures": {
+    "Position": {
+      "type": "Object",
+      "properties": {
+        "x": "number (grid units)",
+        "y": "number (grid units)"
+      }
+    },
+    "Direction": {
+      "type": "Enum",
+      "values": [
+        "UP",
+        "DOWN",
+        "LEFT",
+        "RIGHT",
+        "NONE"
+      ]
+    },
+    "GameState": {
+      "type": "Object",
+      "properties": {
+        "score": "number",
+        "snakePositions": "Position[]",
+        "foodPosition": "Position",
+        "gameState": "string (RUNNING/PAUSED/GAME_OVER)"
+      }
+    },
+    "CollisionResult": {
+      "type": "Enum",
+      "values": [
+        "NONE",
+        "WALL",
+        "SELF",
+        "FOOD"
+      ]
+    },
+    "HighScoreEntry": {
+      "type": "Object",
+      "properties": {
+        "score": "number",
+        "timestamp": "ISO8601 string"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "InputHandler": {
+      "handleKeyboard": {
+        "params": "KeyboardEvent",
+        "returns": "Direction | null",
+        "description": "Converts arrow/WASD keys to direction commands"
+      },
+      "handleTouch": {
+        "params": "TouchEvent",
+        "returns": "Direction | null",
+        "description": "Processes touch gestures with deadzone filtering"
+      }
+    },
+    "RenderingEngine": {
+      "drawGrid": {
+        "params": "ctx: CanvasRenderingContext2D, gridSize: number, width: number, height: number",
+        "description": "Renders checkerboard pattern with subtle gradients"
+      },
+      "drawSnake": {
+        "params": "ctx: CanvasRenderingContext2D, positions: Position[], headColor: string, bodyColor: string",
+        "description": "Draws rounded segments with directional head icon"
+      }
+    },
+    "StateManager": {
+      "getStateSnapshot": {
+        "returns": "GameState",
+        "description": "Provides immutable game state copy for rendering"
+      },
+      "persistState": {
+        "params": "key: string, ttl: number",
+        "description": "Saves state to localStorage with expiration"
+      }
+    },
+    "GameConfig": {
+      "GRID_SIZE": {
+        "type": "number",
+        "default": 20,
+        "description": "Number of grid units per axis"
+      },
+      "INITIAL_SPEED": {
+        "type": "number",
+        "default": 150,
+        "description": "Milliseconds per frame (decreases with score)"
+      }
+    },
+    "UIManager": {
+      "updateScore": {
+        "params": "current: number, high: number",
+        "description": "Animates score display with particle effect"
+      },
+      "toggleOverlay": {
+        "params": "state: GameState",
+        "description": "Manages visibility of pause/game-over menus"
+      }
+    }
+  }
+}

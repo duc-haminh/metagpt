@@ -1,0 +1,199 @@
+{
+  "architecture_description": "The architecture of the Tetris Clone is designed around a modular approach, where the main components include the GameManager, GameBoard, and Tetrimino classes. The GameManager oversees the game state, score, and level progression. The GameBoard manages the grid where Tetriminos fall, handling collision detection and line clearing. The Tetrimino class represents the individual shapes, including their properties such as shape, color, position, and rotation. This separation of concerns allows for easier maintenance and scalability of the game.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing the Tetrimino shape",
+        "color": "Color of the Tetrimino",
+        "position": "Current position on the GameBoard (x, y)",
+        "rotation": "Current rotation state"
+      }
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing the game grid",
+        "width": "Width of the grid in cells",
+        "height": "Height of the grid in cells",
+        "current_piece": "Current Tetrimino being controlled"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current score of the player",
+        "level": "Current level of the game",
+        "game_state": "Current state of the game (menu, playing, paused, game over)",
+        "next_piece": "Next Tetrimino to be spawned"
+      }
+    }
+  },
+  "data_flow": "The GameManager initializes the GameBoard and handles the game state. The GameBoard receives input from the GameManager to update the grid and current Tetrimino. The Tetrimino class communicates with the GameBoard to check for collisions and to update its position. When lines are cleared, the GameBoard informs the GameManager to update the score. The GameManager also updates the next Tetrimino and manages the game state transitions.",
+  "pygame_setup": {
+    "window_size": {
+      "width": 800,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": "Setup for handling keyboard events for movement, rotation, and game state changes."
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events for player input (movement, rotation, drop)",
+      "Update the position of the current Tetrimino",
+      "Check for collisions with the GameBoard",
+      "If collision occurs, place Tetrimino on the grid and check for line clears",
+      "Update score based on cleared lines",
+      "Spawn the next Tetrimino",
+      "Update game state and render the game"
+    ]
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "menu",
+        "description": "Initial state where the player can start a new game or exit."
+      },
+      {
+        "name": "playing",
+        "description": "Active game state where Tetriminos fall and player interacts."
+      },
+      {
+        "name": "paused",
+        "description": "State where the game is paused and can be resumed."
+      },
+      {
+        "name": "game over",
+        "description": "State when the Tetriminos stack to the top, displaying final score."
+      }
+    ]
+  },
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Implemented in Tetrimino class with methods for moving and rotating.",
+    "Collision detection": "Handled in GameBoard class during Tetrimino updates.",
+    "Line clearing and scoring": "Implemented in GameBoard class, notifying GameManager for score updates.",
+    "Game states (menu, playing, paused, game over)": "Managed by GameManager with state transitions.",
+    "Next Tetrimino preview": "Handled by GameManager, displaying next piece in the UI.",
+    "Visual polish and animations": "To be implemented in the rendering phase of the game loop.",
+    "Sound effects": "To be added in the event handling for actions like line clears and game over."
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Cyan"
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "Yellow"
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Purple"
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": "Green"
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": "Red"
+    },
+    "J": {
+      "shape": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Blue"
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Orange"
+    }
+  },
+  "scoring_system": {
+    "rules": [
+      {
+        "lines_cleared": 1,
+        "points": 100
+      },
+      {
+        "lines_cleared": 2,
+        "points": 300
+      },
+      {
+        "lines_cleared": 3,
+        "points": 500
+      },
+      {
+        "lines_cleared": 4,
+        "points": 800
+      }
+    ]
+  }
+}

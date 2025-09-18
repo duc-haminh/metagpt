@@ -1,0 +1,338 @@
+{
+  "component_specs": {
+    "Word Selection Module": {
+      "description": "Responsible for selecting a word for the game from a predefined list or an external source.",
+      "attributes": {
+        "wordList": "List<String>",
+        "selectedWord": "String"
+      },
+      "methods": [
+        {
+          "name": "getWord",
+          "description": "Randomly selects a word from the wordList."
+        },
+        {
+          "name": "setWordList",
+          "parameters": [
+            "words: List<String>"
+          ],
+          "description": "Sets the list of words to be used for the game."
+        }
+      ]
+    },
+    "Game Logic Controller": {
+      "description": "Manages the game state, processes player guesses, and checks win/lose conditions.",
+      "attributes": {
+        "currentWord": "String",
+        "correctGuesses": "Set<Character>",
+        "incorrectGuesses": "Set<Character>",
+        "maxIncorrectGuesses": "Integer",
+        "currentState": "String"
+      },
+      "methods": [
+        {
+          "name": "startGame",
+          "description": "Initializes the game state and retrieves a word."
+        },
+        {
+          "name": "guessLetter",
+          "parameters": [
+            "letter: String"
+          ],
+          "description": "Processes a letter guess from the player."
+        },
+        {
+          "name": "checkWinCondition",
+          "description": "Checks if the player has won the game."
+        },
+        {
+          "name": "checkLoseCondition",
+          "description": "Checks if the player has lost the game."
+        },
+        {
+          "name": "resetGame",
+          "description": "Resets the game state for a new game."
+        }
+      ]
+    },
+    "User Input Handler": {
+      "description": "Handles player input for guessing letters.",
+      "methods": [
+        {
+          "name": "submitGuess",
+          "parameters": [
+            "letter: String"
+          ],
+          "description": "Submits a letter guess to the Game Logic Controller."
+        }
+      ]
+    },
+    "Visual Rendering System": {
+      "description": "Displays the current game state.",
+      "methods": [
+        {
+          "name": "renderHangman",
+          "parameters": [
+            "stage: Integer"
+          ],
+          "description": "Renders the hangman drawing based on the current stage."
+        },
+        {
+          "name": "updateWordDisplay",
+          "parameters": [
+            "word: String"
+          ],
+          "description": "Updates the display of the word with blanks and guessed letters."
+        },
+        {
+          "name": "updateCorrectGuesses",
+          "parameters": [
+            "guesses: List<String>"
+          ],
+          "description": "Updates the display of correct guesses."
+        },
+        {
+          "name": "updateIncorrectGuesses",
+          "parameters": [
+            "guesses: List<String>"
+          ],
+          "description": "Updates the display of incorrect guesses."
+        },
+        {
+          "name": "showScore",
+          "parameters": [
+            "score: Integer"
+          ],
+          "description": "Displays the current score."
+        },
+        {
+          "name": "showMessage",
+          "parameters": [
+            "message: String"
+          ],
+          "description": "Displays a message to the player."
+        }
+      ]
+    },
+    "Score Manager": {
+      "description": "Tracks and manages the player's score.",
+      "attributes": {
+        "score": "Integer"
+      },
+      "methods": [
+        {
+          "name": "incrementScore",
+          "description": "Increments the player's score based on performance."
+        },
+        {
+          "name": "getScore",
+          "description": "Returns the current score.",
+          "return": "Integer"
+        }
+      ]
+    },
+    "Difficulty Manager": {
+      "description": "Manages the difficulty level of the game.",
+      "attributes": {
+        "currentDifficulty": "String"
+      },
+      "methods": [
+        {
+          "name": "setDifficulty",
+          "parameters": [
+            "level: String"
+          ],
+          "description": "Sets the current difficulty level."
+        },
+        {
+          "name": "getDifficulty",
+          "description": "Returns the current difficulty level.",
+          "return": "String"
+        }
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "startGame": [
+      "1. Call Word Selection Module to get a word.",
+      "2. Initialize currentWord with the selected word.",
+      "3. Initialize correctGuesses as an empty set.",
+      "4. Initialize incorrectGuesses as an empty set.",
+      "5. Set currentState to 'in_progress'.",
+      "6. Update Visual Rendering System to display blanks for the word."
+    ],
+    "guessLetter": [
+      "1. Receive letter input from User Input Handler.",
+      "2. Check if letter is in the currentWord.",
+      "3. If letter is in currentWord, add it to correctGuesses.",
+      "4. If letter is not in currentWord, add it to incorrectGuesses.",
+      "5. Call checkWinCondition() to see if the player has won.",
+      "6. Call checkLoseCondition() to see if the player has lost.",
+      "7. Update Visual Rendering System with current guesses and hangman stage."
+    ],
+    "checkWinCondition": [
+      "1. Check if all letters in currentWord are in correctGuesses.",
+      "2. If true, set currentState to 'won'.",
+      "3. Update Visual Rendering System with win message."
+    ],
+    "checkLoseCondition": [
+      "1. Check if the size of incorrectGuesses exceeds maxIncorrectGuesses.",
+      "2. If true, set currentState to 'lost'.",
+      "3. Update Visual Rendering System with lose message."
+    ],
+    "resetGame": [
+      "1. Reset currentWord, correctGuesses, and incorrectGuesses.",
+      "2. Set currentState to 'initial'.",
+      "3. Call startGame() to initialize a new game."
+    ]
+  },
+  "data_structures": {
+    "WordSelection": {
+      "wordList": "List<String>",
+      "selectedWord": "String"
+    },
+    "GameState": {
+      "currentWord": "String",
+      "correctGuesses": "Set<Character>",
+      "incorrectGuesses": "Set<Character>",
+      "maxIncorrectGuesses": "Integer",
+      "currentState": "String"
+    },
+    "Score": {
+      "score": "Integer"
+    },
+    "Difficulty": {
+      "currentDifficulty": "String"
+    }
+  },
+  "detailed_interfaces": {
+    "Word Selection Module": {
+      "methods": [
+        {
+          "name": "getWord",
+          "description": "Randomly selects a word from the wordList."
+        },
+        {
+          "name": "setWordList",
+          "parameters": [
+            "words: List<String>"
+          ],
+          "description": "Sets the list of words to be used for the game."
+        }
+      ]
+    },
+    "Game Logic Controller": {
+      "methods": [
+        {
+          "name": "startGame",
+          "description": "Initializes the game state and retrieves a word."
+        },
+        {
+          "name": "guessLetter",
+          "parameters": [
+            "letter: String"
+          ],
+          "description": "Processes a letter guess from the player."
+        },
+        {
+          "name": "checkWinCondition",
+          "description": "Checks if the player has won the game."
+        },
+        {
+          "name": "checkLoseCondition",
+          "description": "Checks if the player has lost the game."
+        },
+        {
+          "name": "resetGame",
+          "description": "Resets the game state for a new game."
+        }
+      ]
+    },
+    "User Input Handler": {
+      "methods": [
+        {
+          "name": "submitGuess",
+          "parameters": [
+            "letter: String"
+          ],
+          "description": "Submits a letter guess to the Game Logic Controller."
+        }
+      ]
+    },
+    "Visual Rendering System": {
+      "methods": [
+        {
+          "name": "renderHangman",
+          "parameters": [
+            "stage: Integer"
+          ],
+          "description": "Renders the hangman drawing based on the current stage."
+        },
+        {
+          "name": "updateWordDisplay",
+          "parameters": [
+            "word: String"
+          ],
+          "description": "Updates the display of the word with blanks and guessed letters."
+        },
+        {
+          "name": "updateCorrectGuesses",
+          "parameters": [
+            "guesses: List<String>"
+          ],
+          "description": "Updates the display of correct guesses."
+        },
+        {
+          "name": "updateIncorrectGuesses",
+          "parameters": [
+            "guesses: List<String>"
+          ],
+          "description": "Updates the display of incorrect guesses."
+        },
+        {
+          "name": "showScore",
+          "parameters": [
+            "score: Integer"
+          ],
+          "description": "Displays the current score."
+        },
+        {
+          "name": "showMessage",
+          "parameters": [
+            "message: String"
+          ],
+          "description": "Displays a message to the player."
+        }
+      ]
+    },
+    "Score Manager": {
+      "methods": [
+        {
+          "name": "incrementScore",
+          "description": "Increments the player's score based on performance."
+        },
+        {
+          "name": "getScore",
+          "description": "Returns the current score.",
+          "return": "Integer"
+        }
+      ]
+    },
+    "Difficulty Manager": {
+      "methods": [
+        {
+          "name": "setDifficulty",
+          "parameters": [
+            "level: String"
+          ],
+          "description": "Sets the current difficulty level."
+        },
+        {
+          "name": "getDifficulty",
+          "description": "Returns the current difficulty level.",
+          "return": "String"
+        }
+      ]
+    }
+  }
+}

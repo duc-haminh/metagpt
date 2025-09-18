@@ -1,0 +1,117 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify snake movement and wall collision detection",
+      "steps": [
+        "Initialize the game engine and start the game",
+        "Set snake direction to right using SnakeController",
+        "Simulate multiple move operations until snake reaches the wall",
+        "Check if CollisionDetector detects wall collision and triggers game over"
+      ],
+      "expected_result": "Game transitions to GAME_OVER state when snake hits wall"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify food consumption and score update",
+      "steps": [
+        "Initialize game with snake positioned near food",
+        "Move snake to collide with food",
+        "Check if FoodGenerator generates new food",
+        "Verify ScoreManager updates score",
+        "Check if snake grows after collision"
+      ],
+      "expected_result": "Score increases by 1, new food appears, and snake grows by 1 segment"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify self-collision detection",
+      "steps": [
+        "Initialize game with snake in a position where next move causes self-collision",
+        "Force snake to move into itself",
+        "Check CollisionDetector response"
+      ],
+      "expected_result": "Game transitions to GAME_OVER state when snake collides with itself"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify game state transitions in UI",
+      "steps": [
+        "Start game and verify start screen is displayed",
+        "Transition to PLAY state and verify game screen",
+        "Pause game and verify pause screen overlay",
+        "Trigger game over and verify game over screen"
+      ],
+      "expected_result": "UI correctly renders all game states with proper transitions"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify difficulty progression with score",
+      "steps": [
+        "Initialize game and set score to difficulty threshold",
+        "Verify GameEngine updates difficulty level",
+        "Check if snake movement speed increases"
+      ],
+      "expected_result": "Game difficulty increases when score reaches threshold"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify food generation does not overlap with snake",
+      "steps": [
+        "Initialize game with snake covering 50% of play area",
+        "Generate new food 100 times",
+        "Check all food positions"
+      ],
+      "expected_result": "No food is generated on positions occupied by snake"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005"
+    ],
+    "SnakeController": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-005"
+    ],
+    "FoodGenerator": [
+      "IT-002",
+      "IT-006"
+    ],
+    "CollisionDetector": [
+      "IT-001",
+      "IT-002",
+      "IT-003"
+    ],
+    "ScoreManager": [
+      "IT-002",
+      "IT-005"
+    ],
+    "UIRenderer": [
+      "IT-004"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results",
+    "performance": "Game loop must maintain consistent frame rate (30fps \u00b15%)",
+    "reliability": "No crashes or hangs during state transitions",
+    "interoperability": "All components communicate correctly through defined interfaces"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with 1080p display",
+    "software": "Python 3.8+, Pygame 2.0+",
+    "dependencies": "All game components installed and configured",
+    "test_tools": "Automated test framework with simulation capabilities"
+  },
+  "test_data": {
+    "snake_positions": "Predefined snake configurations for collision tests",
+    "food_positions": "Predefined food locations for validation",
+    "score_values": "Test score thresholds for difficulty progression",
+    "input_sequences": "Keyboard input simulations for movement tests"
+  }
+}

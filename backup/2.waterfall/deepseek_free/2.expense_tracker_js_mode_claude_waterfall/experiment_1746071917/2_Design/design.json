@@ -1,0 +1,141 @@
+{
+  "architecture_description": "The Expense Tracker application follows a client-side architecture, built with HTML, CSS, and JavaScript. The application is structured into three main components: the UI layer, the business logic layer, and the data storage layer. The UI layer handles user interactions and displays data, the business logic layer processes user inputs and manages application state, and the data storage layer persists data using the browser's localStorage API. The application is designed to be responsive, ensuring a seamless experience across both mobile and desktop devices.",
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "Expense",
+        "attributes": [
+          "id",
+          "category",
+          "amount",
+          "date",
+          "description"
+        ],
+        "methods": [
+          "save()",
+          "delete()",
+          "update()"
+        ]
+      },
+      {
+        "name": "ExpenseManager",
+        "attributes": [
+          "expenses"
+        ],
+        "methods": [
+          "addExpense()",
+          "getExpenses()",
+          "filterExpenses()",
+          "calculateTotal()",
+          "exportToCSV()"
+        ]
+      },
+      {
+        "name": "UI",
+        "attributes": [
+          "expenseForm",
+          "expenseTable",
+          "charts"
+        ],
+        "methods": [
+          "renderExpenses()",
+          "renderCharts()",
+          "updateUI()"
+        ]
+      },
+      {
+        "name": "LocalStorage",
+        "attributes": [
+          "key"
+        ],
+        "methods": [
+          "save()",
+          "load()",
+          "clear()"
+        ]
+      }
+    ],
+    "relationships": [
+      "ExpenseManager uses Expense",
+      "UI uses ExpenseManager",
+      "ExpenseManager uses LocalStorage"
+    ]
+  },
+  "data_flow": {
+    "description": "The data flow begins with the user interacting with the UI to add, edit, or view expenses. The UI sends these actions to the ExpenseManager, which processes the request and updates the data accordingly. The ExpenseManager interacts with LocalStorage to persist the data. When the user requests to view expenses, the ExpenseManager retrieves the data from LocalStorage and sends it back to the UI for rendering. The UI also handles the rendering of charts and tables based on the data provided by the ExpenseManager. The export functionality is triggered by the user, and the ExpenseManager generates a CSV file from the stored data."
+  },
+  "ui_design": {
+    "components": [
+      {
+        "name": "Navigation Bar",
+        "description": "A navigation bar at the top of the page allows users to switch between the dashboard, add expense, and expense history views."
+      },
+      {
+        "name": "Dashboard",
+        "description": "The dashboard displays summary statistics, including total expenses, budget progress, and visualizations such as pie charts and line graphs."
+      },
+      {
+        "name": "Add Expense Form",
+        "description": "A form where users can input new expenses, including fields for category, amount, date, and description. The form includes validation to ensure all required fields are filled."
+      },
+      {
+        "name": "Expense Table",
+        "description": "A table displaying all expenses with columns for category, amount, date, and description. The table includes sorting and pagination features."
+      },
+      {
+        "name": "Filter Controls",
+        "description": "Controls allowing users to filter expenses by category, date range, or amount. The filters update the displayed data in real-time."
+      },
+      {
+        "name": "Charts",
+        "description": "Visualizations including a pie chart for category breakdown and a line chart for spending trends over time."
+      },
+      {
+        "name": "Budget Progress",
+        "description": "A sidebar or section showing the user's budget progress, including a visual indicator of how much of the budget has been spent."
+      }
+    ],
+    "behavior": {
+      "responsive": "The UI adapts to different screen sizes, stacking elements vertically on mobile devices and using a horizontal layout on desktop."
+    }
+  },
+  "state_management": {
+    "description": "The application state is managed by the ExpenseManager class, which maintains an array of Expense objects. The state includes the current list of expenses, the current filter settings, and the current budget. The state is persisted using the LocalStorage class, which saves the data to the browser's localStorage. The UI updates dynamically based on changes to the state, ensuring a reactive user experience."
+  },
+  "requirement_mapping": {
+    "PRD_Requirements": [
+      {
+        "requirement": "Add expense with category, amount, and date",
+        "implementation": "Implemented in the Add Expense Form component and ExpenseManager.addExpense() method."
+      },
+      {
+        "requirement": "View expense history in tabular format",
+        "implementation": "Implemented in the Expense Table component and ExpenseManager.getExpenses() method."
+      },
+      {
+        "requirement": "Filter expenses by category, date, and amount",
+        "implementation": "Implemented in the Filter Controls component and ExpenseManager.filterExpenses() method."
+      },
+      {
+        "requirement": "Visualization of expenses",
+        "implementation": "Implemented in the Charts component and UI.renderCharts() method."
+      },
+      {
+        "requirement": "Budget tracking",
+        "implementation": "Implemented in the Budget Progress component and ExpenseManager.calculateTotal() method."
+      },
+      {
+        "requirement": "Local storage for data persistence",
+        "implementation": "Implemented in the LocalStorage class."
+      },
+      {
+        "requirement": "Export data in CSV format",
+        "implementation": "Implemented in the ExpenseManager.exportToCSV() method."
+      },
+      {
+        "requirement": "Responsive design",
+        "implementation": "Implemented in the UI component's responsive behavior."
+      }
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "PlayerShip movement within bounds",
+      "description": "Verify player ship moves correctly within canvas boundaries",
+      "steps": [
+        "Initialize PlayerShip at x=400",
+        "Move left by 5 pixels",
+        "Verify x=395",
+        "Move right by 10 pixels",
+        "Verify x=405",
+        "Attempt to move beyond left boundary",
+        "Verify x remains >=0",
+        "Attempt to move beyond right boundary",
+        "Verify x remains <=760 (800 - ship width)"
+      ],
+      "expected_result": "Ship moves correctly and stays within bounds"
+    },
+    {
+      "id": "TC2",
+      "name": "PlayerShip bullet firing cooldown",
+      "description": "Verify bullet firing respects cooldown period",
+      "steps": [
+        "Initialize PlayerShip",
+        "Fire bullet (should succeed)",
+        "Immediately attempt to fire again (should fail)",
+        "Wait 400ms and attempt to fire (should fail)",
+        "Wait 600ms total and attempt to fire (should succeed)"
+      ],
+      "expected_result": "Bullet firing respects 500ms cooldown"
+    },
+    {
+      "id": "TC3",
+      "name": "Alien formation movement pattern",
+      "description": "Verify alien formation moves correctly and reverses at edges",
+      "steps": [
+        "Initialize alien formation at x=0",
+        "Move right until edge detection",
+        "Verify formation moves down and reverses direction",
+        "Move left until edge detection",
+        "Verify formation moves down and reverses again",
+        "Verify speed increases after level transition"
+      ],
+      "expected_result": "Formation moves correctly with edge handling"
+    },
+    {
+      "id": "TC4",
+      "name": "Alien bullet spawning",
+      "description": "Verify alien bullets spawn correctly",
+      "steps": [
+        "Initialize alien formation",
+        "Run 2000 frames with no bullets (baseline)",
+        "Enable shooting and run 2000 frames",
+        "Verify bullet count <=3 at all times",
+        "Verify bullets originate from bottom-most aliens",
+        "Verify bullet speed is 5px/frame downward"
+      ],
+      "expected_result": "Alien bullets spawn correctly with limits"
+    },
+    {
+      "id": "TC5",
+      "name": "Player bullet collision detection",
+      "description": "Verify player bullets correctly detect alien collisions",
+      "steps": [
+        "Place player bullet at known alien position",
+        "Run collision detection",
+        "Verify alien is marked as destroyed",
+        "Verify bullet is removed",
+        "Verify score is incremented correctly",
+        "Verify no false positives with nearby misses"
+      ],
+      "expected_result": "Collisions detected and handled correctly"
+    },
+    {
+      "id": "TC6",
+      "name": "Score and lives management",
+      "description": "Verify scoring system and life management",
+      "steps": [
+        "Initialize with 3 lives",
+        "Score 30 points (top alien)",
+        "Verify score=30",
+        "Score 10000 points",
+        "Verify life count increases to 4",
+        "Trigger player death",
+        "Verify lives decrement to 3",
+        "Trigger 3 deaths",
+        "Verify game over state"
+      ],
+      "expected_result": "Scoring and life management works correctly"
+    },
+    {
+      "id": "TC7",
+      "name": "Level progression",
+      "description": "Verify level transition logic",
+      "steps": [
+        "Destroy all aliens",
+        "Verify level transition starts",
+        "Wait 1.5 seconds",
+        "Verify new formation appears",
+        "Verify alien speed increased by 10%",
+        "Verify shooting rate increased by 5%",
+        "Verify UFO spawn chance increased by 1%"
+      ],
+      "expected_result": "Level progression works correctly"
+    },
+    {
+      "id": "TC8",
+      "name": "Game state transitions",
+      "description": "Verify all state machine transitions",
+      "steps": [
+        "Start in START state",
+        "Trigger play button",
+        "Verify transition to PLAY",
+        "Trigger pause button",
+        "Verify transition to PAUSE",
+        "Trigger resume button",
+        "Verify transition back to PLAY",
+        "Trigger game over condition",
+        "Verify transition to GAME_OVER",
+        "Trigger restart button",
+        "Verify transition to START"
+      ],
+      "expected_result": "All state transitions work correctly"
+    },
+    {
+      "id": "TC9",
+      "name": "UFO spawning logic",
+      "description": "Verify UFO spawns with correct behavior",
+      "steps": [
+        "Run 1000 frames with spawn chance set to 100%",
+        "Verify exactly one UFO spawned",
+        "Verify UFO moves horizontally at 2px/frame",
+        "Verify UFO awards correct random points when hit",
+        "Verify UFO despawns when off-screen"
+      ],
+      "expected_result": "UFO spawns and behaves correctly"
+    },
+    {
+      "id": "TC10",
+      "name": "Player invulnerability period",
+      "description": "Verify invulnerability after hit",
+      "steps": [
+        "Hit player ship",
+        "Verify invulnerability flag set",
+        "Attempt to hit again within 0.5s",
+        "Verify no damage taken",
+        "Wait 0.6s total",
+        "Attempt to hit again",
+        "Verify damage taken"
+      ],
+      "expected_result": "Invulnerability works correctly"
+    }
+  ],
+  "component_coverage": {
+    "PlayerShipController": [
+      "TC1",
+      "TC2",
+      "TC10"
+    ],
+    "AlienFleetManager": [
+      "TC3",
+      "TC9"
+    ],
+    "BulletManager": [
+      "TC4"
+    ],
+    "CollisionDetectionSystem": [
+      "TC5"
+    ],
+    "ScoreAndLivesTracker": [
+      "TC6"
+    ],
+    "LevelManager": [
+      "TC7"
+    ],
+    "GameStateController": [
+      "TC8"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors",
+    "coverage": "All component methods and edge cases tested",
+    "performance": "Collision detection completes within 1ms per frame",
+    "boundary": "All boundary conditions handled correctly",
+    "state": "All state transitions work as specified"
+  },
+  "test_environment": {
+    "platform": "JavaScript/HTML5 test environment",
+    "dependencies": [
+      "Jest or similar testing framework",
+      "Mock canvas API",
+      "Fake timers for time-based tests",
+      "Mock localStorage for persistence tests"
+    ],
+    "settings": {
+      "fixedDeltaTime": "16.67ms (60fps)",
+      "screenSize": "800x600",
+      "randomSeed": "Fixed for reproducible tests"
+    }
+  },
+  "test_data": {
+    "playerShip": {
+      "initialPosition": [
+        400,
+        550
+      ],
+      "width": 40,
+      "height": 24,
+      "speed": 5
+    },
+    "alienFormation": {
+      "rows": 5,
+      "columns": 11,
+      "spacing": [
+        40,
+        30
+      ],
+      "initialSpeed": 0.5
+    },
+    "bullets": {
+      "player": {
+        "speed": 7,
+        "size": [
+          5,
+          15
+        ]
+      },
+      "alien": {
+        "speed": 5,
+        "size": [
+          3,
+          12
+        ]
+      }
+    },
+    "scoreValues": {
+      "aliens": [
+        30,
+        20,
+        10
+      ],
+      "UFO": [
+        50,
+        100,
+        150
+      ],
+      "bonusLife": 10000
+    }
+  }
+}

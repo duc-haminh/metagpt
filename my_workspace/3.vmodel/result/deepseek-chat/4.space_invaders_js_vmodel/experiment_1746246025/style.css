@@ -1,0 +1,113 @@
+/* style.css */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Courier New', monospace;
+    color: #0f0;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+}
+
+canvas {
+    background-color: #000;
+    border: 2px solid #0f0;
+    display: block;
+}
+
+.game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.score-display {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.game-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px 40px;
+    border: 2px solid #0f0;
+    border-radius: 10px;
+    display: none;
+}
+
+.game-message h1 {
+    font-size: 48px;
+    margin: 0 0 20px;
+    color: #f00;
+    text-shadow: 0 0 10px #f00;
+}
+
+.game-message p {
+    font-size: 24px;
+    margin: 0;
+}
+
+.mobile-controls {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    justify-content: space-around;
+    pointer-events: auto;
+}
+
+.control-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(0, 255, 0, 0.2);
+    border: 2px solid #0f0;
+    color: #0f0;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.fire-btn {
+    background-color: rgba(255, 0, 0, 0.2);
+    border-color: #f00;
+    color: #f00;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        width: 100vw;
+        height: 100vh;
+    }
+    
+    canvas {
+        width: 100%;
+        height: 100%;
+    }
+    
+    .mobile-controls {
+        display: flex;
+    }
+}

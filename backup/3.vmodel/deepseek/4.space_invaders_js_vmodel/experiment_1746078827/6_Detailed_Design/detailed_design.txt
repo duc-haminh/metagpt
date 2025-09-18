@@ -1,0 +1,557 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central game controller managing the game loop and state transitions",
+      "subcomponents": {
+        "GameStateController": {
+          "states": ["START", "RUNNING", "PAUSED", "GAME_OVER", "LEVEL_TRANSITION"],
+          "transitions": {
+            "START_TO_RUNNING": "Triggered by player input",
+            "RUNNING_TO_PAUSED": "Triggered by pause command",
+            "PAUSED_TO_RUNNING": "Triggered by unpause command",
+            "RUNNING_TO_GAME_OVER": "Triggered by player death with no lives left",
+            "RUNNING_TO_LEVEL_TRANSITION": "Triggered when all aliens are destroyed"
+          }
+        },
+        "LevelManager": {
+          "initial_level": 1,
+          "difficulty_curve": "Exponential increase in alien speed and shooting frequency",
+          "level_transition_delay": 2000
+        },
+        "ScoreTracker": {
+          "scoring_rules": {
+            "top_row_alien": 30,
+            "middle_row_alien": 20,
+            "bottom_row_alien": 10,
+            "UFO": "Random 50-300 points"
+          },
+          "high_score_persistence": "Local storage"
+        },
+        "LivesManager": {
+          "initial_lives": 3,
+          "life_lost_penalty": "Reset player position, clear bullets",
+          "invulnerability_period": 1500
+        }
+      }
+    },
+    "PlayerShipController": {
+      "description": "Manages all player ship behavior and state",
+      "movement": {
+        "speed": 5,
+        "bounds": {
+          "left": 0,
+          "right": "canvas_width - ship_width"
+        },
+        "acceleration": "Instant (no inertia)",
+        "input_mapping": {
+          "left": ["ArrowLeft", "KeyA"],
+          "right": ["ArrowRight", "KeyD"],
+          "fire": ["Space", "KeyW"]
+        }
+      },
+      "shooting": {
+        "cooldown": 500,
+        "bullet_speed": -7,
+        "max_bullets": 1,
+        "bullet_origin": "Top-center of ship"
+      },
+      "visuals": {
+        "sprite_variants": ["normal", "damaged", "invulnerable"],
+        "explosion_animation": "8-frame sequence"
+      }
+    },
+    "AlienFleetManager": {
+      "description": "Controls alien formation, movement, and behavior",
+      "formation": {
+        "grid_size": {
+          "columns": 11,
+          "rows": 5
+        },
+        "spacing": {
+          "horizontal": 40,
+          "vertical": 30
+        },
+        "initial_position": {
+          "x": 50,
+          "y": 100
+        }
+      },
+      "movement": {
+        "base_speed": 0.5,
+        "speed_increase_per_alien_destroyed": 0.02,
+        "speed_increase_per_level": 0.2,
+        "edge_margin": 20,
+        "descent_amount": 20,
+        "bottom_threshold": "canvas_height - 100"
+      },
+      "aliens": {
+        "types": [
+          {
+            "row": 1,
+            "points": 30,
+            "sprite": "squid",
+            "shooting_probability": 0.001
+          },
+          {
+            "row": 2,
+            "points": 20,
+            "sprite": "crab",
+            "shooting_probability": 0.0007
+          },
+          {
+            "row": 3,
+            "points": 10,
+            "sprite": "octopus",
+            "shooting_probability": 0.0005
+          }
+        ]
+      },
+      "UFO": {
+        "spawn_probability": 0.005,
+        "speed": 2,
+        "path": "Top of screen, horizontal traverse",
+        "spawn_interval": 10000
+      }
+    },
+    "BulletManager": {
+      "description": "Manages all bullet entities in the game",
+      "player_bullets": {
+        "pool_size": 1,
+        "speed": -7,
+        "dimensions": {
+          "width": 3,
+          "height": 10
+        },
+        "color": "green"
+      },
+      "alien_bullets": {
+        "pool_size": 5,
+        "speed": 4,
+        "dimensions": {
+          "width": 3,
+          "height": 10
+        },
+        "color": "red",
+        "types": [
+          {
+            "standard": "Straight down",
+            "zigzag": "Sinusoidal pattern",
+            "homing": "Mild player tracking"
+          }
+        ]
+      },
+      "cleanup": {
+        "off_screen_threshold": 10,
+        "collision_cleanup_delay": 100
+      }
+    },
+    "CollisionDetectionSystem": {
+      "description": "Handles all collision detection and response",
+      "detection_method": "AABB (Axis-Aligned Bounding Box)",
+      "collision_matrix": {
+        "player_bullet": ["alien", "UFO", "bunker"],
+        "alien_bullet": ["player", "bunker"]
+      },
+      "response_handlers": {
+        "player_bullet_hit_alien": {
+          "actions": [
+            "Destroy bullet",
+            "Destroy alien",
+            "Add to score",
+            "Play explosion animation"
+          ]
+        },
+        "alien_bullet_hit_player": {
+          "actions": [
+            "Destroy bullet",
+            "Lose life",
+            "Enter invulnerability state",
+            "Reset player position"
+          ]
+        }
+      },
+      "optimizations": {
+        "spatial_partitioning": "Grid-based",
+        "broad_phase": "Sweep and prune"
+      }
+    },
+    "Renderer": {
+      "description": "Handles all visual rendering and effects",
+      "layers": {
+        "background": "Static starfield",
+        "game_objects": "Ships, bullets, aliens",
+        "effects": "Explosions, shields",
+        "UI": "Score, lives, level"
+      },
+      "resolution": {
+        "logical_width": 800,
+        "logical_height": 600,
+        "scaling": "Maintain aspect ratio"
+      },
+      "assets": {
+        "spritesheets": {
+          "aliens": "5-frame animation",
+          "player": "3 states",
+          "explosions": "8-frame sequence"
+        },
+        "fonts": {
+          "UI": "16px monospace",
+          "game_over": "32px sans-serif"
+        }
+      }
+    },
+    "InputHandler": {
+      "description": "Processes and normalizes all player input",
+      "keyboard": {
+        "debounce_interval": 100,
+        "key_repeat_delay": 300,
+        "key_repeat_interval": 50
+      },
+      "touch": {
+        "virtual_buttons": {
+          "left": "Left 25% of screen",
+          "right": "Right 25% of screen",
+          "fire": "Top 20% of screen"
+        },
+        "touch_area": "Bottom 50% of screen"
+      },
+      "gamepad": {
+        "dead_zone": 0.2,
+        "mapping": {
+          "left": "DPad-Left/Axis0-",
+          "right": "DPad-Right/Axis0+",
+          "fire": "Button0"
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "game_loop": {
+      "description": "Main game loop implementation using requestAnimationFrame",
+      "pseudocode": [
+        "function gameLoop(timestamp):",
+        "  if gameState == RUNNING:",
+        "    deltaTime = timestamp - lastFrameTime",
+        "    lastFrameTime = timestamp",
+        "    processInput()",
+        "    updateGameState(deltaTime)",
+        "    render()",
+        "  requestAnimationFrame(gameLoop)"
+      ],
+      "subroutines": {
+        "processInput": {
+          "steps": [
+            "Poll input devices",
+            "Normalize input values",
+            "Apply dead zones to analog inputs",
+            "Map inputs to game actions",
+            "Queue actions for processing"
+          ]
+        },
+        "updateGameState": {
+          "steps": [
+            "Update player position based on input",
+            "Update alien formation position",
+            "Update all bullet positions",
+            "Check for collisions",
+            "Handle state transitions",
+            "Update timers and cooldowns"
+          ]
+        },
+        "render": {
+          "steps": [
+            "Clear canvas",
+            "Draw background",
+            "Draw all game objects (sorted by layer)",
+            "Draw UI elements",
+            "Draw debug info if enabled"
+          ]
+        }
+      }
+    },
+    "alien_movement": {
+      "description": "Detailed alien fleet movement algorithm",
+      "pseudocode": [
+        "function updateAlienMovement(deltaTime):",
+        "  direction = currentDirection",
+        "  speed = baseSpeed + (speedIncrease * aliensDestroyed) + (level * levelSpeedIncrease)",
+        "  newX = formationX + (direction * speed * deltaTime)",
+        "  if newX < leftBound or newX + formationWidth > rightBound:",
+        "    direction = -direction",
+        "    formationY += descentAmount",
+        "    if formationY > bottomThreshold:",
+        "      triggerGameOver()",
+        "  formationX += direction * speed * deltaTime",
+        "  currentDirection = direction"
+      ],
+      "edge_cases": {
+        "partial_formation": "Recalculate formation width based on remaining aliens",
+        "single_alien": "Increase speed multiplier by 3x"
+      }
+    },
+    "collision_detection": {
+      "description": "Optimized collision detection implementation",
+      "pseudocode": [
+        "function checkCollisions():",
+        "  // Broad phase (spatial partitioning)",
+        "  grid = partitionObjects()",
+        "  // Narrow phase (AABB)",
+        "  for each cell in grid:",
+        "    for each pair in cell:",
+        "      if (object1.right > object2.left &&",
+        "          object1.left < object2.right &&",
+        "          object1.bottom > object2.top &&",
+        "          object1.top < object2.bottom):",
+        "        handleCollision(object1, object2)"
+      ],
+      "optimizations": {
+        "spatial_grid": {
+          "cell_size": 64,
+          "update_strategy": "Incremental"
+        },
+        "collision_masks": {
+          "player_bullets": ["aliens", "UFO"],
+          "alien_bullets": ["player"]
+        }
+      }
+    },
+    "level_progression": {
+      "description": "Detailed level progression logic",
+      "pseudocode": [
+        "function checkLevelCompletion():",
+        "  if aliens.count == 0:",
+        "    currentLevel++",
+        "    baseAlienSpeed *= 1.2",
+        "    alienShootingProbability *= 1.15",
+        "    UFOSpawnProbability *= 1.1",
+        "    resetFormation()",
+        "    enterLevelTransitionState()"
+      ],
+      "difficulty_curve": {
+        "base_values": {
+          "speed": 0.5,
+          "shooting_probability": 0.0005,
+          "UFO_spawn": 0.005
+        },
+        "per_level_increase": {
+          "speed": "20%",
+          "shooting": "15%",
+          "UFO": "10%"
+        },
+        "caps": {
+          "max_speed": 3.0,
+          "max_shooting_probability": 0.01
+        }
+      }
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "type": "Object",
+      "properties": {
+        "currentState": "Enum[START, RUNNING, PAUSED, GAME_OVER, LEVEL_TRANSITION]",
+        "level": "Number",
+        "score": "Number",
+        "lives": "Number",
+        "highScore": "Number",
+        "player": "PlayerObject",
+        "aliens": "AlienGrid",
+        "bullets": "Array<Bullet>",
+        "UFO": "UFOObject|null"
+      }
+    },
+    "PlayerObject": {
+      "type": "Object",
+      "properties": {
+        "position": {
+          "x": "Number",
+          "y": "Number"
+        },
+        "size": {
+          "width": 40,
+          "height": 24
+        },
+        "state": "Enum[NORMAL, DAMAGED, INVULNERABLE]",
+        "shootCooldown": "Number",
+        "invulnerabilityTimer": "Number"
+      }
+    },
+    "AlienGrid": {
+      "type": "Object",
+      "properties": {
+        "formation": "2D Array<Alien|null>",
+        "position": {
+          "x": "Number",
+          "y": "Number"
+        },
+        "direction": "Number (1 or -1)",
+        "speed": "Number",
+        "nextMoveTime": "Number"
+      }
+    },
+    "Alien": {
+      "type": "Object",
+      "properties": {
+        "type": "Enum[SQUID, CRAB, OCTOPUS]",
+        "gridPosition": {
+          "row": "Number",
+          "col": "Number"
+        },
+        "screenPosition": {
+          "x": "Number",
+          "y": "Number"
+        },
+        "points": "Number",
+        "animationFrame": "Number"
+      }
+    },
+    "Bullet": {
+      "type": "Object",
+      "properties": {
+        "type": "Enum[PLAYER, ALIEN]",
+        "position": {
+          "x": "Number",
+          "y": "Number"
+        },
+        "velocity": {
+          "x": "Number",
+          "y": "Number"
+        },
+        "size": {
+          "width": 3,
+          "height": 10
+        },
+        "owner": "Reference to shooter"
+      }
+    },
+    "UFO": {
+      "type": "Object",
+      "properties": {
+        "position": {
+          "x": "Number",
+          "y": "Number"
+        },
+        "direction": "Number (1 or -1)",
+        "speed": "Number",
+        "pointsValue": "Number (random 50-300)",
+        "animationFrame": "Number"
+      }
+    },
+    "InputState": {
+      "type": "Object",
+      "properties": {
+        "left": "Boolean",
+        "right": "Boolean",
+        "fire": "Boolean",
+        "pause": "Boolean",
+        "any": "Boolean"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngineAPI": {
+      "methods": {
+        "startGame": {
+          "parameters": [],
+          "returns": "void",
+          "description": "Initializes all game systems and starts the main game loop"
+        },
+        "pauseGame": {
+          "parameters": ["immediate: Boolean"],
+          "returns": "void",
+          "description": "Toggles pause state, with optional immediate flag for UI responsiveness"
+        },
+        "endGame": {
+          "parameters": [],
+          "returns": "void",
+          "description": "Handles game over sequence and transitions to game over state"
+        },
+        "nextLevel": {
+          "parameters": [],
+          "returns": "void",
+          "description": "Advances to next level after transition delay"
+        },
+        "update": {
+          "parameters": ["deltaTime: Number"],
+          "returns": "void",
+          "description": "Main game update tick, called each frame"
+        },
+        "getState": {
+          "parameters": [],
+          "returns": "GameState",
+          "description": "Returns current game state snapshot"
+        }
+      }
+    },
+    "RenderingAPI": {
+      "methods": {
+        "drawPlayer": {
+          "parameters": ["player: PlayerObject"],
+          "returns": "void",
+          "description": "Renders player ship with appropriate state visuals"
+        },
+        "drawAlien": {
+          "parameters": ["alien: Alien", "x: Number", "y: Number"],
+          "returns": "void",
+          "description": "Renders alien sprite with current animation frame"
+        },
+        "drawBullet": {
+          "parameters": ["bullet: Bullet"],
+          "returns": "void",
+          "description": "Renders bullet with type-appropriate visuals"
+        },
+        "drawUFO": {
+          "parameters": ["ufo: UFO"],
+          "returns": "void",
+          "description": "Renders UFO with animation"
+        },
+        "drawUI": {
+          "parameters": ["gameState: GameState"],
+          "returns": "void",
+          "description": "Renders all UI elements (score, lives, level)"
+        },
+        "clearCanvas": {
+          "parameters": [],
+          "returns": "void",
+          "description": "Clears the drawing buffer"
+        }
+      }
+    },
+    "InputAPI": {
+      "methods": {
+        "registerKeyHandler": {
+          "parameters": ["key: String", "callback: Function"],
+          "returns": "void",
+          "description": "Binds keyboard key to game action callback"
+        },
+        "getInputState": {
+          "parameters": [],
+          "returns": "InputState",
+          "description": "Returns current normalized input state"
+        },
+        "setupTouchControls": {
+          "parameters": ["element: DOMElement"],
+          "returns": "void",
+          "description": "Configures touch input for specified element"
+        },
+        "update": {
+          "parameters": ["deltaTime: Number"],
+          "returns": "void",
+          "description": "Processes input for current frame"
+        }
+      }
+    },
+    "CollisionAPI": {
+      "methods": {
+        "checkCollisions": {
+          "parameters": ["gameState: GameState"],
+          "returns": "Array<CollisionEvent>",
+          "description": "Performs all collision checks and returns collision events"
+        },
+        "registerCollidable": {
+          "parameters": ["object: Object", "type: String"],
+          "returns": "void",
+          "description": "Adds object to collision system with specified type"
+        },
+        "unregisterCollidable": {
+          "parameters": ["

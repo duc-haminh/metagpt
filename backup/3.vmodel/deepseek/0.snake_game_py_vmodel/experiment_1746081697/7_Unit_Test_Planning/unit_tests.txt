@@ -1,0 +1,167 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Test Snake movement in UP direction",
+      "component": "Snake",
+      "method": "move",
+      "preconditions": "Snake initialized at position [(5,5)] with direction UP",
+      "test_steps": "Call move() method",
+      "expected_result": "Snake body should be [(5,4)]"
+    },
+    {
+      "id": "TC002",
+      "description": "Test Snake movement in DOWN direction",
+      "component": "Snake",
+      "method": "move",
+      "preconditions": "Snake initialized at position [(5,5)] with direction DOWN",
+      "test_steps": "Call move() method",
+      "expected_result": "Snake body should be [(5,6)]"
+    },
+    {
+      "id": "TC003",
+      "description": "Test Snake movement with growth",
+      "component": "Snake",
+      "method": "move",
+      "preconditions": "Snake initialized at position [(5,5)] with direction RIGHT and growing flag set",
+      "test_steps": "Call move() method",
+      "expected_result": "Snake body should be [(6,5), (5,5)] and growing flag should be False"
+    },
+    {
+      "id": "TC004",
+      "description": "Test invalid direction change (UP to DOWN)",
+      "component": "Snake",
+      "method": "change_direction",
+      "preconditions": "Snake moving UP (direction=UP)",
+      "test_steps": "Attempt to change direction to DOWN",
+      "expected_result": "Direction should remain UP"
+    },
+    {
+      "id": "TC005",
+      "description": "Test valid direction change (UP to RIGHT)",
+      "component": "Snake",
+      "method": "change_direction",
+      "preconditions": "Snake moving UP (direction=UP)",
+      "test_steps": "Change direction to RIGHT",
+      "expected_result": "Direction should change to RIGHT"
+    },
+    {
+      "id": "TC006",
+      "description": "Test food generation in empty space",
+      "component": "GameState",
+      "method": "generate_food",
+      "preconditions": "Snake at [(0,0)], empty grid",
+      "test_steps": "Call generate_food()",
+      "expected_result": "Food position should be any (x,y) where x>0 or y>0"
+    },
+    {
+      "id": "TC007",
+      "description": "Test wall collision detection",
+      "component": "GameState",
+      "method": "check_collision",
+      "preconditions": "Snake head at (-1,5)",
+      "test_steps": "Call check_collision()",
+      "expected_result": "Return WALL collision"
+    },
+    {
+      "id": "TC008",
+      "description": "Test self collision detection",
+      "component": "GameState",
+      "method": "check_collision",
+      "preconditions": "Snake body at [(5,5), (5,6), (5,5)]",
+      "test_steps": "Call check_collision()",
+      "expected_result": "Return SELF collision"
+    },
+    {
+      "id": "TC009",
+      "description": "Test food collision detection",
+      "component": "GameState",
+      "method": "check_collision",
+      "preconditions": "Snake head at (3,3), food at (3,3)",
+      "test_steps": "Call check_collision()",
+      "expected_result": "Return FOOD collision"
+    },
+    {
+      "id": "TC010",
+      "description": "Test score increase on food collision",
+      "component": "GameState",
+      "method": "increase_score",
+      "preconditions": "Current score = 0",
+      "test_steps": "Call increase_score()",
+      "expected_result": "Score should be 10"
+    },
+    {
+      "id": "TC011",
+      "description": "Test speed increase at score threshold",
+      "component": "GameState",
+      "method": "increase_score",
+      "preconditions": "Current score = 45, speed = 10",
+      "test_steps": "Call increase_score() 2 times",
+      "expected_result": "After first call: score=55, speed=11. After second call: score=65, speed remains 11"
+    },
+    {
+      "id": "TC012",
+      "description": "Test game state transition from RUNNING to PAUSED",
+      "component": "GameEngine",
+      "method": "process_input",
+      "preconditions": "Game status = RUNNING",
+      "test_steps": "Simulate SPACE key press",
+      "expected_result": "Game status should change to PAUSED"
+    },
+    {
+      "id": "TC013",
+      "description": "Test game state transition from PAUSED to RUNNING",
+      "component": "GameEngine",
+      "method": "process_input",
+      "preconditions": "Game status = PAUSED",
+      "test_steps": "Simulate SPACE key press",
+      "expected_result": "Game status should change to RUNNING"
+    },
+    {
+      "id": "TC014",
+      "description": "Test game state transition to GAME_OVER on wall collision",
+      "component": "GameEngine",
+      "method": "update",
+      "preconditions": "Snake head at (-1,5), game status = RUNNING",
+      "test_steps": "Call update()",
+      "expected_result": "Game status should change to GAME_OVER"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": ["TC012", "TC013", "TC014"],
+    "GameState": ["TC006", "TC007", "TC008", "TC009", "TC010", "TC011"],
+    "Snake": ["TC001", "TC002", "TC003", "TC004", "TC005"]
+  },
+  "pass_criteria": {
+    "execution": "All test cases must execute without errors",
+    "verification": "All expected results must match actual results",
+    "coverage": "All specified components and methods must be tested",
+    "boundary": "All edge cases must be handled correctly"
+  },
+  "test_environment": {
+    "hardware": "Standard PC",
+    "software": "Python 3.x, Pygame 2.x",
+    "dependencies": "pytest, pytest-mock",
+    "isolation": "Tests should run in isolation with mocked dependencies where needed"
+  },
+  "test_data": {
+    "snake_positions": [
+      {"initial": [(5,5)], "direction": "UP", "expected": [(5,4)]},
+      {"initial": [(5,5)], "direction": "DOWN", "expected": [(5,6)]},
+      {"initial": [(5,5)], "direction": "LEFT", "expected": [(4,5)]},
+      {"initial": [(5,5)], "direction": "RIGHT", "expected": [(6,5)]},
+      {"initial": [(5,5), (5,6), (5,7)], "direction": "UP", "expected": [(5,4), (5,5), (5,6)]}
+    ],
+    "collision_cases": [
+      {"head": (-1,5), "body": [], "food": (0,0), "expected": "WALL"},
+      {"head": (5,5), "body": [(5,5), (5,6), (5,5)], "food": (0,0), "expected": "SELF"},
+      {"head": (3,3), "body": [(3,3)], "food": (3,3), "expected": "FOOD"},
+      {"head": (5,5), "body": [(5,5)], "food": (0,0), "expected": "NONE"}
+    ],
+    "score_cases": [
+      {"initial": 0, "increments": 1, "expected": 10},
+      {"initial": 45, "increments": 1, "expected": 55},
+      {"initial": 45, "increments": 2, "expected": 65}
+    ]
+  }
+}

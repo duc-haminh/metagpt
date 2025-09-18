@@ -1,0 +1,109 @@
+{
+  "architecture_description": "The Excel Processor is a desktop application built using Python and pandas for data processing, with PySimpleGUI providing the user interface. The system follows a modular architecture with clear separation of concerns between data processing (ExcelReader, ExcelMerger, NullHandler) and UI presentation (MainApp). The application reads Excel files, allows previewing and merging operations, and provides null value handling capabilities. All components communicate through well-defined interfaces, with the MainApp coordinating all user interactions and data flows.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": {
+        "read_file": "Reads Excel file into pandas DataFrame, parameters: file_path, sheet_name=None",
+        "get_sheet_names": "Returns list of sheet names in Excel file, parameters: file_path",
+        "get_data": "Returns DataFrame for specified sheet, parameters: file_path, sheet_name"
+      },
+      "properties": [
+        "current_file",
+        "supported_formats"
+      ]
+    },
+    "ExcelMerger": {
+      "methods": {
+        "merge_files": "Merges multiple DataFrames into one, parameters: file_paths, merge_strategy",
+        "save_merged_file": "Saves merged DataFrame to specified path, parameters: df, output_path"
+      },
+      "properties": [
+        "merge_strategies"
+      ]
+    },
+    "NullHandler": {
+      "methods": {
+        "replace_nulls": "Replaces null values with specified value, parameters: df, replacement_value",
+        "skip_nulls": "Drops rows with null values, parameters: df"
+      },
+      "properties": [
+        "handling_methods"
+      ]
+    },
+    "MainApp": {
+      "methods": {
+        "setup_ui": "Initializes all UI components and layouts",
+        "handle_events": "Main event loop for processing user interactions",
+        "update_display": "Updates data display area with current DataFrame",
+        "show_preview": "Displays preview of selected files",
+        "get_user_selections": "Gathers user inputs from UI controls"
+      },
+      "properties": [
+        "window",
+        "current_files",
+        "current_df",
+        "ui_state"
+      ]
+    }
+  },
+  "data_flow": {
+    "file_selection": "User selects files \u2192 MainApp validates \u2192 ExcelReader reads files \u2192 Data stored in MainApp.current_df",
+    "preview": "User clicks preview \u2192 MainApp gets current_df \u2192 MainApp updates display",
+    "merge": "User selects merge \u2192 MainApp gets files \u2192 ExcelMerger processes \u2192 Result stored in current_df",
+    "null_handling": "User selects null handling \u2192 MainApp applies NullHandler \u2192 Updates current_df",
+    "display_update": "Any data change \u2192 MainApp updates display area"
+  },
+  "library_dependencies": {
+    "PySimpleGUI": "For all UI components and event handling",
+    "pandas": "Primary data structure and Excel I/O operations",
+    "openpyxl": "For .xlsx file format support",
+    "xlrd": "For .xls file format support",
+    "numpy": "For null value handling support"
+  },
+  "main_loop": {
+    "initialization": "MainApp.setup_ui(), create all class instances",
+    "event_loop": [
+      "Wait for user event",
+      {
+        "file_selection": "Validate files, read with ExcelReader, update display",
+        "preview": "Show current data in display area",
+        "merge": "Call ExcelMerger, store result, update display",
+        "null_handling": "Apply NullHandler based on user selection, update data",
+        "save": "Save current_df to user-specified location"
+      },
+      "Update status bar",
+      "Repeat until window closed"
+    ]
+  },
+  "state_management": {
+    "ui_state": "Tracked in MainApp (selected files, null handling preference, etc.)",
+    "data_state": "Current DataFrame stored in MainApp.current_df",
+    "file_state": "List of loaded files in MainApp.current_files",
+    "persistence": "No persistent state between sessions"
+  },
+  "requirements_mapping": {
+    "Read and display Excel files": "ExcelReader class, MainApp display methods",
+    "Merge multiple Excel files": "ExcelMerger class with merge functionality",
+    "Support file formats": "ExcelReader with both xlrd and openpyxl",
+    "User-friendly UI": "PySimpleGUI implementation in MainApp",
+    "Display content": "Scrollable table in MainApp UI",
+    "Handle null values": "NullHandler class with replacement options",
+    "Preview button": "MainApp.show_preview method",
+    "Handle Null Values button": "UI control linked to NullHandler methods"
+  },
+  "error_handling": {
+    "file_errors": "Validate existence and format before processing",
+    "data_errors": "Check DataFrame validity after operations",
+    "ui_errors": "Validate user inputs before processing",
+    "feedback": "Display user-friendly messages in status bar",
+    "recovery": "Maintain previous valid state on error",
+    "logging": "Log technical details to file for debugging"
+  },
+  "deployment_strategy": {
+    "packaging": "PyInstaller for standalone executable",
+    "distribution": "Single-file package for Windows/macOS/Linux",
+    "dependencies": "Frozen into executable",
+    "installation": "No installation required, just executable",
+    "updates": "Manual download of new versions"
+  }
+}

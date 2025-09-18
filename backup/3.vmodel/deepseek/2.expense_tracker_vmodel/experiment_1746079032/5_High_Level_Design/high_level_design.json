@@ -1,0 +1,30 @@
+{
+  "component_diagram": "componentDiagram\n  component UI {\n    +renderExpenseList()\n    +renderAddExpenseForm()\n    +renderSummary()\n    +handleFormSubmit()\n    +handleEditExpense()\n    +handleDeleteExpense()\n  }\n  component ExpenseManager {\n    +addExpense(expense)\n    +getExpenses()\n    +updateExpense(id, updates)\n    +deleteExpense(id)\n    +getExpensesByCategory()\n    +getTotalExpenses()\n  }\n  component Expense {\n    +save()\n    +update()\n    +delete()\n  }\n  component DataStorage {\n    +saveToLocalStorage(data)\n    +loadFromLocalStorage()\n  }\n  UI --> ExpenseManager : Sends user actions\n  ExpenseManager --> Expense : Manages expense objects\n  ExpenseManager --> DataStorage : Reads/writes data\n  ExpenseManager --> UI : Returns updated data",
+  "component_interactions": "The UI component captures user interactions (adding, editing, deleting expenses) and sends these actions to the ExpenseManager. The ExpenseManager processes these actions by creating, updating, or deleting Expense objects. For data persistence, the ExpenseManager interacts with the DataStorage component to save or load expense data from localStorage. After processing, the ExpenseManager sends updated expense data back to the UI component for rendering. For summary statistics, the UI requests categorized data from the ExpenseManager, which calculates and returns the required metrics.",
+  "data_flow": "1. User inputs expense details in the UI form. 2. UI validates input and sends expense object to ExpenseManager. 3. ExpenseManager creates new Expense instance, adds it to expenses array. 4. ExpenseManager saves updated array to DataStorage (localStorage). 5. For display: ExpenseManager loads data from DataStorage, processes it (filtering/sorting), sends to UI. 6. UI renders expense list and summary charts. 7. For edits: UI sends updated expense to ExpenseManager, which updates the Expense object and persists changes. 8. For deletes: UI sends ID, ExpenseManager removes expense and updates storage. 9. For statistics: UI requests data, ExpenseManager calculates category totals and time-based aggregations.",
+  "algorithms": {
+    "addExpense": "1. Validate input fields (amount > 0, required fields present). 2. Generate unique ID for new expense. 3. Create expense object with current timestamp. 4. Push to expenses array. 5. Save array to localStorage. 6. Return success/failure.",
+    "updateExpense": "1. Find expense by ID in array. 2. Validate update fields. 3. Merge updates with existing expense. 4. Save updated array. 5. Return updated expense.",
+    "deleteExpense": "1. Filter out expense with matching ID. 2. Save new array. 3. Return deletion status.",
+    "getExpensesByCategory": "1. Group expenses by category field. 2. Sum amounts for each group. 3. Return {category: total} object.",
+    "renderSummaryChart": "1. Get category totals from ExpenseManager. 2. Calculate percentages for pie chart. 3. Generate SVG or canvas visualization with labels/colors."
+  },
+  "interfaces": {
+    "UI": {
+      "Inputs": "Form submissions (expense objects), edit/delete button clicks, filter selections",
+      "Outputs": "Rendered expense list, summary charts, form validation errors"
+    },
+    "ExpenseManager": {
+      "Inputs": "Expense objects (create/update), expense IDs (delete), data requests",
+      "Outputs": "Expense arrays, category statistics, operation status messages"
+    },
+    "DataStorage": {
+      "Inputs": "Expense arrays for saving",
+      "Outputs": "Persisted expense data on load"
+    },
+    "Expense": {
+      "Inputs": "Field updates",
+      "Outputs": "Validated expense objects with computed fields (e.g., formatted date)"
+    }
+  }
+}

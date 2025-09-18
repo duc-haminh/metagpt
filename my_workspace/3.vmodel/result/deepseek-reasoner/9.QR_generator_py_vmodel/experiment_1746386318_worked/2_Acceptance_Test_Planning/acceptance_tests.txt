@@ -1,0 +1,90 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify QR code generation with valid text/URL input",
+      "expected_result": "QR code generated and scannable with correct content"
+    },
+    {
+      "id": "TC2",
+      "description": "Test invalid input handling (empty/unsupported characters)",
+      "expected_result": "App displays error message in status bar, prevents generation"
+    },
+    {
+      "id": "TC3",
+      "description": "Validate size customization (200-1000px)",
+      "expected_result": "Exported QR code matches selected dimensions (±5px tolerance)"
+    },
+    {
+      "id": "TC4",
+      "description": "Check color customization (foreground/background)",
+      "expected_result": "QR code uses selected colors while remaining scannable"
+    },
+    {
+      "id": "TC5",
+      "description": "Test error correction levels (L/M/Q/H) with partial obstruction",
+      "expected_result": "Higher correction levels allow successful scans with more damage"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify PNG/JPG export functionality",
+      "expected_result": "File saved in selected format with correct resolution and metadata"
+    },
+    {
+      "id": "TC7",
+      "description": "Validate SVG export capability",
+      "expected_result": "Vector file created with scalable QR code elements"
+    },
+    {
+      "id": "TC8",
+      "description": "Check preview panel synchronization with settings",
+      "expected_result": "Preview updates within 2 seconds of any parameter change"
+    },
+    {
+      "id": "TC9",
+      "description": "Test batch processing with CSV input",
+      "expected_result": "Multiple QR codes generated matching CSV row count and content"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify responsive UI on different window sizes",
+      "expected_result": "Controls remain usable and preview scales proportionally down to 800x600"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Text/URL input field": ["TC1", "TC2"],
+      "Basic size customization": ["TC3"],
+      "PNG/JPG export": ["TC6"],
+      "Preview panel": ["TC8"],
+      "GUI framework": ["TC10"],
+      "Input validation": ["TC2"]
+    },
+    "P1": {
+      "Color customization": ["TC4"],
+      "SVG export": ["TC7"],
+      "Batch CSV processing": ["TC9"],
+      "Error correction levels": ["TC5"]
+    },
+    "P2": {
+      "Responsive layout": ["TC10"]
+    }
+  },
+  "pass_criteria": {
+    "minimum_pass": "All P0 test cases pass + ≥80% P1 cases",
+    "full_pass": "All test cases pass with no critical defects",
+    "defect_tolerance": "Maximum 2 non-P0 defects with workarounds"
+  },
+  "test_environment": {
+    "os": "Windows 10/11 & Ubuntu 22.04 LTS",
+    "python": "3.9+ with qrcode[pil], svgwrite, pillow≥9.4",
+    "display": "1920x1080 and 1366x768 resolutions",
+    "dependencies": "Tkinter/PyQt6 GUI framework"
+  },
+  "test_data": {
+    "valid_inputs": ["https://example.com", "TEST-12345", "Multiline\\ntext"],
+    "invalid_inputs": ["", "Exceed_255_characters_" + "x"*255],
+    "batch_csv": "CSV with 10 rows containing mixed URLs/text",
+    "color_profiles": ["#FF0000/#FFFFFF", "#0000FF/#00FF00"]
+  }
+}

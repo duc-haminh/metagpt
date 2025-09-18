@@ -1,0 +1,490 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Manages the main game loop and state transitions.",
+      "subcomponents": {
+        "MainGameLoop": {
+          "responsibilities": [
+            "Process input events",
+            "Update game state",
+            "Render frames",
+            "Cap frame rate to 60 FPS"
+          ],
+          "technical_details": "Uses Pygame's clock.tick(60) for frame rate control. Maintains a state machine for menu, playing, game over states."
+        },
+        "StateManagement": {
+          "responsibilities": [
+            "Handle transitions between game states",
+            "Reset game components when needed",
+            "Manage pause functionality"
+          ],
+          "technical_details": "Implements state pattern with separate classes for each game state. Uses Pygame event queue for state transition triggers."
+        }
+      }
+    },
+    "BirdController": {
+      "description": "Manages all aspects of the bird character.",
+      "subcomponents": {
+        "PositionTracking": {
+          "responsibilities": [
+            "Maintain current position (x,y)",
+            "Track rotation angle",
+            "Manage hitbox dimensions"
+          ],
+          "technical_details": "Stores position as Vector2 for precise movement. Hitbox is 30x30px rectangle adjusted for rotation."
+        },
+        "FlapPhysics": {
+          "responsibilities": [
+            "Handle flap input",
+            "Manage upward impulse",
+            "Control rotation animation"
+          ],
+          "technical_details": "On flap: applies -12px/frame upward velocity. Implements smooth rotation between -30\u00b0 and 90\u00b0 based on velocity."
+        },
+        "Animation": {
+          "responsibilities": [
+            "Manage wing flapping animation",
+            "Handle death animation",
+            "Coordinate with position updates"
+          ],
+          "technical_details": "Uses 3-frame animation cycle for wings. Death animation implements sudden rotation and drop."
+        }
+      }
+    },
+    "PipeGenerator": {
+      "description": "Creates and manages pipe obstacles.",
+      "subcomponents": {
+        "PipeCreation": {
+          "responsibilities": [
+            "Generate pipe pairs at intervals",
+            "Randomize gap positions",
+            "Manage pipe textures"
+          ],
+          "technical_details": "Creates new pipe pair every 1500ms. Gap position varies between 150-450px from top. Uses sprite sheet for pipe segments."
+        },
+        "ScrollingLogic": {
+          "responsibilities": [
+            "Move pipes leftward",
+            "Remove off-screen pipes",
+            "Manage scrolling speed"
+          ],
+          "technical_details": "Pipes move at -4px/frame base speed. Speed increases by 0.1px/frame every 10 points."
+        },
+        "DifficultyScaling": {
+          "responsibilities": [
+            "Adjust gap size based on score",
+            "Increase pipe frequency",
+            "Manage speed increases"
+          ],
+          "technical_details": "Gap decreases from 200px to 150px as score increases from 0 to 100. Minimum gap enforced at 120px."
+        }
+      }
+    },
+    "CollisionDetector": {
+      "description": "Handles all collision detection logic.",
+      "subcomponents": {
+        "BirdPipeDetection": {
+          "responsibilities": [
+            "Check bird against all pipes",
+            "Handle pixel-perfect collision",
+            "Manage collision response"
+          ],
+          "technical_details": "Uses rectangle intersection test first, then precise mask collision. Implements 5px grace period at pipe edges."
+        },
+        "BirdGroundDetection": {
+          "responsibilities": [
+            "Detect ground hits",
+            "Trigger death animation",
+            "Prevent post-death collisions"
+          ],
+          "technical_details": "Ground collision at y > 520px. Disables further collisions after first ground hit."
+        }
+      }
+    },
+    "ScoreManager": {
+      "description": "Manages scoring and high score tracking.",
+      "subcomponents": {
+        "ScoreTracking": {
+          "responsibilities": [
+            "Increment score on pipe passes",
+            "Track highest score",
+            "Manage score milestones"
+          ],
+          "technical_details": "Score increases when pipe center passes bird x-position. Stores high score in local file."
+        },
+        "ScoreDisplay": {
+          "responsibilities": [
+            "Render current score",
+            "Show high score",
+            "Animate score changes"
+          ],
+          "technical_details": "Uses bitmap font for scores. Implements pop animation on score increase."
+        }
+      }
+    },
+    "PhysicsEngine": {
+      "description": "Handles all physics calculations.",
+      "subcomponents": {
+        "GravityCalculation": {
+          "responsibilities": [
+            "Apply gravity to bird",
+            "Manage terminal velocity",
+            "Handle acceleration"
+          ],
+          "technical_details": "Gravity constant of 0.8px/frame\u00b2. Terminal velocity of 15px/frame downward."
+        },
+        "VelocityUpdates": {
+          "responsibilities": [
+            "Update positions based on velocity",
+            "Handle pipe movement",
+            "Manage collision impulses"
+          ],
+          "technical_details": "Position updates use frame-delta timing. Pipe movement uses constant velocity with difficulty scaling."
+        }
+      }
+    },
+    "UIRenderer": {
+      "description": "Handles all rendering and display.",
+      "subcomponents": {
+        "ScreenDrawing": {
+          "responsibilities": [
+            "Render background",
+            "Draw game objects",
+            "Manage layers"
+          ],
+          "technical_details": "Uses parallax scrolling for background. Maintains separate layers for bg, pipes, bird, UI."
+        },
+        "TextRendering": {
+          "responsibilities": [
+            "Display scores",
+            "Show game messages",
+            "Render debug info"
+          ],
+          "technical_details": "Uses Pygame's font module with outline effects for readability. Implements text fading animations."
+        },
+        "TransitionEffects": {
+          "responsibilities": [
+            "Handle screen transitions",
+            "Manage game over effects",
+            "Animate menu changes"
+          ],
+          "technical_details": "Implements fade-to-black transitions. Game over screen uses grayscale filter over game scene."
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "game_loop": {
+      "steps": [
+        "1. Process Pygame events (QUIT, KEYDOWN, etc.)",
+        "2. Clear screen with background color",
+        "3. If in PLAY state:",
+        "   a. Update bird position via PhysicsEngine",
+        "   b. Update pipe positions",
+        "   c. Check collisions",
+        "   d. Update score if pipes passed",
+        "4. Render all game objects in proper order",
+        "5. Apply any UI/transition effects",
+        "6. Flip display buffer",
+        "7. clock.tick(60) to maintain framerate"
+      ],
+      "technical_details": "Uses Pygame's double buffering. State-specific logic handled through polymorphism."
+    },
+    "bird_physics": {
+      "steps": [
+        "1. On frame update:",
+        "   a. Apply gravity: velocity_y += 0.8",
+        "   b. Cap velocity: velocity_y = min(velocity_y, 15)",
+        "   c. Update position: y += velocity_y",
+        "2. On flap event:",
+        "   a. Set velocity_y = -12",
+        "   b. Trigger flap animation",
+        "3. Calculate rotation:",
+        "   a. If velocity_y < 0: angle = -30\u00b0",
+        "   b. Else: angle = min(90\u00b0, angle + velocity_y * 2)"
+      ],
+      "technical_details": "Rotation uses linear interpolation for smooth transitions. Position stored as float for sub-pixel movement."
+    },
+    "pipe_management": {
+      "steps": [
+        "1. Every frame:",
+        "   a. Move all pipes left by current speed",
+        "   b. Remove pipes with x < -100",
+        "2. Every 1500ms:",
+        "   a. Calculate random gap_y between 150-450",
+        "   b. Create top pipe (gap_y - 800)",
+        "   c. Create bottom pipe (gap_y + gap_height)",
+        "3. Difficulty scaling:",
+        "   a. speed = base_speed + (score//10)*0.1",
+        "   b. gap_height = max(120, 200 - score//2)"
+      ],
+      "technical_details": "Uses Pygame sprite groups for pipe management. Pipe pairs stored together for collision detection."
+    },
+    "collision_detection": {
+      "steps": [
+        "1. Ground collision:",
+        "   a. If bird_y > 520: return True",
+        "2. Pipe collisions:",
+        "   a. For each pipe:",
+        "      i. Check rectangle intersection with bird",
+        "      ii. If intersecting:",
+        "          - Check pixel-perfect using masks",
+        "          - Return True if collision",
+        "3. Special cases:",
+        "   a. Ignore first 3 pipes after start",
+        "   b. Grace period after flap (100ms)"
+      ],
+      "technical_details": "Uses Pygame's mask module for precise collision. Implements collision caching for performance."
+    },
+    "score_calculation": {
+      "steps": [
+        "1. Track right-most pipe passed",
+        "2. When pipe's right edge < bird's left edge:",
+        "   a. If pipe not already counted:",
+        "      i. Increment score",
+        "      ii. Mark pipe as counted",
+        "3. High score tracking:",
+        "   a. On game over:",
+        "      i. Compare to high_score",
+        "      ii. Update if higher",
+        "      iii. Save to file"
+      ],
+      "technical_details": "Stores high score in 'flappy_highscore.dat'. Implements score animation on increment."
+    },
+    "state_transitions": {
+      "steps": [
+        "1. MENU state:",
+        "   a. Wait for SPACE key",
+        "   b. Transition to PLAY",
+        "2. PLAY state:",
+        "   a. On collision \u2192 GAME_OVER",
+        "3. GAME_OVER state:",
+        "   a. Show score for 2s",
+        "   b. Transition to MENU"
+      ],
+      "technical_details": "Uses enum for state tracking. Transition effects handled through UIRenderer."
+    }
+  },
+  "data_structures": {
+    "Bird": {
+      "fields": {
+        "position": "Vector2 (float x, float y)",
+        "velocity": "float",
+        "rotation": "float (-30 to 90 degrees)",
+        "animation_frame": "int (0-2)",
+        "flap_cooldown": "int (frames)",
+        "hitbox": "Rect (30x30px)"
+      },
+      "methods": [
+        "update()",
+        "flap()",
+        "get_mask()"
+      ]
+    },
+    "Pipe": {
+      "fields": {
+        "x": "int",
+        "top_height": "int",
+        "bottom_y": "int",
+        "width": "int (80px)",
+        "passed": "bool",
+        "mask": "pygame.Mask"
+      },
+      "methods": [
+        "update()",
+        "render()",
+        "check_collision()"
+      ]
+    },
+    "GameState": {
+      "values": [
+        "MENU",
+        "PLAY",
+        "GAME_OVER"
+      ],
+      "transitions": {
+        "MENU": [
+          "PLAY"
+        ],
+        "PLAY": [
+          "GAME_OVER"
+        ],
+        "GAME_OVER": [
+          "MENU"
+        ]
+      }
+    },
+    "ScoreData": {
+      "fields": {
+        "current": "int",
+        "high": "int",
+        "last_pipe": "Pipe reference",
+        "milestones": "dict {10: speed_increase}"
+      }
+    },
+    "PhysicsParameters": {
+      "fields": {
+        "gravity": "float (0.8)",
+        "flap_force": "float (-12)",
+        "terminal_velocity": "float (15)",
+        "scroll_speed": "float (4)"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameLoop": {
+      "methods": {
+        "run": {
+          "params": "None",
+          "returns": "None",
+          "description": "Main game loop execution"
+        },
+        "handle_events": {
+          "params": "None",
+          "returns": "None",
+          "description": "Process Pygame event queue"
+        },
+        "change_state": {
+          "params": "new_state: GameState",
+          "returns": "None",
+          "description": "Transition between game states"
+        }
+      },
+      "events": {
+        "QUIT": "Terminate game",
+        "KEYDOWN": {
+          "SPACE": "Flap in PLAY, start game in MENU"
+        }
+      }
+    },
+    "BirdController": {
+      "methods": {
+        "flap": {
+          "params": "None",
+          "returns": "None",
+          "description": "Initiate bird flap action"
+        },
+        "update": {
+          "params": "None",
+          "returns": "None",
+          "description": "Update bird position and state"
+        },
+        "get_position": {
+          "params": "None",
+          "returns": "Vector2",
+          "description": "Get current bird position"
+        },
+        "reset": {
+          "params": "None",
+          "returns": "None",
+          "description": "Reset to initial position"
+        }
+      }
+    },
+    "PipeGenerator": {
+      "methods": {
+        "generate_pipe": {
+          "params": "None",
+          "returns": "PipePair",
+          "description": "Create new pipe pair"
+        },
+        "update_pipes": {
+          "params": "None",
+          "returns": "None",
+          "description": "Move and manage all pipes"
+        },
+        "get_active_pipes": {
+          "params": "None",
+          "returns": "list[Pipe]",
+          "description": "Get all current pipes"
+        },
+        "reset": {
+          "params": "None",
+          "returns": "None",
+          "description": "Clear all pipes"
+        }
+      }
+    },
+    "CollisionDetector": {
+      "methods": {
+        "check_collisions": {
+          "params": "bird: Bird, pipes: list[Pipe]",
+          "returns": "bool",
+          "description": "Check for any collisions"
+        },
+        "check_ground_hit": {
+          "params": "bird: Bird",
+          "returns": "bool",
+          "description": "Check if bird hit ground"
+        }
+      }
+    },
+    "UIRenderer": {
+      "methods": {
+        "draw_background": {
+          "params": "None",
+          "returns": "None",
+          "description": "Render scrolling background"
+        },
+        "draw_objects": {
+          "params": "bird: Bird, pipes: list[Pipe]",
+          "returns": "None",
+          "description": "Render game objects"
+        },
+        "draw_ui": {
+          "params": "score: int, high_score: int, state: GameState",
+          "returns": "None",
+          "description": "Render UI elements"
+        },
+        "transition_effect": {
+          "params": "effect_type: str, duration: int",
+          "returns": "None",
+          "description": "Play screen transition"
+        }
+      }
+    },
+    "PhysicsEngine": {
+      "methods": {
+        "apply_gravity": {
+          "params": "velocity: float",
+          "returns": "float",
+          "description": "Apply gravity to vertical velocity"
+        },
+        "update_position": {
+          "params": "position: Vector2, velocity: float",
+          "returns": "Vector2",
+          "description": "Update position based on velocity"
+        },
+        "cap_velocity": {
+          "params": "velocity: float",
+          "returns": "float",
+          "description": "Enforce terminal velocity"
+        }
+      }
+    },
+    "ScoreManager": {
+      "methods": {
+        "increment": {
+          "params": "None",
+          "returns": "None",
+          "description": "Increase score by 1"
+        },
+        "reset": {
+          "params": "None",
+          "returns": "None",
+          "description": "Reset current score"
+        },
+        "get_scores": {
+          "params": "None",
+          "returns": "tuple(current: int, high: int)",
+          "description": "Get both scores"
+        },
+        "save_high_score": {
+          "params": "None",
+          "returns": "None",
+          "description": "Persist high score"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Verify all 7 Tetrimino shapes (I, J, L, O, S, T, Z) are present and correctly rendered",
+      "steps": [
+        "Start the game",
+        "Observe the initial piece and subsequent pieces",
+        "Check all 7 shapes appear randomly over multiple games"
+      ],
+      "expected_result": "All 7 Tetrimino shapes are displayed with correct colors and shapes"
+    },
+    {
+      "id": "TC-002",
+      "description": "Verify piece movement (left, right, down)",
+      "steps": [
+        "Start the game",
+        "Use left/right/down keys to move the current piece",
+        "Verify the piece moves accordingly without passing through walls or other pieces"
+      ],
+      "expected_result": "Piece moves correctly in all directions and stops at boundaries"
+    },
+    {
+      "id": "TC-003",
+      "description": "Verify piece rotation",
+      "steps": [
+        "Start the game",
+        "Use rotate key to rotate each Tetrimino shape",
+        "Verify each shape rotates correctly and maintains collision detection"
+      ],
+      "expected_result": "All pieces rotate as expected and respect collision boundaries"
+    },
+    {
+      "id": "TC-004",
+      "description": "Verify collision detection with walls and other pieces",
+      "steps": [
+        "Start the game",
+        "Move a piece to the left/right wall and attempt to move further",
+        "Stack multiple pieces and attempt to move new pieces through them"
+      ],
+      "expected_result": "Pieces cannot move through walls or other pieces"
+    },
+    {
+      "id": "TC-005",
+      "description": "Verify line clearing when a row is filled",
+      "steps": [
+        "Start the game",
+        "Fill a complete row with pieces",
+        "Verify the row clears and pieces above fall down"
+      ],
+      "expected_result": "Completed rows are cleared and score is updated"
+    },
+    {
+      "id": "TC-006",
+      "description": "Verify score tracking based on lines cleared",
+      "steps": [
+        "Start the game",
+        "Clear 1, 2, 3, and 4 lines in separate tests",
+        "Verify the score increases according to standard Tetris scoring"
+      ],
+      "expected_result": "Score increases correctly for single, double, triple and tetris clears"
+    },
+    {
+      "id": "TC-007",
+      "description": "Verify level progression and speed increase",
+      "steps": [
+        "Start the game",
+        "Clear enough lines to level up",
+        "Verify the game speed increases at each level"
+      ],
+      "expected_result": "Game speed increases appropriately at each level threshold"
+    },
+    {
+      "id": "TC-008",
+      "description": "Verify game over when pieces reach the top",
+      "steps": [
+        "Start the game",
+        "Stack pieces until they reach the top of the playfield",
+        "Verify game over state is triggered"
+      ],
+      "expected_result": "Game correctly ends when pieces reach the top"
+    },
+    {
+      "id": "TC-009",
+      "description": "Verify next piece preview functionality",
+      "steps": [
+        "Start the game",
+        "Observe the next piece preview area",
+        "Verify the preview shows the correct upcoming piece"
+      ],
+      "expected_result": "Next piece is correctly displayed in the preview area"
+    },
+    {
+      "id": "TC-010",
+      "description": "Verify hold piece functionality",
+      "steps": [
+        "Start the game",
+        "Press the hold key to store the current piece",
+        "Verify the piece appears in the hold area and can be swapped later"
+      ],
+      "expected_result": "Pieces can be held and swapped correctly"
+    },
+    {
+      "id": "TC-011",
+      "description": "Verify game state transitions (start, playing, paused, game over)",
+      "steps": [
+        "Launch the game to verify start state",
+        "Start playing to verify playing state",
+        "Pause the game to verify paused state",
+        "Trigger game over to verify game over state"
+      ],
+      "expected_result": "All game states transition correctly with appropriate UI changes"
+    },
+    {
+      "id": "TC-012",
+      "description": "Verify UI elements (score display, level display, playfield grid)",
+      "steps": [
+        "Start the game",
+        "Verify all UI elements are present and correctly positioned",
+        "Verify colors match the design specification"
+      ],
+      "expected_result": "All UI elements are present, correctly positioned, and match design specs"
+    }
+  ],
+  "requirements_coverage": {
+    "Tetrimino Shapes": [
+      "TC-001"
+    ],
+    "Piece Movement": [
+      "TC-002",
+      "TC-003"
+    ],
+    "Collision Detection": [
+      "TC-004"
+    ],
+    "Line Clearing": [
+      "TC-005"
+    ],
+    "Score Tracking": [
+      "TC-006"
+    ],
+    "Level Progression": [
+      "TC-007"
+    ],
+    "Game Over": [
+      "TC-008"
+    ],
+    "Next Piece Preview": [
+      "TC-009"
+    ],
+    "Hold Piece": [
+      "TC-010"
+    ],
+    "Game States": [
+      "TC-011"
+    ],
+    "UI Elements": [
+      "TC-012"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_pass": "All P0 requirements must pass 100% of their test cases",
+    "full_pass": "All P0 and P1 requirements must pass 100% of their test cases",
+    "gold_pass": "All P0, P1 and P2 requirements must pass 100% of their test cases"
+  },
+  "test_environment": {
+    "os": "Windows 10/11 or macOS 10.15+",
+    "python_version": "Python 3.8+",
+    "pygame_version": "Pygame 2.0+",
+    "display": "Minimum 1024x768 resolution",
+    "input": "Keyboard required"
+  },
+  "test_data": {
+    "tetrimino_shapes": "Predefined set of all 7 shapes for rotation tests",
+    "scoring_data": "Predefined line clear scenarios (single, double, triple, tetris)",
+    "level_data": "Predefined level progression thresholds"
+  }
+}

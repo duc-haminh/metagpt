@@ -1,0 +1,71 @@
+{
+  "architecture_description": "The Hangman Game is designed as a client-side web application using HTML, CSS, and JavaScript. The architecture follows a modular approach with clear separation of concerns. The main components include the Game Manager, Word Manager, UI Manager, and State Manager. The Game Manager orchestrates the game flow, the Word Manager handles word selection and validation, the UI Manager manages all visual elements and user interactions, and the State Manager tracks the game state and player statistics. The application is responsive and works across different device sizes.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        -wordManager: WordManager\n        -uiManager: UIManager\n        -stateManager: StateManager\n        +startGame()\n        +endGame()\n        +handleGuess()\n        +checkWinLose()\n    }\n    class WordManager {\n        -categories: Object\n        -currentWord: String\n        +getRandomWord(category): String\n        +validateGuess(letter): Boolean\n        +revealWord(): String\n    }\n    class UIManager {\n        -hangmanDisplay: HTMLElement\n        -wordDisplay: HTMLElement\n        -keyboard: HTMLElement\n        +updateHangman(attemptsLeft)\n        +updateWordDisplay(word, guessedLetters)\n        +updateKeyboard(usedLetters)\n        +showGameOver(message)\n    }\n    class StateManager {\n        -gameState: String\n        -guessedLetters: Array\n        -attemptsLeft: Number\n        -statistics: Object\n        +setGameState(state)\n        +updateStatistics(result)\n        +getStatistics(): Object\n    }\n    GameManager --> WordManager\n    GameManager --> UIManager\n    GameManager --> StateManager",
+  "data_flow": "1. The Game Manager initializes the game by requesting a random word from the Word Manager and setting the initial game state via the State Manager.\n2. The UI Manager renders the initial UI based on the current game state, displaying the hangman character, word placeholder, and keyboard.\n3. When a player inputs a letter (via onscreen or physical keyboard), the Game Manager validates the guess with the Word Manager.\n4. If the guess is correct, the Word Manager updates the word display; if incorrect, the State Manager decrements the attempts left.\n5. The UI Manager updates the hangman display, word display, and keyboard based on the new state.\n6. The Game Manager checks win/lose conditions after each guess. If met, it updates the game state and triggers the UI Manager to show the game over screen.\n7. The State Manager updates player statistics based on the game result.\n8. The player can choose to play again, resetting the game state and selecting a new word.",
+  "ui_design": {
+    "header": {
+      "title": "Hangman Game",
+      "scoreDisplay": "Displays current score and statistics. Updates after each game."
+    },
+    "mainArea": {
+      "hangmanDisplay": "Visual representation of the hangman character. Updates progressively with each wrong guess. Uses SVG or CSS for smooth transitions.",
+      "wordDisplay": "Displays the word to guess with underscores for unguessed letters and filled letters for correct guesses. Updates in real-time."
+    },
+    "footer": {
+      "keyboard": "Onscreen keyboard with buttons for each letter. Disables and highlights used letters (green for correct, red for incorrect). Handles both click and physical keyboard events.",
+      "controls": {
+        "startButton": "Initializes a new game. Visible only in the start state.",
+        "playAgainButton": "Resets the game for another round. Visible only in win/lose states.",
+        "categorySelect": "Dropdown menu for selecting word categories. Available at game start."
+      }
+    },
+    "gameOverModal": {
+      "message": "Displays win/lose message and reveals the word. Includes options to play again or return to start."
+    }
+  },
+  "state_management": {
+    "gameStates": {
+      "start": "Initial state with category selection and start button.",
+      "playing": "Active game state with word display and keyboard input.",
+      "win": "State when player guesses the word correctly. Shows win message and updates statistics.",
+      "lose": "State when player runs out of attempts. Shows lose message and reveals word."
+    },
+    "stateTransitions": {
+      "start->playing": "Triggered by start button click after category selection.",
+      "playing->win": "Triggered when all letters in the word are guessed correctly.",
+      "playing->lose": "Triggered when attempts left reaches zero.",
+      "win/lose->playing": "Triggered by play again button click.",
+      "win/lose->start": "Triggered by return to start button click."
+    },
+    "dataTracked": {
+      "guessedLetters": "Array of letters already guessed.",
+      "attemptsLeft": "Number of remaining incorrect guesses (starts at 6).",
+      "statistics": {
+        "gamesPlayed": "Total games played.",
+        "gamesWon": "Total games won.",
+        "winStreak": "Current consecutive wins.",
+        "longestStreak": "Highest consecutive wins."
+      }
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Word selection from predefined categories or random words": "Implemented in WordManager with category-based word dictionaries.",
+      "Letter input via onscreen keyboard or physical keyboard": "Handled by UIManager with event listeners for both input methods.",
+      "Visual display of the hangman character that updates with wrong guesses": "UIManager updates hangmanDisplay based on attemptsLeft from StateManager.",
+      "Display of correctly guessed letters in the word": "UIManager updates wordDisplay using data from WordManager.",
+      "Game states (start, playing, win, lose)": "Managed by StateManager with transitions handled by GameManager.",
+      "Limited number of incorrect guesses (typically 6-8)": "StateManager tracks attemptsLeft starting at 6.",
+      "Word reveal at game over": "WordManager.revealWord() called during win/lose states.",
+      "Option to play again": "UI controls in gameOverModal handled by GameManager."
+    },
+    "P1": {
+      "Score or statistics tracking": "StateManager maintains and updates statistics object.",
+      "Responsive design for mobile and desktop": "CSS media queries and flexible layouts in UIManager."
+    },
+    "P2": {
+      "Multi-language support": "Reserved for future implementation with language dictionaries in WordManager.",
+      "Advanced animations for hangman character": "Reserved for future SVG/CSS animations in UIManager."
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "architecture_description": "The system follows a client-side MVC pattern optimized for browser execution. Core components: 1) Game Manager (central controller), 2) Word Bank (category-based word storage), 3) Input Processor (dual input handling), 4) Visual Engine (SVG-based hangman & DOM updates), 5) Stats Module (LocalStorage integration), and 6) UI Controller (responsive layout management). All components communicate through custom events and a centralized state object.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        -currentWord: string\n        -guessedLetters: array\n        -mistakes: number\n        -gameStatus: string\n        +startNewGame()\n        +processGuess()\n        +checkWinConditions()\n        +endGame()\n    }\n    class WordSelector {\n        -categories: Map\n        -customWords: array\n        +getRandomWord()\n        +addCustomWords()\n    }\n    class InputHandler {\n        -physicalEnabled: boolean\n        -virtualEnabled: boolean\n        +registerKeyListeners()\n        +disableInput()\n    }\n    class UIManager {\n        -hangmanStages: array\n        +updateWordDisplay()\n        +updateHangman()\n        +showGameOver()\n        +toggleKeyboard()\n    }\n    class StatsTracker {\n        -wins: number\n        -losses: number\n        -streak: number\n        +saveToLocalStorage()\n        +loadFromLocalStorage()\n    }\n    GameManager --> WordSelector\n    GameManager --> InputHandler\n    GameManager --> UIManager\n    GameManager --> StatsTracker\n    InputHandler --> GameManager : guess events\n    UIManager --> GameManager : state requests",
+  "data_flow": "1. User selects category -> WordSelector fetches random word -> GameManager initializes game state\n2. Physical/virtual input -> InputHandler validates key -> GameManager updates guessedLetters/mistakes\n3. GameManager checks win/lose conditions -> Triggers UIManager updates\n4. Correct guesses update word display via UIManager.updateWordDisplay()\n5. Incorrect guesses trigger UIManager.updateHangman() with mistake count\n6. Game end triggers StatsTracker.saveToLocalStorage()\n7. UI interactions flow through custom events to GameManager",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Category Selector",
+        "behavior": "Dropdown menu with 5 predefined categories + Custom option. Disabled during gameplay."
+      },
+      {
+        "name": "Hangman SVG Container",
+        "behavior": "6-path SVG group with CSS transitions. Each mistake reveals next path element"
+      },
+      {
+        "name": "Word Display",
+        "behavior": "Flex container with underline-separated letter slots. Correct guesses animate from opacity 0\u21921"
+      },
+      {
+        "name": "Virtual Keyboard",
+        "behavior": "QWERTY layout buttons. Disabled state after use (50% opacity). Physical keyboard mirroring via CSS classes"
+      },
+      {
+        "name": "Stats Panel",
+        "behavior": "Modal showing lifetime stats. Updates via MutationObserver on LocalStorage changes"
+      },
+      {
+        "name": "Game Over Modal",
+        "behavior": "Centered overlay with result-specific styling (green header wins/red losses). Includes word etymology display for educational value"
+      }
+    ],
+    "interactions": [
+      "Keyboard button hover states scale 1.1x via CSS transform",
+      "Correct guesses trigger 200ms color pulse animation",
+      "Game Over modal appears with staggered animations (background fade\u2192content slide)",
+      "Hangman parts draw using SVG path animation (stroke-dasharray technique)"
+    ]
+  },
+  "state_management": {
+    "states": {
+      "initialization": "Loads categories, stats, and prepares DOM elements",
+      "active": "Tracks guessedLetters array, mistake count, and remaining letters",
+      "paused": "During modal displays or settings changes",
+      "win": "Freezes input, triggers stats update, shows success UI",
+      "lose": "Freezes input, triggers stats update, reveals full word"
+    },
+    "transitions": {
+      "NEW_GAME": "initialization\u2192active",
+      "CORRECT_GUESS": "active\u2192active (word display update)",
+      "INCORRECT_GUESS": "active\u2192active (hangman update)",
+      "WIN_CONDITION": "active\u2192win",
+      "LOSE_CONDITION": "active\u2192lose",
+      "REPLAY": "win/lose\u2192initialization"
+    },
+    "persistence": "Stats saved to LocalStorage after each game conclusion. Game state preserved in memory during session"
+  },
+  "requirements_mapping": {
+    "PRD_Requirement": [
+      {
+        "req": "Dynamic word selection",
+        "components": [
+          "WordSelector",
+          "GameManager.initializeGame()"
+        ]
+      },
+      {
+        "req": "Dual input methods",
+        "components": [
+          "InputHandler",
+          "UIManager.virtualKeyboard"
+        ]
+      },
+      {
+        "req": "Progressive visualization",
+        "components": [
+          "UIManager.hangmanStages",
+          "SVG path animations"
+        ]
+      },
+      {
+        "req": "Statistics tracking",
+        "components": [
+          "StatsTracker",
+          "LocalStorage integration"
+        ]
+      },
+      {
+        "req": "Win/lose states",
+        "components": [
+          "GameManager.checkConditions()",
+          "Game Over Modal"
+        ]
+      },
+      {
+        "req": "Educational value",
+        "components": [
+          "Word etymology display",
+          "Letter pattern highlighting"
+        ]
+      },
+      {
+        "req": "Responsive design",
+        "components": [
+          "CSS Grid layout",
+          "Media query breakpoints"
+        ]
+      }
+    ],
+    "P0_Implementation": [
+      "WordSelector.getRandomWord()",
+      "InputHandler.keydown event listener",
+      "6-stage SVG in UIManager",
+      "GameManager.mistakes counter",
+      "LocalStorage.setItem() in StatsTracker"
+    ],
+    "P1_Implementation": [
+      "Category dropdown data binding",
+      "Touch-optimized keyboard CSS",
+      "SessionStorage for game state",
+      "Stats modal data binding"
+    ],
+    "P2_Implementation": [
+      "Theme switcher CSS variables",
+      "FileReader API for custom words",
+      "Web Audio API for sound effects",
+      "Web Share API integration"
+    ]
+  }
+}

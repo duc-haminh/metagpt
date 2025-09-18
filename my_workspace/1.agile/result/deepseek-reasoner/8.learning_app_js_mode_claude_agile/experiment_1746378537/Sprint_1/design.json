@@ -1,0 +1,21 @@
+{
+  "architecture_description": "Client-side web app using HTML/CSS/JavaScript with a component-based structure. Core modules: Vocabulary, Grammar, Pronunciation, and Progress. Content stored in JSON files loaded via Fetch API. Vocabulary module implements flashcards with spaced repetition algorithm and quiz engine. State persistence through localStorage API. Responsive layout using CSS Grid/Flexbox.",
+  "class_diagram": "classDiagram\n  class AppManager {\n    +initializeApp()\n    +loadUserData()\n    +navigateToModule()\n  }\n  class VocabularyModule {\n    +currentDeck\n    +showFlashcard()\n    +handleQuiz()\n    +updateProgress()\n  }\n  class SpacedRepetitionScheduler {\n    +calculateNextReview()\n    +getDueCards()\n  }\n  class ContentManager {\n    +vocabularyDecks\n    +loadContent()\n    +getRandomQuiz()\n  }\n  class UserManager {\n    +userProgress\n    +saveProgress()\n    +loadProgress()\n  }\n  class ProgressTracker {\n    +updateMetrics()\n    +generateDashboard()\n  }\n  AppManager --> VocabularyModule\n  AppManager --> UserManager\n  VocabularyModule --> SpacedRepetitionScheduler\n  VocabularyModule --> ContentManager\n  UserManager --> ProgressTracker\n  ProgressTracker --> ContentManager",
+  "data_flow": "1. User opens app \u2192 AppManager loads user progress from localStorage via UserManager\n2. VocabularyModule requests deck content from ContentManager (JSON files)\n3. Flashcards rendered using deck data + user's progress data\n4. User interaction (flip card/quiz answer) \u2192 VocabularyModule updates internal state\n5. ProgressTracker receives updates \u2192 saves to UserManager \u2192 persists to localStorage\n6. Dashboard fetches metrics from ProgressTracker for visualizations",
+  "ui_design": "Vocabulary Module Components:\n- Flashcard Grid: Responsive card layout showing word/image (front), definition/example (back) with flip animation\n- Quiz Panel: Multiple-choice questions with instant feedback (green/red highlights)\n- Progress Bar: Circular indicator showing deck completion\n- Controls: Buttons for 'Know', 'Unsure', 'Next' with hover states\nBehavior:\n- Cards shuffle based on spaced repetition schedule\n- Wrong quiz answers trigger card reinsertion into review queue\n- Mobile view stacks cards vertically with swipe gestures\n- Score animations on quiz completion",
+  "state_management": "States tracked:\n- ActiveModule: Current learning section (vocabulary/grammar/etc)\n- CardState: {front: bool, dueCards: array, currentIndex: number}\n- QuizState: {currentQuestion: object, remainingQuestions: array, score: number}\n- UserProgress: {\n  vocabulary: {knownWords: array, deckProgress: object},\n  lastActive: timestamp\n}\nStorage:\n- localStorage keys: 'userProfile', 'vocabularyProgress', 'appSettings'\n- Progress serialized as JSON strings\n- Event listeners update states on user actions",
+  "requirements_mapping": {
+    "P0 Requirements": {
+      "Vocabulary flashcards": "Implemented via VocabularyModule class with SpacedRepetitionScheduler",
+      "Progress tracking": "UserManager handles storage, ProgressTracker generates metrics",
+      "Responsive UI": "CSS Grid/Flexbox layout with media queries",
+      "Instant feedback": "Quiz answer handling with color-coded UI updates"
+    },
+    "Vocabulary Features": {
+      "Flashcards": "Card flip animation with touch/web events",
+      "Spaced Repetition": "Scheduler calculates review intervals",
+      "Word Bank": "ContentManager loads categorized JSON decks",
+      "Progress Sync": "Auto-save to localStorage on interaction"
+    }
+  }
+}

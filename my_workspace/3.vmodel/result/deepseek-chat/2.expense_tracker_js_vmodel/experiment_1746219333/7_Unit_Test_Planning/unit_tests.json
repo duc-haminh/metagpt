@@ -1,0 +1,237 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-UI-001",
+      "description": "Header component updates summary correctly",
+      "component": "UI_Controller/Header",
+      "steps": [
+        "1. Call updateSummary with total=100.50 and period='month'",
+        "2. Verify header displays correct total and period"
+      ],
+      "expected_result": "Header shows 'Total: $100.50 (This Month)'"
+    },
+    {
+      "id": "TC-UI-002",
+      "description": "Add Expense Form validation",
+      "component": "UI_Controller/Add_Expense_Form",
+      "steps": [
+        "1. Set invalid amount (negative number)",
+        "2. Set invalid category (not in predefined list)",
+        "3. Set future date",
+        "4. Set description over 100 characters",
+        "5. Call validateForm()"
+      ],
+      "expected_result": "validateForm returns false with correct validation errors"
+    },
+    {
+      "id": "TC-UI-003",
+      "description": "Expense Table sorting functionality",
+      "component": "UI_Controller/Expense_Table",
+      "steps": [
+        "1. Load test data with multiple expenses",
+        "2. Call sortByColumn('amount', 'asc')",
+        "3. Verify rows are sorted by amount ascending"
+      ],
+      "expected_result": "Expenses are displayed in correct sorted order"
+    },
+    {
+      "id": "TC-ET-001",
+      "description": "Add new expense to data model",
+      "component": "ExpenseTracker/Data_Model",
+      "steps": [
+        "1. Call add() with valid expense object",
+        "2. Verify expense is added to expenses array",
+        "3. Verify getAll() includes new expense"
+      ],
+      "expected_result": "Expense is added and retrievable from data model"
+    },
+    {
+      "id": "TC-ET-002",
+      "description": "Update existing expense",
+      "component": "ExpenseTracker/Data_Model",
+      "steps": [
+        "1. Add test expense",
+        "2. Call update() with new amount value",
+        "3. Verify expense is updated in array"
+      ],
+      "expected_result": "Expense data is updated correctly"
+    },
+    {
+      "id": "TC-ET-003",
+      "description": "Delete expense from data model",
+      "component": "ExpenseTracker/Data_Model",
+      "steps": [
+        "1. Add test expense",
+        "2. Call remove() with expense ID",
+        "3. Verify expense is removed from array"
+      ],
+      "expected_result": "Expense is removed from data model"
+    },
+    {
+      "id": "TC-ET-004",
+      "description": "Statistics calculation - totals",
+      "component": "ExpenseTracker/Statistics_Engine",
+      "steps": [
+        "1. Load test data with multiple expenses",
+        "2. Call calculateTotals() for 'month' period",
+        "3. Verify correct total amount"
+      ],
+      "expected_result": "Total amount matches sum of test data"
+    },
+    {
+      "id": "TC-ET-005",
+      "description": "Statistics calculation - category breakdown",
+      "component": "ExpenseTracker/Statistics_Engine",
+      "steps": [
+        "1. Load test data with expenses in multiple categories",
+        "2. Call calculateTotals()",
+        "3. Verify correct category amounts and percentages"
+      ],
+      "expected_result": "Category breakdown matches expected values"
+    },
+    {
+      "id": "TC-SS-001",
+      "description": "Save expenses to storage",
+      "component": "StorageService",
+      "steps": [
+        "1. Create test expenses array",
+        "2. Call save() with test data",
+        "3. Verify localStorage contains correct data"
+      ],
+      "expected_result": "Data is correctly stored in localStorage"
+    },
+    {
+      "id": "TC-SS-002",
+      "description": "Load expenses from storage",
+      "component": "StorageService",
+      "steps": [
+        "1. Save test data to localStorage",
+        "2. Call load()",
+        "3. Verify returned data matches test data"
+      ],
+      "expected_result": "Correct data is loaded from localStorage"
+    },
+    {
+      "id": "TC-UI-004",
+      "description": "Modal show/hide functionality",
+      "component": "UI_Controller/Modals",
+      "steps": [
+        "1. Call showModal('edit', testExpenseData)",
+        "2. Verify modal is visible with correct data",
+        "3. Call hideModal()",
+        "4. Verify modal is hidden"
+      ],
+      "expected_result": "Modal displays and hides correctly with proper data"
+    },
+    {
+      "id": "TC-ET-006",
+      "description": "Category validation",
+      "component": "ExpenseTracker/Data_Model",
+      "steps": [
+        "1. Attempt to add expense with invalid category",
+        "2. Attempt to add expense with custom category (when allowed)",
+        "3. Verify proper validation results"
+      ],
+      "expected_result": "Only valid categories are accepted"
+    }
+  ],
+  "component_coverage": {
+    "UI_Controller/Header": [
+      "TC-UI-001"
+    ],
+    "UI_Controller/Add_Expense_Form": [
+      "TC-UI-002"
+    ],
+    "UI_Controller/Expense_Table": [
+      "TC-UI-003"
+    ],
+    "UI_Controller/Modals": [
+      "TC-UI-004"
+    ],
+    "ExpenseTracker/Data_Model": [
+      "TC-ET-001",
+      "TC-ET-002",
+      "TC-ET-003",
+      "TC-ET-006"
+    ],
+    "ExpenseTracker/Statistics_Engine": [
+      "TC-ET-004",
+      "TC-ET-005"
+    ],
+    "StorageService": [
+      "TC-SS-001",
+      "TC-SS-002"
+    ]
+  },
+  "pass_criteria": {
+    "all_tests_executed": "100% of defined test cases must be executed",
+    "success_rate": "All test cases must pass with expected results",
+    "code_coverage": "Minimum 90% code coverage for all components",
+    "validation_coverage": "All validation rules must be tested",
+    "edge_cases": "All identified edge cases must be tested"
+  },
+  "test_environment": {
+    "framework": "Jest or similar JavaScript testing framework",
+    "browser": "Headless browser for UI component tests",
+    "localStorage": "Mock localStorage implementation for storage tests",
+    "timezone": "UTC to ensure consistent date handling",
+    "dependencies": {
+      "uuid": "Mocked for consistent ID generation",
+      "date-fns": "For date handling in tests"
+    }
+  },
+  "test_data": {
+    "valid_expense": {
+      "amount": 25.99,
+      "category": "Food",
+      "date": "2023-06-15",
+      "description": "Lunch at cafe"
+    },
+    "invalid_expenses": [
+      {
+        "amount": -10,
+        "category": "InvalidCategory",
+        "date": "2050-01-01",
+        "description": "A very long description that exceeds the maximum allowed character count of 100 characters by quite a significant margin"
+      }
+    ],
+    "multiple_expenses": [
+      {
+        "id": "exp-1",
+        "amount": 15.5,
+        "category": "Transport",
+        "date": "2023-06-10",
+        "description": "Bus ticket",
+        "createdAt": 1686355200000
+      },
+      {
+        "id": "exp-2",
+        "amount": 45.0,
+        "category": "Food",
+        "date": "2023-06-12",
+        "description": "Groceries",
+        "createdAt": 1686528000000
+      },
+      {
+        "id": "exp-3",
+        "amount": 30.0,
+        "category": "Entertainment",
+        "date": "2023-06-05",
+        "description": "Movie tickets",
+        "createdAt": 1685923200000
+      }
+    ],
+    "categories": [
+      "Housing",
+      "Utilities",
+      "Food",
+      "Transportation",
+      "Healthcare",
+      "Insurance",
+      "Entertainment",
+      "Education",
+      "Personal",
+      "Other"
+    ]
+  }
+}

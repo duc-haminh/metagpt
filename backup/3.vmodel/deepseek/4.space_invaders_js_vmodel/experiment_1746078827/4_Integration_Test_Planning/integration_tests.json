@@ -1,0 +1,232 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Player ship movement and boundary checking",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Simulate left arrow key press for 2 seconds",
+        "Verify player ship moves left and stops at left boundary",
+        "Simulate right arrow key press for 2 seconds",
+        "Verify player ship moves right and stops at right boundary"
+      ],
+      "expected_result": "Player ship moves smoothly within canvas boundaries without exceeding them"
+    },
+    {
+      "id": "TC2",
+      "description": "Player shooting and bullet creation",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Simulate spacebar press",
+        "Verify new bullet created above player ship",
+        "Verify bullet moves upward at correct speed"
+      ],
+      "expected_result": "Player bullet appears at correct position and moves upward as specified"
+    },
+    {
+      "id": "TC3",
+      "description": "Alien fleet movement pattern",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Let game run for 10 seconds",
+        "Record alien positions at 1-second intervals"
+      ],
+      "expected_result": "Aliens move in synchronized side-to-side pattern with periodic downward steps"
+    },
+    {
+      "id": "TC4",
+      "description": "Alien shooting behavior",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Let game run for 30 seconds",
+        "Monitor for bullet creation events from alien positions"
+      ],
+      "expected_result": "Aliens randomly shoot bullets downward at specified intervals"
+    },
+    {
+      "id": "TC5",
+      "description": "Player bullet-alien collision",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Position player ship below specific alien",
+        "Fire bullet and track position until collision",
+        "Monitor score and alien count"
+      ],
+      "expected_result": "Alien is removed upon collision, score increases by correct amount, bullet is removed"
+    },
+    {
+      "id": "TC6",
+      "description": "Alien bullet-player collision",
+      "steps": [
+        "Initialize game in RUNNING state with 3 lives",
+        "Position player ship in path of alien bullet",
+        "Allow collision to occur",
+        "Monitor lives count and game state"
+      ],
+      "expected_result": "Player loses one life, game transitions to CHECK_LIVES state, then back to RUNNING"
+    },
+    {
+      "id": "TC7",
+      "description": "Bullet-bunker collision and damage",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Position bunker in path of player bullet",
+        "Fire multiple bullets at same bunker position",
+        "Monitor bunker health and visual appearance"
+      ],
+      "expected_result": "Bunker health decreases with each hit, visual damage state updates accordingly"
+    },
+    {
+      "id": "TC8",
+      "description": "UFO spawning and scoring",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Let game run for 2 minutes",
+        "Monitor for UFO appearance",
+        "If UFO appears, shoot it and verify score increase"
+      ],
+      "expected_result": "UFO appears randomly, when shot, score increases by correct bonus amount"
+    },
+    {
+      "id": "TC9",
+      "description": "Game state transitions",
+      "steps": [
+        "Start game from START state",
+        "Verify transition to RUNNING on start",
+        "Pause game and verify PAUSED state",
+        "Resume and verify RUNNING state",
+        "Lose all lives and verify GAME_OVER state",
+        "Restart and verify START state"
+      ],
+      "expected_result": "All state transitions occur correctly with proper UI updates"
+    },
+    {
+      "id": "TC10",
+      "description": "Level progression",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Destroy all aliens",
+        "Verify transition to LEVEL_TRANSITION state",
+        "Verify next level starts with increased difficulty"
+      ],
+      "expected_result": "Game progresses to next level with faster alien movement and increased firing rate"
+    },
+    {
+      "id": "TC11",
+      "description": "Score and lives UI updates",
+      "steps": [
+        "Initialize game in RUNNING state",
+        "Score points by shooting aliens",
+        "Lose lives by getting hit",
+        "Monitor score and lives displays"
+      ],
+      "expected_result": "Score display updates immediately when points are scored, lives display updates when lives are lost"
+    },
+    {
+      "id": "TC12",
+      "description": "Game over and high score handling",
+      "steps": [
+        "Initialize game with known high score",
+        "Play until game over with score exceeding high score",
+        "Verify new high score is saved",
+        "Restart game and verify high score persists"
+      ],
+      "expected_result": "High score is correctly saved to localStorage and displayed in UI"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8",
+      "TC9",
+      "TC10",
+      "TC11",
+      "TC12"
+    ],
+    "Renderer": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8",
+      "TC9",
+      "TC10",
+      "TC11",
+      "TC12"
+    ],
+    "InputHandler": [
+      "TC1",
+      "TC2",
+      "TC9"
+    ],
+    "Player": [
+      "TC1",
+      "TC2",
+      "TC6"
+    ],
+    "Alien": [
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC10"
+    ],
+    "Bullet": [
+      "TC2",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7"
+    ],
+    "Bunker": [
+      "TC7"
+    ],
+    "UFO": [
+      "TC8"
+    ],
+    "CollisionSystem": [
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "UI Elements": [
+      "TC9",
+      "TC11",
+      "TC12"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must execute without errors and produce expected results",
+    "performance": "Game must maintain consistent frame rate (60fps) during all test scenarios",
+    "visual": "All visual elements must render correctly according to UI design specifications",
+    "state": "All state transitions must occur correctly with proper side effects",
+    "data": "All persistent data (score, high score) must be maintained correctly across sessions"
+  },
+  "test_environment": {
+    "hardware": [
+      "Desktop: Mid-range PC with dedicated GPU",
+      "Mobile: Modern smartphone with touch screen"
+    ],
+    "software": [
+      "Browser: Latest Chrome, Firefox, Safari, Edge",
+      "OS: Windows 10, macOS, iOS, Android"
+    ],
+    "network": "Offline capability required, no network dependencies"
+  },
+  "test_data": {
+    "initial_game_state": "Fresh game instance with default settings",
+    "saved_game_state": "Game save with high score data",
+    "player_positions": "Predefined coordinates for controlled collision tests",
+    "alien_formations": "Specific alien grid configurations for movement tests",
+    "bullet_trajectories": "Precalculated paths for collision verification"
+  }
+}

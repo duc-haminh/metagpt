@@ -1,0 +1,238 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_Character_Creation",
+      "description": "Verify that a new character is initialized with correct default attributes.",
+      "input": "Create new Character instance with name 'Frodo'.",
+      "expected_output": {
+        "name": "Frodo",
+        "attributes": {
+          "strength": 5,
+          "agility": 7,
+          "wisdom": 6,
+          "charisma": 8,
+          "perception": 6
+        },
+        "currentHealth": 100,
+        "maxHealth": 100,
+        "ringInfluence": 0
+      },
+      "pass_criteria": "Character attributes match default values and health is at maximum."
+    },
+    {
+      "id": "TC_Location_Navigation_Valid",
+      "description": "Test moving from one location to a connected location successfully.",
+      "input": {
+        "currentLocation": "Shire",
+        "navigationCommand": "move to Rivendell"
+      },
+      "expected_output": {
+        "newLocation": "Rivendell",
+        "locationDescription": "Elven refuge with ancient trees and waterfalls.",
+        "availableActions": [
+          "talk to Elrond",
+          "explore the valley"
+        ]
+      },
+      "pass_criteria": "Location updated correctly and description/actions are accurate."
+    },
+    {
+      "id": "TC_Location_Navigation_Invalid",
+      "description": "Test attempting to move to a non-connected location results in error.",
+      "input": {
+        "currentLocation": "Shire",
+        "navigationCommand": "move to Mordor"
+      },
+      "expected_output": "Invalid move: Mordor is not connected to Shire.",
+      "pass_criteria": "Error message returned, location remains unchanged."
+    },
+    {
+      "id": "TC_Inventory_Add_Remove",
+      "description": "Verify adding and removing items from inventory updates the list correctly.",
+      "input": [
+        "add 'Lembas Bread'",
+        "add 'Ring of Power'",
+        "remove 'Lembas Bread'"
+      ],
+      "expected_output": [
+        "Inventory contains 'Ring of Power'",
+        "Inventory contains 'Ring of Power' only"
+      ],
+      "pass_criteria": "Items are correctly added and removed, inventory list reflects changes."
+    },
+    {
+      "id": "TC_Combat_Calculation",
+      "description": "Test damage calculation during combat between player and enemy.",
+      "input": {
+        "playerStats": {
+          "attack": 10,
+          "currentHealth": 100
+        },
+        "enemyStats": {
+          "attack": 8,
+          "health": 50
+        }
+      },
+      "action": "player attacks enemy",
+      "expected_output": {
+        "enemyHealth": 40,
+        "playerHealth": 100
+      },
+      "pass_criteria": "Damage applied correctly, enemy health reduced appropriately."
+    },
+    {
+      "id": "TC_Dialogue_Branching",
+      "description": "Test dialogue options lead to correct narrative branches.",
+      "input": {
+        "dialogueNode": "Gandalf_Question",
+        "playerChoice": "Help Frodo"
+      },
+      "expected_output": {
+        "nextDialogue": "Frodo_Thanks",
+        "flagsUpdated": {
+          "helpedFrodo": true
+        }
+      },
+      "pass_criteria": "Dialogue branches correctly based on choice, game flags updated."
+    },
+    {
+      "id": "TC_Ring_Influence_Effects",
+      "description": "Verify that ring influence affects character attributes appropriately.",
+      "input": {
+        "ringInfluenceLevel": 80,
+        "triggerEvent": "CorruptionEvent"
+      },
+      "expected_output": {
+        "attributes": {
+          "wisdom": "decreased",
+          "paranoia": "increased"
+        },
+        "ringInfluence": 80
+      },
+      "pass_criteria": "Character attributes modified according to ring influence level."
+    },
+    {
+      "id": "TC_Save_Load_GameState",
+      "description": "Test saving and loading game state preserves data integrity.",
+      "input": "Save current game state",
+      "expected_output": "GameState serialized to JSON and saved successfully.",
+      "load_input": "Load game state from saved JSON",
+      "expected_loaded_state": "GameState matches the saved state with all attributes intact.",
+      "pass_criteria": "Loaded game state matches the saved state exactly."
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC_Character_Creation",
+      "TC_Location_Navigation_Valid",
+      "TC_Location_Navigation_Invalid",
+      "TC_Inventory_Add_Remove",
+      "TC_Combat_Calculation",
+      "TC_Dialogue_Branching",
+      "TC_Ring_Influence_Effects",
+      "TC_Save_Load_GameState"
+    ],
+    "LocationManager": [
+      "TC_Location_Navigation_Valid",
+      "TC_Location_Navigation_Invalid"
+    ],
+    "Inventory": [
+      "TC_Inventory_Add_Remove"
+    ],
+    "CombatSystem": [
+      "TC_Combat_Calculation"
+    ],
+    "DialogueSystem": [
+      "TC_Dialogue_Branching"
+    ],
+    "RingMechanics": [
+      "TC_Ring_Influence_Effects"
+    ],
+    "SaveLoadManager": [
+      "TC_Save_Load_GameState"
+    ]
+  },
+  "pass_criteria": "All test cases must pass without errors, with outputs matching expected results, ensuring component correctness and integration readiness.",
+  "test_environment": {
+    "programming_language": "Python 3.8+",
+    "testing_framework": "unittest or pytest",
+    "mocking_tools": "unittest.mock or pytest-mock",
+    "environment": "Local development machine with access to file system for save/load tests",
+    "dependencies": "None external, only core language and testing libraries"
+  },
+  "test_data": {
+    "character": {
+      "name": "Frodo",
+      "attributes": {
+        "strength": 5,
+        "agility": 7,
+        "wisdom": 6,
+        "charisma": 8,
+        "perception": 6
+      },
+      "currentHealth": 100,
+      "maxHealth": 100,
+      "ringInfluence": 0
+    },
+    "locations": [
+      {
+        "name": "Shire",
+        "description": "A peaceful hobbit village.",
+        "connectedLocations": [
+          "Rivendell"
+        ]
+      },
+      {
+        "name": "Rivendell",
+        "description": "Elven refuge with ancient trees and waterfalls.",
+        "connectedLocations": [
+          "Shire"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "name": "Lembas Bread",
+        "description": "Elvish waybread.",
+        "type": "food",
+        "effects": {
+          "heal": 10
+        }
+      },
+      {
+        "name": "Ring of Power",
+        "description": "One Ring to rule them all.",
+        "type": "artifact",
+        "effects": {
+          "corruption": 20
+        }
+      }
+    ],
+    "enemy": {
+      "name": "Orc",
+      "stats": {
+        "health": 50,
+        "attack": 8,
+        "defense": 4,
+        "specialAbilities": [
+          "Berserk"
+        ]
+      }
+    },
+    "dialogueOptions": [
+      {
+        "text": "Help Frodo",
+        "nextNode": "Frodo_Thanks",
+        "effects": {
+          "helpedFrodo": true
+        }
+      }
+    ],
+    "puzzle": {
+      "id": "Ancient_Rune",
+      "description": "Solve the rune pattern to open the door.",
+      "solution": "CircleSquareTriangle",
+      "state": "unsolved"
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Main game controller that orchestrates the game flow at a fixed frame rate.",
+      "properties": {
+        "fps": "Integer value representing frames per second (default: 10)",
+        "game_state": "Enum: [START, RUNNING, PAUSED, GAME_OVER]",
+        "clock": "Pygame clock object for FPS control"
+      },
+      "methods": {
+        "process_input": "Handles keyboard events and delegates to appropriate components",
+        "update": "Calls all component updates in sequence",
+        "render": "Triggers UI rendering"
+      }
+    },
+    "SnakeController": {
+      "description": "Manages snake movement, growth, and position tracking.",
+      "properties": {
+        "direction": "Vector2 representing current movement direction",
+        "body": "List of Vector2 positions representing snake segments",
+        "growth_pending": "Boolean indicating if snake should grow next move"
+      },
+      "methods": {
+        "change_direction": "Validates and updates movement direction based on input",
+        "move": "Updates snake position according to current direction",
+        "grow": "Sets growth flag for next move",
+        "reset": "Returns snake to initial state"
+      }
+    },
+    "FoodGenerator": {
+      "description": "Handles food placement and collision checking.",
+      "properties": {
+        "position": "Vector2 of current food location",
+        "grid_size": "Tuple representing play area dimensions in cells"
+      },
+      "methods": {
+        "generate": "Creates new food at valid random position",
+        "check_position": "Validates if position is free of snake"
+      }
+    },
+    "CollisionDetector": {
+      "description": "Detects various collision types in the game.",
+      "methods": {
+        "check_food": "Returns true if snake head overlaps food",
+        "check_wall": "Returns true if snake head is outside play area",
+        "check_self": "Returns true if snake head overlaps any body segment"
+      }
+    },
+    "ScoreManager": {
+      "description": "Tracks and manages game score.",
+      "properties": {
+        "current_score": "Integer value of current score",
+        "high_score": "Integer value of highest achieved score"
+      },
+      "methods": {
+        "increment": "Adds points to current score",
+        "reset": "Resets current score while preserving high score",
+        "update_high_score": "Updates high score if current exceeds it"
+      }
+    },
+    "UIRenderer": {
+      "description": "Handles all visual output to the player.",
+      "properties": {
+        "screen": "Pygame display surface",
+        "colors": "Dictionary of RGB values for game elements",
+        "fonts": "Dictionary of pygame fonts for text rendering"
+      },
+      "methods": {
+        "draw_snake": "Renders all snake segments",
+        "draw_food": "Renders food at current position",
+        "draw_score": "Displays current and high score",
+        "draw_message": "Shows state-specific messages"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "GameLoop": {
+      "run": [
+        "1. Initialize pygame and all components",
+        "2. While game is not quit:",
+        "   a. Process input events",
+        "   b. If state is RUNNING:",
+        "      i. Call SnakeController.move()",
+        "      ii. Check food collision",
+        "      iii. Check wall/self collisions",
+        "      iv. Update score if needed",
+        "   c. Call UIRenderer to draw all elements",
+        "   d. Tick clock at configured FPS"
+      ]
+    },
+    "SnakeMovement": {
+      "move": [
+        "1. Create new_head by copying current head position",
+        "2. Update new_head according to current direction",
+        "3. Insert new_head at beginning of body list",
+        "4. If growth_pending is false:",
+        "   a. Remove last element from body",
+        "5. Else:",
+        "   a. Set growth_pending to false"
+      ],
+      "change_direction": [
+        "1. Receive new direction input",
+        "2. If new direction is not opposite current direction:",
+        "   a. Update direction to new value"
+      ]
+    },
+    "FoodGeneration": {
+      "generate": [
+        "1. While True:",
+        "   a. Generate random x in range(0, grid_width)",
+        "   b. Generate random y in range(0, grid_height)",
+        "   c. Create candidate_position as Vector2(x, y)",
+        "   d. If candidate_position not in snake body:",
+        "      i. Set position to candidate_position",
+        "      ii. Break loop"
+      ]
+    },
+    "CollisionDetection": {
+      "check_food": "Return True if snake head position == food position",
+      "check_wall": [
+        "1. Get head position and grid dimensions",
+        "2. Return True if:",
+        "   a. head.x < 0 OR head.x >= grid_width OR",
+        "   b. head.y < 0 OR head.y >= grid_height"
+      ],
+      "check_self": "Return True if head position in snake body[1:]"
+    },
+    "ScoreHandling": {
+      "increment": [
+        "1. Add points to current_score",
+        "2. If current_score > high_score:",
+        "   a. Update high_score"
+      ]
+    },
+    "StateRendering": {
+      "draw_snake": [
+        "1. For each segment in snake body:",
+        "   a. Calculate pixel coordinates (segment.x * cell_size, segment.y * cell_size)",
+        "   b. Draw rectangle at coordinates with snake color"
+      ],
+      "draw_food": "Draw circle at food position coordinates with food color",
+      "draw_score": "Render text at top of screen showing current and high score"
+    }
+  },
+  "data_structures": {
+    "Snake": {
+      "body": "List of pygame.math.Vector2 objects representing segment positions",
+      "direction": "pygame.math.Vector2 storing current movement vector",
+      "growth_pending": "Boolean flag"
+    },
+    "Food": {
+      "position": "pygame.math.Vector2 storing grid coordinates",
+      "grid_size": "Tuple (width, height) in grid cells"
+    },
+    "GameState": {
+      "type": "Enum with values: START, RUNNING, PAUSED, GAME_OVER",
+      "transitions": {
+        "START -> RUNNING": "On ENTER key press",
+        "RUNNING -> PAUSED": "On SPACE key press",
+        "PAUSED -> RUNNING": "On SPACE key press",
+        "RUNNING -> GAME_OVER": "On collision detection",
+        "GAME_OVER -> START": "On ENTER key press"
+      }
+    },
+    "Score": {
+      "current": "Integer value initialized to 0",
+      "high": "Integer value persisted between games"
+    },
+    "Display": {
+      "grid_cell_size": "Integer pixels (default: 20)",
+      "screen_size": "Tuple (width, height) in pixels (default: 800, 600)",
+      "colors": {
+        "snake": "RGB tuple (0, 255, 0)",
+        "food": "RGB tuple (255, 0, 0)",
+        "background": "RGB tuple (0, 0, 0)",
+        "text": "RGB tuple (255, 255, 255)"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "PlayerInput": {
+      "key_mappings": {
+        "K_UP": "Set direction to (0, -1) if not moving down",
+        "K_DOWN": "Set direction to (0, 1) if not moving up",
+        "K_LEFT": "Set direction to (-1, 0) if not moving right",
+        "K_RIGHT": "Set direction to (1, 0) if not moving left",
+        "K_SPACE": "Toggle pause state if game is running or paused",
+        "K_RETURN": "Start new game if in start/game over state"
+      },
+      "implementation": "Pygame event polling in GameLoop"
+    },
+    "DisplayOutput": {
+      "elements": {
+        "GameGrid": {
+          "dimensions": "800x600 pixels",
+          "grid_size": "40x30 cells (20px each)",
+          "background": "Black"
+        },
+        "ScoreDisplay": {
+          "position": "Top center (400, 10)",
+          "font": "Pygame default font, size 24",
+          "format": "Score: {current} | High: {high}"
+        },
+        "StateMessages": {
+          "position": "Center screen (400, 300)",
+          "font": "Pygame default font, size 36",
+          "messages": {
+            "START": "Press ENTER to start",
+            "PAUSED": "PAUSED - Press SPACE to continue",
+            "GAME_OVER": "GAME OVER - Press ENTER to restart"
+          }
+        }
+      }
+    },
+    "GameStateAPI": {
+      "methods": {
+        "startGame": {
+          "preconditions": "State is START or GAME_OVER",
+          "actions": [
+            "Reset all game components",
+            "Set state to RUNNING"
+          ]
+        },
+        "pauseGame": {
+          "preconditions": "State is RUNNING or PAUSED",
+          "actions": "Toggle between RUNNING and PAUSED"
+        },
+        "endGame": {
+          "preconditions": "State is RUNNING",
+          "actions": [
+            "Update high score if needed",
+            "Set state to GAME_OVER"
+          ]
+        },
+        "resetGame": {
+          "preconditions": "Any state",
+          "actions": [
+            "Reset all components to initial state",
+            "Set state to START"
+          ]
+        }
+      }
+    }
+  }
+}

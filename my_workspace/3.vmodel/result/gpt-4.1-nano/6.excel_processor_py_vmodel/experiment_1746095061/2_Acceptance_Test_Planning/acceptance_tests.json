@@ -1,0 +1,141 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify that the application can open and load a single .xlsx file.",
+      "steps": [
+        "Launch the Excel Processor application.",
+        "Click on the 'Browse' button to open file dialog.",
+        "Select a valid .xlsx Excel file and confirm."
+      ],
+      "expected_result": "The selected file is loaded successfully, and its name appears in the file list. The data preview button becomes enabled."
+    },
+    {
+      "id": "TC002",
+      "description": "Verify that the application can open and load a single .xls file.",
+      "steps": [
+        "Launch the application.",
+        "Use the 'Browse' button to select a valid .xls Excel file.",
+        "Confirm the selection."
+      ],
+      "expected_result": "The file loads successfully, appears in the list, and data preview is available."
+    },
+    {
+      "id": "TC003",
+      "description": "Verify that multiple Excel files can be selected and listed.",
+      "steps": [
+        "Launch the application.",
+        "Select multiple files with the 'Browse' button.",
+        "Confirm selection."
+      ],
+      "expected_result": "All selected files are listed in the file listbox, ready for preview or merging."
+    },
+    {
+      "id": "TC004",
+      "description": "Verify data preview displays the content of a selected Excel file with scrollability.",
+      "steps": [
+        "Select a file from the list.",
+        "Click the 'Preview' button."
+      ],
+      "expected_result": "The content of the selected Excel file is displayed in a scrollable table view, showing correct data with proper formatting."
+    },
+    {
+      "id": "TC005",
+      "description": "Verify merging of multiple selected Excel files into a single file.",
+      "steps": [
+        "Select multiple files.",
+        "Click the 'Merge Files' button."
+      ],
+      "expected_result": "The application merges the files successfully, and prompts to save the merged file or automatically saves it to a default location."
+    },
+    {
+      "id": "TC006",
+      "description": "Verify null value handling by replacing nulls with 'N/A'.",
+      "steps": [
+        "Select a file with null values.",
+        "Open null handling options and choose 'Replace with N/A'.",
+        "Apply the null handling."
+      ],
+      "expected_result": "Null values in the data are replaced with 'N/A' and the updated data is displayed or saved accordingly."
+    },
+    {
+      "id": "TC007",
+      "description": "Verify null value handling by skipping nulls.",
+      "steps": [
+        "Select a file with null values.",
+        "Choose the 'Skip nulls' option in null handling dialog.",
+        "Apply the null handling."
+      ],
+      "expected_result": "Rows containing nulls are omitted from the data view or merged output."
+    },
+    {
+      "id": "TC008",
+      "description": "Verify that the application supports both .xlsx and .xls formats for reading.",
+      "steps": [
+        "Select a .xlsx file and load it.",
+        "Select a .xls file and load it."
+      ],
+      "expected_result": "Both formats load successfully without errors, and data previews are accurate."
+    },
+    {
+      "id": "TC009",
+      "description": "Verify that the application handles invalid or corrupted Excel files gracefully.",
+      "steps": [
+        "Attempt to load a corrupted or invalid Excel file."
+      ],
+      "expected_result": "The application displays an appropriate error message and does not crash."
+    },
+    {
+      "id": "TC010",
+      "description": "Verify that the exported merged data is saved as a new Excel file.",
+      "steps": [
+        "Perform a merge operation.",
+        "Choose to save the merged data."
+      ],
+      "expected_result": "A new Excel file is created with merged data, saved at the specified location, and contains correct combined data."
+    }
+  ],
+  "requirements_coverage": {
+    "File selection and loading": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC008",
+      "TC009"
+    ],
+    "Display full content of Excel files with scrollable view": [
+      "TC004"
+    ],
+    "Merge multiple Excel files into one": [
+      "TC005"
+    ],
+    "Handle null values (replace with 'N/A' or skip)": [
+      "TC006",
+      "TC007"
+    ],
+    "Preview selected Excel files": [
+      "TC004"
+    ],
+    "UI for file selection, merging, and null handling": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007"
+    ],
+    "Support both .xlsx and .xls formats": [
+      "TC008"
+    ],
+    "Export merged data to a new Excel file": [
+      "TC010"
+    ],
+    "Error handling and user notifications": [
+      "TC009"
+    ]
+  },
+  "pass_criteria": "The system passes all test cases without critical errors. All files load correctly, previews display accurate data with scrollability, merging produces correct combined files, null handling options work as intended, and error messages are appropriately shown for invalid files. The application operates smoothly across supported formats and handles exceptions gracefully.",
+  "test_environment": "Testing should be conducted on a Windows, macOS, or Linux environment with Python installed along with pandas, openpyxl, xlrd, and PySimpleGUI. The environment should have access to sample Excel files in both .xlsx and .xls formats, including files with null values, large datasets, and corrupted files for error testing. The system should have sufficient memory and processing power to handle files of varying sizes, and the display should support scrollable views for data preview.",
+  "test_data": "Sample Excel files in both .xlsx and .xls formats, including:\n- Files with typical data entries.\n- Files containing null values in various cells.\n- Large datasets to test performance.\n- Corrupted or invalid Excel files for error handling tests.\n- Files with multiple sheets (if applicable) to verify sheet handling (if supported)."
+}

@@ -1,0 +1,209 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "Bird Flap Mechanics",
+      "component": "BirdController",
+      "description": "Verify upward velocity applied on flap input",
+      "steps": [
+        "Initialize bird with velocity=0",
+        "Trigger flap() method",
+        "Measure resulting velocity"
+      ],
+      "expected_result": "velocity = -300 (flap_strength)"
+    },
+    {
+      "id": "TC2",
+      "name": "Pipe Spawn Interval",
+      "component": "PipeGenerator",
+      "description": "Validate pipe pair generation timing",
+      "steps": [
+        "Record initial pipe count",
+        "Advance game clock by 1500ms",
+        "Check new pipe creation"
+      ],
+      "expected_result": "1 new pipe pair added"
+    },
+    {
+      "id": "TC3",
+      "name": "Ground Collision",
+      "component": "CollisionDetector",
+      "description": "Detect collision when bird reaches ground level",
+      "steps": [
+        "Position bird at y=400 (ground_level)",
+        "Call check_all() method"
+      ],
+      "expected_result": "collision=True with 3px buffer"
+    },
+    {
+      "id": "TC4",
+      "name": "Score Persistence",
+      "component": "ScoreManager",
+      "description": "Verify high score file update",
+      "steps": [
+        "Set current_score=10, high_score=5",
+        "Call save() method",
+        "Reload from score.dat"
+      ],
+      "expected_result": "high_score=10 in file"
+    },
+    {
+      "id": "TC5",
+      "name": "Game State Transition",
+      "component": "GameLoop",
+      "description": "Test START->PLAYING on space press",
+      "steps": [
+        "Set initial state=START",
+        "Simulate SPACE keydown event"
+      ],
+      "expected_result": "state=PLAYING"
+    },
+    {
+      "id": "TC6",
+      "name": "Terminal Velocity",
+      "component": "PhysicsEngine",
+      "description": "Test maximum fall speed enforcement",
+      "steps": [
+        "Apply gravity for 2 seconds",
+        "Measure final velocity"
+      ],
+      "expected_result": "velocity=400 (terminal_velocity)"
+    },
+    {
+      "id": "TC7",
+      "name": "Pipe Scroll Removal",
+      "component": "PipeGenerator",
+      "description": "Verify pipe cleanup when off-screen",
+      "steps": [
+        "Create pipe at x=-100",
+        "Call update_position()",
+        "Check active pipes"
+      ],
+      "expected_result": "Pipe removed from pool"
+    },
+    {
+      "id": "TC8",
+      "name": "Rotation Clamping",
+      "component": "BirdController",
+      "description": "Test rotation angle limits",
+      "steps": [
+        "Set velocity=1000",
+        "Calculate rotation_angle",
+        "Set velocity=-500",
+        "Calculate rotation_angle"
+      ],
+      "expected_result": "rotation=90\u00b0 and rotation=-30\u00b0"
+    },
+    {
+      "id": "TC9",
+      "name": "Score Increment Logic",
+      "component": "ScoreManager",
+      "description": "Validate scoring when passing pipes",
+      "steps": [
+        "Create pipe pair with scored=False",
+        "Position bird past pipe right edge",
+        "Call score_update()"
+      ],
+      "expected_result": "current_score increments by 1"
+    },
+    {
+      "id": "TC10",
+      "name": "Animation Frame Cycling",
+      "component": "BirdController",
+      "description": "Test 3-frame animation progression",
+      "steps": [
+        "Initialize anim_frame=0",
+        "Advance timer by 150ms",
+        "Update animation"
+      ],
+      "expected_result": "anim_frame cycles 0->1->2->0"
+    }
+  ],
+  "component_coverage": {
+    "BirdController": [
+      "TC1",
+      "TC8",
+      "TC10"
+    ],
+    "PipeGenerator": [
+      "TC2",
+      "TC7"
+    ],
+    "CollisionDetector": [
+      "TC3"
+    ],
+    "ScoreManager": [
+      "TC4",
+      "TC9"
+    ],
+    "GameLoop": [
+      "TC5"
+    ],
+    "PhysicsEngine": [
+      "TC6"
+    ]
+  },
+  "pass_criteria": {
+    "all_tests_pass": "100% of test cases execute successfully",
+    "coverage": "All component responsibilities verified",
+    "boundary_conditions": "Edge cases (max velocities, screen boundaries) validated",
+    "state_integrity": "Game state transitions behave as specified"
+  },
+  "test_environment": {
+    "software": [
+      "Python 3.9",
+      "Pygame 2.1.3",
+      "pytest 7.2"
+    ],
+    "hardware": [
+      "CPU with OpenGL support",
+      "Display emulation (headless capable)"
+    ],
+    "dependencies": [
+      "Mock clock for time-sensitive tests",
+      "Virtual file system for score.dat"
+    ]
+  },
+  "test_data": {
+    "bird_initial_position": {
+      "x": 50,
+      "y": 256
+    },
+    "pipe_coordinates": [
+      {
+        "x": 288,
+        "top": 200,
+        "bottom": 300
+      },
+      {
+        "x": -100,
+        "top": 150,
+        "bottom": 250
+      }
+    ],
+    "collision_scenarios": [
+      {
+        "bird_rect": [
+          130,
+          400,
+          34,
+          24
+        ],
+        "expected_collision": true
+      },
+      {
+        "bird_rect": [
+          50,
+          100,
+          34,
+          24
+        ],
+        "expected_collision": false
+      }
+    ],
+    "score_data": {
+      "initial_high_score": 5,
+      "test_score": 10
+    }
+  }
+}

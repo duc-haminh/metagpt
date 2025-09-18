@@ -1,0 +1,219 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "Test Bird Flap",
+      "description": "Test the bird's flap functionality when the SPACE key is pressed",
+      "steps": [
+        "Initialize the bird with initial position and velocity",
+        "Simulate SPACE key press",
+        "Verify the bird's velocity is updated with negative value (flap_strength)"
+      ],
+      "expected_result": "Bird's velocity is updated with negative value (flap_strength)"
+    },
+    {
+      "id": "TC2",
+      "name": "Test Bird Gravity",
+      "description": "Test the bird's gravity application",
+      "steps": [
+        "Initialize the bird with initial position and velocity",
+        "Simulate one frame update",
+        "Verify the bird's velocity is updated with gravity"
+      ],
+      "expected_result": "Bird's velocity is updated with gravity"
+    },
+    {
+      "id": "TC3",
+      "name": "Test Bird Position Update",
+      "description": "Test the bird's position update based on velocity",
+      "steps": [
+        "Initialize the bird with initial position and velocity",
+        "Simulate one frame update",
+        "Verify the bird's position is updated based on velocity"
+      ],
+      "expected_result": "Bird's position is updated based on velocity"
+    },
+    {
+      "id": "TC4",
+      "name": "Test Pipe Generation",
+      "description": "Test the generation of new pipes",
+      "steps": [
+        "Initialize the game state",
+        "Simulate 1500 milliseconds",
+        "Verify a new pipe pair is generated"
+      ],
+      "expected_result": "A new pipe pair is generated"
+    },
+    {
+      "id": "TC5",
+      "name": "Test Pipe Movement",
+      "description": "Test the movement of pipes",
+      "steps": [
+        "Initialize a pipe with initial position",
+        "Simulate one frame update",
+        "Verify the pipe's position is updated based on speed"
+      ],
+      "expected_result": "Pipe's position is updated based on speed"
+    },
+    {
+      "id": "TC6",
+      "name": "Test Pipe Removal",
+      "description": "Test the removal of pipes that are off-screen",
+      "steps": [
+        "Initialize a pipe with position off-screen",
+        "Simulate one frame update",
+        "Verify the pipe is removed"
+      ],
+      "expected_result": "Pipe is removed"
+    },
+    {
+      "id": "TC7",
+      "name": "Test Collision Detection - Bird and Pipe",
+      "description": "Test collision detection between bird and pipe",
+      "steps": [
+        "Initialize bird and pipe with overlapping positions",
+        "Check collision detection",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Collision is detected"
+    },
+    {
+      "id": "TC8",
+      "name": "Test Collision Detection - Bird and Ground",
+      "description": "Test collision detection between bird and ground",
+      "steps": [
+        "Initialize bird with position at ground level",
+        "Check collision detection",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Collision is detected"
+    },
+    {
+      "id": "TC9",
+      "name": "Test Score Update",
+      "description": "Test the score update when a pipe is passed",
+      "steps": [
+        "Initialize bird and pipe",
+        "Simulate bird passing the pipe",
+        "Verify score is updated"
+      ],
+      "expected_result": "Score is updated"
+    },
+    {
+      "id": "TC10",
+      "name": "Test High Score Update",
+      "description": "Test the high score update when current score exceeds high score",
+      "steps": [
+        "Initialize score with current score and high score",
+        "Update current score to exceed high score",
+        "Verify high score is updated"
+      ],
+      "expected_result": "High score is updated"
+    },
+    {
+      "id": "TC11",
+      "name": "Test Game State Transition - Game Over",
+      "description": "Test the game state transition to game over",
+      "steps": [
+        "Initialize game state",
+        "Simulate collision",
+        "Verify game state is set to game over"
+      ],
+      "expected_result": "Game state is set to game over"
+    },
+    {
+      "id": "TC12",
+      "name": "Test Physics - Velocity Update",
+      "description": "Test the velocity update based on gravity",
+      "steps": [
+        "Initialize bird with initial velocity",
+        "Simulate one frame update",
+        "Verify velocity is updated based on gravity"
+      ],
+      "expected_result": "Velocity is updated based on gravity"
+    },
+    {
+      "id": "TC13",
+      "name": "Test Physics - Position Update",
+      "description": "Test the position update based on velocity",
+      "steps": [
+        "Initialize bird with initial position and velocity",
+        "Simulate one frame update",
+        "Verify position is updated based on velocity"
+      ],
+      "expected_result": "Position is updated based on velocity"
+    }
+  ],
+  "component_coverage": {
+    "Bird_Controller": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "Pipe_Generator": [
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "Collision_Detector": [
+      "TC7",
+      "TC8"
+    ],
+    "Score_Manager": [
+      "TC9",
+      "TC10"
+    ],
+    "Game_State": [
+      "TC11"
+    ],
+    "Physics_Engine": [
+      "TC12",
+      "TC13"
+    ]
+  },
+  "pass_criteria": {
+    "criteria": [
+      "All test cases must pass",
+      "Each test case must produce the expected result",
+      "No errors or exceptions should occur during test execution"
+    ]
+  },
+  "test_environment": {
+    "requirements": [
+      "Python 3.x",
+      "Pygame library",
+      "Unit testing framework (e.g., unittest)"
+    ]
+  },
+  "test_data": {
+    "bird": {
+      "initial_position": {
+        "x": 100,
+        "y": 300
+      },
+      "velocity": 0,
+      "flap_strength": -10,
+      "gravity": 0.5
+    },
+    "pipe": {
+      "initial_position": {
+        "x": 400,
+        "y": 200
+      },
+      "width": 50,
+      "height": 300,
+      "speed": 5,
+      "passed": false
+    },
+    "score": {
+      "current_score": 0,
+      "high_score": 0,
+      "difficulty": 1
+    },
+    "game_state": {
+      "is_running": true,
+      "is_game_over": false,
+      "current_frame": 0
+    }
+  }
+}

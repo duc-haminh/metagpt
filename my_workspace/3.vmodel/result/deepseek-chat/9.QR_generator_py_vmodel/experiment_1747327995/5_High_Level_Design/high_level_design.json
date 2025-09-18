@@ -1,0 +1,97 @@
+{
+  "component_diagram": "componentDiagram\n    component \"UI Controller\" as ui\n    component \"User Input Processor\" as input\n    component \"Customization Manager\" as custom\n    component \"QR Code Generator Core\" as qrgen\n    component \"Preview Handler\" as preview\n    component \"File Exporter\" as exporter\n    component \"Batch Processor\" as batch\n\n    ui --> input: User input data\n    ui --> custom: Customization params\n    input --> qrgen: Validated input\n    custom --> qrgen: Style parameters\n    qrgen --> preview: Generated QR image\n    preview --> ui: Preview display\n    qrgen --> exporter: Final QR code\n    ui --> batch: Batch commands\n    batch --> qrgen: Multiple generation requests\n    batch --> exporter: Multiple save requests",
+  "component_interactions": {
+    "UI Controller": "Manages all user interface elements and serves as the main entry point for user interactions. Coordinates communication between all other components.",
+    "User Input Processor": "Receives raw input from UI Controller, validates it, and passes validated data to QR Code Generator Core.",
+    "Customization Manager": "Handles all customization parameters (size, colors, error correction) and provides them to QR generation process.",
+    "QR Code Generator Core": "Core component that generates QR codes using qrcode library, applying customization parameters and error correction levels.",
+    "Preview Handler": "Manages the real-time preview functionality, receiving generated QR images and preparing them for display.",
+    "File Exporter": "Handles saving QR codes in various formats (PNG, JPG, SVG) with proper formatting and file operations.",
+    "Batch Processor": "Manages batch generation workflow including file input parsing, progress tracking, and coordinating multiple generation/save operations."
+  },
+  "data_flow": {
+    "normal_flow": [
+      "1. User enters text/URL in UI -> data sent to User Input Processor",
+      "2. User adjusts customization parameters -> parameters stored in Customization Manager",
+      "3. UI Controller triggers generation -> validated input + parameters sent to QR Code Generator Core",
+      "4. Generated QR code sent to Preview Handler for display",
+      "5. On save command, QR code + format sent to File Exporter",
+      "6. File Exporter returns save status to UI Controller"
+    ],
+    "batch_flow": [
+      "1. User initiates batch process -> UI Controller activates Batch Processor",
+      "2. Batch Processor reads input file -> parses multiple generation requests",
+      "3. Each request sent sequentially to QR Code Generator Core",
+      "4. Generated codes sent to File Exporter with output paths",
+      "5. Progress updates sent back to UI Controller"
+    ],
+    "error_flow": [
+      "1. Validation errors returned from User Input Processor to UI Controller",
+      "2. Generation errors returned from QR Code Generator Core to UI Controller",
+      "3. File operation errors returned from File Exporter to UI Controller",
+      "4. Batch processing errors returned from Batch Processor to UI Controller"
+    ]
+  },
+  "algorithms": {
+    "qr_generation": {
+      "description": "QR code generation with customization",
+      "steps": [
+        "1. Create QRCode object with version and error correction level",
+        "2. Add input data to QRCode object",
+        "3. Apply size scaling factor",
+        "4. Apply color customization (fill and background)",
+        "5. Generate image matrix",
+        "6. Convert to PIL Image object"
+      ]
+    },
+    "input_validation": {
+      "description": "User input validation",
+      "steps": [
+        "1. Check for empty input",
+        "2. Validate URL format if applicable",
+        "3. Check maximum length constraints",
+        "4. Verify character encoding compatibility",
+        "5. Return validation status and error messages"
+      ]
+    },
+    "batch_processing": {
+      "description": "Batch QR code generation from file",
+      "steps": [
+        "1. Parse input file (CSV/JSON) to extract generation parameters",
+        "2. For each entry: validate, generate QR code, save to output directory",
+        "3. Maintain progress tracking",
+        "4. Handle and log errors without stopping entire batch",
+        "5. Generate summary report"
+      ]
+    },
+    "preview_handling": {
+      "description": "Real-time preview generation",
+      "steps": [
+        "1. Receive generation request with current parameters",
+        "2. Generate downsized QR code version for performance",
+        "3. Convert to Tkinter-compatible image format",
+        "4. Update preview canvas while maintaining aspect ratio",
+        "5. Cache preview to avoid regeneration on UI focus changes"
+      ]
+    }
+  },
+  "interfaces": {
+    "user_interface": {
+      "input": "Text entry field with validation feedback",
+      "controls": "Buttons for generate, save, and batch operations",
+      "customization": "Interactive controls for size, colors, and error correction",
+      "preview": "Canvas area displaying real-time QR code preview",
+      "status": "Area for operation status and error messages"
+    },
+    "file_interface": {
+      "input": "File open dialog for batch processing",
+      "output": "File save dialog for single QR codes",
+      "directory": "Directory selection for batch output"
+    },
+    "system_interface": {
+      "qr_generation": "Parameters: input_text, size, fill_color, back_color, error_correction | Returns: PIL Image object",
+      "file_export": "Parameters: image_data, file_path, format_type | Returns: success/failure status",
+      "batch_processing": "Parameters: input_file_path, output_directory | Returns: progress updates and completion status"
+    }
+  }
+}

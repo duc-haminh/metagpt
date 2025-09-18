@@ -1,0 +1,277 @@
+{
+  "component_specs": {
+    "UserManagementService": {
+      "description": "Handles user authentication, profile management, and progress synchronization",
+      "protocols": [
+        "OAuth2",
+        "JWT",
+        "REST"
+      ],
+      "dependencies": [
+        "PostgreSQL",
+        "GamificationService"
+      ],
+      "security": [
+        "bcrypt password hashing",
+        "JWT token expiration (15m access/7d refresh)",
+        "Rate limiting: 5 req/min per endpoint"
+      ],
+      "user_authentication_flow": {
+        "steps": [
+          "1. Client sends email/password via HTTPS POST",
+          "2. Verify credentials against PostgreSQL",
+          "3. Generate JWT with claims: user_id, role, proficiency_level",
+          "4. Store refresh token in HTTP-only cookie"
+        ]
+      }
+    },
+    "ContentDeliveryEngine": {
+      "description": "Manages structured learning content delivery with version control",
+      "protocols": [
+        "GraphQL",
+        "MongoDB Wire Protocol"
+      ],
+      "content_types": [
+        "Grammar: BSON documents with schema_version 2.1",
+        "Vocabulary: JSON templates with audio/video references",
+        "Assessments: Protobuf-encoded exercise bundles"
+      ],
+      "caching_strategy": "LRU cache with 500MB limit for hot content"
+    },
+    "ExerciseGenerator": {
+      "description": "Creates personalized exercises using adaptive rules engine",
+      "grammar_generation_logic": {
+        "steps": [
+          "1. Retrieve user's error patterns from Redis",
+          "2. Select grammar rules with >30% error rate",
+          "3. Generate 3 distractors using Markov chain",
+          "4. Apply template: Fill-in-blank/Multiple-choice",
+          "5. Add contextual hints from MongoDB metadata"
+        ]
+      },
+      "difficulty_scaling": "Exponential decay based on success_rate: new_diff = current_diff \u00d7 (1 + e^(-0.1\u00d7success_rate))"
+    },
+    "SpeechProcessingModule": {
+      "description": "Real-time speech analysis and pronunciation feedback",
+      "integration": {
+        "google_speech_api": {
+          "config": "linear16 encoding at 16kHz",
+          "endpoint": "speech.googleapis.com/v1/speech:recognize",
+          "limits": "60s max duration per request"
+        }
+      },
+      "audio_processing": [
+        "Noise reduction: WebAudio API high-pass filter",
+        "Silence trimming: 500ms threshold"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "spaced_repetition": {
+      "parameters": {
+        "initial_interval": 1,
+        "ease_factor": 2.5,
+        "minimum_difficulty": 0.3
+      },
+      "steps": [
+        "1. Calculate performance_score: (attempts_correct / total_attempts) \u00d7 time_factor",
+        "2. Update ease_factor: ease = max(1.3, previous_ease + (performance_score - 0.6))",
+        "3. Compute new_interval: previous_interval \u00d7 ease \u00d7 user_engagement_factor",
+        "4. Apply timezone-aware scheduling: next_review = now + new_interval \u00b1 UTC_offset"
+      ]
+    },
+    "pronunciation_scoring": {
+      "phoneme_alignment": {
+        "method": "DTW (Dynamic Time Warping)",
+        "threshold": "85% similarity for native-like score"
+      },
+      "prosody_analysis": [
+        "Pitch contour comparison using FFT",
+        "Intensity matching via RMS calculation",
+        "Speech rate normalization: syllables/second"
+      ],
+      "composite_score": "0.4\u00d7accuracy + 0.3\u00d7fluency + 0.2\u00d7prosody + 0.1\u00d7confidence"
+    }
+  },
+  "data_structures": {
+    "UserProfile": {
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "index": "primary"
+        },
+        {
+          "name": "proficiency_level",
+          "type": "ENUM('A1','A2','B1','B2','C1','C2')"
+        },
+        {
+          "name": "learning_preferences",
+          "type": "JSONB"
+        },
+        {
+          "name": "badges",
+          "type": "ARRAY<STRING>"
+        }
+      ]
+    },
+    "ExerciseTemplate": {
+      "fields": [
+        {
+          "name": "exercise_id",
+          "type": "ObjectId"
+        },
+        {
+          "name": "content",
+          "type": "BSON"
+        },
+        {
+          "name": "difficulty",
+          "type": "FLOAT(2)"
+        },
+        {
+          "name": "tags",
+          "type": "ARRAY<STRING>"
+        }
+      ]
+    },
+    "SpeechAnalysisResult": {
+      "fields": [
+        {
+          "name": "phoneme_errors",
+          "type": "INT"
+        },
+        {
+          "name": "pitch_variance",
+          "type": "FLOAT"
+        },
+        {
+          "name": "words_per_minute",
+          "type": "INT"
+        }
+      ]
+    }
+  },
+  "detailed_interfaces": {
+    "REST_API": {
+      "/auth/login": {
+        "method": "POST",
+        "request": {
+          "content-type": "application/json",
+          "body": {
+            "email": "string",
+            "password": "string"
+          }
+        },
+        "response": {
+          "200": {
+            "access_token": "jwt",
+            "refresh_token": "jwt"
+          },
+          "401": {
+            "error": "Invalid credentials"
+          }
+        }
+      },
+      "/exercises/grammar": {
+        "method": "GET",
+        "parameters": {
+          "difficulty": "float",
+          "context": "string"
+        },
+        "response": {
+          "200": {
+            "question": "string",
+            "options": "array",
+            "hints": "object"
+          }
+        }
+      }
+    },
+    "WebSocket_API": {
+      "pronunciation-feedback": {
+        "message_format": {
+          "client": {
+            "audio": "base64",
+            "metadata": "json"
+          },
+          "server": {
+            "score": "int",
+            "feedback": "json"
+          }
+        },
+        "error_codes": {
+          "4401": "Audio quality too low",
+          "4402": "Speech timeout"
+        }
+      }
+    }
+  },
+  "database_schema": {
+    "PostgreSQL": {
+      "users": [
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "pk": true
+        },
+        {
+          "name": "hashed_password",
+          "type": "CHAR(60)"
+        },
+        {
+          "name": "proficiency_level",
+          "type": "VARCHAR(4)"
+        }
+      ],
+      "progress": [
+        {
+          "name": "user_id",
+          "type": "UUID"
+        },
+        {
+          "name": "exercise_type",
+          "type": "VARCHAR(20)"
+        },
+        {
+          "name": "completion_time",
+          "type": "INTERVAL"
+        }
+      ]
+    },
+    "MongoDB": {
+      "content_lessons": {
+        "schema": {
+          "_id": "ObjectId",
+          "version": "Double",
+          "exercises": "Array<ObjectId>"
+        },
+        "indexes": [
+          {
+            "field": "tags",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  "gamification_rules": {
+    "badge_allocation": [
+      {
+        "name": "DailyStreak",
+        "condition": "5 consecutive days with >30min activity",
+        "cooldown": "24h"
+      },
+      {
+        "name": "GrammarMaster",
+        "condition": "90% accuracy in 50 grammar exercises",
+        "tiers": [
+          "Bronze",
+          "Silver",
+          "Gold"
+        ]
+      }
+    ],
+    "leaderboard_strategy": "Weighted sum: 1pt per exercise + 5pts per badge + 10pts per level"
+  }
+}

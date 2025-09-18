@@ -1,0 +1,74 @@
+{
+  "architecture_description": "The Flappy Bird game architecture follows a component-based design with Pygame as the foundation. The system is divided into several core components: Game Manager (main controller), Bird (player character), Pipe System (obstacle generator), Physics Engine (gravity and movement), Collision System, Score Manager, Sound Manager, and UI Manager. The architecture uses a main game loop that processes input, updates game state, and renders frames. All components communicate through the Game Manager which orchestrates the overall flow.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        +game_state: Enum\n        +clock: pygame.time.Clock\n        +screen: pygame.Surface\n        +run()\n        +handle_events()\n        +update()\n        +render()\n    }\n    \n    class Bird {\n        +position: Vector2\n        +velocity: float\n        +gravity: float\n        +flap_strength: float\n        +sprite: pygame.Surface\n        +flap()\n        +update()\n        +draw()\n    }\n    \n    class PipeSystem {\n        +pipes: List[Pipe]\n        +gap_size: int\n        +scroll_speed: float\n        +spawn_timer: float\n        +difficulty_level: int\n        +generate_pipe()\n        +update()\n        +draw()\n        +increase_difficulty()\n    }\n    \n    class Pipe {\n        +position: Vector2\n        +width: int\n        +height: int\n        +is_passed: bool\n        +draw()\n    }\n    \n    class PhysicsEngine {\n        +apply_gravity(bird: Bird)\n        +update_position(bird: Bird)\n    }\n    \n    class CollisionSystem {\n        +check_collision(bird: Bird, pipes: List[Pipe], ground_rect: pygame.Rect) bool\n    }\n    \n    class ScoreManager {\n        +current_score: int\n        +high_score: int\n        +increment_score()\n        +reset()\n        +save_high_score()\n    }\n    \n    class SoundManager {\n        +flap_sound: pygame.mixer.Sound\n        +score_sound: pygame.mixer.Sound\n        +crash_sound: pygame.mixer.Sound\n        +play_flap()\n        +play_score()\n        +play_crash()\n    }\n    \n    class UIManager {\n        +font: pygame.font.Font\n        +draw_start_screen()\n        +draw_game_over_screen(score: int)\n        +draw_score(score: int)\n    }\n    \n    GameManager --> Bird\n    GameManager --> PipeSystem\n    GameManager --> PhysicsEngine\n    GameManager --> CollisionSystem\n    GameManager --> ScoreManager\n    GameManager --> SoundManager\n    GameManager --> UIManager\n    PipeSystem --> Pipe",
+  "data_flow": "1. Input events (keyboard/mouse) are captured by GameManager and routed to the Bird for flap commands\n2. PhysicsEngine continuously updates Bird's position based on velocity and gravity\n3. PipeSystem generates and moves pipes at intervals, checking for off-screen removal\n4. CollisionSystem checks Bird against all Pipes and ground every frame\n5. ScoreManager tracks pipe passes when Bird clears a pipe pair\n6. SoundManager plays appropriate sounds based on game events\n7. UIManager receives score and game state data for display\n8. GameManager coordinates all systems in the main game loop (input \u2192 update \u2192 render)",
+  "ui_design": {
+    "start_screen": {
+      "elements": [
+        "Title text: 'Flappy Bird' (large font)",
+        "Instruction text: 'Press SPACE to Start'",
+        "Centered bird sprite (animated)"
+      ],
+      "behavior": "Waits for spacebar/mouse click before transitioning to playing state"
+    },
+    "game_screen": {
+      "elements": [
+        "Score display (top-center, large font)",
+        "Bird sprite (animated flapping)",
+        "Moving pipes (green with collision)",
+        "Scrolling background (parallax effect)"
+      ],
+      "behavior": "Score updates in real-time, bird responds immediately to controls"
+    },
+    "game_over_screen": {
+      "elements": [
+        "'GAME OVER' text (large, centered)",
+        "Final score display",
+        "High score display (if applicable)",
+        "'Press SPACE to Restart' prompt"
+      ],
+      "behavior": "Shows collision animation, waits for restart input"
+    },
+    "visual_feedback": {
+      "elements": [
+        "Score increment animation (small scale-up effect)",
+        "Bird rotation based on velocity",
+        "Collision particle effect",
+        "Pipe highlight when passed"
+      ],
+      "behavior": "All feedback is immediate and lasts <1 second"
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": "Initial state showing title screen. Transitions to PLAYING on spacebar press.",
+      "PLAYING": "Active game state where all systems are running. Transitions to GAME_OVER on collision.",
+      "GAME_OVER": "Final state showing score. Transitions back to PLAYING on spacebar press."
+    },
+    "transitions": {
+      "START \u2192 PLAYING": "Spacebar press or mouse click",
+      "PLAYING \u2192 GAME_OVER": "Collision detected by CollisionSystem",
+      "GAME_OVER \u2192 PLAYING": "Spacebar press or mouse click (resets all game objects)"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Bird control": "Implemented in Bird class with flap() method triggered by GameManager input handling",
+      "Gravity physics": "PhysicsEngine applies constant downward acceleration, Bird updates position",
+      "Random pipes": "PipeSystem generates pipes with random gap positions at fixed intervals",
+      "Collision detection": "CollisionSystem uses rectangle collision checks for pipes and ground",
+      "Score tracking": "ScoreManager increments when PipeSystem detects passed pipes",
+      "Game states": "GameManager maintains state machine with three states"
+    },
+    "P1": {
+      "Sound effects": "SoundManager plays appropriate sounds on flap, score, and crash events",
+      "Difficulty increase": "PipeSystem increases scroll speed and reduces gap size based on ScoreManager",
+      "UI elements": "UIManager handles all screen displays with appropriate fonts and layouts"
+    },
+    "P2": {
+      "Performance optimization": "All sprites use convert()/convert_alpha(), sounds are pre-loaded",
+      "Background music": "Optional music track added to SoundManager (not implemented in core design)",
+      "High score tracking": "ScoreManager persists high score to file between game sessions"
+    }
+  }
+}

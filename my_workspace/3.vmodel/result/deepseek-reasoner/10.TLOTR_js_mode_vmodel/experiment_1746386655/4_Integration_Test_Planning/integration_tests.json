@@ -1,0 +1,89 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Location navigation with event triggering",
+      "steps": "1. Move from Shire to Rivendell via LocationManager\n2. Trigger location change event\n3. Check for Nazg\u00fbl encounter chance",
+      "expected_result": "GameState.current_location updated, UI displays Rivendell description, 20% chance of random encounter event"
+    },
+    {
+      "id": "TC2",
+      "description": "Inventory capacity enforcement with corruption impact",
+      "steps": "1. Add 15 Lembas bread (capacity=10)\n2. Equip Ring in combat\n3. Attempt to pick up sword",
+      "expected_result": "Inventory rejects last 5 items with warning, Ring equipment increases corruption by 15%, sword pickup fails with 'overburdened' message"
+    },
+    {
+      "id": "TC3",
+      "description": "Combat resolution with morale calculation",
+      "steps": "1. Initiate combat with Orc patrol\n2. Use Elven skill attack\n3. Flee combat",
+      "expected_result": "CombatSystem resolves attack with +20% elven bonus, Fellowship morale decreases by 10% on flee, GameState updates health values"
+    },
+    {
+      "id": "TC4",
+      "description": "Branching dialogue with flag setting",
+      "steps": "1. Start conversation with Gandalf\n2. Choose 'Ask about Ring'\n3. Select 'Volunteer for quest'",
+      "expected_result": "DialogueSystem progresses to node 2.3, GameState sets 'quest_accepted' flag, UI displays cyan-colored NPC response"
+    },
+    {
+      "id": "TC5",
+      "description": "Save/load cycle with state integrity",
+      "steps": "1. Save during combat\n2. Load saved game\n3. Attempt to resume combat",
+      "expected_result": "SaveManager serializes pre-combat state, loaded game starts in last safe location, combat state not restored per serialization rules"
+    }
+  ],
+  "component_interactions": {
+    "GameEngine-LocationManager": [
+      "TC1"
+    ],
+    "Player-Inventory-CombatSystem": [
+      "TC2",
+      "TC3"
+    ],
+    "CombatSystem-GameState-TextUI": [
+      "TC3"
+    ],
+    "DialogueSystem-GameState-NPC": [
+      "TC4"
+    ],
+    "SaveManager-GameState-JSON": [
+      "TC5"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All component interactions produce expected state changes and UI responses",
+    "state_integrity": "GameState remains consistent across save/load cycles",
+    "performance": "Subsystem handoffs complete within 200ms",
+    "error_handling": "Invalid transitions display appropriate color-coded warnings",
+    "data_persistence": "JSON saves contain exact copies of allowed GameState elements"
+  },
+  "test_environment": {
+    "os": "Linux/Windows 11",
+    "runtime": "Python 3.11+ with curses support",
+    "memory": "2GB+ available",
+    "peripherals": "Keyboard-only input",
+    "config": "Clean GameState initialized to 'Shire' starting point"
+  },
+  "test_data": {
+    "locations": [
+      "Shire",
+      "Rivendell",
+      "Moria"
+    ],
+    "items": [
+      "Lembas",
+      "Elven Sword",
+      "Ring"
+    ],
+    "npcs": [
+      "Gandalf",
+      "Aragorn",
+      "Orc Captain"
+    ],
+    "dialogue_trees": {
+      "Gandalf": "3-node quest initiation tree"
+    },
+    "combat_scenarios": {
+      "Orc ambush": "Base 40% hit chance with morale thresholds"
+    }
+  }
+}

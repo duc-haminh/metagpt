@@ -1,0 +1,114 @@
+Here is the detailed unit test plan in JSON format:
+
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "Test Paddle Movement Calculation",
+      "description": "Verify that paddle moves correctly based on keyboard input",
+      "steps": [
+        "Simulate keyboard input (W/S or arrow keys)",
+        "Update paddle position based on input",
+        "Check if paddle position is within bounds"
+      ],
+      "expected_result": "Paddle moves correctly and stays within canvas bounds"
+    },
+    {
+      "id": "TC2",
+      "name": "Test Ball Physics Calculation",
+      "description": "Verify ball movement and direction changes",
+      "steps": [
+        "Initialize ball with initial position and velocity",
+        "Update ball position based on current velocity",
+        "Check if ball moves correctly in x and y directions"
+      ],
+      "expected_result": "Ball moves correctly according to physics calculations"
+    },
+    {
+      "id": "TC3",
+      "name": "Test Collision Detection - Wall",
+      "description": "Verify ball bounces off top and bottom walls",
+      "steps": [
+        "Position ball at top or bottom wall boundary",
+        "Trigger collision detection",
+        "Check if ball direction reverses"
+      ],
+      "expected_result": "Ball bounces off walls with correct direction change"
+    },
+    {
+      "id": "TC4",
+      "name": "Test Collision Detection - Paddle",
+      "description": "Verify ball bounces off paddles",
+      "steps": [
+        "Position ball at paddle boundary",
+        "Trigger collision detection",
+        "Check if ball direction reverses and velocity changes"
+      ],
+      "expected_result": "Ball bounces off paddles with correct direction and velocity change"
+    },
+    {
+      "id": "TC5",
+      "name": "Test Score Increment Logic",
+      "description": "Verify score increases when ball passes paddle",
+      "steps": [
+        "Position ball beyond paddle boundary",
+        "Trigger score update",
+        "Check if correct player's score increases"
+      ],
+      "expected_result": "Score increments correctly for the scoring player"
+    },
+    {
+      "id": "TC6",
+      "name": "Test Game State Transition",
+      "description": "Verify game state changes (start, pause, reset, game over)",
+      "steps": [
+        "Trigger game state change (start, pause, reset)",
+        "Check if game state updates correctly",
+        "For game over, verify when winning score is reached"
+      ],
+      "expected_result": "Game state transitions occur correctly"
+    }
+  ],
+  "component_coverage": {
+    "PaddleController": ["TC1"],
+    "BallPhysics": ["TC2"],
+    "CollisionDetection": ["TC3", "TC4"],
+    "ScoreManager": ["TC5"],
+    "GameEngine": ["TC6"]
+  },
+  "pass_criteria": {
+    "PaddleController": "Paddle moves correctly within bounds for all test inputs",
+    "BallPhysics": "Ball moves and changes direction according to physics rules",
+    "CollisionDetection": "All collision scenarios are detected and handled correctly",
+    "ScoreManager": "Score increments correctly and resets when required",
+    "GameEngine": "Game state transitions occur as expected"
+  },
+  "test_environment": {
+    "hardware": "Standard PC",
+    "software": "Node.js environment",
+    "dependencies": ["Jest testing framework"],
+    "browser": "Not required (headless testing)"
+  },
+  "test_data": {
+    "PaddleController": {
+      "input": ["W", "S", "ArrowUp", "ArrowDown"],
+      "expected_output": "Paddle position updates correctly"
+    },
+    "BallPhysics": {
+      "input": "Initial position and velocity vectors",
+      "expected_output": "Correct new position after movement"
+    },
+    "CollisionDetection": {
+      "input": "Ball at wall/paddle boundaries",
+      "expected_output": "Correct bounce direction and velocity"
+    },
+    "ScoreManager": {
+      "input": "Ball beyond paddle boundaries",
+      "expected_output": "Correct score increment"
+    },
+    "GameEngine": {
+      "input": "Game state change commands",
+      "expected_output": "Correct game state transitions"
+    }
+  }
+}

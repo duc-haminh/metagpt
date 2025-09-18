@@ -1,0 +1,118 @@
+{
+  "architecture_description": "The Expense Tracker is a client-side Single Page Application (SPA) built with HTML, CSS, and JavaScript. The architecture follows a modular design with clear separation of concerns between data management, UI rendering, and user interaction handling. The application uses localStorage for data persistence, maintaining all expense records client-side. The core components include: 1) Data Model - manages expense records and categories, 2) UI Controller - handles DOM manipulation and event binding, 3) Storage Service - manages localStorage operations, and 4) Statistics Engine - calculates summary metrics. The responsive design is implemented using CSS Flexbox and Grid with mobile-first approach.",
+  "class_diagram": "classDiagram\n    class Expense {\n        +String id\n        +Number amount\n        +String category\n        +Date date\n        +String description\n        +constructor(amount, category, date, description)\n        +toJSON()\n    }\n    \n    class ExpenseTracker {\n        -Expense[] expenses\n        -String[] categories\n        +addExpense(expense)\n        +editExpense(id, newData)\n        +deleteExpense(id)\n        +getExpenses()\n        +getCategories()\n        +getStatistics()\n    }\n    \n    class StorageService {\n        +saveExpenses(expenses)\n        +loadExpenses()\n    }\n    \n    class UIController {\n        -ExpenseTracker tracker\n        -renderExpenseList()\n        -renderStatistics()\n        -bindEvents()\n        +init()\n    }\n    \n    ExpenseTracker --> StorageService\n    UIController --> ExpenseTracker",
+  "data_flow": "1) User interactions trigger event handlers in UIController\n2) UIController calls appropriate methods in ExpenseTracker (add/edit/delete)\n3) ExpenseTracker updates its internal state and notifies StorageService to persist changes\n4) StorageService saves updated expenses array to localStorage\n5) For reads, ExpenseTracker retrieves data from StorageService\n6) UIController fetches current data from ExpenseTracker for rendering\n7) Statistics are calculated on-demand by ExpenseTracker when requested by UIController\n8) All data flows are unidirectional to maintain predictable state management",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Header",
+        "description": "Contains application title and summary cards showing total expenses and category breakdown",
+        "behavior": "Summary cards update automatically when expenses change"
+      },
+      {
+        "name": "Add Expense Form",
+        "description": "Form with fields for amount (number input), category (select dropdown), date (date picker), and description (text input)",
+        "behavior": "Validates inputs before submission. Clears after successful submission. Shows error messages for invalid inputs"
+      },
+      {
+        "name": "Expense Table",
+        "description": "Displays all expenses in a sortable table with columns for amount, category, date, description, and actions",
+        "behavior": "Each row has edit and delete buttons. Table can be sorted by clicking column headers. On mobile, transforms into card layout"
+      },
+      {
+        "name": "Statistics Section",
+        "description": "Visual representation of spending by category (either as a chart or percentage cards)",
+        "behavior": "Updates automatically when expenses change. Interactive elements allow filtering by time period"
+      },
+      {
+        "name": "Modals",
+        "description": "Edit modal (pre-filled form) and confirmation modal for delete actions",
+        "behavior": "Appears on relevant user actions. Darkens background and captures focus until dismissed"
+      }
+    ],
+    "interactivity": {
+      "click_handlers": [
+        "Add Expense: Validates and submits new expense",
+        "Edit Button: Opens modal with pre-filled form",
+        "Delete Button: Shows confirmation dialog before removal",
+        "Table Headers: Toggle sort order when clicked",
+        "Category Filters: Update statistics display when selected"
+      ],
+      "form_validation": [
+        "Amount: Must be positive number",
+        "Category: Must be selected from dropdown",
+        "Date: Cannot be in future",
+        "Description: Optional but max 100 characters"
+      ]
+    },
+    "responsiveness": {
+      "breakpoints": [
+        {
+          "max_width": "768px",
+          "changes": "Table becomes card stack, form fields stack vertically, summary cards become single column"
+        },
+        {
+          "max_width": "480px",
+          "changes": "Font sizes reduced, padding adjusted, date picker uses native mobile control"
+        }
+      ]
+    }
+  },
+  "state_management": {
+    "data_state": {
+      "expenses": "Stored in ExpenseTracker instance and persisted to localStorage. Array of Expense objects with unique IDs",
+      "categories": "Hardcoded in ExpenseTracker but could be extended to be dynamic",
+      "statistics": "Calculated on-demand from current expenses array"
+    },
+    "ui_state": {
+      "sort_preference": "Stores current table sort column and direction",
+      "active_filters": "Tracks which categories are selected for statistics view",
+      "modal_state": "Manages which modal is currently open and its context"
+    },
+    "persistence": {
+      "strategy": "Entire expenses array is serialized to localStorage after every mutation",
+      "frequency": "On every CRUD operation",
+      "fallback": "If localStorage fails, maintains in-memory state with warning to user"
+    }
+  },
+  "requirements_mapping": {
+    "P0": [
+      {
+        "requirement": "Add new expenses with amount, category, date, and description",
+        "implementation": "Add Expense Form component with validation and ExpenseTracker.addExpense() method"
+      },
+      {
+        "requirement": "Display expense history",
+        "implementation": "Expense Table component populated from ExpenseTracker.getExpenses()"
+      },
+      {
+        "requirement": "Edit and delete expenses",
+        "implementation": "Action buttons in table rows triggering ExpenseTracker methods and modal dialogs"
+      },
+      {
+        "requirement": "Responsive design for mobile and desktop",
+        "implementation": "CSS media queries and responsive UI components with mobile-specific layouts"
+      }
+    ],
+    "P1": [
+      {
+        "requirement": "Summary statistics by category",
+        "implementation": "Statistics Section with calculations from ExpenseTracker.getStatistics()"
+      },
+      {
+        "requirement": "Interactive UI with clickable elements",
+        "implementation": "Comprehensive click handlers and visual feedback for all interactive elements"
+      }
+    ],
+    "P2": [
+      {
+        "requirement": "Export expense data to CSV",
+        "implementation": "Not implemented in core architecture but would require adding export method to ExpenseTracker"
+      },
+      {
+        "requirement": "Dark mode support",
+        "implementation": "Not implemented but would require CSS variables and theme toggle in UI"
+      }
+    ]
+  }
+}

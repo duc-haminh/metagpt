@@ -1,0 +1,80 @@
+{
+  "architecture_description": "The Flappy Bird game architecture is designed as a modular system using Python and Pygame. It follows an object-oriented approach with clear separation of concerns. The main components include: a GameController that manages the game loop and state transitions, a Bird class handling physics and rendering, a PipeSystem for pipe generation and scrolling, a CollisionSystem for detecting collisions, a ScoreSystem for tracking and displaying scores, and a UIManager for handling all UI elements. The architecture supports three main game states (START, PLAYING, GAME_OVER) with smooth transitions between them. Physics calculations are handled frame-independently for consistent behavior across different hardware.",
+  "class_diagram": "classDiagram\n    class GameController {\n        +screen_width: int\n        +screen_height: int\n        +clock: pygame.time.Clock\n        +current_state: Enum\n        +run()\n        +handle_events()\n        +update()\n        +render()\n    }\n    \n    class Bird {\n        +x_pos: int\n        +y_pos: int\n        +velocity: float\n        +gravity: float\n        +flap_strength: float\n        +animation_frames: list\n        +current_frame: int\n        +update()\n        +flap()\n        +draw()\n        +get_mask()\n    }\n    \n    class PipeSystem {\n        +pipes: list\n        +pipe_gap: int\n        +scroll_speed: float\n        +last_pipe: int\n        +spawn_rate: int\n        +generate_pipe()\n        +update()\n        +draw()\n        +increase_difficulty()\n    }\n    \n    class Pipe {\n        +x_pos: int\n        +height: int\n        +is_passed: bool\n        +draw()\n        +update()\n    }\n    \n    class CollisionSystem {\n        +check_collision(bird, pipes, ground): bool\n    }\n    \n    class ScoreSystem {\n        +score: int\n        +font: pygame.font\n        +update(pipes)\n        +draw()\n        +reset()\n    }\n    \n    class UIManager {\n        +start_screen()\n        +game_over_screen(score)\n        +draw_score(score)\n    }\n    \n    GameController --> Bird\n    GameController --> PipeSystem\n    GameController --> CollisionSystem\n    GameController --> ScoreSystem\n    GameController --> UIManager\n    PipeSystem --> Pipe",
+  "data_flow": "1. Game Initialization:\n   - GameController initializes all systems (Bird, PipeSystem, etc.)\n   - Assets are loaded (bird sprites, pipe images, fonts)\n\n2. Main Game Loop:\n   - Input events flow from pygame to GameController\n   - GameController routes events to current state handler\n   - For PLAYING state:\n     * Space key events trigger Bird.flap()\n     * Bird.update() calculates new position using gravity\n     * PipeSystem.update() moves pipes and generates new ones\n     * CollisionSystem checks for collisions between bird and pipes/ground\n     * ScoreSystem updates when bird passes pipes\n     * All objects are drawn through their respective draw() methods\n   - State transitions occur based on collision detection or player input\n\n3. Rendering Pipeline:\n   - Background is drawn first\n   - Pipes are drawn next\n   - Bird is drawn on top\n   - UI elements (score, messages) are drawn last",
+  "ui_design": {
+    "screen_dimensions": "400x600 pixels",
+    "background": "Blue gradient sky with static cloud decorations",
+    "start_screen": {
+      "elements": [
+        "Large 'Flappy Bird' title text at top center",
+        "Smaller 'Press SPACE to Start' prompt at center",
+        "Rendered bird sprite animated in place"
+      ],
+      "behavior": "Waits for SPACE key press to transition to PLAYING state"
+    },
+    "game_screen": {
+      "elements": [
+        "Score display at top center (white text with black outline)",
+        "Bird sprite at fixed x-position with vertical movement",
+        "Green pipes scrolling from right to left",
+        "Brown ground rectangle at bottom"
+      ],
+      "behavior": "Real-time updates of all game elements"
+    },
+    "game_over_screen": {
+      "elements": [
+        "'Game Over' text at center",
+        "Final score displayed below",
+        "'Press SPACE to Restart' prompt at bottom",
+        "Gray overlay over game screen"
+      ],
+      "behavior": "Waits for SPACE key press to reset game"
+    },
+    "assets": {
+      "bird": "16x16 pixel sprite with 3 animation frames (wings up, mid, down)",
+      "pipes": "Green pipes with 52px width, height varies",
+      "ground": "Brown rectangle 400px wide, 100px tall",
+      "font": "Pixel-style font for all text"
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing title screen",
+        "transitions": "SPACE key \u2192 PLAYING"
+      },
+      "PLAYING": {
+        "description": "Main game state with active gameplay",
+        "transitions": "Collision \u2192 GAME_OVER"
+      },
+      "GAME_OVER": {
+        "description": "End state showing final score",
+        "transitions": "SPACE key \u2192 START (with reset)"
+      }
+    },
+    "implementation": "GameController maintains current_state variable. Each frame's update() and render() methods switch behavior based on current_state. Transitions occur when specific conditions are met (key presses or collisions). All game objects are reset when transitioning from GAME_OVER to START."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "bird_movement": "Implemented in Bird class with gravity physics and flap() method",
+      "scrolling_pipes": "PipeSystem handles generation and scrolling of Pipe objects",
+      "collision_detection": "CollisionSystem checks bird against pipes and ground",
+      "score_tracking": "ScoreSystem increments when pipes are passed and displays current score",
+      "game_states": "GameController manages START/PLAYING/GAME_OVER states with transitions",
+      "basic_ui": "UIManager handles all screen displays with appropriate prompts"
+    },
+    "P1": {
+      "bird_animation": "Bird class cycles through animation frames during update()",
+      "difficulty_increase": "PipeSystem increases scroll_speed based on score",
+      "visual_design": "UI elements use colorful assets as described",
+      "sound_effects": "Not shown in diagram but would be triggered during key events"
+    },
+    "P2": {
+      "high_scores": "Could be added to ScoreSystem with persistent storage",
+      "background_music": "Would be managed by GameController",
+      "multiple_skins": "Could extend Bird class with skin selection",
+      "pause_feature": "Would add PAUSED state to state management"
+    }
+  }
+}

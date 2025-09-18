@@ -1,0 +1,391 @@
+{
+  "architecture": {
+    "description": "The Tetris Clone is structured using a Model-View-Controller (MVC) architecture. The Model handles the game logic and state, the View is responsible for rendering graphics and displaying information, and the Controller manages user input and game flow.",
+    "components": {
+      "model": {
+        "description": "Handles game state, scoring, and tetromino management.",
+        "classes": [
+          "Game",
+          "Tetromino",
+          "Grid",
+          "Score"
+        ]
+      },
+      "view": {
+        "description": "Responsible for rendering the game graphics and UI.",
+        "classes": [
+          "GameView",
+          "MainMenuView",
+          "GameOverView"
+        ]
+      },
+      "controller": {
+        "description": "Handles user input and game state transitions.",
+        "classes": [
+          "GameController",
+          "InputHandler"
+        ]
+      }
+    }
+  },
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "Game",
+        "methods": [
+          "start_game()",
+          "update()",
+          "check_game_over()",
+          "clear_lines()",
+          "level_up()"
+        ]
+      },
+      {
+        "name": "Tetromino",
+        "methods": [
+          "rotate()",
+          "move_left()",
+          "move_right()",
+          "soft_drop()",
+          "hard_drop()",
+          "get_shape()"
+        ]
+      },
+      {
+        "name": "Grid",
+        "methods": [
+          "add_tetromino()",
+          "remove_lines()",
+          "is_full()",
+          "get_grid()"
+        ]
+      },
+      {
+        "name": "Score",
+        "methods": [
+          "add_score()",
+          "get_score()",
+          "reset_score()"
+        ]
+      },
+      {
+        "name": "GameView",
+        "methods": [
+          "draw_grid()",
+          "draw_tetromino()",
+          "draw_score()",
+          "draw_level()",
+          "draw_game_over()"
+        ]
+      },
+      {
+        "name": "MainMenuView",
+        "methods": [
+          "draw_menu()",
+          "handle_start_button()"
+        ]
+      },
+      {
+        "name": "GameOverView",
+        "methods": [
+          "draw_game_over()",
+          "display_final_score()"
+        ]
+      },
+      {
+        "name": "GameController",
+        "methods": [
+          "handle_input()",
+          "update_game_state()",
+          "restart_game()"
+        ]
+      },
+      {
+        "name": "InputHandler",
+        "methods": [
+          "get_key_events()",
+          "process_input()"
+        ]
+      }
+    ]
+  },
+  "data_flow_diagram": {
+    "components": [
+      {
+        "name": "User Input",
+        "description": "Captures keyboard input for controlling tetrominoes."
+      },
+      {
+        "name": "Game Controller",
+        "description": "Processes user input and updates game state."
+      },
+      {
+        "name": "Game Model",
+        "description": "Manages game logic, scoring, and tetromino placement."
+      },
+      {
+        "name": "Game View",
+        "description": "Renders the game state to the screen."
+      }
+    ],
+    "flow": [
+      "User Input -> Game Controller",
+      "Game Controller -> Game Model",
+      "Game Model -> Game View",
+      "Game View -> User (Display)"
+    ]
+  },
+  "pygame_setup": {
+    "requirements": [
+      "Python 3.x",
+      "Pygame library"
+    ],
+    "installation": [
+      "Install Python from python.org",
+      "Install Pygame using pip: pip install pygame"
+    ],
+    "initialization": {
+      "window_size": {
+        "width": 300,
+        "height": 600
+      },
+      "background_color": "#000000",
+      "fps": 60
+    }
+  },
+  "game_loop": {
+    "implementation": [
+      "Initialize Pygame",
+      "Create game objects (Game, Grid, Tetromino)",
+      "Main game loop:",
+      {
+        "steps": [
+          "Handle events (input)",
+          "Update game state (move tetromino, check collisions)",
+          "Render graphics (draw grid, tetromino, score)",
+          "Check for game over condition"
+        ]
+      },
+      "End game loop"
+    ]
+  },
+  "state_management": {
+    "states": [
+      "Main Menu",
+      "Playing",
+      "Game Over"
+    ],
+    "transitions": {
+      "Main Menu -> Playing": "Start Game",
+      "Playing -> Game Over": "Game Over Condition",
+      "Game Over -> Main Menu": "Restart Game"
+    }
+  },
+  "requirements_mapping": {
+    "requirements": [
+      {
+        "id": 1,
+        "description": "Implement basic gameplay mechanics.",
+        "mapped_to": "Game class methods"
+      },
+      {
+        "id": 2,
+        "description": "Create tetromino shapes and colors.",
+        "mapped_to": "Tetromino class"
+      },
+      {
+        "id": 3,
+        "description": "Implement scoring system.",
+        "mapped_to": "Score class"
+      },
+      {
+        "id": 4,
+        "description": "Add audio effects and background music.",
+        "mapped_to": "Audio management in Game"
+      },
+      {
+        "id": 5,
+        "description": "Design user interface for score and level display.",
+        "mapped_to": "GameView class"
+      },
+      {
+        "id": 6,
+        "description": "Implement game over screen and restart functionality.",
+        "mapped_to": "GameOverView class"
+      },
+      {
+        "id": 7,
+        "description": "Optimize game performance for smooth gameplay.",
+        "mapped_to": "Game class update method"
+      },
+      {
+        "id": 8,
+        "description": "Add next tetromino preview feature.",
+        "mapped_to": "GameView class"
+      }
+    ]
+  },
+  "tetrimino_specifications": {
+    "shapes": {
+      "I": {
+        "coordinates": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "color": "#00FFFF"
+      },
+      "O": {
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "color": "#FFFF00"
+      },
+      "T": {
+        "coordinates": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "color": "#800080"
+      },
+      "S": {
+        "coordinates": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "color": "#00FF00"
+      },
+      "Z": {
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "color": "#FF0000"
+      },
+      "J": {
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "color": "#0000FF"
+      },
+      "L": {
+        "coordinates": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "color": "#FFA500"
+      }
+    }
+  },
+  "scoring_system": {
+    "line_clear_points": {
+      "single": 100,
+      "double": 300,
+      "triple": 500,
+      "tetris": 800
+    },
+    "level_multiplier": "Score multiplied by current level",
+    "total_score": {
+      "calculation": "sum of all cleared lines points"
+    }
+  }
+}

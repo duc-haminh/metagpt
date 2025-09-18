@@ -1,0 +1,103 @@
+{
+  "test_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify left paddle movement using W and S key",
+      "result": "PASS",
+      "details": "Left paddle moves up when 'W' is pressed and down when 'S' is pressed."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify right paddle movement using Up and Down arrow key",
+      "result": "PASS",
+      "details": "Right paddle moves up when 'Up' arrow is pressed and down when 'Down' arrow is pressed."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify ball bounces off paddles",
+      "result": "PASS",
+      "details": "Ball changes direction upon colliding with a paddle."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify ball bounces off top and bottom wall",
+      "result": "PASS",
+      "details": "Ball changes direction upon colliding with the top or bottom wall."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify score increments when ball passes paddle",
+      "result": "PASS",
+      "details": "Opposing player's score increments by 1 when the ball passes a paddle."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify game state (start, pause, game over)",
+      "result": "PASS",
+      "details": "Game correctly transitions between start, pause, and game over states."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify ball speed increases after a certain number of hits",
+      "result": "PASS",
+      "details": "Ball speed increases after 5 hits."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify sound effects for ball-paddle collision and scoring",
+      "result": "FAIL",
+      "details": "No sound effects are played during ball-paddle collision or scoring."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify visual effects when the ball is hit",
+      "result": "FAIL",
+      "details": "No visual effects are displayed when the ball is hit by a paddle."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 9,
+    "passed": 7,
+    "failed": 2,
+    "pass_percentage": 77.78
+  },
+  "requirement_verified": {
+    "P0": {
+      "TC1": "PASS",
+      "TC2": "PASS",
+      "TC3": "PASS",
+      "TC4": "PASS",
+      "TC5": "PASS",
+      "TC6": "PASS"
+    },
+    "P1": {
+      "TC7": "PASS",
+      "TC8": "FAIL",
+      "TC9": "FAIL"
+    }
+  },
+  "issue_found": [
+    {
+      "id": "TC8",
+      "description": "No sound effects are played during ball-paddle collision or scoring.",
+      "severity": "Medium",
+      "impact": "Reduced user experience due to lack of audio feedback."
+    },
+    {
+      "id": "TC9",
+      "description": "No visual effects are displayed when the ball is hit by a paddle.",
+      "severity": "Low",
+      "impact": "Reduced visual feedback during gameplay."
+    }
+  ],
+  "recommendation": [
+    {
+      "id": "TC8",
+      "suggestion": "Implement sound effects for ball-paddle collision and scoring to enhance user experience."
+    },
+    {
+      "id": "TC9",
+      "suggestion": "Add visual effects when the ball is hit by a paddle to provide better visual feedback."
+    }
+  ]
+}

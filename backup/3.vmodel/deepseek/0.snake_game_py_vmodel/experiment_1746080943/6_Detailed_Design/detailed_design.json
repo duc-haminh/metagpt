@@ -1,0 +1,144 @@
+{
+  "component_specs": {
+    "Game": {
+      "screen": "800x600 pixel window with black background",
+      "clock": "Manages game timing at 60 FPS",
+      "score": "Tracks current score, initialized to 0",
+      "game_over": "Boolean flag indicating game state, initialized to False",
+      "paused": "Boolean flag indicating pause state, initialized to False",
+      "run": "Main game loop function",
+      "handle_events": "Processes keyboard input events",
+      "update": "Updates game state",
+      "draw": "Renders game elements",
+      "reset": "Resets game to initial state"
+    },
+    "Snake": {
+      "body": "List of coordinates representing snake segments",
+      "direction": "Current movement direction (UP, DOWN, LEFT, RIGHT)",
+      "block_size": "20x20 pixels per segment",
+      "color": "Green (0, 255, 0)",
+      "move": "Updates snake position based on direction",
+      "grow": "Adds new segment to snake body",
+      "draw": "Renders snake on screen",
+      "check_collision": "Detects collisions with self or boundaries"
+    },
+    "Food": {
+      "position": "Current (x,y) coordinates",
+      "block_size": "20x20 pixels",
+      "color": "Red (255, 0, 0)",
+      "spawn": "Generates new random position",
+      "draw": "Renders food on screen"
+    },
+    "UI": {
+      "render_score": "Displays current score at top center",
+      "render_game_state": "Shows game state messages",
+      "render_game_elements": "Draws all game objects"
+    }
+  },
+  "detailed_algorithms": {
+    "snake_movement": {
+      "steps": [
+        "Store current head position",
+        "Calculate new head position based on direction (UP: y-20, DOWN: y+20, LEFT: x-20, RIGHT: x+20)",
+        "Insert new head position at beginning of body list",
+        "Remove last segment unless grow flag is True"
+      ],
+      "constraints": "Cannot reverse direction (e.g. from UP to DOWN)"
+    },
+    "food_spawning": {
+      "steps": [
+        "Generate random x (0-780) and y (0-580) coordinates divisible by 20",
+        "Check if position overlaps with any snake segment",
+        "If collision, regenerate coordinates",
+        "Store valid position"
+      ],
+      "constraints": "Must be within screen boundaries"
+    },
+    "collision_detection": {
+      "wall_collision": "Check if head x < 0 or x >= 800 or y < 0 or y >= 600",
+      "self_collision": "Check if head position exists in body[1:]",
+      "food_collision": "Check if head position equals food position"
+    },
+    "score_management": {
+      "increment": "Add 10 points per food consumed",
+      "speed_increase": "Increase game speed by 1% per 100 points"
+    },
+    "game_state_transitions": {
+      "START": "Initial state, waiting for SPACE key",
+      "PLAYING": "Game running normally",
+      "PAUSED": "Game paused (ESC key)",
+      "GAME_OVER": "Snake collision occurred, waiting for SPACE key"
+    }
+  },
+  "data_structures": {
+    "Snake": {
+      "body": "List of tuples [(x1,y1), (x2,y2), ...] representing segment positions",
+      "direction": "Enum (UP=0, DOWN=1, LEFT=2, RIGHT=3)"
+    },
+    "Food": {
+      "position": "Tuple (x,y) representing current location"
+    },
+    "Game": {
+      "score": "Integer value",
+      "state": "Enum (START=0, PLAYING=1, PAUSED=2, GAME_OVER=3)"
+    }
+  },
+  "detailed_interfaces": {
+    "input": {
+      "keyboard": {
+        "UP": "K_UP (direction=0)",
+        "DOWN": "K_DOWN (direction=1)",
+        "LEFT": "K_LEFT (direction=2)",
+        "RIGHT": "K_RIGHT (direction=3)",
+        "ESC": "K_ESCAPE (toggle pause)",
+        "SPACE": "K_SPACE (start/restart)"
+      }
+    },
+    "visual": {
+      "screen": {
+        "width": 800,
+        "height": 600,
+        "color": "(0, 0, 0)"
+      },
+      "snake": {
+        "color": "(0, 255, 0)",
+        "size": 20
+      },
+      "food": {
+        "color": "(255, 0, 0)",
+        "size": 20
+      },
+      "text": {
+        "score": {
+          "font": "Arial",
+          "size": 24,
+          "color": "(255, 255, 255)",
+          "position": "(400, 20)"
+        },
+        "messages": {
+          "font": "Arial",
+          "size": 36,
+          "color": "(255, 255, 255)",
+          "position": "(400, 300)"
+        }
+      }
+    },
+    "system": {
+      "pygame": {
+        "init": "Initialize all modules",
+        "display": {
+          "set_mode": "(800, 600)",
+          "update": "Flip display buffer"
+        },
+        "time": {
+          "Clock": "Create clock object",
+          "tick": "60 FPS"
+        },
+        "event": {
+          "get": "Poll events",
+          "QUIT": "Terminate game"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "architecture_description": "The architecture of the Ping Pong Game is designed to be modular and event-driven, ensuring clear separation of concerns. The game is built using HTML for structure, CSS for styling, and JavaScript for logic. The main components include the Game Engine, Player Controls, Ball Physics, Score Tracker, and UI Manager. The Game Engine orchestrates the game loop, handling updates to game state, rendering, and event handling. Player Controls manage input from both players, translating key presses into paddle movements. Ball Physics handles the ball's movement, collision detection, and speed adjustments. The Score Tracker updates and displays scores, while the UI Manager manages the visual elements and state transitions (start, pause, game over). Sound effects and visual effects are triggered by specific game events, such as ball-paddle collisions or scoring.",
+  "class_diagram": {
+    "GameEngine": {
+      "properties": [
+        "gameState",
+        "players",
+        "ball",
+        "scoreTracker",
+        "uiManager"
+      ],
+      "methods": [
+        "startGame()",
+        "pauseGame()",
+        "endGame()",
+        "update()",
+        "render()"
+      ]
+    },
+    "Player": {
+      "properties": [
+        "id",
+        "paddle",
+        "score"
+      ],
+      "methods": [
+        "movePaddle()",
+        "updateScore()"
+      ]
+    },
+    "Paddle": {
+      "properties": [
+        "position",
+        "width",
+        "height",
+        "speed"
+      ],
+      "methods": [
+        "move()",
+        "checkCollision()"
+      ]
+    },
+    "Ball": {
+      "properties": [
+        "position",
+        "velocity",
+        "radius"
+      ],
+      "methods": [
+        "move()",
+        "checkCollision()",
+        "increaseSpeed()"
+      ]
+    },
+    "ScoreTracker": {
+      "properties": [
+        "player1Score",
+        "player2Score"
+      ],
+      "methods": [
+        "updateScore()",
+        "displayScore()"
+      ]
+    },
+    "UIManager": {
+      "properties": [
+        "gameCanvas",
+        "scoreDisplay",
+        "buttons"
+      ],
+      "methods": [
+        "renderUI()",
+        "updateUI()",
+        "handleButtonClick()"
+      ]
+    }
+  },
+  "data_flow": {
+    "Player Input": "Player key presses (W/S and arrow keys) are captured by the Player Controls module and translated into paddle movements. The updated paddle positions are sent to the Game Engine.",
+    "Game Loop": "The Game Engine updates the game state by processing paddle movements, ball physics, and collisions. It then renders the updated state to the UI.",
+    "Collision Detection": "The Ball Physics module checks for collisions between the ball and paddles or walls. On collision, it updates the ball's velocity and triggers sound/visual effects.",
+    "Score Update": "When a player scores, the Score Tracker updates the score and sends it to the UI Manager for display.",
+    "UI Rendering": "The UI Manager updates the game canvas, score display, and buttons based on the current game state."
+  },
+  "ui_design": {
+    "Game Canvas": "A central canvas element where the paddles, ball, and score are rendered. The canvas is responsive and adjusts to the screen size.",
+    "Score Display": "A header at the top of the canvas showing the current scores for both players (e.g., 'Player 1: 0 | Player 2: 0').",
+    "Buttons": "Buttons for 'Start', 'Pause', and 'Reset' are located below the canvas. The 'Start' button initializes the game, 'Pause' toggles the game state, and 'Reset' restarts the game.",
+    "Visual Effects": "A brief flash effect is displayed when the ball collides with a paddle. The ball's color may also change temporarily.",
+    "Sound Effects": "A 'ping' sound plays on paddle-ball collision, and a 'score' sound plays when a player scores."
+  },
+  "state_management": {
+    "Game States": {
+      "START": "Initial state with paddles and ball in default positions. Score is 0-0. Waiting for player input to start.",
+      "PLAYING": "Game is active. Paddles move based on input, ball moves and collides. Scores update as players miss the ball.",
+      "PAUSED": "Game is paused. Ball and paddles freeze. Players can resume or reset.",
+      "GAME_OVER": "A player reaches the winning score (e.g., 10). Scores are displayed, and players can reset."
+    },
+    "Transitions": {
+      "START \u2192 PLAYING": "Triggered by 'Start' button or key press.",
+      "PLAYING \u2192 PAUSED": "Triggered by 'Pause' button or key press.",
+      "PAUSED \u2192 PLAYING": "Triggered by 'Pause' button or key press.",
+      "PLAYING \u2192 GAME_OVER": "Triggered when a player reaches the winning score.",
+      "GAME_OVER \u2192 START": "Triggered by 'Reset' button."
+    }
+  },
+  "requirement_mapping": {
+    "PRD-1": "Two-player paddle control is implemented in the Player and Paddle classes, with input handling for W/S and arrow keys.",
+    "PRD-2": "Score tracking is managed by the ScoreTracker class and displayed via the UIManager.",
+    "PRD-3": "Sound effects are triggered by collision and scoring events in the Ball and ScoreTracker classes.",
+    "PRD-4": "Visual effects are handled by the UIManager during ball-paddle collisions.",
+    "PRD-5": "Game states (start, pause, game over) are managed by the GameEngine and UIManager.",
+    "PRD-6": "Ball speed increases are implemented in the Ball class after a set number of hits.",
+    "PRD-7": "UI layout and interactions are defined in the UIManager, including buttons and score display."
+  }
+}

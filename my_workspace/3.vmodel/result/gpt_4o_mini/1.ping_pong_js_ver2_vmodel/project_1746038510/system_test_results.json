@@ -1,0 +1,92 @@
+{
+  "System_Test_Cases": [
+    {
+      "TestCaseID": "TC001",
+      "Description": "Complete game flow from start to finish",
+      "Steps": [
+        "Start the game",
+        "Player 1 serves the ball",
+        "Players hit the ball back and forth",
+        "Player 1 scores a point",
+        "Game transitions to serve state",
+        "Player 2 serves the ball",
+        "Continue until one player reaches 11 points",
+        "Game displays winner and options to restart or exit"
+      ],
+      "ExpectedResult": "Game completes without errors and displays the winner correctly."
+    },
+    {
+      "TestCaseID": "TC002",
+      "Description": "Scoring system accuracy",
+      "Steps": [
+        "Start the game",
+        "Player 1 scores a point",
+        "Check player 1 score",
+        "Player 2 scores a point",
+        "Check player 2 score",
+        "Continue until one player reaches 11 points"
+      ],
+      "ExpectedResult": "Scores increment correctly and game ends when a player reaches 11 points."
+    },
+    {
+      "TestCaseID": "TC003",
+      "Description": "Game responsiveness",
+      "Steps": [
+        "Start the game",
+        "Use keyboard controls to move paddles",
+        "Use mouse to control paddle movement",
+        "Observe game performance during play"
+      ],
+      "ExpectedResult": "Paddles respond accurately to controls with no lag."
+    }
+  ],
+  "Functional_Results": {
+    "GamePhysics": {
+      "BallMovement": "Pass",
+      "PaddleCollision": "Pass"
+    },
+    "PlayerControls": {
+      "Keyboard": "Pass",
+      "Mouse": "Pass"
+    },
+    "ScoringSystem": {
+      "Points": "Pass",
+      "WinningCondition": "Pass"
+    },
+    "GameStates": {
+      "Serve": "Pass",
+      "Score": "Pass",
+      "GameOver": "Pass"
+    }
+  },
+  "Non_Functional_Results": {
+    "Performance": {
+      "LoadTime": "Pass",
+      "FrameRate": "Pass"
+    },
+    "Security": {
+      "DataProtection": "Pass",
+      "Authentication": "Pass"
+    },
+    "Usability": {
+      "Accessibility": "Pass",
+      "Tutorial": "Pass"
+    }
+  },
+  "System_Issues": [
+    {
+      "IssueID": "ISS001",
+      "Description": "Occasional lag when multiple players are connected in multiplayer mode.",
+      "Severity": "Medium"
+    },
+    {
+      "IssueID": "ISS002",
+      "Description": "Score display does not update immediately after scoring.",
+      "Severity": "Low"
+    }
+  ],
+  "Compliance_Assessment": {
+    "OverallCompliance": "Mostly compliant with requirements, minor issues found.",
+    "Recommendations": "Address lag in multiplayer mode and ensure immediate score updates."
+  }
+}

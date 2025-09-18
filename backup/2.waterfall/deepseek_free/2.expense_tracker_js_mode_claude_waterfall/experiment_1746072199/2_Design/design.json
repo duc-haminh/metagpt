@@ -1,0 +1,107 @@
+{
+  "architecture_description": "The Expense Tracker application follows a client-side architecture, built with HTML, CSS, and JavaScript. The application is structured into three main components: the UI layer, the business logic layer, and the data storage layer. The UI layer handles user interactions and displays data, the business logic layer processes user inputs and manages application state, and the data storage layer persists expense data using the browser's local storage. The application is designed to be responsive, ensuring a seamless experience across both mobile and desktop devices.",
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "Expense",
+        "attributes": "id: string, category: string, amount: number, date: Date, description: string",
+        "methods": "constructor(category, amount, date, description), getFormattedDate()"
+      },
+      {
+        "name": "ExpenseManager",
+        "attributes": "expenses: Expense[], budget: number",
+        "methods": "addExpense(expense), deleteExpense(id), updateExpense(id, newExpense), getExpenses(), getExpensesByCategory(category), getExpensesByDateRange(startDate, endDate), getTotalExpenses(), setBudget(budget), getBudget(), getRemainingBudget(), saveToLocalStorage(), loadFromLocalStorage(), exportToCSV()"
+      },
+      {
+        "name": "UI",
+        "attributes": "expenseManager: ExpenseManager, currentView: string, currentFilter: object",
+        "methods": "renderExpenseList(), renderAddExpenseForm(), renderEditExpenseForm(id), renderExpenseChart(), renderBudgetSummary(), applyFilter(filter), handleAddExpense(event), handleEditExpense(event), handleDeleteExpense(id), handleExportCSV(), updateUI()"
+      }
+    ],
+    "relationships": [
+      "UI -- ExpenseManager: uses",
+      "ExpenseManager -- Expense: manages"
+    ]
+  },
+  "data_flow": {
+    "description": "The data flow in the application is as follows: 1) User interacts with the UI to add, edit, or delete an expense. 2) The UI sends the expense data to the ExpenseManager. 3) The ExpenseManager processes the data, updates the expense list, and saves it to local storage. 4) The UI retrieves the updated expense list from the ExpenseManager and re-renders the views. 5) For filtering, the UI sends filter criteria to the ExpenseManager, which returns the filtered list, and the UI updates the display. 6) For data visualization, the UI retrieves the expense data and renders charts. 7) For exporting, the ExpenseManager generates a CSV file from the expense data, which the UI then downloads."
+  },
+  "ui_design": {
+    "components": [
+      {
+        "name": "Navigation Bar",
+        "description": "Located at the top of the page, contains links to the Dashboard, Expenses, and Budget sections. Collapses into a hamburger menu on mobile devices.",
+        "behavior": "Changes the current view when a link is clicked."
+      },
+      {
+        "name": "Dashboard",
+        "description": "Displays summary cards for total expenses, budget status, and a chart showing spending trends.",
+        "behavior": "Updates dynamically when expense data changes."
+      },
+      {
+        "name": "Expense List",
+        "description": "A table displaying all expenses with columns for category, amount, date, and description. Includes sortable columns and filter controls.",
+        "behavior": "Can be filtered by category, date range, or amount. Updates when expenses are added, edited, or deleted."
+      },
+      {
+        "name": "Add/Edit Expense Form",
+        "description": "A modal form for adding or editing an expense. Includes fields for category, amount, date, and description.",
+        "behavior": "Validates inputs before submission. Closes and updates the expense list on successful submission."
+      },
+      {
+        "name": "Expense Chart",
+        "description": "A bar or pie chart showing spending by category or over time.",
+        "behavior": "Updates dynamically when expense data changes. Can be toggled between different chart types."
+      },
+      {
+        "name": "Budget Summary",
+        "description": "Displays the current budget, total expenses, and remaining budget. Includes a progress bar for visual feedback.",
+        "behavior": "Updates dynamically when expenses or budget changes."
+      },
+      {
+        "name": "Export Button",
+        "description": "A button to export expense data to a CSV file.",
+        "behavior": "Triggers a download of the CSV file when clicked."
+      }
+    ]
+  },
+  "state_management": {
+    "description": "The application state is managed by the ExpenseManager class, which maintains the list of expenses and the budget. The UI class manages the current view and filter settings. All state is persisted to local storage whenever it changes. The UI re-renders whenever the state changes to reflect the latest data."
+  },
+  "requirement_mapping": {
+    "PRD_Requirements": [
+      {
+        "requirement": "Add expense with category, amount, and date",
+        "implementation": "Implemented in the ExpenseManager.addExpense() method and the Add Expense Form UI component."
+      },
+      {
+        "requirement": "View expense history in a table",
+        "implementation": "Implemented in the ExpenseList UI component."
+      },
+      {
+        "requirement": "Filter expenses by category, date range, or amount",
+        "implementation": "Implemented in the ExpenseManager.getExpensesByCategory(), getExpensesByDateRange() methods and the ExpenseList filter controls."
+      },
+      {
+        "requirement": "Data visualization for expense analysis",
+        "implementation": "Implemented in the ExpenseChart UI component."
+      },
+      {
+        "requirement": "Total expense calculation and budget tracking",
+        "implementation": "Implemented in the ExpenseManager.getTotalExpenses(), setBudget(), getRemainingBudget() methods and the BudgetSummary UI component."
+      },
+      {
+        "requirement": "Local storage for data persistence",
+        "implementation": "Implemented in the ExpenseManager.saveToLocalStorage() and loadFromLocalStorage() methods."
+      },
+      {
+        "requirement": "Responsive design",
+        "implementation": "Implemented in the UI components using responsive CSS."
+      },
+      {
+        "requirement": "Export data to CSV",
+        "implementation": "Implemented in the ExpenseManager.exportToCSV() method and the Export Button UI component."
+      }
+    ]
+  }
+}

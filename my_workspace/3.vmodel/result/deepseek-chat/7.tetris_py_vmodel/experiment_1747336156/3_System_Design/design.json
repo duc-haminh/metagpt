@@ -1,0 +1,128 @@
+{
+  "architecture_description": "The Tetris game architecture follows a modular design with clear separation of concerns. The system is built around a main game loop that manages the game state, updates the game world, and renders the UI. Core components include the Game Engine (handling game logic and state), Tetrimino Manager (piece generation and manipulation), Collision System, Scoring System, and UI Manager. The architecture uses Pygame for rendering and input handling, with all game objects modeled as classes that interact through well-defined interfaces.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +game_state: Enum\n        +game_grid: GameGrid\n        +current_piece: Tetrimino\n        +next_piece: Tetrimino\n        +held_piece: Tetrimino\n        +score_system: ScoreSystem\n        +level_system: LevelSystem\n        +run()\n        +handle_input()\n        +update()\n        +render()\n    }\n    \n    class GameGrid {\n        +width: int\n        +height: int\n        +cells: List[List[Cell]]\n        +clear_lines()\n        +check_collision()\n        +place_piece()\n    }\n    \n    class Tetrimino {\n        +shape_type: Enum\n        +rotation_state: int\n        +blocks: List[Block]\n        +position: Tuple[int, int]\n        +rotate()\n        +move()\n        +get_rotated_blocks()\n    }\n    \n    class TetriminoManager {\n        +generate_piece()\n        +get_next_piece()\n        +hold_piece()\n    }\n    \n    class ScoreSystem {\n        +score: int\n        +lines_cleared: int\n        +update_score()\n    }\n    \n    class LevelSystem {\n        +level: int\n        +get_fall_speed()\n        +update_level()\n    }\n    \n    class UIManager {\n        +render_game()\n        +render_menu()\n        +render_game_over()\n    }\n    \n    GameEngine --> GameGrid\n    GameEngine --> Tetrimino\n    GameEngine --> TetriminoManager\n    GameEngine --> ScoreSystem\n    GameEngine --> LevelSystem\n    GameEngine --> UIManager\n    TetriminoManager --> Tetrimino",
+  "data_flow": "1. Input flows from Pygame events to GameEngine.handle_input()\n2. GameEngine updates game state based on input and game rules\n3. For movement/rotation requests:\n   a. GameEngine checks collision with GameGrid\n   b. If valid, Tetrimino position/rotation is updated\n4. Automatic falling is handled by GameEngine.update() based on LevelSystem timing\n5. When lines are cleared:\n   a. GameGrid detects filled rows\n   b. ScoreSystem updates score\n   c. LevelSystem checks for level progression\n6. Rendering:\n   a. GameEngine gathers all renderable objects\n   b. UIManager renders game grid, pieces, UI elements\n7. Piece management:\n   a. TetriminoManager generates new pieces\n   b. Current/next/held pieces are managed by GameEngine",
+  "ui_design": {
+    "playfield": {
+      "dimensions": "10x20 grid",
+      "position": "Centered on screen",
+      "appearance": "Dark background with light gray grid lines",
+      "behavior": "Displays all placed blocks and current falling piece"
+    },
+    "next_piece_preview": {
+      "position": "Right side of playfield",
+      "size": "4x4 grid",
+      "appearance": "Smaller grid with next piece displayed",
+      "behavior": "Updates whenever a new piece is generated"
+    },
+    "hold_piece_area": {
+      "position": "Left side of playfield",
+      "size": "4x4 grid",
+      "appearance": "Smaller grid with held piece displayed",
+      "behavior": "Updates when player holds a piece, shows empty when no piece held"
+    },
+    "score_display": {
+      "position": "Above playfield",
+      "content": "Current score, lines cleared, and level",
+      "appearance": "White text on dark background",
+      "behavior": "Updates in real-time as game progresses"
+    },
+    "game_state_ui": {
+      "start_screen": {
+        "elements": "Title, start button, controls info",
+        "behavior": "Displays until player starts game"
+      },
+      "pause_screen": {
+        "elements": "\"PAUSED\" text, continue button",
+        "behavior": "Overlays playfield when game paused"
+      },
+      "game_over_screen": {
+        "elements": "\"GAME OVER\" text, final score, restart button",
+        "behavior": "Overlays playfield when game ends"
+      }
+    },
+    "controls": {
+      "keyboard": {
+        "left/right": "Move piece horizontally",
+        "down": "Soft drop",
+        "up": "Rotate",
+        "space": "Hard drop",
+        "c": "Hold piece",
+        "p": "Pause game"
+      },
+      "on_screen": "Control hints displayed on start screen"
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "initial_state": true,
+        "transitions": {
+          "playing": "When player presses start"
+        },
+        "actions": "Show menu screen"
+      },
+      "PLAYING": {
+        "transitions": {
+          "paused": "When player presses pause",
+          "game_over": "When pieces reach top"
+        },
+        "actions": "Run main game loop"
+      },
+      "PAUSED": {
+        "transitions": {
+          "playing": "When player continues",
+          "start": "When player quits to menu"
+        },
+        "actions": "Freeze game state"
+      },
+      "GAME_OVER": {
+        "transitions": {
+          "start": "When player restarts"
+        },
+        "actions": "Show final score and options"
+      }
+    },
+    "implementation": "GameEngine maintains current state and handles transitions. Each state has associated rendering and input handling logic. State changes trigger UI updates through UIManager."
+  },
+  "requirements_mapping": {
+    "Gameplay": {
+      "Tetrimino Shapes": "Implemented in Tetrimino class with 7 shape types",
+      "Piece Movement": "Handled by GameEngine input processing and Tetrimino movement methods",
+      "Collision Detection": "GameGrid provides collision checking against walls and placed pieces",
+      "Line Clearing": "GameGrid detects and clears full lines, triggers score update",
+      "Score Tracking": "ScoreSystem tracks and updates score based on line clears",
+      "Level Progression": "LevelSystem manages speed increases based on score",
+      "Game Over": "GameEngine detects top-out condition",
+      "Next Piece Preview": "TetriminoManager and UIManager handle display",
+      "Hold Piece": "GameEngine and TetriminoManager implement hold functionality"
+    },
+    "Game States": {
+      "Start": "START state with menu screen",
+      "Playing": "PLAYING state with active game",
+      "Paused": "PAUSED state with overlay",
+      "Game Over": "GAME_OVER state with restart options"
+    },
+    "UI": {
+      "Colorful UI": "UIManager implements color scheme with distinct piece colors",
+      "Score and Level Display": "ScoreSystem and LevelSystem provide data to UIManager",
+      "Playfield": "GameGrid models 10x20 grid, rendered by UIManager"
+    },
+    "Product Goals": {
+      "Engaging experience": "Achieved through complete feature set and polished UI",
+      "Responsive controls": "Implemented via immediate input processing",
+      "Visual appeal": "Colorful UI design with clear visual feedback",
+      "Standard features": "All specified features implemented",
+      "Complete states": "All game states supported with transitions"
+    },
+    "User Stories": {
+      "Move piece": "Implemented in movement system",
+      "Rotate piece": "Tetrimino rotation with collision checking",
+      "See next piece": "Next piece preview UI",
+      "Hold piece": "Hold functionality with UI display",
+      "See score": "Score and level display",
+      "Pause game": "Pause state implementation",
+      "New game": "Game over to start transition"
+    }
+  }
+}

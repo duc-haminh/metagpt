@@ -1,0 +1,160 @@
+{
+  "architecture_description": "Modular architecture using Pygame's event-driven model. Core components: 1) Tetrimino class handles shape data and transformations 2) GameBoard manages grid state and collision detection 3) GameManager coordinates game flow and scoring. Separation between game logic (GameManager), spatial calculations (GameBoard), and piece manipulation (Tetrimino) enables maintainable implementation of Tetris rules.",
+  
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing current rotation state",
+        "color": "RGB tuple for rendering",
+        "position": "(x,y) grid coordinates of piece origin",
+        "rotation": "Current rotation index (0-3)"
+      },
+      "methods": [
+        "move(dx, dy): Adjusts position coordinates",
+        "rotate(direction): Cycles through rotation states",
+        "get_blocks(): Returns occupied grid positions"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array tracking occupied cells and colors",
+        "width": "10 (visible columns)",
+        "height": "20 (visible rows)",
+        "current_piece": "Active Tetrimino instance"
+      },
+      "methods": [
+        "check_collision(piece): Returns true if piece intersects walls/stack",
+        "merge_piece(piece): Adds piece blocks to grid",
+        "clear_lines(): Returns number of completed rows"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current player score",
+        "level": "Current speed level",
+        "game_state": "Enum (MENU, PLAYING, PAUSED, GAME_OVER)",
+        "next_piece": "Pre-generated Tetrimino for preview"
+      },
+      "methods": [
+        "spawn_piece(): Places new Tetrimino at top",
+        "update_level(): Increases speed based on score",
+        "handle_game_over(): Stops play and shows menu"
+      ]
+    }
+  },
+
+  "data_flow": "Player input → GameManager processes commands → GameBoard validates moves → Tetrimino position updated → GameBoard checks line completion → GameManager updates score/level → Pygame renders updated state. Current piece position is calculated relative to grid before collision checks.",
+
+  "pygame_setup": {
+    "window_size": [800, 600],
+    "frame_rate": 60,
+    "init_modules": ["pygame.init()", "mixer.pre_init()"],
+    "display_surface": "Set mode with DOUBLEBUF flag",
+    "event_handling": [
+      "QUIT: Terminate game",
+      "KEYDOWN: Process arrow keys (movement), UP (rotate), SPACE (hard drop), P (pause)",
+      "MOUSEBUTTONDOWN: Handle UI buttons"
+    ]
+  },
+
+  "game_loop": {
+    "structure": [
+      "1. Process input events",
+      "2. Handle movement/rotation with collision checks",
+      "3. Apply gravity-based downward movement",
+      "4. Check for locked pieces → merge to grid",
+      "5. Scan and clear completed lines",
+      "6. Update score and level",
+      "7. Draw game elements and UI",
+      "8. Maintain 60 FPS via clock.tick()"
+    ],
+    "collision_detection": "Compare piece blocks against grid boundaries and occupied cells",
+    "line_clearing": "Iterate rows bottom-to-top, check full lines, remove and shift down"
+  },
+
+  "state_management": {
+    "states": {
+      "MENU": "Shows start/reset buttons and controls",
+      "PLAYING": "Active gameplay with pause overlay option",
+      "PAUSED": "Freezes game logic, dims display",
+      "GAME_OVER": "Shows final score and restart prompt"
+    },
+    "transitions": {
+      "START → PLAYING": "Initialize new game board",
+      "PAUSE ↔ PLAYING": "Toggle via P key or button",
+      "PLAYING → GAME_OVER": "Stack reaches top"
+    }
+  },
+
+  "requirements_mapping": {
+    "P0": {
+      "Movement/Rotation": "Tetrimino.move() + GameBoard.check_collision()",
+      "Collision Detection": "GameBoard grid comparisons",
+      "Line Clearing": "GameBoard.clear_lines() + GameManager scoring"
+    },
+    "P1": {
+      "Game States": "GameManager.state transitions",
+      "Next Piece Preview": "GameManager.next_piece rendering"
+    }
+  },
+
+  "tetrimino_details": {
+    "I": {
+      "color": [0, 255, 255],
+      "shape": [
+        [[1,1,1,1]],
+        [[1],[1],[1],[1]]
+    },
+    "O": {
+      "color": [255, 255, 0],
+      "shape": [[[1,1],[1,1]]]
+    },
+    "T": {
+      "color": [128, 0, 128],
+      "shape": [
+        [[0,1,0],[1,1,1]],
+        [[0,1],[1,1],[0,1]],
+        [[1,1,1],[0,1,0]],
+        [[1,0],[1,1],[1,0]]
+    },
+    "L": {
+      "color": [255, 165, 0],
+      "shape": [
+        [[1,0],[1,0],[1,1]],
+        [[1,1,1],[1,0,0]],
+        [[1,1],[0,1],[0,1]],
+        [[0,0,1],[1,1,1]]
+    },
+    "J": {
+      "color": [0, 0, 255],
+      "shape": [
+        [[0,1],[0,1],[1,1]],
+        [[1,0,0],[1,1,1]],
+        [[1,1],[1,0],[1,0]],
+        [[1,1,1],[0,0,1]]
+    },
+    "S": {
+      "color": [0, 255, 0],
+      "shape": [
+        [[0,1,1],[1,1,0]],
+        [[1,0],[1,1],[0,1]]
+    },
+    "Z": {
+      "color": [255, 0, 0],
+      "shape": [
+        [[1,1,0],[0,1,1]],
+        [[0,1],[1,1],[1,0]]
+    }
+  },
+
+  "scoring_system": {
+    "base_scores": {
+      "1": 100,
+      "2": 300,
+      "3": 500,
+      "4": 800
+    },
+    "level_multiplier": "Score × (current_level + 1)",
+    "line_clear_rule": "Simultaneous clears get combined multiplier"
+  }
+}

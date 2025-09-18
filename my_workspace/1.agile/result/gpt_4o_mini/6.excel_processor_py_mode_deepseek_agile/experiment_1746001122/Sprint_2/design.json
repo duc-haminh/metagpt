@@ -1,0 +1,63 @@
+{
+  "architecture_description": "The architecture of the Excel Processor is designed to be modular, separating concerns between reading, merging, and handling null values in Excel files. The UI is built using PySimpleGUI, providing a user-friendly interface for file selection, previewing data, and merging files. The application utilizes pandas for data manipulation, ensuring efficient handling of Excel data. The main application loop manages user interactions and updates the display based on user actions.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(file_path)",
+        "get_sheet_names()",
+        "get_data(sheet_name)"
+      ]
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(file_list)",
+        "save_merged_file(output_path)"
+      ]
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(data, replacement_value)",
+        "skip_nulls(data)"
+      ]
+    },
+    "MainApp": {
+      "methods": [
+        "setup_ui()",
+        "handle_events()",
+        "update_display(data)"
+      ]
+    }
+  },
+  "data_flow": "The data flow begins with the user selecting an Excel file through the UI. The MainApp class invokes the ExcelReader to read the file and retrieve data. The retrieved data is then displayed in a scrollable table within the UI. If the user opts to merge files, the ExcelMerger is called to combine the selected files, and the merged data is displayed. Null handling options are processed through the NullHandler, which modifies the data before display based on user preferences.",
+  "library_dependencies": [
+    "PySimpleGUI",
+    "pandas",
+    "openpyxl",
+    "xlrd"
+  ],
+  "main_loop": {
+    "structure": [
+      "Initialize MainApp",
+      "Setup UI components",
+      "Event handling loop:",
+      {
+        "on_button_click": [
+          "Preview button: call ExcelReader to display data",
+          "Merge button: call ExcelMerger to combine files",
+          "Handle Null Values button: call NullHandler to process data"
+        ]
+      },
+      "Update data display based on user actions"
+    ]
+  },
+  "state_management": "The application state is managed through instance variables in the MainApp class, which keeps track of the currently loaded files, the displayed data, and user selections. State changes trigger UI updates to reflect the current context, such as showing the preview of a selected file or the results of a merge operation.",
+  "requirements_mapping": {
+    "Read and display Excel files": "Implemented in ExcelReader with read_file and get_data methods.",
+    "Basic UI with file selection": "Implemented in MainApp with setup_ui method.",
+    "Preview functionality": "Implemented in MainApp with event handling for the Preview button.",
+    "Merge functionality": "Implemented in ExcelMerger with merge_files and save_merged_file methods.",
+    "Scrollable data display": "Implemented in MainApp with update_display method to show data in a scrollable table.",
+    "Null value handling options": "Implemented in NullHandler with replace_nulls and skip_nulls methods.",
+    "Support for both .xlsx and .xls": "Handled by ExcelReader using appropriate libraries (openpyxl for .xlsx and xlrd for .xls)."
+  }
+}

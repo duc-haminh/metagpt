@@ -1,0 +1,212 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Game initialization flow",
+      "components": [
+        "GameEngine",
+        "CanvasRenderer",
+        "GameState",
+        "UIManager"
+      ],
+      "precondition": "Fresh browser session with cleared localStorage",
+      "steps": [
+        "1. Load game page",
+        "2. Verify initial state"
+      ],
+      "expected": "INITIALIZED state with visible start button, empty canvas grid, and 0 score display"
+    },
+    {
+      "id": "TC2",
+      "description": "Snake movement integration",
+      "components": [
+        "InputHandler",
+        "GameEngine",
+        "Snake",
+        "CanvasRenderer"
+      ],
+      "precondition": "Game in RUNNING state",
+      "steps": [
+        "1. Press right arrow key",
+        "2. Wait 3 frame intervals",
+        "3. Press up arrow key"
+      ],
+      "expected": "Snake head moves east then north, body segments follow movement path with correct canvas rendering"
+    },
+    {
+      "id": "TC3",
+      "description": "Food consumption cycle",
+      "components": [
+        "Food",
+        "CollisionSystem",
+        "GameEngine",
+        "UIManager",
+        "HighScoreManager"
+      ],
+      "precondition": "Snake head adjacent to food",
+      "steps": [
+        "1. Move snake to food position",
+        "2. Trigger collision check"
+      ],
+      "expected": "Score increments by 10, new food spawns in valid location, high score updates if surpassed"
+    },
+    {
+      "id": "TC4",
+      "description": "Wall collision handling",
+      "components": [
+        "CollisionSystem",
+        "GameEngine",
+        "UIManager",
+        "HighScoreManager"
+      ],
+      "precondition": "Snake head at grid edge",
+      "steps": [
+        "1. Move snake into wall",
+        "2. Detect collision"
+      ],
+      "expected": "GAME_OVER state transition, game over overlay shows final score, high score persists"
+    },
+    {
+      "id": "TC5",
+      "description": "State transition sequence",
+      "components": [
+        "GameEngine",
+        "UIManager",
+        "InputHandler"
+      ],
+      "precondition": "Game in INITIALIZED state",
+      "steps": [
+        "1. Start game \u2192 PAUSE \u2192 RESUME \u2192 GAME_OVER \u2192 RESTART"
+      ],
+      "expected": "Correct UI overlays and engine states for each transition with button/hotkey functionality"
+    },
+    {
+      "id": "TC6",
+      "description": "Touch control integration",
+      "components": [
+        "InputHandler",
+        "Snake",
+        "CanvasRenderer"
+      ],
+      "precondition": "Mobile viewport with touch controls enabled",
+      "steps": [
+        "1. Swipe right (150px delta)",
+        "2. Swipe up (50px delta)"
+      ],
+      "expected": "Snake direction changes only on valid swipes (\u2265100px), ignored on partial swipes"
+    },
+    {
+      "id": "TC7",
+      "description": "Responsive layout adaptation",
+      "components": [
+        "UIManager",
+        "CanvasRenderer"
+      ],
+      "precondition": "Game in RUNNING state",
+      "steps": [
+        "1. Resize viewport from 800x600 to 320x480",
+        "2. Rotate device orientation"
+      ],
+      "expected": "Canvas maintains 20x20 grid proportions, controls remain accessible, no rendering artifacts"
+    },
+    {
+      "id": "TC8",
+      "description": "Difficulty progression",
+      "components": [
+        "GameEngine",
+        "Snake"
+      ],
+      "precondition": "Score \u2265 100 points",
+      "steps": [
+        "1. Monitor frameInterval value",
+        "2. Track snake speed"
+      ],
+      "expected": "15% speed increase at score thresholds, verified through delta-time calculations"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC8"
+    ],
+    "Snake": [
+      "TC2",
+      "TC8"
+    ],
+    "Food": [
+      "TC3"
+    ],
+    "CollisionSystem": [
+      "TC3",
+      "TC4"
+    ],
+    "InputHandler": [
+      "TC2",
+      "TC5",
+      "TC6"
+    ],
+    "UIManager": [
+      "TC1",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC7"
+    ],
+    "CanvasRenderer": [
+      "TC1",
+      "TC2",
+      "TC7"
+    ],
+    "HighScoreManager": [
+      "TC3",
+      "TC4"
+    ],
+    "GameState": [
+      "TC1"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All state transitions complete within 100ms, input latency <200ms, score calculations accurate",
+    "visual": "Canvas renders at 60fps \u00b15% variance, UI overlays match design specs across viewports",
+    "data": "High scores persist across sessions, collision detection accuracy 100%",
+    "performance": "Memory usage stable (\u00b12MB) during 10-minute stress test, no thread blocking"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome 115+",
+      "Firefox 110+",
+      "Safari 16.4+"
+    ],
+    "devices": [
+      "Desktop (1920x1080)",
+      "Mobile (360x640)",
+      "Tablet (768x1024)"
+    ],
+    "tools": [
+      "Chrome DevTools",
+      "Jest",
+      "Lighthouse",
+      "Touchscreen emulator"
+    ]
+  },
+  "test_data": {
+    "high_scores": [
+      0,
+      250,
+      500
+    ],
+    "screen_resolutions": [
+      "320x568",
+      "1440x900",
+      "1920x1080"
+    ],
+    "input_sequences": [
+      "ArrowRight \u2192 ArrowUp \u2192 Space",
+      "SwipeRight(150px) \u2192 SwipeDown(120px)"
+    ]
+  }
+}

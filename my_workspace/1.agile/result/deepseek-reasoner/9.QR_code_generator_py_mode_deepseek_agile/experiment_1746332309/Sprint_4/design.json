@@ -1,0 +1,107 @@
+{
+  "architecture_description": "Layered architecture with separation between GUI presentation, QR generation logic, and file operations. Implements observer pattern for real-time preview updates and factory pattern for output format handling. Error handling middleware wraps core operations.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Creates QR code with params: data, size, colors, error_correction",
+        "save": "Handles file export using Pillow/SVG libs with format detection",
+        "preview": "Generates low-res version for GUI display"
+      },
+      "attributes": [
+        "version",
+        "error_correction_levels",
+        "supported_formats"
+      ]
+    },
+    "GUIManager": {
+      "methods": {
+        "create_interface": "Builds Tkinter components with theme support",
+        "update_preview": "Observer callback for real-time updates",
+        "validate_input": "Checks content length and invalid characters"
+      },
+      "attributes": [
+        "input_history",
+        "theme_settings",
+        "size_presets"
+      ]
+    },
+    "BatchProcessor": {
+      "methods": {
+        "process_file": "Handles CSV/TXT parsing with progress tracking",
+        "generate_batch": "Parallel QR creation with thread pooling"
+      },
+      "attributes": [
+        "batch_size_limit",
+        "supported_file_types"
+      ]
+    }
+  },
+  "data_flow": "1. User input -> Input validation -> QR params object 2. Params + data -> QRGenerator -> Raw image data 3. Image -> Preview renderer/GUI & Save handler 4. Batch processing uses queue system with completion callbacks",
+  "library_setup": {
+    "qrcode": {
+      "version": "7.4+",
+      "features": "Error correction, version auto-sizing"
+    },
+    "Pillow": {
+      "version": "9.5+",
+      "features": "Image export, color manipulation"
+    },
+    "tkinter": {
+      "version": "8.6+",
+      "extensions": "ttk theming, customtkinter for modern widgets"
+    },
+    "optional": {
+      "svglib": "For SVG export support",
+      "darkdetect": "OS theme adaptation"
+    }
+  },
+  "main_workflow": {
+    "steps": [
+      "Input sanitization and length check (2500 char limit)",
+      "QR parameter validation (color contrast ratio verification)",
+      "Async generation with progress bar",
+      "Preview anti-aliasing and scaling",
+      "Metadata embedding in image files",
+      "Conflict resolution for existing files"
+    ]
+  },
+  "error_handling": {
+    "validation_chain": [
+      "Input content type check",
+      "Filesystem permissions verification",
+      "Color compatibility warning system",
+      "Exception wrapping with user-friendly messages",
+      "Auto-recovery for crashed generations"
+    ],
+    "fallbacks": {
+      "color_fallback": "Auto-contrast adjustment",
+      "size_fallback": "Dynamic version downgrading",
+      "format_fallback": "PNG default on SVG errors"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Text/URL input": "GUIManager.validate_input + input history stack",
+      "PNG/JPG export": "QRGenerator.save + Pillow integration",
+      "Preview window": "Preview canvas with zoom controls",
+      "Error correction": "QR error_level param with tooltips"
+    },
+    "P1": {
+      "SVG export": "Optional svglib handler with fallback",
+      "Batch processing": "BatchProcessor class + progress dialog",
+      "Color customization": "HSV color picker + contrast checker",
+      "Size slider": "Linked width/height with aspect lock"
+    },
+    "P2": {
+      "Logo embedding": "Transparency layer composition",
+      "Dark theme": "ThemeManager with OS sync",
+      "History tracking": "SQLite local storage"
+    },
+    "PolishFeatures": {
+      "Real-time preview": "Debounced update scheduler",
+      "Input validation": "Regex patterns + length meter",
+      "Error recovery": "Auto-save of failed batches",
+      "Performance": "Background thread pool executor"
+    }
+  }
+}

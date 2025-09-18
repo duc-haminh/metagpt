@@ -1,0 +1,54 @@
+{
+  "architecture_description": "The Expense Tracker Pro employs a client-side, single-page application architecture built with vanilla HTML, CSS, and JavaScript. It utilizes localStorage for persistent data storage, enabling offline use and simple data management. The architecture is modular, separating UI components, data handling, and state management to ensure maintainability and scalability. The core components include expense and category data models, UI components for input and visualization, and a controller layer that manages data flow and user interactions.",
+  "data_model": {
+    "expenses": [
+      {
+        "id": "string",            // Unique identifier for each expense
+        "amount": "number",        // Expense amount
+        "date": "string",          // Date in ISO format (YYYY-MM-DD)
+        "categoryId": "string",    // Reference to category id
+        "tags": ["string"],        // Optional tags for additional organization
+        "description": "string"    // Optional description
+      }
+    ],
+    "categories": [
+      {
+        "id": "string",            // Unique identifier for each category
+        "name": "string",          // Category name
+        "color": "string",         // Color code for UI display
+        "tags": ["string"]         // Optional tags for category grouping
+      }
+    ]
+  },
+  "ui_components": {
+    "ExpenseForm": {
+      "description": "A form component for adding and editing expenses, including fields for amount, date, category selection, tags, and description.",
+      "behavior": "Validates input, triggers create or update operations, and updates the expense list upon submission."
+    },
+    "CategoryManager": {
+      "description": "UI for creating, editing, and deleting categories, with color pickers for category colors.",
+      "behavior": "Allows users to customize categories, which are reflected in expense entries and visualizations."
+    },
+    "Dashboard": {
+      "description": "Displays summary cards, pie and bar charts visualizing expenses by category and over time.",
+      "behavior": "Updates dynamically based on current expense data, providing quick insights."
+    },
+    "ExpenseList": {
+      "description": "Displays a list of expenses with options to edit or delete each entry.",
+      "behavior": "Supports inline editing and deletion, reflecting changes immediately."
+    },
+    "Navigation": {
+      "description": "Responsive menu or tabs for switching between dashboard, expense entry, categories, and reports.",
+      "behavior": "Ensures smooth navigation across different views on various devices."
+    }
+  },
+  "data_flow": "User interactions such as adding, editing, or deleting expenses trigger event handlers in UI components. These handlers invoke data management functions that update the localStorage data. The updated data then propagates back to UI components, which re-render to reflect the current state. For visualizations, data is fetched from localStorage, processed, and rendered using chart libraries. The flow ensures a unidirectional data update cycle, maintaining consistency between the data model and UI.",
+  "state_management": "The application maintains a centralized state object that holds current expenses and categories loaded from localStorage at startup. State updates occur through dedicated functions that modify this object, followed by re-rendering of affected UI components. No external state management libraries are used; instead, simple JavaScript objects and functions manage state. Event listeners on UI elements trigger state updates and UI refreshes, ensuring synchronization between data and presentation.",
+  "requirements_mapping": {
+    "Expense CRUD": "Implemented via functions that create, read, update, and delete expense objects in localStorage, with UI components invoking these functions on user actions.",
+    "Categories and tags": "Users can define categories with associated tags and colors, stored in localStorage, and used to organize expenses.",
+    "Dashboard": "Provides visual summaries using charts and cards, dynamically generated from expense data stored locally.",
+    "Reports": "Generate weekly and monthly summaries by filtering expenses based on date ranges, displaying aggregated data in charts and tables.",
+    "BudgetTracking": "Allows users to set budget limits per category, stored in localStorage, with real-time alerts when expenses approach or exceed budgets."
+  }
+}

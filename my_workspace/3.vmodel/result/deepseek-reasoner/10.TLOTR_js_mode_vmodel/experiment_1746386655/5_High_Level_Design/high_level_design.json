@@ -1,0 +1,93 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngineCore\n    component LocationManager\n    component CharacterSystem\n    component InventorySystem\n    component CombatEngine\n    component DialogueSystem\n    component SaveLoadManager\n    component UIRenderer\n    component GameState\n    component EventSystem\n\n    GameEngineCore --> GameState\n    GameEngineCore --> LocationManager: ILocationService\n    GameEngineCore --> CharacterSystem: ICharacterService\n    GameEngineCore --> InventorySystem: IInventoryService\n    GameEngineCore --> CombatEngine: ICombatService\n    GameEngineCore --> DialogueSystem: IDialogueService\n    GameEngineCore --> SaveLoadManager: IPersistenceService\n    GameEngineCore --> EventSystem: IEventHandler\n    UIRenderer --> GameEngineCore: IInputHandler\n    UIRenderer --> GameState: IStateObserver\n    EventSystem --> GameState: StateModificationEvents\n    LocationManager --> GameState: LocationData\n    CombatEngine --> CharacterSystem: CharacterStats",
+  "component_interactions": {
+    "GameEngineCore": "Orchestrates system interactions through interface contracts. Routes commands between UI inputs and subsystems. Manages game loop iteration order: Input \u2192 Processing \u2192 State Update \u2192 Render",
+    "LocationManager": "Handles navigation between locations using graph traversal algorithms. Triggers location-specific events through EventSystem",
+    "CharacterSystem": "Manages player stats, corruption mechanics, and fellowship relationships. Implements skill check algorithms using weighted dice rolls",
+    "InventorySystem": "Processes item transactions with capacity constraints. Implements ring corruption influence on carry weight calculations",
+    "CombatEngine": "Executes turn-based combat sequences using modified D20 rules. Calculates morale thresholds and retreat probabilities",
+    "DialogueSystem": "Manages branching conversations using tree traversal algorithms. Applies corruption-based dialogue filters",
+    "SaveLoadManager": "Handles JSON serialization/deserialization of GameState. Implements version-tolerant parsing for save files",
+    "UIRenderer": "Implements observer pattern for GameState changes. Formats output using ANSI color codes and column-based layout"
+  },
+  "data_flow": {
+    "input_flow": [
+      "1. User enters command via text input",
+      "2. UIRenderer normalizes input to canonical form",
+      "3. GameEngineCore routes command to appropriate subsystem",
+      "4. Subsystems validate action against GameState",
+      "5. Modified state propagates through observer notifications"
+    ],
+    "state_changes": [
+      "Location updates trigger EventSystem checks for random encounters",
+      "Inventory changes recalculate corruption penalties",
+      "Combat results update character health and relationship scores",
+      "Dialogue choices modify global story flags",
+      "Auto-save triggers on major milestone events"
+    ],
+    "persistence_flow": [
+      "Save: GameState \u2192 JSON serializer \u2192 encrypted file storage",
+      "Load: File parser \u2192 JSON deserializer \u2192 GameState validation \u2192 system rehydration"
+    ]
+  },
+  "algorithms": {
+    "core_loop": [
+      "1. Process input queue",
+      "2. Update location state if movement detected",
+      "3. Check for pending random encounters",
+      "4. Resolve active combat rounds",
+      "5. Process dialogue continuation flags",
+      "6. Update corruption effects",
+      "7. Render UI state"
+    ],
+    "combat_resolution": [
+      "1. Calculate turn order based on agility scores",
+      "2. For each combatant:",
+      "   a. Resolve attack using (attack_roll - defense_roll) * skill_multiplier",
+      "   b. Apply corruption-based damage modifiers",
+      "   c. Update morale using (damage_taken / max_health) * courage_rating",
+      "3. Check for retreat conditions: morale < 25% + random(0-20)",
+      "4. Apply post-combat status effects"
+    ],
+    "dialogue_processing": [
+      "1. Load dialogue tree based on NPC ID and current story flags",
+      "2. Filter options using player race and corruption level",
+      "3. Calculate persuasion success: (charisma * 2) + random(1-20) > difficulty_class",
+      "4. Update relationship scores based on selected responses",
+      "5. Set global flags for story-critical choices"
+    ],
+    "save_algorithm": [
+      "1. Create deep copy of GameState",
+      "2. Remove transient properties (current combat/dialogue states)",
+      "3. Convert objects to JSON-serializable dictionaries",
+      "4. Add version metadata and checksum",
+      "5. Compress and encrypt save file"
+    ]
+  },
+  "interfaces": {
+    "ILocationService": {
+      "MoveToLocation(location_id)": "Returns movement validity and encounter check",
+      "GetCurrentDescription()": "Returns formatted location text with interactive objects"
+    },
+    "ICombatService": {
+      "StartCombat(participants)": "Initializes turn order and battle state",
+      "ResolveAction(attacker, action)": "Processes combat moves and updates statuses"
+    },
+    "IDialogueService": {
+      "StartConversation(npc_id)": "Loads dialogue tree and initial options",
+      "SelectOption(choice_index)": "Advances conversation and updates story flags"
+    },
+    "IPersistenceService": {
+      "SaveGame(slot)": "Serializes current state to specified slot",
+      "LoadGame(slot)": "Restores game state from slot with integrity check"
+    },
+    "IInputHandler": {
+      "ProcessCommand(raw_input)": "Returns parsed command object or error",
+      "GetHelpContext()": "Returns available commands for current state"
+    },
+    "IStateObserver": {
+      "OnStateChange(change_type)": "Notifies UI to update specific display elements",
+      "GetStateSnapshot()": "Returns read-only copy of current GameState"
+    }
+  }
+}

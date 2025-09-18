@@ -1,0 +1,155 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify paddle movement integration between Player Controls and Game Engine",
+      "steps": [
+        "1. Initialize the game in START state",
+        "2. Press 'W' key for Player 1",
+        "3. Verify Player 1 paddle moves upward",
+        "4. Press 'S' key for Player 1",
+        "5. Verify Player 1 paddle moves downward",
+        "6. Repeat steps 2-5 with arrow keys for Player 2"
+      ],
+      "expected_result": "Paddle positions update correctly in Game Engine based on key inputs"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify ball collision detection with paddles and walls",
+      "steps": [
+        "1. Start the game",
+        "2. Position Player 1 paddle to intercept ball trajectory",
+        "3. Verify ball changes direction upon collision",
+        "4. Verify visual effect triggers on collision",
+        "5. Let ball reach top/bottom walls",
+        "6. Verify ball bounces off walls"
+      ],
+      "expected_result": "Ball physics correctly handles collisions with paddles and walls, triggering appropriate effects"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify score updates and UI integration",
+      "steps": [
+        "1. Start the game",
+        "2. Force Player 1 to miss the ball",
+        "3. Verify Player 2 score increments",
+        "4. Verify score display updates in UI",
+        "5. Force Player 2 to miss the ball",
+        "6. Verify Player 1 score increments"
+      ],
+      "expected_result": "ScoreTracker updates scores correctly and UIManager displays updated scores"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify sound effects integration with game events",
+      "steps": [
+        "1. Start the game",
+        "2. Trigger paddle-ball collision",
+        "3. Verify 'ping' sound plays",
+        "4. Force a player to score",
+        "5. Verify 'score' sound plays"
+      ],
+      "expected_result": "Appropriate sound effects trigger on collision and scoring events"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify game state transitions",
+      "steps": [
+        "1. From START state, click Start button",
+        "2. Verify transition to PLAYING state",
+        "3. Click Pause button",
+        "4. Verify transition to PAUSED state",
+        "5. Click Pause button again",
+        "6. Verify transition back to PLAYING state",
+        "7. Force game to reach winning score",
+        "8. Verify transition to GAME_OVER state",
+        "9. Click Reset button",
+        "10. Verify transition back to START state"
+      ],
+      "expected_result": "GameEngine correctly handles all state transitions via UI interactions"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify ball speed increase after multiple hits",
+      "steps": [
+        "1. Start the game",
+        "2. Count initial ball speed",
+        "3. Trigger 5 consecutive paddle-ball collisions",
+        "4. Verify ball speed increases after threshold",
+        "5. Verify visual indication of speed change"
+      ],
+      "expected_result": "Ball physics correctly implements speed increase and UI shows visual feedback"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "Player": [
+      "TC1"
+    ],
+    "Paddle": [
+      "TC1",
+      "TC2"
+    ],
+    "Ball": [
+      "TC2",
+      "TC4",
+      "TC6"
+    ],
+    "ScoreTracker": [
+      "TC3",
+      "TC4"
+    ],
+    "UIManager": [
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must execute successfully with expected results",
+    "performance": "Game must maintain responsive controls and smooth animation during all test scenarios",
+    "visual": "All visual effects must trigger correctly without rendering artifacts",
+    "audio": "All sound effects must play at appropriate times without delay or distortion",
+    "state": "All state transitions must occur correctly and maintain consistent game state"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard",
+    "software": "Modern web browser (Chrome/Firefox latest versions)",
+    "display": "Minimum 1024x768 resolution",
+    "audio": "Functional speakers/headphones",
+    "input": "Keyboard with working W/S and arrow keys"
+  },
+  "test_data": {
+    "initial_state": "Game in START state with scores 0-0",
+    "player_inputs": [
+      "W key press",
+      "S key press",
+      "Up arrow key press",
+      "Down arrow key press"
+    ],
+    "ui_interactions": [
+      "Start button click",
+      "Pause button click",
+      "Reset button click"
+    ],
+    "ball_positions": [
+      "Collision course with Player 1 paddle",
+      "Collision course with Player 2 paddle",
+      "Trajectory toward top wall",
+      "Trajectory toward bottom wall",
+      "Trajectory toward scoring zone"
+    ],
+    "score_thresholds": [
+      "Score difference of 1 point",
+      "Winning score condition"
+    ]
+  }
+}

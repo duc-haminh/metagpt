@@ -1,0 +1,147 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-INT-01",
+      "name": "Word Selection Integration",
+      "description": "Verify word selection from API with fallback to static list",
+      "steps": [
+        "1. Mock network failure for API request",
+        "2. Initialize GameManager with medium difficulty",
+        "3. Check WordManager.wordList contains default words",
+        "4. Start new game and validate word length (6-7 characters)"
+      ],
+      "expected": [
+        "WordManager uses static word list when API unavailable",
+        "GameManager receives valid word matching difficulty",
+        "UIRenderer displays correct number of word slots"
+      ]
+    },
+    {
+      "id": "TC-INT-02",
+      "name": "Letter Validation Flow",
+      "description": "Test correct/incorrect letter processing",
+      "steps": [
+        "1. Start new game with known test word 'INTEGRATION'",
+        "2. Submit valid letter 'T' via virtual keyboard",
+        "3. Submit invalid letter 'X' via physical keyboard",
+        "4. Check game state and UI updates"
+      ],
+      "expected": [
+        "GameManager adds 'T' to guessedLetters, reveals positions",
+        "UIRenderer highlights 'T' green and 'X' red",
+        "Incorrect counter increments to 1",
+        "SVG displays head element via CSS class"
+      ]
+    },
+    {
+      "id": "TC-INT-03",
+      "name": "Win/Lose State Transition",
+      "description": "Validate end-game conditions and scoring",
+      "steps": [
+        "1. Load game with word 'TEST' and guessed letters 'T,E,S'",
+        "2. Submit final letter 'T' (duplicate)",
+        "3. Submit correct letter 'A'",
+        "4. Force lose condition with 6 incorrect guesses"
+      ],
+      "expected": [
+        "Duplicate guess ignored in score calculation",
+        "Win condition shows confetti animation",
+        "ScoreManager increments win counter for current difficulty",
+        "Lose condition reveals complete word with fade-in"
+      ]
+    },
+    {
+      "id": "TC-INT-04",
+      "name": "Persistence Integration",
+      "description": "Test score and difficulty persistence",
+      "steps": [
+        "1. Set localStorage.hangmanScores to test data",
+        "2. Complete game session with hard difficulty",
+        "3. Refresh browser and check initial state",
+        "4. Reset scores via ScoreManager"
+      ],
+      "expected": [
+        "ScoreDisplay shows previous high score on load",
+        "lastDifficulty preference persists across sessions",
+        "resetScores() clears localStorage entries",
+        "UIRenderer updates score badge with pulse animation"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "GameManager": [
+      "TC-INT-01",
+      "TC-INT-02",
+      "TC-INT-03",
+      "TC-INT-04"
+    ],
+    "WordManager": [
+      "TC-INT-01"
+    ],
+    "UIRenderer": [
+      "TC-INT-01",
+      "TC-INT-02",
+      "TC-INT-03"
+    ],
+    "ScoreManager": [
+      "TC-INT-03",
+      "TC-INT-04"
+    ]
+  },
+  "pass_criteria": {
+    "TC-INT-01": "Static word used when API unavailable, difficulty-based word length correct",
+    "TC-INT-02": "UI reflects letter status within 500ms, game state updates atomically",
+    "TC-INT-03": "Score increments by (6 - incorrectCount)*difficultyMultiplier",
+    "TC-INT-04": "Scores persist across sessions, localStorage updated within 1 second"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome 112+",
+      "Firefox 110+",
+      "Safari 16.4+"
+    ],
+    "devices": [
+      "Desktop (1280x720)",
+      "Tablet (768x1024)",
+      "Mobile (375x667)"
+    ],
+    "network_conditions": [
+      "Online",
+      "Offline",
+      "Slow 3G"
+    ],
+    "localStorage_state": [
+      "Empty",
+      "Prefilled",
+      "Corrupted"
+    ]
+  },
+  "test_data": {
+    "word_lists": {
+      "easy": [
+        "TEST",
+        "CODE",
+        "DATA"
+      ],
+      "medium": [
+        "SYSTEM",
+        "RENDER",
+        "MODULE"
+      ],
+      "hard": [
+        "INTEGRATION",
+        "ARCHITECTURE",
+        "PERSISTENCE"
+      ]
+    },
+    "predefined_scores": {
+      "hangmanScores": "{\"easy\":{\"wins\":3,\"losses\":2},\"hard\":{\"wins\":0,\"losses\":5}}"
+    },
+    "difficulty_settings": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "corrupted_storage": "{invalid_json}"
+  }
+}

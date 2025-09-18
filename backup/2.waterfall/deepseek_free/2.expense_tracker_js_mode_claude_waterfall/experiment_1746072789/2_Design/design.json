@@ -1,0 +1,451 @@
+{
+  "architecture_description": "The Expense Tracker application follows a client-side architecture with a single-page application design. The system is built using HTML, CSS, and JavaScript, with all data processing occurring in the browser. The architecture consists of three main layers: Presentation (UI components), Business Logic (data processing and state management), and Data Storage (local storage). The application maintains a single source of truth for all expense data in memory, which is persisted to local storage. The UI components react to state changes and user interactions, triggering updates to the business logic layer which then updates the data model and storage layer. The system supports full CRUD operations for expenses, complex filtering, data visualization, and data export functionality.",
+  "class_diprogramming_language": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "original_requirementagram": {
+    "classes": [
+      {
+        "name": "ExpenseTrackerApp",
+        "properties": [
+          "expenses",
+          "categories",
+          "currentFilter",
+          "currentBudget"
+        ],
+        "methods": [
+          "addExpense()",
+          "deleteExpense()",
+          "updateExpense()",
+          "filterExpenses()",
+          "calculateTotals()",
+          "saveToLocalStorage()",
+          "loadFromLocalStorage()",
+          "exportToCSV()"
+        ]
+      },
+      {
+        "name": "Expense",
+        "properties": [
+          "id",
+          "amount",
+          "category",
+          "date",
+          "description"
+        ],
+        "methods": []
+      },
+      {
+        "name": "Filter",
+        "properties": [
+          "categories",
+          "dateRange",
+          "amountRange"
+        ],
+        "methods": [
+          "apply()",
+          "clear()"
+        ]
+      },
+      {
+        "name": "Budget",
+        "properties": [
+          "amount",
+          "period",
+          "currentSpending"
+        ],
+        "methods": [
+          "calculateRemaining()",
+          "calculatePercentage()"
+        ]
+      },
+      {
+        "name": "UIComponent",
+        "properties": [
+          "element",
+          "template"
+        ],
+        "methods": [
+          "render()",
+          "update()",
+          "bindEvents()"
+        ]
+      },
+      {
+        "name": "ChartComponent",
+        "properties": [
+          "chartInstance",
+          "data",
+          "type"
+        ],
+        "methods": [
+          "render()",
+          "update()",
+          "destroy()"
+        ]
+      }
+    ],
+    "relationships": [
+      "ExpenseTrackerApp contains multiple Expense objects",
+      "ExpenseTrackerApp has one Filter object",
+      "ExpenseTrackerApp has one Budget object",
+      "ExpenseTrackerApp uses multiple UIComponent objects",
+      "ExpenseTrackerApp uses ChartComponent for visualization"
+    ]
+  },
+  "data_flow": {
+    "overview": "The data flow follows a unidirectional pattern where user interactions trigger updates to the application state which then propagate to the UI. The main data flow sequences are:",
+    "sequences": [
+      {
+        "name": "Adding an expense",
+        "steps": [
+          "User fills out form in AddExpenseForm UI component",
+          "Form submits data to ExpenseTrackerApp",
+          "ExpenseTrackerApp creates new Expense object",
+          "ExpenseTrackerApp updates internal expenses array",
+          "ExpenseTrackerApp saves to local storage",
+          "UI components (table, charts, summary) are updated"
+        ]
+      },
+      {
+        "name": "Filtering expenses",
+        "steps": [
+          "User sets filter criteria in FilterControl UI component",
+          "FilterControl updates ExpenseTrackerApp's currentFilter",
+          "ExpenseTrackerApp applies filter to expenses array",
+          "Filtered results are passed to TableView and ChartComponent",
+          "UI components re-render with filtered data"
+        ]
+      },
+      {
+        "name": "Data export",
+        "steps": [
+          "User clicks export button in Header UI component",
+          "Header triggers ExpenseTrackerApp.exportToCSV()",
+          "ExpenseTrackerApp converts current expenses to CSV format",
+          "Browser initiates download of generated CSV file"
+        ]
+      }
+    ]
+  },
+  "ui_design": {
+    "components": [
+      {
+        "name": "Header",
+        "description": "Top navigation bar containing the app title and action buttons",
+        "elements": [
+          {
+            "name": "AppTitle",
+            "description": "Displays 'Expense Tracker' with logo",
+            "behavior": "Static text element"
+          },
+          {
+            "name": "ThemeToggle",
+            "description": "Button to switch between light/dark theme",
+            "behavior": "Toggles CSS class on body element, persists preference in local storage"
+          },
+          {
+            "name": "ExportButton",
+            "description": "Button to trigger CSV export",
+            "behavior": "On click, initiates CSV download of current expense data"
+          }
+        ]
+      },
+      {
+        "name": "AddExpenseForm",
+        "description": "Form for entering new expenses",
+        "elements": [
+          {
+            "name": "AmountInput",
+            "description": "Number input field for expense amount",
+            "behavior": "Validates for positive numbers, shows error for invalid input"
+          },
+          {
+            "name": "CategorySelect",
+            "description": "Dropdown select for expense category",
+            "behavior": "Populated from predefined categories, allows custom entry"
+          },
+          {
+            "name": "DateInput",
+            "description": "Date picker for expense date",
+            "behavior": "Defaults to current date, validates for past dates"
+          },
+          {
+            "name": "DescriptionInput",
+            "description": "Text input for optional description",
+            "behavior": "Accepts free-form text up to 100 characters"
+          },
+          {
+            "name": "SubmitButton",
+            "description": "Button to submit the form",
+            "behavior": "Disabled until required fields are valid, adds expense on click"
+          }
+        ]
+      },
+      {
+        "name": "SummaryCards",
+        "description": "Dashboard-style cards showing key metrics",
+        "elements": [
+          {
+            "name": "TotalSpendingCard",
+            "description": "Displays sum of all expenses for current period",
+            "behavior": "Updates when expenses change, shows trend indicator"
+          },
+          {
+            "name": "BudgetProgressCard",
+            "description": "Shows progress toward budget goal",
+            "behavior": "Displays percentage of budget used, color-coded by threshold"
+          },
+          {
+            "name": "TopCategoryCard",
+            "description": "Shows category with highest spending",
+            "behavior": "Updates based on current filtered expenses"
+          }
+        ]
+      },
+      {
+        "name": "FilterControls",
+        "description": "Interactive controls for filtering expense data",
+        "elements": [
+          {
+            "name": "CategoryFilter",
+            "description": "Multi-select dropdown for categories",
+            "behavior": "Filters expenses to selected categories, shows count"
+          },
+          {
+            "name": "DateRangeFilter",
+            "description": "Dual date picker for start/end dates",
+            "behavior": "Filters expenses within date range, validates logical range"
+          },
+          {
+            "name": "AmountRangeFilter",
+            "description": "Dual slider for min/max amounts",
+            "behavior": "Filters expenses within amount range, shows current values"
+          },
+          {
+            "name": "ResetButton",
+            "description": "Button to clear all filters",
+            "behavior": "Resets all filter controls to default state"
+          }
+        ]
+      },
+      {
+        "name": "ExpenseTable",
+        "description": "Tabular view of all expenses",
+        "elements": [
+          {
+            "name": "TableHeader",
+            "description": "Column headers for expense attributes",
+            "behavior": "Clickable for sorting, shows sort direction indicator"
+          },
+          {
+            "name": "TableRows",
+            "description": "Rows displaying expense data",
+            "behavior": "One row per expense, updates when data changes"
+          },
+          {
+            "name": "RowActions",
+            "description": "Edit/delete buttons per row",
+            "behavior": "Edit opens form with expense data, delete shows confirmation"
+          },
+          {
+            "name": "Pagination",
+            "description": "Controls for navigating large datasets",
+            "behavior": "Splits table into pages, shows current page and total"
+          }
+        ]
+      },
+      {
+        "name": "ChartSection",
+        "description": "Visual representation of expense data",
+        "elements": [
+          {
+            "name": "ChartTypeSelector",
+            "description": "Buttons to switch between chart types",
+            "behavior": "Toggles between pie, bar, and line chart views"
+          },
+          {
+            "name": "ChartCanvas",
+            "description": "Container for rendered chart",
+            "behavior": "Displays current chart type with filtered data"
+          },
+          {
+            "name": "ChartLegend",
+            "description": "Key for chart categories",
+            "behavior": "Updates to match current chart data"
+          }
+        ]
+      }
+    ],
+    "responsive_behavior": {
+      "mobile": {
+        "layout": "Vertical stacking of all components",
+        "modifications": [
+          "Form switches to single column layout",
+          "Summary cards become horizontal scrollable",
+          "Table becomes horizontally scrollable with sticky first column",
+          "Chart section moves below table",
+          "Filter controls collapse into expandable sections"
+        ]
+      },
+      "tablet": {
+        "layout": "Two-column layout for form/summary and table/charts",
+        "modifications": [
+          "Form and summary cards share left column",
+          "Table and charts share right column",
+          "Filter controls move to top as compact bar"
+        ]
+      },
+      "desktop": {
+        "layout": "Multi-column layout with dedicated areas",
+        "modifications": [
+          "Form in left sidebar",
+          "Summary cards in top row",
+          "Filter controls below summary",
+          "Table and charts in main content area"
+        ]
+      }
+    }
+  },
+  "state_management": {
+    "data_state": {
+      "expenses": {
+        "description": "Array of Expense objects representing all user transactions",
+        "structure": "Array<{id: string, amount: number, category: string, date: Date, description: string}>",
+        "initial_state": "Empty array loaded from local storage",
+        "mutations": [
+          "Added via form submission",
+          "Modified via edit action",
+          "Removed via delete action",
+          "Filtered via filter controls"
+        ]
+      },
+      "categories": {
+        "description": "Array of available expense categories",
+        "structure": "Array<string>",
+        "initial_state": "Predefined default categories",
+        "mutations": "Extended when user adds custom categories"
+      },
+      "currentFilter": {
+        "description": "Current filter criteria applied to expenses",
+        "structure": "{categories: Array<string>, dateRange: {start: Date, end: Date}, amountRange: {min: number, max: number}}",
+        "initial_state": "Empty filter (show all)",
+        "mutations": "Updated via filter controls"
+      },
+      "budget": {
+        "description": "User's current budget settings",
+        "structure": "{amount: number, period: string, startDate: Date}",
+        "initial_state": "Default budget loaded from local storage",
+        "mutations": "Updated via budget settings"
+      }
+    },
+    "ui_state": {
+      "activeView": {
+        "description": "Currently active main view",
+        "values": [
+          "table",
+          "charts"
+        ],
+        "initial_state": "table",
+        "mutations": "Toggled via view switcher"
+      },
+      "chartType": {
+        "description": "Currently displayed chart type",
+        "values": [
+          "pie",
+          "bar",
+          "line"
+        ],
+        "initial_state": "pie",
+        "mutations": "Changed via chart type selector"
+      },
+      "formState": {
+        "description": "State of the expense form",
+        "values": [
+          "add",
+          "edit"
+        ],
+        "initial_state": "add",
+        "mutations": "Changed when editing an expense"
+      },
+      "theme": {
+        "description": "Current UI theme",
+        "values": [
+          "light",
+          "dark"
+        ],
+        "initial_state": "light",
+        "mutations": "Toggled via theme switch"
+      }
+    },
+    "persistence": {
+      "localStorage": {
+        "keys": {
+          "expenses": "expense-tracker-expenses",
+          "categories": "expense-tracker-categories",
+          "budget": "expense-tracker-budget",
+          "settings": "expense-tracker-settings"
+        },
+        "sync_behavior": "Data is saved to local storage on changes, loaded on app initialization"
+      }
+    }
+  },
+  "requirement_mapping": {
+    "requirements": [
+      {
+        "prd_requirement": "Add/delete expense functionality",
+        "implementation": "Expense class, addExpense()/deleteExpense() methods, AddExpenseForm UI component"
+      },
+      {
+        "prd_requirement": "Basic expense table view",
+        "implementation": "ExpenseTable UI component with sorting and pagination"
+      },
+      {
+        "prd_requirement": "Category filtering",
+        "implementation": "Filter class, CategoryFilter UI component, filterExpenses() method"
+      },
+      {
+        "prd_requirement": "Local storage implementation",
+        "implementation": "saveToLocalStorage()/loadFromLocalStorage() methods, persistence section in state management"
+      },
+      {
+        "prd_requirement": "Responsive design basics",
+        "implementation": "UI design responsive_behavior section, responsive CSS rules"
+      },
+      {
+        "prd_requirement": "Date range filtering",
+        "implementation": "Filter class dateRange property, DateRangeFilter UI component"
+      },
+      {
+        "prd_requirement": "Amount range filtering",
+        "implementation": "Filter class amountRange property, AmountRangeFilter UI component"
+      },
+      {
+        "prd_requirement": "Pie chart visualization",
+        "implementation": "ChartComponent with pie chart type, ChartSection UI component"
+      },
+      {
+        "prd_requirement": "Budget tracking",
+        "implementation": "Budget class, budget state, BudgetProgressCard UI component"
+      },
+      {
+        "prd_requirement": "CSV export",
+        "implementation": "exportToCSV() method, ExportButton in Header component"
+      },
+      {
+        "prd_requirement": "Advanced chart types",
+        "implementation": "ChartComponent supports multiple chart types, ChartTypeSelector UI component"
+      },
+      {
+        "prd_requirement": "Multi-category filtering",
+        "implementation": "CategoryFilter supports multiple selection, filter logic in ExpenseTrackerApp"
+      },
+      {
+        "prd_requirement": "Dark mode",
+        "implementation": "Theme state, ThemeToggle UI component, CSS theme variables"
+      }
+    ]
+  }
+}

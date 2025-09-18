@@ -1,0 +1,106 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC-001",
+      "name": "Character attribute calculation for Hobbit",
+      "result": "passed",
+      "details": "Hobbit base stats and XP calculation matched expected values"
+    },
+    {
+      "id": "TC-002",
+      "name": "Combat turn order calculation",
+      "result": "passed",
+      "details": "Turn order value calculated correctly using agility, luck, and weapon bonus"
+    },
+    {
+      "id": "TC-003",
+      "name": "Inventory capacity calculation",
+      "result": "passed",
+      "details": "Inventory capacity scaled correctly with strength attribute"
+    },
+    {
+      "id": "TC-004",
+      "name": "Narrative choice filtering",
+      "result": "failed",
+      "details": "Choice requiring hasSword flag was not available despite flag being set"
+    },
+    {
+      "id": "TC-005",
+      "name": "Location transition validation",
+      "result": "passed",
+      "details": "Location transitions properly enforced guidanceFlag requirement"
+    },
+    {
+      "id": "TC-006",
+      "name": "Save file roundtrip",
+      "result": "passed",
+      "details": "Game state survived serialization/deserialization without changes"
+    },
+    {
+      "id": "TC-007",
+      "name": "UI text rendering",
+      "result": "failed",
+      "details": "Keyword styling was applied but location text did not receive blue italic style"
+    },
+    {
+      "id": "TC-008",
+      "name": "Combat damage calculation",
+      "result": "passed",
+      "details": "Damage formula applied correctly with strength and weapon modifiers"
+    },
+    {
+      "id": "TC-009",
+      "name": "Level progression",
+      "result": "passed",
+      "details": "Level increased at XP threshold and stats increased as expected"
+    },
+    {
+      "id": "TC-010",
+      "name": "Ring corruption effect",
+      "result": "passed",
+      "details": "Corruption increased each turn with ring equipped and stat penalties applied"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 8,
+    "failed": 2,
+    "pass_percentage": 80.0
+  },
+  "issues_found": [
+    {
+      "test_id": "TC-004",
+      "component": "NarrativeSystem",
+      "description": "Choice filtering not working for inventory-based conditions despite flags being set correctly",
+      "severity": "high",
+      "reproduction_steps": "1. Set hasSword flag to true. 2. Load node with sword-required choice. 3. Check available choices."
+    },
+    {
+      "test_id": "TC-007",
+      "component": "UISystem",
+      "description": "Location text styling not being applied while keyword styling works correctly",
+      "severity": "medium",
+      "reproduction_steps": "1. Call displayText with location markup. 2. Inspect rendered text styles."
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "TC-004 Narrative choice filtering",
+      "action": "Debug choice validation logic in NarrativeSystem.validateChoice()",
+      "priority": "high",
+      "suggested_fix": "Check flag comparison logic and ensure inventory items are being properly checked in addition to flags"
+    },
+    {
+      "issue": "TC-007 UI text rendering",
+      "action": "Review text formatting CSS classes and markup parsing",
+      "priority": "medium",
+      "suggested_fix": "Verify location text selectors in style.css and ensure markup is being properly detected by the text renderer"
+    },
+    {
+      "issue": "General",
+      "action": "Add additional test cases for edge conditions",
+      "priority": "low",
+      "suggested_fix": "Expand test coverage for minimum/maximum attribute values and empty/invalid states"
+    }
+  ]
+}

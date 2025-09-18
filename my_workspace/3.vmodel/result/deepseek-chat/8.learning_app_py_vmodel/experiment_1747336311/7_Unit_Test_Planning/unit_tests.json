@@ -1,0 +1,195 @@
+{
+  "test_cases": [
+    {
+      "id": "AUTH-001",
+      "description": "Verify successful login with correct credentials",
+      "steps": [
+        "Call /auth/login with valid email and password",
+        "Verify response contains valid JWT",
+        "Verify Redis session entry created"
+      ],
+      "expected_result": "200 OK with JWT token"
+    },
+    {
+      "id": "AUTH-002",
+      "description": "Reject login with incorrect password",
+      "steps": [
+        "Call /auth/login with valid email and invalid password",
+        "Verify Redis has no session entry"
+      ],
+      "expected_result": "401 Unauthorized"
+    },
+    {
+      "id": "VOCAB-001",
+      "description": "Test spaced repetition interval calculation",
+      "steps": [
+        "Initialize test user with DF=2.5",
+        "Calculate next review interval",
+        "Verify interval matches expected value"
+      ],
+      "expected_result": "Interval = previous_interval * 1.25"
+    },
+    {
+      "id": "GRAMMAR-001",
+      "description": "Generate gap-fill exercise for B1 level",
+      "steps": [
+        "Call /grammar/exercise with B1 difficulty",
+        "Verify sentence length (8-12 words)",
+        "Check for 1 subordinate clause",
+        "Validate with LanguageTool"
+      ],
+      "expected_result": "Valid B1-level exercise"
+    },
+    {
+      "id": "SPEECH-001",
+      "description": "Test phoneme accuracy scoring",
+      "steps": [
+        "Submit test audio for word 'thought'",
+        "Compare with native speaker model",
+        "Calculate DTW distance"
+      ],
+      "expected_result": "Score within 5% of reference"
+    },
+    {
+      "id": "AI-001",
+      "description": "Verify A1-level response generation",
+      "steps": [
+        "Submit simple greeting intent",
+        "Check response uses template",
+        "Verify Flesch-Kincaid score <=60"
+      ],
+      "expected_result": "Simple template response"
+    },
+    {
+      "id": "PROGRESS-001",
+      "description": "Calculate vocabulary progress",
+      "steps": [
+        "Create test data with 10 word encounters",
+        "Compute known words formula",
+        "Verify correct decay calculation"
+      ],
+      "expected_result": "Score matches manual calculation"
+    },
+    {
+      "id": "GAME-001",
+      "description": "Test streak achievement unlocking",
+      "steps": [
+        "Simulate 7 consecutive days of activity",
+        "Trigger achievement check",
+        "Verify silver streak badge awarded"
+      ],
+      "expected_result": "Achievement unlocked event"
+    },
+    {
+      "id": "DB-001",
+      "description": "Verify vocabulary progress upsert",
+      "steps": [
+        "Insert new word progress record",
+        "Update score for existing record",
+        "Verify correct next_review calculation"
+      ],
+      "expected_result": "Correct DB state after operations"
+    },
+    {
+      "id": "API-001",
+      "description": "Test vocabulary endpoint caching",
+      "steps": [
+        "Call GET /vocabulary/next twice",
+        "Verify Cache-Control headers",
+        "Check response times"
+      ],
+      "expected_result": "Second call 50% faster"
+    }
+  ],
+  "component_coverage": {
+    "User_Management": [
+      "AUTH-001",
+      "AUTH-002"
+    ],
+    "Exercise_Generator": [
+      "VOCAB-001",
+      "GRAMMAR-001"
+    ],
+    "Speech_Processing": [
+      "SPEECH-001"
+    ],
+    "Conversation_AI": [
+      "AI-001"
+    ],
+    "Analytics": [
+      "PROGRESS-001"
+    ],
+    "Gamification": [
+      "GAME-001"
+    ],
+    "Content_Delivery": [
+      "DB-001"
+    ],
+    "API_Gateway": [
+      "API-001"
+    ]
+  },
+  "pass_criteria": {
+    "authentication": "100% success rate on valid credentials",
+    "algorithms": "95% match with reference implementations",
+    "performance": "90% of API calls under 200ms",
+    "coverage": "All critical paths tested",
+    "security": "Zero authentication bypasses"
+  },
+  "test_environment": {
+    "hardware": {
+      "cpu": "4+ cores",
+      "memory": "8GB+ RAM",
+      "storage": "SSD with 10GB free"
+    },
+    "software": {
+      "os": "Linux/Windows/macOS",
+      "dependencies": [
+        "Node.js 18+",
+        "Python 3.9+",
+        "Java 17",
+        "Docker"
+      ],
+      "services": [
+        "Redis 6.2",
+        "PostgreSQL 14",
+        "Localstack (AWS mock)"
+      ]
+    },
+    "network": {
+      "latency": "<50ms between services",
+      "bandwidth": "100Mbps+"
+    }
+  },
+  "test_data": {
+    "users": [
+      {
+        "email": "test@example.com",
+        "password": "ValidPass123!",
+        "cefr_level": "B1"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word_id": 1,
+        "lemma": "acquire",
+        "cefr_level": "B2"
+      }
+    ],
+    "audio_samples": [
+      {
+        "word": "thought",
+        "audio": "base64-encoded PCM"
+      }
+    ],
+    "conversation_flows": [
+      {
+        "level": "A1",
+        "inputs": [
+          "Hello",
+          "My name is..."
+        ]
+      }
+    ]
+  }
+}

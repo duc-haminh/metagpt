@@ -1,0 +1,126 @@
+{
+  "test_executed": [
+    {
+      "id": "TC1",
+      "description": "Test paddle movement for Player 1 using W/S key",
+      "result": "Pass",
+      "details": "Player 1's paddle moved up when 'W' was pressed and down when 'S' was pressed."
+    },
+    {
+      "id": "TC2",
+      "description": "Test paddle movement for Player 2 using arrow key",
+      "result": "Pass",
+      "details": "Player 2's paddle moved up when the up arrow was pressed and down when the down arrow was pressed."
+    },
+    {
+      "id": "TC3",
+      "description": "Test ball movement and collision with paddles",
+      "result": "Pass",
+      "details": "The ball moved in the opposite direction when it collided with either paddle."
+    },
+    {
+      "id": "TC4",
+      "description": "Test scoring system for Player 1",
+      "result": "Pass",
+      "details": "Player 1's score increased by 1 when the ball passed Player 2's paddle."
+    },
+    {
+      "id": "TC5",
+      "description": "Test scoring system for Player 2",
+      "result": "Pass",
+      "details": "Player 2's score increased by 1 when the ball passed Player 1's paddle."
+    },
+    {
+      "id": "TC6",
+      "description": "Test game start state",
+      "result": "Pass",
+      "details": "The game started when the start button was pressed, and the ball began moving."
+    },
+    {
+      "id": "TC7",
+      "description": "Test game pause state",
+      "result": "Pass",
+      "details": "The game paused when the pause button was pressed, and the ball stopped moving."
+    },
+    {
+      "id": "TC8",
+      "description": "Test game over state",
+      "result": "Pass",
+      "details": "The game ended when a player reached the winning score, and the game over screen was displayed."
+    },
+    {
+      "id": "TC9",
+      "description": "Test ball speed increase after a set number of hits",
+      "result": "Pass",
+      "details": "The ball speed increased after a set number of hits."
+    },
+    {
+      "id": "TC10",
+      "description": "Test sound effect for ball-paddle collision",
+      "result": "Fail",
+      "details": "No sound was played when the ball collided with a paddle."
+    },
+    {
+      "id": "TC11",
+      "description": "Test sound effect for scoring",
+      "result": "Fail",
+      "details": "No sound was played when a player scored."
+    },
+    {
+      "id": "TC12",
+      "description": "Test visual effect for ball-paddle collision",
+      "result": "Pass",
+      "details": "A visual effect was displayed when the ball collided with a paddle."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 12,
+    "passed": 10,
+    "failed": 2,
+    "pass_percentage": 83.33
+  },
+  "requirement_verified": {
+    "P0": {
+      "TC1": "Pass",
+      "TC2": "Pass",
+      "TC3": "Pass",
+      "TC4": "Pass",
+      "TC5": "Pass"
+    },
+    "P1": {
+      "TC6": "Pass",
+      "TC7": "Pass",
+      "TC8": "Pass",
+      "TC10": "Fail",
+      "TC11": "Fail"
+    },
+    "P2": {
+      "TC9": "Pass",
+      "TC12": "Pass"
+    }
+  },
+  "issues_found": [
+    {
+      "id": "TC10",
+      "description": "No sound was played when the ball collided with a paddle.",
+      "severity": "Medium",
+      "impact": "Reduced user experience due to missing audio feedback."
+    },
+    {
+      "id": "TC11",
+      "description": "No sound was played when a player scored.",
+      "severity": "Medium",
+      "impact": "Reduced user experience due to missing audio feedback."
+    }
+  ],
+  "recommendations": [
+    {
+      "issue_id": "TC10",
+      "recommendation": "Ensure the sound effect for ball-paddle collision is properly implemented and linked in the game logic."
+    },
+    {
+      "issue_id": "TC11",
+      "recommendation": "Ensure the sound effect for scoring is properly implemented and linked in the game logic."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "component_diagram": "componentDiagram\n    direction TB\n    GameLoop <-- TetriminoGenerator: Requests new pieces\n    GameLoop <-- MovementController: Delegates input\n    MovementController <--> CollisionDetector: Validates moves\n    GameLoop --> LineClearer: Triggers grid checks\n    LineClearer --> ScoreManager: Reports cleared lines\n    ScoreManager --> LevelManager: Updates speed\n    GameLoop --> UIRenderer: Provides state data\n    UIRenderer --> PygameDisplay: Issues draw calls\n    TetriminoGenerator --> NextPieceManager: Maintains queue\n    MovementController --> HoldManager: Handles swaps",
+  "component_interactions": {
+    "GameLoop": "Coordinates system flow, manages game state transitions, and acts as central message broker",
+    "TetriminoGenerator": "Produces randomized tetrimino sequences using 7-bag algorithm, maintains next/hold pieces",
+    "MovementController": "Handles player input translation (rotations, drops), interfaces with collision system",
+    "CollisionDetector": "Performs matrix-bound checks and piece overlap detection using bounding box comparisons",
+    "LineClearer": "Scans grid for complete rows, manages line removal animation timing and scoring triggers",
+    "ScoreManager": "Calculates points using Tetris guideline system, tracks combos and level progression",
+    "LevelManager": "Adjusts game speed using NES-derived formula (speed = max(1, 48 - (5 * level)) frames/step)",
+    "UIRenderer": "Handles all visual elements including grid, HUD, and overlays using Pygame's blit system"
+  },
+  "data_flow": {
+    "input_processing": "Keyboard events \u2192 MovementController \u2192 GameLoop \u2192 Grid updates",
+    "piece_spawning": "GameLoop \u2192 TetriminoGenerator (get next) \u2192 CollisionDetector (spawn check)",
+    "scoring_updates": "LineClearer (cleared lines count) \u2192 ScoreManager (points/level) \u2192 LevelManager (speed)",
+    "rendering_cycle": "GameLoop (state data) \u2192 UIRenderer (draw commands) \u2192 Pygame (surface updates)",
+    "collision_checks": "MovementController (proposed move) \u2192 CollisionDetector (matrix analysis) \u2192 Boolean result"
+  },
+  "algorithms": {
+    "spawn_tetrimino": [
+      "1. Get next piece from 7-bag generator",
+      "2. Check spawn position collision",
+      "3. If collision detected \u2192 trigger game over",
+      "4. Lock piece to grid manager"
+    ],
+    "line_clear_check": [
+      "1. Scan grid rows bottom-to-top",
+      "2. Flag complete rows",
+      "3. Remove flagged rows with animation",
+      "4. Shift down above rows",
+      "5. Calculate score multiplier (1-4 lines)"
+    ],
+    "movement_handling": [
+      "1. Convert input to displacement vector",
+      "2. Create piece position proposal",
+      "3. Check collision against walls/floor/pieces",
+      "4. Apply valid movement or trigger lock",
+      "5. For hard drop: repeat until collision"
+    ],
+    "scoring_calculation": [
+      "1. Base points = (lines^2) * 100",
+      "2. Combo bonus = 50 * (combo-1)^2",
+      "3. Level multiplier = (level + 1)",
+      "4. Total = (base + combo) * multiplier"
+    ],
+    "ui_rendering": [
+      "1. Clear backbuffer",
+      "2. Draw persistent grid cells",
+      "3. Draw active piece with ghost projection",
+      "4. Compose HUD elements (score, next piece)",
+      "5. Apply state-specific overlays",
+      "6. Flip display buffer"
+    ]
+  },
+  "interfaces": {
+    "public_methods": {
+      "GameLoop": {
+        "handle_input(event)": "Process SDL2 keyboard events",
+        "spawn_piece()": "Initiate new tetrimino placement",
+        "check_game_over()": "Validate spawn position"
+      },
+      "UIRenderer": {
+        "draw_playfield(matrix)": "Render grid state",
+        "draw_hud(score, level, next_piece)": "Update info panels",
+        "show_overlay(state)": "Display pause/game-over screens"
+      }
+    },
+    "events": {
+      "OnPieceMoved": "Payload: {type, rotation, position}",
+      "OnLinesCleared": "Payload: {count, combo, total_lines}",
+      "OnLevelUp": "Payload: {new_level, new_speed}",
+      "OnGameStateChange": "Payload: {from_state, to_state}"
+    },
+    "data_structures": {
+      "Tetrimino": "shape: int[4][4], color: (R,G,B), position: (x,y)",
+      "GameState": "{PLAYING, PAUSED, GAME_OVER} enum",
+      "ScoreData": "{score: int, level: int, lines: int, combo: int}"
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "architecture_description": "The architecture is designed around three main classes: Tetrimino, GameBoard, and GameManager. Tetrimino handles the shapes, their rotations, and current positions. GameBoard manages the grid, collision detection, and line clearing. GameManager oversees the game state, score, and level progression. Pygame handles rendering and user input. The system prioritizes clean separation between game logic and presentation, with particular attention to efficient rotation and collision detection systems.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing the Tetrimino's block configuration",
+        "color": "RGB tuple representing the Tetrimino's color",
+        "position": "(x,y) tuple representing grid position of the shape's origin",
+        "rotation": "Integer (0-3) representing current rotation state"
+      },
+      "methods": {
+        "rotate": "Calculates new shape array after rotation, checks for valid rotation",
+        "get_rotated_shape": "Returns the shape that would result from rotation without modifying state"
+      }
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing occupied blocks (None or color)",
+        "width": "Integer - grid width in blocks (typically 10)",
+        "height": "Integer - grid height in blocks (typically 20)",
+        "current_piece": "Tetrimino instance currently active on board"
+      },
+      "methods": {
+        "check_collision": "Tests if current piece collides with grid boundaries or occupied blocks",
+        "place_piece": "Locks current piece into the grid",
+        "clear_lines": "Scans for and removes completed lines",
+        "is_valid_position": "Checks if a given Tetrimino position/rotation would be valid"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Integer tracking current score",
+        "level": "Integer tracking current level (affects speed)",
+        "game_state": "Enum (MENU, PLAYING, PAUSED, GAME_OVER)",
+        "next_piece": "Tetrimino instance for preview display"
+      },
+      "methods": {
+        "update_score": "Handles scoring when lines are cleared",
+        "update_level": "Adjusts game speed based on level",
+        "spawn_piece": "Creates new Tetrimino and checks for game over"
+      }
+    }
+  },
+  "data_flow": {
+    "user_input": "Pygame events → GameManager → GameBoard (if playing state)",
+    "movement": "GameBoard checks collision → updates Tetrimino position if valid",
+    "rotation": "Tetrimino calculates rotation → GameBoard validates → applies if valid",
+    "game_progression": "GameBoard detects line clears → GameManager updates score → GameManager checks level progression",
+    "rendering": "GameManager state → GameBoard grid + current_piece → Pygame rendering"
+  },
+  "pygame_setup": {
+    "window_size": [800, 600],
+    "frame_rate": 60,
+    "event_handling": {
+      "keyboard": {
+        "left": "K_LEFT",
+        "right": "K_RIGHT",
+        "up": "K_UP (rotate)",
+        "space": "K_SPACE (hard drop)"
+      },
+      "mouse": "Used for menu buttons only"
+    },
+    "initialization": [
+      "pygame.init()",
+      "screen = pygame.display.set_mode((800, 600))",
+      "clock = pygame.time.Clock()"
+    ]
+  },
+  "game_loop": {
+    "structure": [
+      "1. Process input events",
+      "2. If playing state:",
+      "   a. Handle movement/rotation requests",
+      "   b. Check for collisions after each operation",
+      "   c. Process automatic falling with speed based on level",
+      "   d. Check for line clears and update score",
+      "   e. Check for game over conditions",
+      "3. Update display (grid, current piece, score, next piece preview)",
+      "4. Maintain consistent frame rate"
+    ],
+    "collision_detection": {
+      "process": "For each block in Tetrimino's shape:",
+      "   "1. Calculate grid position after transformation",
+      "   "2. Check if position is outside grid boundaries",
+      "   "3. Check if position overlaps occupied grid cell",
+      "rotation_specific": "Uses rotation matrix calculations with position adjustment to maintain consistent rotation center"
+    }
+  },
+  "state_management": {
+    "states": {
+      "MENU": "Displays start button, waits for user input",
+      "PLAYING": "Active game with falling pieces and controls",
+      "PAUSED": "Freezes game state, shows resume button",
+      "GAME_OVER": "Shows final score and reset button"
+    },
+    "transitions": {
+      "MENU → PLAYING": "Start button click",
+      "PLAYING → PAUSED": "Pause button or ESC key",
+      "PAUSED → PLAYING": "Resume button",
+      "PLAYING → GAME_OVER": "Collision on spawn",
+      "GAME_OVER → MENU": "Reset button"
+    }
+  },
+  "requirements_mapping": {
+    "Tetrimino rotation": "Implemented in Tetrimino.rotate() with validation in GameBoard",
+    "Collision detection": "GameBoard.is_valid_position() checks all movement/rotation",
+    "Related requirements": [
+      "P0: Basic Tetrimino movement and rotation",
+      "P0: Collision detection",
+      "User Story: rotate Tetriminos",
+      "Product Goal: smooth controls for rotation"
+    ]
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [[1,1,1,1]],
+      "color": [0, 255, 255],
+      "rotation_offset": [1, -1]  // Special handling for center of rotation
+    },
+    "J": {
+      "shape": [[1,0,0], [1,1,1]],
+      "color": [0, 0, 255]
+    },
+    "L": {
+      "shape": [[0,0,1], [1,1,1]],
+      "color": [255, 165, 0]
+    },
+    "O": {
+      "shape": [[1,1], [1,1]],
+      "color": [255, 255, 0],
+      "rotation": "None (square doesn't rotate)"
+    },
+    "S": {
+      "shape": [[0,1,1], [1,1,0]],
+      "color": [0, 255, 0]
+    },
+    "T": {
+      "shape": [[0,1,0], [1,1,1]],
+      "color": [128, 0, 128]
+    },
+    "Z": {
+      "shape": [[1,1,0], [0,1,1]],
+      "color": [255, 0, 0]
+    },
+    "rotation_system": "Uses Super Rotation System (SRS) with wall kicks",
+    "wall_kicks": "Predefined position adjustments when rotation would otherwise collide"
+  },
+  "scoring_system": {
+    "single_line": 100,
+    "double_lines": 300,
+    "triple_lines": 500,
+    "tetris": 800,
+    "level_multiplier": "Score × current level",
+    "soft_drop": 1,
+    "hard_drop": 2
+  }
+}

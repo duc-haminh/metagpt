@@ -1,0 +1,102 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description).",
+      "expected_result": "Expense is successfully added to the expense history with all fields populated."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that the expense history displays all added expenses in a list or table format.",
+      "expected_result": "All expenses are displayed in the history section with correct details."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an existing expense can be edited (amount, category, date, description).",
+      "expected_result": "Expense details are updated in the history section."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that an expense can be deleted from the history.",
+      "expected_result": "Expense is removed from the history section."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that the category filter correctly displays expenses for the selected category.",
+      "expected_result": "Only expenses from the selected category are displayed."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the summary statistics correctly calculate total expenses per category.",
+      "expected_result": "Summary section displays accurate totals for each category."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that the UI is responsive and adjusts layout for mobile and desktop devices.",
+      "expected_result": "Layout adapts correctly to different screen sizes."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that data persists after page refresh.",
+      "expected_result": "All expenses remain in the history after refreshing the page."
+    }
+  ],
+  "requirement_coverage": {
+    "Add new expense with required fields": [
+      "TC1"
+    ],
+    "Display expense history": [
+      "TC2"
+    ],
+    "Edit existing expense": [
+      "TC3"
+    ],
+    "Delete expense": [
+      "TC4"
+    ],
+    "Category filtering": [
+      "TC5"
+    ],
+    "Summary statistics by category": [
+      "TC6"
+    ],
+    "Responsive design": [
+      "TC7"
+    ],
+    "Data persistence": [
+      "TC8"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results.",
+    "performance": "UI should respond within 2 seconds for all actions.",
+    "usability": "UI elements should be intuitive and accessible."
+  },
+  "test_environment": {
+    "browser": "Chrome, Firefox, Safari, Edge (latest versions)",
+    "devices": "Desktop, Mobile (iOS & Android)",
+    "screen_resolutions": "1920x1080 (Desktop), 375x667 (Mobile)"
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "amount": 10.5,
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Lunch"
+      },
+      {
+        "amount": 25.0,
+        "category": "Transportation",
+        "date": "2023-10-02",
+        "description": "Bus fare"
+      },
+      {
+        "amount": 100.0,
+        "category": "Hotel",
+        "date": "2023-10-03",
+        "description": "Hotel stay"
+      }
+    ]
+  }
+}

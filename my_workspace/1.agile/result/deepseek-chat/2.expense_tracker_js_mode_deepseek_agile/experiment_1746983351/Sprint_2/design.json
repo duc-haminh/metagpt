@@ -1,0 +1,60 @@
+{
+  "architecture_description": "The Expense Tracker Pro is a client-side application built with HTML, CSS, and JavaScript. It follows a modular architecture with clear separation of concerns between data management (CRUD operations), UI rendering, and state management. The application uses localStorage for data persistence, ensuring expenses, categories, and budgets are retained between sessions. The UI is designed to be responsive and user-friendly, with a focus on providing clear visual feedback for user actions.",
+  "class_diagram": "classDiagram\n    class ExpenseTracker {\n        +expenses: Array\n        +categories: Array\n        +budgets: Array\n        +addExpense(expense): void\n        +updateExpense(id, updatedExpense): void\n        +deleteExpense(id): void\n        +getExpenses(): Array\n        +getCategories(): Array\n        +addCategory(category): void\n        +setBudget(budget): void\n        +getBudget(): Object\n    }\n    class UI {\n        +renderExpenseList(expenses): void\n        +renderDashboard(expenses): void\n        +renderCategories(categories): void\n        +showForm(): void\n        +hideForm(): void\n        +showNotification(message): void\n    }\n    class LocalStorageManager {\n        +saveData(key, data): void\n        +loadData(key): Array\n        +clearData(key): void\n    }\n    ExpenseTracker -- LocalStorageManager: Uses\n    UI -- ExpenseTracker: Updates & Reads",
+  "data_flow": "1. User interacts with UI components (e.g., submits a new expense form).\n2. UI component captures user input and sends it to the ExpenseTracker module.\n3. ExpenseTracker processes the request (CRUD operation) and updates the data in localStorage via LocalStorageManager.\n4. LocalStorageManager persists the data and confirms success/failure to ExpenseTracker.\n5. ExpenseTracker updates its internal state and notifies UI to refresh affected components.\n6. UI fetches updated data from ExpenseTracker and re-renders the relevant views (e.g., expense list, dashboard charts).",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Expense Form",
+        "behavior": "Modal form that appears when user clicks 'Add Expense'. Captures amount, category, date, and optional description. Validates input before submission."
+      },
+      {
+        "name": "Expense List",
+        "behavior": "Displays expenses in a sortable table with columns for amount, category, date. Each row has edit/delete buttons. Updates in real-time when expenses are modified."
+      },
+      {
+        "name": "Category Selector",
+        "behavior": "Dropdown with color-coded categories in expense form. Includes option to add new categories which are immediately persisted."
+      },
+      {
+        "name": "Dashboard Summary Cards",
+        "behavior": "Displays key metrics (total spending, budget status) that update immediately when data changes."
+      },
+      {
+        "name": "Expense Charts",
+        "behavior": "Pie chart showing category distribution and bar chart showing spending over time. Re-renders when expense data changes."
+      }
+    ],
+    "interactions": [
+      {
+        "action": "Create Expense",
+        "flow": "Form submission -> Validate -> Save to storage -> Update list/charts -> Show success notification"
+      },
+      {
+        "action": "Edit Expense",
+        "flow": "Click edit -> Pre-fill form -> Validate changes -> Update storage -> Update list/charts"
+      },
+      {
+        "action": "Delete Expense",
+        "flow": "Click delete -> Confirm dialog -> Remove from storage -> Update list/charts -> Show notification"
+      }
+    ]
+  },
+  "state_management": "The application maintains state through:\n1. ExpenseTracker class: Central repository for current expenses, categories, and budgets.\n2. localStorage: Persistent storage that syncs with ExpenseTracker on page load/save.\n3. UI components: Maintain minimal local state for form inputs and temporary UI states (e.g., modal visibility).\nState changes follow unidirectional flow: User Action -> Data Modification -> Storage Update -> UI Re-render.",
+  "requirements_mapping": {
+    "P0": {
+      "Expense CRUD operations": "Implemented in ExpenseTracker class with corresponding UI forms and list management.",
+      "Basic dashboard": "Implemented through Dashboard component with summary cards and charts.",
+      "localStorage integration": "Handled by LocalStorageManager class used by ExpenseTracker."
+    },
+    "P1": {
+      "Categories and tags": "Managed in ExpenseTracker with color-coded UI representation in forms and charts.",
+      "Reports generation": "Basic reporting via dashboard charts, with data aggregation in ExpenseTracker."
+    },
+    "P2": {
+      "Budget tracking": "ExpenseTracker maintains budget data, UI shows progress/notifications.",
+      "Notifications": "UI component shows alerts for budget limits and CRUD operation feedback.",
+      "Advanced visualizations": "Implemented through Chart.js integration in dashboard components."
+    }
+  }
+}

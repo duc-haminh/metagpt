@@ -1,0 +1,52 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Middle-earth Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="hud">
+            <div id="health-bar">
+                <span id="health-value">100</span>
+            </div>
+            <div id="quest-indicator">Current Quest: <span id="current-quest">Begin your journey</span></div>
+        </div>
+        
+        <div id="main-view">
+            <div id="scene-container">
+                <div id="location-image"></div>
+                <div id="character-sprites"></div>
+            </div>
+        </div>
+        
+        <div id="sidebar" class="collapsed">
+            <button id="sidebar-toggle">≡</button>
+            <div id="inventory">
+                <h3>Inventory</h3>
+                <div id="inventory-items"></div>
+            </div>
+            <div id="quest-log">
+                <h3>Quest Log</h3>
+                <div id="active-quests"></div>
+            </div>
+        </div>
+        
+        <div id="dialog-box">
+            <div id="dialog-text">Welcome to Middle-earth, traveler. Your journey begins here...</div>
+            <div id="dialog-choices"></div>
+        </div>
+        
+        <div id="action-bar">
+            <button class="action-btn" id="explore-btn">Explore</button>
+            <button class="action-btn" id="inventory-btn">Inventory</button>
+            <button class="action-btn" id="menu-btn">Menu</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

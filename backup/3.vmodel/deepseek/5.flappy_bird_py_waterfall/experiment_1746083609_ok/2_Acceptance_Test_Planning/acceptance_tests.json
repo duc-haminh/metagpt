@@ -1,0 +1,72 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test bird movement with key press",
+      "expected_result": "Bird moves upward when a key is pressed and downward due to gravity when no key is pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Test pipe generation and scrolling",
+      "expected_result": "Pipes are generated at regular intervals and scroll from right to left"
+    },
+    {
+      "id": "TC3",
+      "description": "Test collision detection with pipes and ground",
+      "expected_result": "Game ends when bird collides with a pipe or the ground"
+    },
+    {
+      "id": "TC4",
+      "description": "Test score tracking",
+      "expected_result": "Score increases by 1 when bird successfully passes a pair of pipes"
+    },
+    {
+      "id": "TC5",
+      "description": "Test game state transitions",
+      "expected_result": "Game transitions from start to playing when a key is pressed, and to game over when collision occurs"
+    },
+    {
+      "id": "TC6",
+      "description": "Test game over condition",
+      "expected_result": "Game over screen is displayed when bird collides with a pipe or the ground"
+    },
+    {
+      "id": "TC7",
+      "description": "Test physics (gravity and flapping)",
+      "expected_result": "Bird moves downward due to gravity and upward when a key is pressed"
+    }
+  ],
+  "requirement_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "P1": [
+      "TC7"
+    ],
+    "P2": []
+  },
+  "pass_criteria": {
+    "TC1": "Bird moves as expected with key press",
+    "TC2": "Pipes are generated and scroll correctly",
+    "TC3": "Collision detection works as expected",
+    "TC4": "Score increases correctly",
+    "TC5": "Game state transitions work as expected",
+    "TC6": "Game over condition works as expected",
+    "TC7": "Physics work as expected"
+  },
+  "test_environment": {
+    "os": "Windows 10",
+    "software": "Python 3.8, Pygame 2.0",
+    "hardware": "Standard PC with keyboard"
+  },
+  "test_data": {
+    "bird_position": "Initial position at center left of screen",
+    "pipe_position": "Initial position at right of screen",
+    "score": "Initial score of 0"
+  }
+}

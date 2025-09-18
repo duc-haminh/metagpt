@@ -1,0 +1,188 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Main controller of the game. Manages the game loop, state transitions, and coordinates all other components.",
+      "functions": {
+        "initialize": "Initializes all components, sets up the game window, and prepares the initial game state.",
+        "run_game_loop": "Executes the main game loop, processing input, updating game state, and rendering frames.",
+        "handle_events": "Processes keyboard inputs for direction changes, pause, and quit commands.",
+        "transition_state": "Manages transitions between game states (start, play, pause, game over)."
+      },
+      "dependencies": [
+        "pygame",
+        "all other components"
+      ]
+    },
+    "SnakeController": {
+      "description": "Manages the snake's movement, growth, and direction changes.",
+      "functions": {
+        "update_position": "Moves the snake based on current direction, grows if food was eaten.",
+        "change_direction": "Updates the snake's direction based on user input, prevents 180-degree turns.",
+        "grow": "Increases the snake's length after eating food.",
+        "reset": "Resets the snake to initial position and length."
+      },
+      "properties": {
+        "body": "List of tuples representing snake segments (x,y coordinates)",
+        "direction": "Current movement direction (UP, DOWN, LEFT, RIGHT)",
+        "initial_length": "Starting length of the snake"
+      }
+    },
+    "FoodGenerator": {
+      "description": "Generates food at random positions that don't collide with the snake.",
+      "functions": {
+        "generate_food": "Creates food at a random valid position on the grid.",
+        "is_position_valid": "Checks if a position is free of snake segments."
+      },
+      "properties": {
+        "grid_size": "Size of each grid cell in pixels",
+        "play_area": "Dimensions of the playable area"
+      }
+    },
+    "CollisionDetector": {
+      "description": "Handles all collision detection in the game.",
+      "functions": {
+        "check_wall_collision": "Detects if snake head hits play area boundaries.",
+        "check_self_collision": "Detects if snake head hits any body segment.",
+        "check_food_collision": "Detects if snake head overlaps with food.",
+        "validate_position": "General purpose collision check for any position."
+      }
+    },
+    "ScoreManager": {
+      "description": "Manages scoring and difficulty progression.",
+      "functions": {
+        "increment_score": "Adds to current score based on food value and difficulty.",
+        "reset_score": "Sets score back to zero.",
+        "get_difficulty": "Returns current difficulty multiplier based on score."
+      },
+      "properties": {
+        "current_score": "Player's current score",
+        "high_score": "Highest achieved score",
+        "food_value": "Base points per food item",
+        "difficulty_levels": "Score thresholds for difficulty increases"
+      }
+    },
+    "UIRenderer": {
+      "description": "Handles all visual rendering using Pygame.",
+      "functions": {
+        "render_game": "Draws all game objects (snake, food) and UI elements.",
+        "render_start_screen": "Displays start menu with instructions.",
+        "render_pause_screen": "Displays pause overlay.",
+        "render_game_over": "Displays game over screen with score.",
+        "update_display": "Updates the pygame display surface."
+      },
+      "properties": {
+        "screen": "Pygame display surface",
+        "colors": "Dictionary of RGB color values",
+        "font": "Pygame font object for text rendering"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "snake_movement": {
+      "update_position": "1. Calculate new head position based on current direction\n2. Insert new head at beginning of body list\n3. If no food collision, remove last segment\n4. Return updated body",
+      "change_direction": "1. Check new direction is not opposite current direction\n2. Update direction if valid",
+      "grow": "1. Add new segment matching last segment position\n2. Increase speed if needed"
+    },
+    "food_generation": {
+      "generate_food": "1. While True:\n   2. Generate random x,y within play area bounds\n   3. If position not in snake body:\n      4. Return position\n   5. Else continue loop",
+      "is_position_valid": "1. Check position is within play area\n2. Check position doesn't collide with snake body\n3. Return True if both checks pass"
+    },
+    "collision_detection": {
+      "check_wall_collision": "1. Get head position\n2. Return True if head_x < 0 or >= width or head_y < 0 or >= height",
+      "check_self_collision": "1. Get head position\n2. Return True if head position in body[1:]",
+      "check_food_collision": "1. Return True if head position == food position",
+      "validate_position": "1. Accept position parameter\n2. Return False if out of bounds\n3. Return False if collides with snake\n4. Else return True"
+    },
+    "score_management": {
+      "increment_score": "1. current_score += food_value * difficulty_multiplier\n2. Update high_score if current_score > high_score",
+      "get_difficulty": "1. For each threshold in difficulty_levels:\n   2. If current_score >= threshold:\n      3. difficulty_multiplier += 0.1\n4. Return difficulty_multiplier"
+    },
+    "game_loop": {
+      "main_loop": "1. Process events\n2. If state == PLAY:\n   3. Update snake position\n   4. Check collisions\n   5. Handle food consumption if needed\n   6. Update difficulty\n7. Render frame\n8. Control frame rate",
+      "state_transitions": {
+        "start_to_play": "1. Reset all components\n2. Set state to PLAY",
+        "play_to_pause": "1. Set state to PAUSE\n2. Render pause screen",
+        "pause_to_play": "1. Set state to PLAY",
+        "play_to_game_over": "1. Set state to GAME_OVER\n2. Render game over screen",
+        "game_over_to_start": "1. Set state to START\n2. Render start screen"
+      }
+    }
+  },
+  "data_structures": {
+    "Snake": {
+      "body": "List of tuples [(x1,y1), (x2,y2), ...] representing snake segments",
+      "direction": "Tuple representing movement vector (e.g., (1,0) for RIGHT)",
+      "speed": "Integer representing movement speed in pixels per frame"
+    },
+    "Food": {
+      "position": "Tuple (x,y) representing food location",
+      "value": "Integer point value"
+    },
+    "GameState": {
+      "current_state": "Enum (START, PLAY, PAUSE, GAME_OVER)",
+      "previous_state": "Enum for state before pause"
+    },
+    "Score": {
+      "current": "Integer tracking current score",
+      "high": "Integer tracking highest score",
+      "difficulty_multiplier": "Float affecting score increment and speed"
+    },
+    "RenderObjects": {
+      "snake_segment": "Pygame Rect object for each segment",
+      "food": "Pygame Rect object for food",
+      "text_elements": "Dictionary of text surfaces and positions"
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngine": {
+      "public_methods": {
+        "start": "Initializes game components and starts main loop",
+        "handle_key_event": "Processes pygame keyboard events",
+        "get_game_state": "Returns current game state enum"
+      },
+      "events": {
+        "KEY_PRESS": "Handles direction changes, pause, quit",
+        "STATE_CHANGE": "Manages transitions between game states"
+      }
+    },
+    "SnakeController": {
+      "public_methods": {
+        "update": "Moves snake based on current direction",
+        "change_direction": "Updates movement vector",
+        "reset": "Returns snake to initial state"
+      },
+      "events": {
+        "GROW": "Triggered when snake eats food",
+        "COLLISION": "Reports collision events"
+      }
+    },
+    "FoodGenerator": {
+      "public_methods": {
+        "generate": "Returns new food position",
+        "validate": "Checks if position is valid"
+      }
+    },
+    "CollisionDetector": {
+      "public_methods": {
+        "check_all": "Performs wall, self, and food collision checks",
+        "validate_position": "General collision check for any position"
+      }
+    },
+    "ScoreManager": {
+      "public_methods": {
+        "increment": "Adds to current score",
+        "reset": "Sets score to zero",
+        "get_scores": "Returns (current, high) score tuple"
+      }
+    },
+    "UIRenderer": {
+      "public_methods": {
+        "render": "Main rendering method for current game state",
+        "update_display": "Pushes frame to screen"
+      },
+      "events": {
+        "RENDER_REQUEST": "Triggered when game state changes"
+      }
+    }
+  }
+}

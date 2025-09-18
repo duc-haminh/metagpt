@@ -1,0 +1,60 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li class="active" data-section="vocabulary">Vocabulary</li>
+                <li data-section="grammar">Grammar</li>
+                <li data-section="pronunciation">Pronunciation</li>
+                <li data-section="progress">My Progress</li>
+            </ul>
+        </nav>
+
+        <main class="content-area">
+            <div class="vocabulary-section active-section">
+                <div class="flashcard-container">
+                    <div class="flashcard">
+                        <div class="flashcard-front">
+                            <h2 class="word-display">Word</h2>
+                            <button class="audio-button">🔊 Play</button>
+                        </div>
+                        <div class="flashcard-back">
+                            <p class="definition">Definition</p>
+                            <p class="example">Example sentence</p>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="known-btn">I know this</button>
+                        <button class="unknown-btn">Don't know</button>
+                        <button class="flip-btn">Flip Card</button>
+                    </div>
+                </div>
+
+                <div class="quiz-container hidden">
+                    <div class="quiz-question"></div>
+                    <div class="quiz-options"></div>
+                    <button class="submit-answer">Submit</button>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="progress-text">0% mastered</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

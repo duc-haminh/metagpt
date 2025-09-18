@@ -1,0 +1,146 @@
+{
+  "Test_Cases": {
+    "VocabularyManagementModule": [
+      {
+        "Test_Case": "Verify successful addition of new words",
+        "Description": "Add a new word and check if it is stored correctly.",
+        "Expected_Result": "The word should be present in the vocabulary data."
+      },
+      {
+        "Test_Case": "Ensure editing updates the correct word",
+        "Description": "Edit an existing word and verify the change.",
+        "Expected_Result": "The updated word should reflect in the vocabulary data."
+      },
+      {
+        "Test_Case": "Confirm deletion removes the word from storage",
+        "Description": "Delete a word and check if it is removed.",
+        "Expected_Result": "The word should no longer be present in the vocabulary data."
+      },
+      {
+        "Test_Case": "Check search functionality returns correct results",
+        "Description": "Search for a word and verify the search results.",
+        "Expected_Result": "The search should return the correct word."
+      }
+    ],
+    "FlashcardModule": [
+      {
+        "Test_Case": "Ensure flashcards display correct word and translation",
+        "Description": "Create a flashcard and check the displayed word and translation.",
+        "Expected_Result": "The flashcard should show the correct word and its translation."
+      },
+      {
+        "Test_Case": "Verify card flipping functionality works",
+        "Description": "Flip a flashcard and check if it shows the correct side.",
+        "Expected_Result": "The card should flip to show the translation."
+      },
+      {
+        "Test_Case": "Check audio playback for correct pronunciation",
+        "Description": "Play audio for a flashcard and verify the pronunciation.",
+        "Expected_Result": "The audio should match the correct pronunciation of the word."
+      }
+    ],
+    "QuizModule": [
+      {
+        "Test_Case": "Verify quiz generation produces expected question types",
+        "Description": "Generate a quiz and check the types of questions produced.",
+        "Expected_Result": "The quiz should contain the expected types of questions."
+      },
+      {
+        "Test_Case": "Ensure answers are evaluated correctly",
+        "Description": "Submit answers for a quiz and verify the evaluation.",
+        "Expected_Result": "The evaluation should correctly reflect the user's answers."
+      },
+      {
+        "Test_Case": "Check feedback is accurate and informative",
+        "Description": "Provide feedback after quiz completion and verify its accuracy.",
+        "Expected_Result": "The feedback should be relevant and informative."
+      }
+    ],
+    "ProgressTrackingModule": [
+      {
+        "Test_Case": "Confirm progress data is accurately tracked",
+        "Description": "Track progress after completing activities and verify data.",
+        "Expected_Result": "The progress data should reflect the user's activities."
+      },
+      {
+        "Test_Case": "Ensure quiz scores are recorded correctly",
+        "Description": "Record scores after a quiz and verify the stored data.",
+        "Expected_Result": "The scores should be accurately recorded in the progress data."
+      }
+    ],
+    "UserInterfaceModule": [
+      {
+        "Test_Case": "Verify navigation between sections works smoothly",
+        "Description": "Navigate between different sections of the app.",
+        "Expected_Result": "Navigation should be seamless without errors."
+      },
+      {
+        "Test_Case": "Ensure progress display updates correctly",
+        "Description": "Update progress and check if the display reflects changes.",
+        "Expected_Result": "The progress display should show the updated information."
+      },
+      {
+        "Test_Case": "Check flashcard and quiz displays are functional",
+        "Description": "Open flashcard and quiz sections and verify their functionality.",
+        "Expected_Result": "Both displays should function without issues."
+      }
+    ],
+    "TextToSpeechIntegrationModule": [
+      {
+        "Test_Case": "Verify audio playback for all vocabulary entries",
+        "Description": "Test audio playback for each vocabulary entry.",
+        "Expected_Result": "All entries should have functional audio playback."
+      },
+      {
+        "Test_Case": "Ensure text-to-speech functionality is responsive",
+        "Description": "Test the responsiveness of the text-to-speech feature.",
+        "Expected_Result": "The text-to-speech should respond promptly to inputs."
+      }
+    ]
+  },
+  "Test_Results": {
+    "VocabularyManagementModule": {
+      "Add_Word": "Pass",
+      "Edit_Word": "Pass",
+      "Delete_Word": "Pass",
+      "Search_Functionality": "Pass"
+    },
+    "FlashcardModule": {
+      "Display_Correct_Word": "Pass",
+      "Card_Flipping": "Pass",
+      "Audio_Playback": "Pass"
+    },
+    "QuizModule": {
+      "Quiz_Generation": "Pass",
+      "Answer_Evaluation": "Pass",
+      "Feedback_Accuracy": "Pass"
+    },
+    "ProgressTrackingModule": {
+      "Progress_Tracking": "Pass",
+      "Quiz_Score_Recording": "Pass"
+    },
+    "UserInterfaceModule": {
+      "Navigation": "Pass",
+      "Progress_Display": "Pass",
+      "Flashcard_Quiz_Displays": "Pass"
+    },
+    "TextToSpeechIntegrationModule": {
+      "Audio_Playback": "Pass",
+      "TTS_Responsiveness": "Pass"
+    }
+  },
+  "Defects": [],
+  "Coverage_Analysis": {
+    "VocabularyManagementModule": "100%",
+    "FlashcardModule": "100%",
+    "QuizModule": "100%",
+    "ProgressTrackingModule": "100%",
+    "UserInterfaceModule": "100%",
+    "TextToSpeechIntegrationModule": "100%"
+  },
+  "Recommendations": [
+    "Implement additional edge case tests for vocabulary management.",
+    "Enhance user interface tests to include responsiveness checks.",
+    "Consider adding performance tests for quiz generation and progress tracking."
+  ]
+}

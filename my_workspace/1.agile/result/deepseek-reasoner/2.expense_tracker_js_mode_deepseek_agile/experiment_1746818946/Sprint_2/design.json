@@ -1,0 +1,57 @@
+{
+  "architecture_description": "Client-side MVC architecture with localStorage persistence and modular UI components. Core system comprises: 1) Expense Manager (CRUD operations) 2) Data Storage Handler (localStorage interface) 3) Dashboard Renderer (chart components) 4) UI Controller (DOM manipulation). Event-driven communication between modules using PubSub pattern.",
+  "class_diagram": "classDiagram\n    class ExpenseManager {\n        +addExpense(expense)\n        +updateExpense(id, newData)\n        +deleteExpense(id)\n        +getByCategory(category)\n    }\n    class DataStorage {\n        +save(key, data)\n        +load(key)\n        +clear()\n    }\n    class DashboardRenderer {\n        +renderPieChart(data)\n        +renderBarChart(data)\n        +updateSummaryView(stats)\n    }\n    class NotificationService {\n        +checkBudgetThresholds()\n        +sendAlert(message)\n    }\n    ExpenseManager -- DataStorage : persists data\n    DashboardRenderer -- ExpenseManager : queries data\n    NotificationService -- ExpenseManager : monitors expenses\n    UIComponents -- ExpenseManager : triggers actions",
+  "data_flow": "1. User interaction (form submit/button click) triggers UI event\n2. ExpenseManager processes CRUD operation\n3. DataStorage saves/loads from localStorage\n4. DashboardRenderer fetches updated data and redraws charts\n5. NotificationService checks budget thresholds after updates\n6. UI components update their visual state through DOM manipulation",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Quick-Add FAB",
+        "behavior": "Floating button that expands expense form modal on click. Uses CSS transitions for smooth appearance."
+      },
+      {
+        "name": "Expense Form Modal",
+        "behavior": "Validates inputs in real-time (amount numeric check, date format). Auto-completes category from existing tags. On submit, dispatches 'expense-added' event."
+      },
+      {
+        "name": "Interactive Dashboard",
+        "behavior": "Switches between chart types using tab buttons. Pie chart segments show tooltip details on hover. Bar chart updates axis labels based on selected time range."
+      },
+      {
+        "name": "Editable Grid",
+        "behavior": "Double-click entries to activate inline editing mode. Delete buttons trigger confirmation dialog. Real-time search filters visible rows."
+      },
+      {
+        "name": "Category Filter Panel",
+        "behavior": "Collapsible sidebar with multi-select checkboxes. Selecting categories triggers live dashboard updates through debounced events."
+      }
+    ]
+  },
+  "state_management": {
+    "persistent_state": "Stored in localStorage as JSON:\n- Expenses array with (id, amount, date, category, tags)\n- Categories/Tags configuration\n- Budget thresholds\n- UI preferences",
+    "volatile_state": "Managed in memory:\n- Current filters/selections\n- Unsaved form drafts\n- Chart rendering options\n- Notification timeout references",
+    "update_mechanism": "Event bus broadcasts state changes:\n- 'data-updated' \u2192 triggers UI refresh\n- 'filter-changed' \u2192 updates dashboard\n- 'budget-exceeded' \u2192 shows browser notification"
+  },
+  "requirements_mapping": {
+    "CRUD_operations": {
+      "implementation": "ExpenseManager class + DataStorage serialization\n- Create: form submission \u2192 localStorage update\n- Read: filterable grid with search\n- Update: inline editing with undo support\n- Delete: soft-delete with archive option"
+    },
+    "UI_components": {
+      "dashboard": "Chart.js integration with responsive redraw\n- Pie chart: category proportions\n- Bar chart: time comparisons\n- Sparklines: budget progress",
+      "forms": "Accessible modal dialog with:\n- Autocomplete categories\n- Date picker\n- Validation feedback\n- Keyboard shortcuts",
+      "navigation": "Sticky header with:\n- Monthly summary badge\n- Quick-add FAB\n- View toggle (chart/table)"
+    },
+    "prd_coverage": {
+      "P0": [
+        "CRUD via ExpenseManager/DataStorage",
+        "Dashboard charts using ChartManager",
+        "Category dropdown with stored values",
+        "LocalStorage integration layer"
+      ],
+      "P1": [
+        "Tag management UI component",
+        "Date filters in ExpenseManager",
+        "Export buttons in grid header"
+      ]
+    }
+  }
+}

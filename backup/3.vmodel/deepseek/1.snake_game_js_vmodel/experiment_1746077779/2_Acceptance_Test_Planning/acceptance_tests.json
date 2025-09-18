@@ -1,0 +1,198 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify snake movement controls using arrow keys",
+      "steps": [
+        "Launch the game",
+        "Press each arrow key (up, down, left, right)",
+        "Observe snake movement direction"
+      ],
+      "expected_result": "Snake changes direction according to the arrow key pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify snake movement controls using WASD keys",
+      "steps": [
+        "Launch the game",
+        "Press each WASD key (W, A, S, D)",
+        "Observe snake movement direction"
+      ],
+      "expected_result": "Snake changes direction according to the WASD key pressed"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify random food generation on the grid",
+      "steps": [
+        "Launch the game",
+        "Observe initial food position",
+        "Move snake to eat food",
+        "Observe new food position"
+      ],
+      "expected_result": "New food appears at a random position on the grid after being eaten"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify snake growth when food is eaten",
+      "steps": [
+        "Launch the game",
+        "Note initial snake length",
+        "Move snake to eat food",
+        "Observe snake length"
+      ],
+      "expected_result": "Snake length increases by one segment after eating food"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify collision detection with walls",
+      "steps": [
+        "Launch the game",
+        "Move snake towards a wall until collision",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to 'game over' state upon wall collision"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify collision detection with self",
+      "steps": [
+        "Launch the game",
+        "Grow snake to at least 4 segments",
+        "Make snake collide with its own body",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to 'game over' state upon self-collision"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify score tracking and display",
+      "steps": [
+        "Launch the game",
+        "Note initial score (0)",
+        "Move snake to eat food",
+        "Observe score display"
+      ],
+      "expected_result": "Score increases by 1 for each food eaten and is displayed correctly"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify game states (start, pause, game over)",
+      "steps": [
+        "Launch the game",
+        "Verify start screen is displayed",
+        "Start game and verify playing state",
+        "Pause game and verify pause screen",
+        "Trigger game over and verify game over screen"
+      ],
+      "expected_result": "Game correctly transitions between all defined states with appropriate UI"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify increasing difficulty as score rises",
+      "steps": [
+        "Launch the game",
+        "Eat multiple food items to increase score",
+        "Observe snake movement speed"
+      ],
+      "expected_result": "Snake movement speed increases as player's score rises"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify visual feedback when food is eaten",
+      "steps": [
+        "Launch the game",
+        "Move snake to eat food",
+        "Observe visual effects"
+      ],
+      "expected_result": "Visual feedback (e.g., flash, particle effect) appears when food is eaten"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify high score tracking",
+      "steps": [
+        "Launch the game",
+        "Play game and achieve a score higher than previous high score",
+        "Observe high score display",
+        "Restart game and verify high score persists"
+      ],
+      "expected_result": "High score is correctly tracked and displayed across game sessions"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Implement snake movement controls (arrow keys/WASD)": [
+        "TC1",
+        "TC2"
+      ],
+      "Random food generation on the grid": [
+        "TC3"
+      ],
+      "Snake growth when food is eaten": [
+        "TC4"
+      ],
+      "Collision detection (walls and self)": [
+        "TC5",
+        "TC6"
+      ],
+      "Score tracking and display": [
+        "TC7"
+      ],
+      "Basic game states (start, pause, game over)": [
+        "TC8"
+      ]
+    },
+    "P1": {
+      "Increasing difficulty as score rises": [
+        "TC9"
+      ],
+      "Visual feedback when food is eaten": [
+        "TC10"
+      ],
+      "High score tracking": [
+        "TC11"
+      ]
+    }
+  },
+  "pass_criteria": {
+    "must_pass": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "should_pass": [
+      "TC9",
+      "TC10",
+      "TC11"
+    ],
+    "acceptance_threshold": "All 'must_pass' test cases must pass, and at least 80% of 'should_pass' test cases must pass"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Edge latest"
+    ],
+    "devices": [
+      "Desktop"
+    ],
+    "screen_resolutions": [
+      "1920x1080",
+      "1366x768"
+    ],
+    "os": [
+      "Windows 10",
+      "macOS latest"
+    ]
+  },
+  "test_data": {
+    "initial_snake_position": "Center of grid",
+    "initial_snake_length": 3,
+    "initial_score": 0,
+    "high_score_data": "Persistent storage for high score tracking"
+  }
+}

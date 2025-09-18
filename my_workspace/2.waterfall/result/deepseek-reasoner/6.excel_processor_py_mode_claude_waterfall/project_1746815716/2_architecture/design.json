@@ -1,0 +1,156 @@
+{
+  "architecture_description": "The system follows a Model-View-Controller pattern with three core components: 1) PySimpleGUI-based UI layer for user interaction 2) pandas-powered data processing engine 3) File management system handling Excel I/O. Components communicate through DataFrame objects with strict type preservation. The architecture supports concurrent file processing through sequential queuing to maintain simplicity.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(path: str) -> Dict[str, DataFrame]",
+        "get_sheet_names() -> List[str]",
+        "get_data(sheet_name: str) -> DataFrame"
+      ],
+      "properties": [
+        "engine: auto-detected (openpyxl/xlrd)",
+        "loaded_data: Dict[str, DataFrame]"
+      ]
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(file_list: List[Dict[str, DataFrame]], axis: int=0) -> DataFrame",
+        "save_merged_file(data: DataFrame, output_path: str)"
+      ],
+      "properties": [
+        "merge_strategy: 'union'|'intersection'"
+      ]
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(data: DataFrame, replacement: str='N/A') -> DataFrame",
+        "skip_nulls(data: DataFrame) -> DataFrame"
+      ],
+      "properties": [
+        "null_threshold: float=0.5"
+      ]
+    },
+    "MainApp": {
+      "methods": [
+        "setup_ui() -> sg.Window",
+        "handle_file_selection(event: str)",
+        "update_preview_table(data: DataFrame)",
+        "trigger_merge_operation()",
+        "apply_null_handling(strategy: str)"
+      ],
+      "properties": [
+        "current_data: Optional[DataFrame]",
+        "loaded_files: List[Dict]",
+        "merged_data: Optional[DataFrame]"
+      ]
+    }
+  },
+  "data_flow": {
+    "steps": [
+      "1. User selects files via UI -> Paths stored in MainApp.loaded_files",
+      "2. ExcelReader processes paths -> Data stored as DataFrames",
+      "3. Data previews sent to UI table via DataFrame.to_numpy() conversion",
+      "4. Merge command triggers ExcelMerger.merge_files() -> Result stored in MainApp.merged_data",
+      "5. Null handling modifies current DataFrame in-place",
+      "6. Final output serialized via pandas ExcelWriter"
+    ],
+    "data_formats": {
+      "ui_to_core": "File paths and operation parameters",
+      "core_to_ui": "Numpy arrays for display, metadata dictionaries"
+    }
+  },
+  "library_dependencies": {
+    "PySimpleGUI": "4.60+ (UI rendering and event loop)",
+    "pandas": "1.3.0+ (DataFrame operations and Excel I/O)",
+    "openpyxl": "3.0.9+ (.xlsx read/write support)",
+    "xlrd": "2.0.1+ (.xls read support)",
+    "numpy": "1.21.0+ (Data conversion for UI table)"
+  },
+  "main_loop": {
+    "structure": [
+      "Initialize MainApp and create UI window",
+      "Event loop:",
+      "  - File selection: Add/remove from loaded_files list",
+      "  - Preview: Display first 1000 rows of selected file",
+      "  - Merge: Concatenate files with axis selection",
+      "  - Null handling: Apply selected strategy to visible data",
+      "  - Auto-update status bar with file count/size",
+      "  - Persistent data storage until explicit clear"
+    ],
+    "performance_measures": {
+      "preview_limit": "1000 rows",
+      "merge_chunk_size": "10 files per batch"
+    }
+  },
+  "state_management": {
+    "state_objects": [
+      {
+        "name": "loaded_files",
+        "type": "List[Dict]",
+        "contents": [
+          "path: str",
+          "size: int",
+          "sheets: List[str]"
+        ]
+      },
+      {
+        "name": "current_data",
+        "type": "Optional[DataFrame]",
+        "lifecycle": "Reset on new file selection"
+      },
+      {
+        "name": "merged_data",
+        "type": "Optional[DataFrame]",
+        "persistence": "Retained until app exit"
+      }
+    ],
+    "state_transitions": {
+      "file_add": "Updates loaded_files list, resets current_data",
+      "merge_complete": "Stores result in merged_data, updates current_data"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Read/display files": "ExcelReader class + UI table",
+      "Basic UI": "MainApp.setup_ui()",
+      "Preview": "update_preview_table() method"
+    },
+    "P1": {
+      "Merge": "ExcelMerger.merge_files()",
+      "Scrollable display": "PySimpleGUI.Table with scrollbars"
+    },
+    "P2": {
+      "Null handling": "NullHandler methods",
+      "Dual format support": "ExcelReader engine autodetection"
+    }
+  },
+  "error_handling": {
+    "strategies": [
+      "Try-except blocks around all file I/O operations",
+      "Pandas-specific error capture during DataFrame operations",
+      "UI validation for file formats before processing",
+      "Error severity levels:",
+      "  - Warnings: Displayed in status bar",
+      "  - Critical: Show popup + abort operation"
+    ],
+    "specific_checks": [
+      "xlrd version compatibility for .xls",
+      "Column mismatch detection during merge",
+      "Memory check before loading large files"
+    ]
+  },
+  "deployment_strategy": {
+    "packaging": "PyInstaller single executable",
+    "dependencies": "Frozen into build via --collect-all flag",
+    "distribution": [
+      "Windows: NSIS installer",
+      "macOS: Signed .app bundle",
+      "Linux: AppImage package"
+    ],
+    "requirements": [
+      "Python 3.9+ runtime",
+      "Read/write permissions in target directory",
+      "50MB disk space minimum"
+    ]
+  }
+}

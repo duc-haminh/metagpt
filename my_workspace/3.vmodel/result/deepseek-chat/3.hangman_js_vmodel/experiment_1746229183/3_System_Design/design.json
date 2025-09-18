@@ -1,0 +1,108 @@
+{
+  "architecture_description": "The Hangman Game is designed as a client-side web application using HTML, CSS, and JavaScript. The architecture follows a modular approach with clear separation of concerns. The main components include: 1) Word Manager for word selection and management, 2) Game Engine for core game logic and state management, 3) UI Controller for handling user interactions and rendering, 4) Score Manager for tracking and persisting scores, and 5) Difficulty Manager for adjusting game difficulty. The application uses the browser's local storage for persisting scores and prefers a predefined word list with optional API fallback for word selection.",
+  "class_diagram": "classDiagram\n    class HangmanGame {\n        -WordManager wordManager\n        -GameEngine gameEngine\n        -UIController uiController\n        -ScoreManager scoreManager\n        -DifficultyManager difficultyManager\n        +startGame()\n        +resetGame()\n    }\n    class WordManager {\n        -words: Array\n        -currentWord: String\n        +getRandomWord(difficulty): String\n        +setWordSource(source)\n    }\n    class GameEngine {\n        -currentWord: String\n        -guessedLetters: Array\n        -incorrectGuesses: Number\n        -maxIncorrectGuesses: Number\n        +guessLetter(letter): Boolean\n        +checkWin(): Boolean\n        +checkLose(): Boolean\n        +getGameState(): Object\n    }\n    class UIController {\n        -hangmanVisual: SVG\n        -wordDisplay: HTMLElement\n        -keyboard: HTMLElement\n        -messageDisplay: HTMLElement\n        +updateUI(state)\n        +showWinMessage()\n        +showLoseMessage()\n        +resetUI()\n    }\n    class ScoreManager {\n        -scores: Object\n        +updateScore(result)\n        +getScores(): Object\n        +resetScores()\n    }\n    class DifficultyManager {\n        -currentDifficulty: String\n        +setDifficulty(level)\n        +getDifficulty(): String\n    }\n    HangmanGame --> WordManager\n    HangmanGame --> GameEngine\n    HangmanGame --> UIController\n    HangmanGame --> ScoreManager\n    HangmanGame --> DifficultyManager\n    GameEngine --> WordManager\n    UIController --> GameEngine",
+  "data_flow": "1. Initialization: The HangmanGame initializes all components. WordManager loads words, DifficultyManager sets default difficulty.\n2. Word Selection: When starting a game, HangmanGame requests a word from WordManager based on current difficulty.\n3. User Interaction: Player inputs are captured by UIController and passed to GameEngine for validation.\n4. Game Logic: GameEngine processes the guess, updates game state, and checks win/lose conditions.\n5. UI Update: UIController receives game state updates and renders changes (hangman visual, word display, etc.).\n6. Score Update: When game ends, ScoreManager updates and persists scores based on result.\n7. Reset Flow: On reset, HangmanGame coordinates component resets and initiates new game flow.",
+  "ui_design": {
+    "components": {
+      "header": {
+        "title": "Static text displaying 'Hangman Game'",
+        "scoreDisplay": "Shows current and high scores, updates after each game"
+      },
+      "hangmanVisual": {
+        "type": "SVG-based",
+        "behavior": "Progressively draws hangman parts with each incorrect guess (6 stages total)",
+        "states": [
+          "empty",
+          "head",
+          "body",
+          "left-arm",
+          "right-arm",
+          "left-leg",
+          "right-leg"
+        ]
+      },
+      "wordDisplay": {
+        "type": "Flex container",
+        "behavior": "Shows underscores for unguessed letters, reveals correctly guessed letters in green",
+        "animation": "Letter reveal animation"
+      },
+      "keyboard": {
+        "type": "On-screen keyboard",
+        "behavior": "Buttons for each letter, disabled after selection. Visual feedback for correct/incorrect guesses",
+        "layout": "QWERTY layout, responsive sizing"
+      },
+      "incorrectLetters": {
+        "type": "List display",
+        "behavior": "Shows incorrectly guessed letters in red, updates after each incorrect guess"
+      },
+      "messageDisplay": {
+        "type": "Modal/notification",
+        "behavior": "Shows win/lose messages with the correct word, appears at game end"
+      },
+      "controls": {
+        "playAgain": {
+          "type": "Button",
+          "behavior": "Resets game state while maintaining difficulty and scores"
+        },
+        "difficulty": {
+          "type": "Dropdown",
+          "options": [
+            "Easy",
+            "Medium",
+            "Hard"
+          ],
+          "behavior": "Changes word selection criteria, resets current game"
+        }
+      }
+    },
+    "interactions": {
+      "letterSelection": "Keyboard buttons trigger guess validation, update visual state",
+      "gameEnd": "Disables further guesses, shows end message and play again option",
+      "difficultyChange": "Immediately resets current game with new difficulty setting"
+    }
+  },
+  "state_management": {
+    "gameStates": {
+      "initial": "Fresh load, no active game",
+      "active": "Game in progress with remaining guesses",
+      "won": "Player guessed all letters correctly",
+      "lost": "Player exceeded maximum incorrect guesses"
+    },
+    "persistedData": {
+      "scores": {
+        "storage": "localStorage",
+        "structure": "{ wins: Number, losses: Number, streak: Number }"
+      },
+      "difficulty": {
+        "storage": "localStorage",
+        "default": "Medium"
+      }
+    },
+    "transientData": {
+      "currentWord": "Stored during active game only",
+      "guessedLetters": "Reset with each new game",
+      "incorrectGuesses": "Reset with each new game"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Word selection": "Handled by WordManager with predefined list",
+      "Letter guessing": "UIController captures input, GameEngine validates",
+      "Hangman visual": "UIController manages SVG rendering in 6 stages",
+      "Incorrect guesses limit": "GameEngine tracks and enforces 6-guess limit",
+      "Correct letters display": "UIController updates word display with green letters",
+      "Incorrect letters display": "UIController maintains red-letter list",
+      "Win/lose conditions": "GameEngine checks complete word or guess limit",
+      "Play again option": "HangmanGame coordinates full reset"
+    },
+    "P1": {
+      "Score tracking": "ScoreManager persists and updates win/loss records",
+      "Difficulty levels": "DifficultyManager adjusts word selection criteria"
+    },
+    "P2": {
+      "API word fetch": "WordManager can be extended with API source",
+      "Animations": "UIController can implement CSS animations",
+      "Sound effects": "Can be added to UIController interaction handlers"
+    }
+  }
+}

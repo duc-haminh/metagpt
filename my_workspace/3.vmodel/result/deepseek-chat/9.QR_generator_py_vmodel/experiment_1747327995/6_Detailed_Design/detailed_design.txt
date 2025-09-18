@@ -1,0 +1,507 @@
+{
+  "component_specs": {
+    "UI Controller": {
+      "description": "Manages all user interface elements and serves as the main entry point for user interactions. Coordinates communication between all other components.",
+      "functions": [
+        "Initialize and manage main application window",
+        "Handle user events and delegate to appropriate components",
+        "Display preview and status updates",
+        "Coordinate batch processing workflow",
+        "Display error messages to user"
+      ],
+      "dependencies": ["tkinter", "PIL.ImageTk"],
+      "methods": {
+        "update_preview": "Updates the preview area with new QR code image",
+        "show_status": "Displays operation status or error messages",
+        "get_user_input": "Retrieves text input from UI field",
+        "get_custom_params": "Retrieves current customization parameters from UI controls"
+      }
+    },
+    "User Input Processor": {
+      "description": "Receives raw input from UI Controller, validates it, and passes validated data to QR Code Generator Core.",
+      "functions": [
+        "Validate text/URL input",
+        "Check length constraints",
+        "Verify character encoding",
+        "Return validation results"
+      ],
+      "dependencies": ["urllib.parse", "re"],
+      "methods": {
+        "validate_input": {
+          "params": "input_text: str",
+          "returns": "{'valid': bool, 'message': str}"
+        },
+        "sanitize_input": "Removes problematic characters if possible"
+      }
+    },
+    "Customization Manager": {
+      "description": "Handles all customization parameters (size, colors, error correction) and provides them to QR generation process.",
+      "functions": [
+        "Store current customization settings",
+        "Validate color values",
+        "Convert color representations",
+        "Manage error correction levels"
+      ],
+      "dependencies": ["PIL.ImageColor"],
+      "methods": {
+        "set_size": "Sets QR code dimensions in pixels",
+        "set_colors": "Sets foreground and background colors",
+        "set_error_correction": "Sets error correction level (L/M/Q/H)",
+        "get_params": "Returns all current parameters"
+      },
+      "parameters": {
+        "size_range": [100, 1000],
+        "color_formats": ["hex", "rgb", "color_name"],
+        "error_levels": ["L", "M", "Q", "H"]
+      }
+    },
+    "QR Code Generator Core": {
+      "description": "Core component that generates QR codes using qrcode library, applying customization parameters and error correction levels.",
+      "functions": [
+        "Generate QR code matrix",
+        "Apply size scaling",
+        "Apply color customization",
+        "Handle error correction",
+        "Convert to image format"
+      ],
+      "dependencies": ["qrcode", "PIL.Image"],
+      "methods": {
+        "generate_qr": {
+          "params": "text: str, size: int, fill_color: str, back_color: str, error_level: str",
+          "returns": "PIL.Image object"
+        },
+        "apply_customization": "Internal method to apply colors and sizing"
+      }
+    },
+    "Preview Handler": {
+      "description": "Manages the real-time preview functionality, receiving generated QR images and preparing them for display.",
+      "functions": [
+        "Downscale generated QR codes for preview",
+        "Maintain aspect ratio",
+        "Convert to Tkinter-compatible format",
+        "Cache preview images"
+      ],
+      "dependencies": ["PIL.ImageTk", "PIL.ImageOps"],
+      "methods": {
+        "generate_preview": {
+          "params": "qr_image: PIL.Image, max_size: int",
+          "returns": "ImageTk.PhotoImage"
+        },
+        "clear_cache": "Clears cached preview images"
+      }
+    },
+    "File Exporter": {
+      "description": "Handles saving QR codes in various formats (PNG, JPG, SVG) with proper formatting and file operations.",
+      "functions": [
+        "Save image in multiple formats",
+        "Handle file system operations",
+        "Validate output paths",
+        "Maintain image quality settings"
+      ],
+      "dependencies": ["PIL.Image", "os.path", "svgwrite"],
+      "methods": {
+        "export_image": {
+          "params": "image: PIL.Image, file_path: str, format: str, quality: int",
+          "returns": "{'success': bool, 'message': str}"
+        },
+        "validate_path": "Checks if path is writable"
+      },
+      "supported_formats": ["PNG", "JPEG", "SVG"]
+    },
+    "Batch Processor": {
+      "description": "Manages batch generation workflow including file input parsing, progress tracking, and coordinating multiple generation/save operations.",
+      "functions": [
+        "Parse input files (CSV/JSON)",
+        "Coordinate batch generation",
+        "Track progress",
+        "Handle errors gracefully",
+        "Generate reports"
+      ],
+      "dependencies": ["csv", "json", "os"],
+      "methods": {
+        "process_batch": {
+          "params": "input_file: str, output_dir: str, format: str",
+          "returns": "{'total': int, 'success': int, 'errors': list}"
+        },
+        "parse_input_file": "Reads and validates batch input file"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "qr_generation": {
+      "description": "Detailed QR code generation with customization",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create QRCode object",
+          "details": "qr = qrcode.QRCode(version=None, error_correction=getattr(qrcode.constants, error_level))"
+        },
+        {
+          "step": 2,
+          "action": "Add input data",
+          "details": "qr.add_data(input_text)"
+        },
+        {
+          "step": 3,
+          "action": "Generate QR matrix",
+          "details": "qr.make(fit=True)"
+        },
+        {
+          "step": 4,
+          "action": "Create base image",
+          "details": "img = qr.make_image(fill_color=fill_color, back_color=back_color)"
+        },
+        {
+          "step": 5,
+          "action": "Resize image",
+          "details": "img = img.resize((size, size), Image.NEAREST)"
+        },
+        {
+          "step": 6,
+          "action": "Return image object",
+          "details": "return img"
+        }
+      ],
+      "error_handling": {
+        "invalid_colors": "Fallback to default black/white",
+        "size_too_small": "Enforce minimum size",
+        "data_too_large": "Suggest higher error correction level"
+      }
+    },
+    "input_validation": {
+      "description": "Detailed user input validation",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Check empty input",
+          "details": "if not input_text.strip(): return {'valid': False, 'message': 'Input cannot be empty'}"
+        },
+        {
+          "step": 2,
+          "action": "Check maximum length",
+          "details": "if len(input_text) > 2953: return {'valid': False, 'message': 'Input too long for QR code'}"
+        },
+        {
+          "step": 3,
+          "action": "Validate URL format if detected",
+          "details": "if input_text.startswith(('http://', 'https://')) and not valid_url(input_text): return {'valid': False, 'message': 'Invalid URL format'}"
+        },
+        {
+          "step": 4,
+          "action": "Check character encoding",
+          "details": "Try encoding to UTF-8, return error if fails"
+        },
+        {
+          "step": 5,
+          "action": "Return success",
+          "details": "return {'valid': True, 'message': ''}"
+        }
+      ]
+    },
+    "batch_processing": {
+      "description": "Detailed batch QR code generation from file",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Validate input file",
+          "details": "Check file exists and is readable, check extension (.csv/.json)"
+        },
+        {
+          "step": 2,
+          "action": "Parse file based on format",
+          "details": "CSV: Read rows with expected columns; JSON: Parse structured data"
+        },
+        {
+          "step": 3,
+          "action": "Validate output directory",
+          "details": "Check exists and writable, create if needed"
+        },
+        {
+          "step": 4,
+          "action": "Process each record",
+          "details": "For each record: validate input, generate QR, save with unique filename"
+        },
+        {
+          "step": 5,
+          "action": "Handle errors",
+          "details": "Log errors but continue with next record"
+        },
+        {
+          "step": 6,
+          "action": "Generate report",
+          "details": "Count successes/failures, list errors, save to log file"
+        }
+      ],
+      "file_formats": {
+        "CSV": "Expected columns: text,filename[,size,color1,color2,error_level]",
+        "JSON": "Array of objects with same fields as CSV columns"
+      }
+    },
+    "preview_handling": {
+      "description": "Detailed real-time preview generation",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Check for cached preview",
+          "details": "If parameters unchanged, return cached image"
+        },
+        {
+          "step": 2,
+          "action": "Generate downsized version",
+          "details": "Calculate dimensions to fit preview area while maintaining aspect ratio"
+        },
+        {
+          "step": 3,
+          "action": "Convert to Tkinter format",
+          "details": "ImageTk.PhotoImage(image.resize(preview_size))"
+        },
+        {
+          "step": 4,
+          "action": "Update cache",
+          "details": "Store current parameters and generated preview"
+        },
+        {
+          "step": 5,
+          "action": "Return preview image",
+          "details": "Return PhotoImage object for UI display"
+        }
+      ],
+      "performance": "Preview size limited to 300x300px for responsiveness"
+    },
+    "file_export": {
+      "description": "Detailed file export process",
+      "formats": {
+        "PNG": {
+          "steps": [
+            "Set compression level",
+            "Save with PIL using optimize=True"
+          ],
+          "options": {
+            "compress_level": 6,
+            "optimize": true
+          }
+        },
+        "JPEG": {
+          "steps": [
+            "Convert to RGB if needed",
+            "Set quality parameter (75-95)",
+            "Save with PIL"
+          ],
+          "options": {
+            "quality": 85,
+            "optimize": true
+          }
+        },
+        "SVG": {
+          "steps": [
+            "Convert QR matrix to SVG paths",
+            "Apply colors",
+            "Save with svgwrite"
+          ],
+          "options": {
+            "scaling": "preserveAspectRatio"
+          }
+        }
+      },
+      "error_handling": {
+        "path_validation": "Check write permissions, disk space",
+        "format_support": "Verify requested format is supported",
+        "fallback": "Attempt PNG if preferred format fails"
+      }
+    }
+  },
+  "data_structures": {
+    "QRGenerationParams": {
+      "description": "Structure holding all parameters for QR code generation",
+      "fields": {
+        "input_text": {"type": "str", "constraints": "1-2953 characters"},
+        "size": {"type": "int", "range": [100, 1000], "default": 300},
+        "fill_color": {"type": "str", "formats": ["hex", "rgb", "color_name"], "default": "#000000"},
+        "back_color": {"type": "str", "formats": ["hex", "rgb", "color_name"], "default": "#FFFFFF"},
+        "error_level": {"type": "str", "options": ["L", "M", "Q", "H"], "default": "M"}
+      }
+    },
+    "ValidationResult": {
+      "description": "Result structure from input validation",
+      "fields": {
+        "valid": {"type": "bool"},
+        "message": {"type": "str"},
+        "suggestions": {"type": "list[str]", "optional": true}
+      }
+    },
+    "BatchRecord": {
+      "description": "Single record for batch processing",
+      "fields": {
+        "text": {"type": "str"},
+        "output_filename": {"type": "str"},
+        "size": {"type": "int", "optional": true},
+        "fill_color": {"type": "str", "optional": true},
+        "back_color": {"type": "str", "optional": true},
+        "error_level": {"type": "str", "optional": true}
+      }
+    },
+    "ExportResult": {
+      "description": "Result structure from file export",
+      "fields": {
+        "success": {"type": "bool"},
+        "message": {"type": "str"},
+        "file_path": {"type": "str", "optional": true},
+        "file_size": {"type": "int", "optional": true}
+      }
+    },
+    "BatchResult": {
+      "description": "Result structure from batch processing",
+      "fields": {
+        "total": {"type": "int"},
+        "success": {"type": "int"},
+        "errors": {"type": "list[dict]"},
+        "output_directory": {"type": "str"}
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "user_interface": {
+      "input_section": {
+        "text_entry": {
+          "type": "Text widget",
+          "validation": "Real-time validation indicators",
+          "placeholder": "Enter text or URL"
+        },
+        "validation_display": {
+          "type": "Label",
+          "states": {
+            "valid": "Green check icon",
+            "invalid": "Red X with error message"
+          }
+        }
+      },
+      "customization_controls": {
+        "size_slider": {
+          "type": "Scale widget",
+          "range": [100, 1000],
+          "step": 10,
+          "default": 300
+        },
+        "color_pickers": {
+          "foreground": {
+            "type": "Color chooser",
+            "default": "#000000"
+          },
+          "background": {
+            "type": "Color chooser",
+            "default": "#FFFFFF"
+          }
+        },
+        "error_correction": {
+          "type": "Option menu",
+          "options": [
+            {"value": "L", "label": "Low (7%)"},
+            {"value": "M", "label": "Medium (15%)", "default": true},
+            {"value": "Q", "label": "Quartile (25%)"},
+            {"value": "H", "label": "High (30%)"}
+          ]
+        }
+      },
+      "action_buttons": {
+        "generate": {
+          "type": "Button",
+          "states": {
+            "normal": "Generate QR Code",
+            "disabled": "Enter text first"
+          }
+        },
+        "save": {
+          "type": "Button",
+          "states": {
+            "normal": "Save QR Code...",
+            "disabled": "Generate QR first"
+          }
+        },
+        "batch": {
+          "type": "Button",
+          "label": "Batch Process..."
+        }
+      },
+      "preview_area": {
+        "type": "Canvas",
+        "size": "300x300px",
+        "features": [
+          "Centered display",
+          "Aspect ratio preservation",
+          "Placeholder when empty"
+        ]
+      },
+      "status_bar": {
+        "type": "Label",
+        "features": [
+          "Operation progress",
+          "Success messages",
+          "Error display"
+        ]
+      }
+    },
+    "file_interface": {
+      "single_export": {
+        "save_dialog": {
+          "title": "Save QR Code",
+          "file_types": [
+            {"name": "PNG", "extensions": ["png"]},
+            {"name": "JPEG", "extensions": ["jpg", "jpeg"]},
+            {"name": "SVG", "extensions": ["svg"]}
+          ],
+          "default_extension": ".png"
+        },
+        "options": {
+          "JPEG_quality": {
+            "type": "Slider",
+            "range": [50, 100],
+            "default": 85
+          }
+        }
+      },
+      "batch_interface": {
+        "input_dialog": {
+          "title": "Select Batch Input File",
+          "file_types": [
+            {"name": "CSV", "extensions": ["csv"]},
+            {"name": "JSON", "extensions": ["json"]}
+          ]
+        },
+        "output_dialog": {
+          "title": "Select Output Directory",
+          "must_exist": false
+        },
+        "format_selection": {
+          "type": "Option menu",
+          "options": ["PNG", "JPEG", "SVG"],
+          "default": "PNG"
+        }
+      }
+    },
+    "system_interface": {
+      "qr_generation": {
+        "method": "generate_qr",
+        "parameters": {
+          "input_text": {"type": "str", "required": true},
+          "size": {"type": "int", "default": 300},
+          "fill_color": {"type": "str", "default": "#000000"},
+          "back_color": {"type": "str", "default": "#FFFFFF"},
+          "error_level": {"type": "str", "default": "M"}
+        },
+        "returns": {
+          "success": {"type": "PIL.Image"},
+          "error": {"type": "Exception"}
+        }
+      },
+      "file_export": {
+        "method": "export_image",
+        "parameters": {
+          "image": {"type": "PIL.Image", "required": true},
+          "file_path": {"type": "str", "required": true},
+          "format_type": {"type": "str", "options": ["PNG", "JPEG", "SVG"], "required": true},
+          "quality": {"type": "int", "range": [50, 100], "default": 85}
+        },
+        "returns": {
+          "success": {"type": "bool"},
+          "message": {"type": "str"},
+          "file_path": {"type": "str", "optional":

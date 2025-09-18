@@ -1,0 +1,255 @@
+{
+  "architecture_description": "The architecture follows a component-based design with clear separation of concerns. The GameManager orchestrates the overall game flow, managing states and coordinating between the GameBoard (which handles the grid and piece placement) and Tetrimino objects (which represent the falling pieces). Pygame handles rendering and input, while the game logic is encapsulated in discrete classes.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing the piece's shape",
+        "color": "RGB tuple for piece color",
+        "position": "{x, y} coordinates on grid",
+        "rotation": "Current rotation state (0-3)"
+      },
+      "methods": [
+        "rotate() - handles piece rotation",
+        "move(dx, dy) - changes position",
+        "get_rotated_shape() - returns shape after rotation"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing occupied cells",
+        "width": "Number of columns (typically 10)",
+        "height": "Number of rows (typically 20)",
+        "current_piece": "Active Tetrimino instance"
+      },
+      "methods": [
+        "is_valid_position() - checks if piece fits",
+        "place_piece() - locks piece into grid",
+        "clear_lines() - checks for completed lines"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current player score",
+        "level": "Current game level",
+        "game_state": "Enum: MENU, PLAYING, PAUSED, GAME_OVER",
+        "next_piece": "Next Tetrimino to appear"
+      },
+      "methods": [
+        "start_game() - initializes new game",
+        "pause_game() - toggles pause state",
+        "update_score() - handles scoring"
+      ]
+    }
+  },
+  "data_flow": {
+    "initialization": "GameManager initializes GameBoard and first Tetrimino",
+    "game_loop": {
+      "input": "Keyboard events \u2192 GameManager \u2192 GameBoard/Tetrimino",
+      "movement": "Tetrimino position updates \u2192 GameBoard collision check",
+      "placement": "When piece lands \u2192 GameBoard updates grid \u2192 GameManager checks for line clears",
+      "scoring": "Line clears \u2192 GameManager updates score/level"
+    },
+    "rendering": "GameBoard and GameManager provide data \u2192 Pygame renders"
+  },
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "color_depth": 32,
+    "event_handling": {
+      "keyboard": {
+        "left": "Move piece left",
+        "right": "Move piece right",
+        "up": "Rotate piece",
+        "space": "Hard drop",
+        "p": "Pause game"
+      },
+      "mouse": "Used for menu buttons"
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "1. Handle input events",
+      "2. Update game state (move current piece if time elapsed)",
+      "3. Check for collisions - if collision detected, lock piece",
+      "4. Check for completed lines - clear and update score",
+      "5. Spawn new piece if needed",
+      "6. Check for game over condition",
+      "7. Render all game elements"
+    ],
+    "timing": {
+      "fall_speed": "Initial speed: 1 cell per second, increases with level",
+      "movement_delay": "Short delay between repeated key presses"
+    }
+  },
+  "state_management": {
+    "states": {
+      "MENU": "Displays start button and title",
+      "PLAYING": "Normal gameplay",
+      "PAUSED": "Freezes game, shows resume button",
+      "GAME_OVER": "Shows score and reset button"
+    },
+    "transitions": {
+      "MENU \u2192 PLAYING": "Start button click",
+      "PLAYING \u2192 PAUSED": "P key press",
+      "PAUSED \u2192 PLAYING": "P key press",
+      "PLAYING \u2192 GAME_OVER": "Piece reaches top",
+      "GAME_OVER \u2192 MENU": "Reset button click"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Game grid": "GameBoard.grid",
+      "Tetrimino movement": "Tetrimino.move() + GameBoard checks",
+      "Rotation": "Tetrimino.rotate()",
+      "Collision detection": "GameBoard.is_valid_position()",
+      "Line clearing": "GameBoard.clear_lines()",
+      "Scoring": "GameManager.update_score()"
+    },
+    "P1": {
+      "Game states": "GameManager.game_state",
+      "Next piece preview": "GameManager.next_piece"
+    }
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        255
+      ]
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        255,
+        0
+      ]
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        128,
+        0,
+        128
+      ]
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        165,
+        0
+      ]
+    },
+    "J": {
+      "shape": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        0,
+        255
+      ]
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        0
+      ]
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        0,
+        0
+      ]
+    }
+  },
+  "scoring_system": {
+    "rules": [
+      "1 line: 100 points",
+      "2 lines: 300 points",
+      "3 lines: 500 points",
+      "4 lines: 800 points"
+    ],
+    "level_increase": "Every 10 lines cleared increases level",
+    "speed_increase": "Fall speed increases with level"
+  }
+}

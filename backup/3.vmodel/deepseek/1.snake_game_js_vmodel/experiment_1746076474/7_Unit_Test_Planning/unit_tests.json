@@ -1,0 +1,257 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-GAME-01",
+      "description": "Test Game initialization",
+      "steps": [
+        "Initialize Game object",
+        "Verify initial state is START",
+        "Verify score is 0",
+        "Verify difficulty is set to default value"
+      ],
+      "expected": "Game initializes with START state, score 0, and default difficulty"
+    },
+    {
+      "id": "TC-GAME-02",
+      "description": "Test game state transitions",
+      "steps": [
+        "Initialize Game object",
+        "Call start()",
+        "Verify state transitions to PLAYING",
+        "Call pause()",
+        "Verify state transitions to PAUSED",
+        "Call gameOver()",
+        "Verify state transitions to GAME_OVER",
+        "Call reset()",
+        "Verify state returns to START"
+      ],
+      "expected": "Game correctly transitions between all states"
+    },
+    {
+      "id": "TC-SNAKE-01",
+      "description": "Test snake movement",
+      "steps": [
+        "Initialize Snake with initial position and direction",
+        "Call move()",
+        "Verify head position updates correctly based on direction",
+        "Verify body segments follow head"
+      ],
+      "expected": "Snake moves correctly in specified direction"
+    },
+    {
+      "id": "TC-SNAKE-02",
+      "description": "Test snake growth",
+      "steps": [
+        "Initialize Snake",
+        "Call grow()",
+        "Call move()",
+        "Verify length increases by 1",
+        "Call move() again",
+        "Verify length remains increased"
+      ],
+      "expected": "Snake grows correctly when grow() is called"
+    },
+    {
+      "id": "TC-SNAKE-03",
+      "description": "Test direction changes",
+      "steps": [
+        "Initialize Snake moving RIGHT",
+        "Call changeDirection(UP)",
+        "Verify direction changes to UP",
+        "Call changeDirection(DOWN)",
+        "Verify direction changes to DOWN",
+        "Call changeDirection(LEFT) while moving RIGHT",
+        "Verify direction does not change (invalid opposite direction)"
+      ],
+      "expected": "Snake direction changes correctly and rejects invalid changes"
+    },
+    {
+      "id": "TC-SNAKE-04",
+      "description": "Test collision detection",
+      "steps": [
+        "Initialize Snake at grid boundary",
+        "Call checkCollision() with wall position",
+        "Verify WALL collision detected",
+        "Initialize Snake with overlapping body segments",
+        "Call checkCollision()",
+        "Verify SELF collision detected",
+        "Initialize Snake with head at food position",
+        "Call checkCollision() with food position",
+        "Verify FOOD collision detected",
+        "Initialize Snake in open space",
+        "Call checkCollision() with non-overlapping food",
+        "Verify NONE returned"
+      ],
+      "expected": "All collision types correctly detected"
+    },
+    {
+      "id": "TC-FOOD-01",
+      "description": "Test food generation",
+      "steps": [
+        "Initialize Food with empty snake body",
+        "Call generate()",
+        "Verify position is within grid bounds",
+        "Initialize Food with snake body occupying all but one cell",
+        "Call generate()",
+        "Verify food generates in the only available cell"
+      ],
+      "expected": "Food generates in valid positions and avoids snake body"
+    },
+    {
+      "id": "TC-GRID-01",
+      "description": "Test grid coordinate conversion",
+      "steps": [
+        "Initialize Grid with known dimensions",
+        "Convert grid coordinates to pixel positions",
+        "Verify correct pixel positions returned",
+        "Convert pixel positions back to grid coordinates",
+        "Verify original grid coordinates returned"
+      ],
+      "expected": "Grid correctly converts between coordinate systems"
+    },
+    {
+      "id": "TC-UI-01",
+      "description": "Test input handling",
+      "steps": [
+        "Simulate keyboard input events",
+        "Call handleInput()",
+        "Verify inputQueue contains correct events",
+        "Verify events are processed in correct order"
+      ],
+      "expected": "Input events correctly captured and queued"
+    },
+    {
+      "id": "TC-UI-02",
+      "description": "Test rendering",
+      "steps": [
+        "Initialize UIController with known game state",
+        "Call render() with PLAYING state",
+        "Verify display updates correctly",
+        "Call render() with GAME_OVER state",
+        "Verify game over screen displayed"
+      ],
+      "expected": "UI renders correct elements for each game state"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "TC-GAME-01",
+      "TC-GAME-02"
+    ],
+    "Snake": [
+      "TC-SNAKE-01",
+      "TC-SNAKE-02",
+      "TC-SNAKE-03",
+      "TC-SNAKE-04"
+    ],
+    "Food": [
+      "TC-FOOD-01"
+    ],
+    "Grid": [
+      "TC-GRID-01"
+    ],
+    "UIController": [
+      "TC-UI-01",
+      "TC-UI-02"
+    ]
+  },
+  "pass_criteria": {
+    "requirements": [
+      "All test cases execute without errors",
+      "All expected results match actual results",
+      "100% component coverage achieved",
+      "All boundary conditions tested",
+      "All error conditions handled appropriately"
+    ],
+    "metrics": [
+      "100% test case pass rate",
+      "100% code coverage of component interfaces",
+      "All edge cases verified"
+    ]
+  },
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": [
+      "JavaScript/TypeScript runtime (Node.js or browser)",
+      "Unit testing framework (Jest, Mocha, etc.)",
+      "Mocking library for dependencies"
+    ],
+    "dependencies": [
+      "All component implementations available",
+      "Test doubles for external dependencies"
+    ]
+  },
+  "test_data": {
+    "Snake": [
+      {
+        "description": "Initial snake position",
+        "body": [
+          {
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "direction": "RIGHT"
+      },
+      {
+        "description": "Snake at grid boundary",
+        "body": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "direction": "LEFT"
+      },
+      {
+        "description": "Snake with self-intersection",
+        "body": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "direction": "UP"
+      }
+    ],
+    "Food": [
+      {
+        "description": "Food at known position",
+        "position": {
+          "x": 10,
+          "y": 10
+        }
+      }
+    ],
+    "Grid": [
+      {
+        "description": "Standard 20x20 grid",
+        "width": 20,
+        "height": 20,
+        "cellSize": 20
+      }
+    ],
+    "GameStates": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ]
+  }
+}

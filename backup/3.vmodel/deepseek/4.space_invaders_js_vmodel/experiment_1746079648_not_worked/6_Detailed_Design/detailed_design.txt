@@ -1,0 +1,452 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Core game orchestrator managing the game loop and state transitions",
+      "subcomponents": {
+        "GameStateController": {
+          "states": ["MENU", "PLAYING", "PAUSED", "GAME_OVER", "LEVEL_TRANSITION"],
+          "transitions": {
+            "start_game": "MENU → PLAYING",
+            "pause": "PLAYING → PAUSED",
+            "resume": "PAUSED → PLAYING",
+            "player_death": "PLAYING → (check lives) → GAME_OVER or LEVEL_TRANSITION",
+            "restart": "GAME_OVER → MENU"
+          }
+        },
+        "GameLoop": {
+          "frame_rate": 60,
+          "execution_order": [
+            "process_input",
+            "update_entities",
+            "detect_collisions",
+            "handle_state_changes",
+            "render_frame"
+          ],
+          "time_handling": "Delta-time calculation for frame-independent movement"
+        }
+      }
+    },
+    "PlayerController": {
+      "description": "Handles all player-related functionality",
+      "subcomponents": {
+        "InputHandler": {
+          "keyboard_mappings": {
+            "ArrowLeft": "move_left",
+            "ArrowRight": "move_right",
+            "Space": "shoot",
+            "KeyP": "toggle_pause",
+            "Enter": "confirm"
+          },
+          "touch_controls": {
+            "left_zone": "move_left",
+            "right_zone": "move_right",
+            "shoot_button": "shoot"
+          },
+          "deadzone": 0.2
+        },
+        "ShipMovement": {
+          "speed": 300,
+          "bounds": {
+            "left": 0,
+            "right": 800
+          },
+          "acceleration": 1500,
+          "deceleration": 2000
+        },
+        "ShootingMechanics": {
+          "cooldown": 0.5,
+          "bullet_offset": 20,
+          "max_bullets": 3
+        }
+      }
+    },
+    "AlienFleetManager": {
+      "description": "Manages alien formation, movement, and shooting",
+      "subcomponents": {
+        "FormationController": {
+          "grid_size": {
+            "rows": 5,
+            "columns": 11
+          },
+          "spacing": {
+            "horizontal": 50,
+            "vertical": 40
+          },
+          "start_position": {
+            "x": 150,
+            "y": 100
+          }
+        },
+        "MovementPatterns": {
+          "base_speed": 30,
+          "horizontal_step": 20,
+          "vertical_step": 30,
+          "edge_margin": 50,
+          "speed_increase_per_alien": 0.5,
+          "speed_increase_per_level": 0.2
+        },
+        "AlienShooting": {
+          "base_frequency": 1.0,
+          "frequency_reduction_per_level": 0.05,
+          "min_frequency": 0.2,
+          "bullet_speed": 150
+        }
+      }
+    },
+    "BulletManager": {
+      "description": "Manages all bullet entities in the game",
+      "subcomponents": {
+        "PlayerBullets": {
+          "pool_size": 20,
+          "speed": -400,
+          "dimensions": {
+            "width": 4,
+            "height": 12
+          }
+        },
+        "AlienBullets": {
+          "pool_size": 50,
+          "speed": 200,
+          "dimensions": {
+            "width": 6,
+            "height": 16
+          }
+        },
+        "BulletPool": {
+          "initialization": "Pre-allocate all bullet objects at game start",
+          "recycling": "Mark bullets as inactive rather than destroying"
+        }
+      }
+    },
+    "CollisionSystem": {
+      "description": "Handles all collision detection and resolution",
+      "subcomponents": {
+        "AABBChecker": {
+          "check_frequency": "Every frame",
+          "optimizations": "Spatial partitioning for broad phase"
+        },
+        "HitDetection": {
+          "collision_types": [
+            "player_bullet-alien",
+            "alien_bullet-player",
+            "bullet-bunker",
+            "alien-bottom_boundary"
+          ]
+        },
+        "EventDispatcher": {
+          "events": [
+            "alien_destroyed",
+            "player_hit",
+            "bunker_damaged",
+            "ufo_destroyed"
+          ]
+        }
+      }
+    },
+    "ScoreManager": {
+      "description": "Manages scoring and player lives",
+      "subcomponents": {
+        "ScoreTracker": {
+          "alien_values": {
+            "top_row": 30,
+            "middle_rows": 20,
+            "bottom_row": 10,
+            "ufo": [50, 100, 150]
+          },
+          "combo_system": "Multiplier for consecutive hits"
+        },
+        "LivesTracker": {
+          "initial_lives": 3,
+          "respawn_delay": 2.0
+        },
+        "HighScore": {
+          "storage_key": "space_invaders_high_score",
+          "persistence": "localStorage"
+        }
+      }
+    },
+    "LevelManager": {
+      "description": "Controls level progression and difficulty",
+      "subcomponents": {
+        "DifficultyScaler": {
+          "parameters": [
+            "alien_speed",
+            "shooting_frequency",
+            "ufo_spawn_chance"
+          ],
+          "curve": "Linear increase per level"
+        },
+        "WaveGenerator": {
+          "alien_types": ["squid", "crab", "octopus"],
+          "formation_patterns": ["classic_grid", "diamond", "staggered"]
+        },
+        "TransitionHandler": {
+          "delay_between_levels": 3.0,
+          "transition_animation": "Screen wipe"
+        }
+      }
+    },
+    "RenderSystem": {
+      "description": "Handles all visual rendering",
+      "subcomponents": {
+        "CanvasRenderer": {
+          "layers": ["background", "bunkers", "entities", "effects"],
+          "resolution": [800, 600]
+        },
+        "UIManager": {
+          "elements": [
+            "score_display",
+            "high_score_display",
+            "lives_counter",
+            "level_indicator",
+            "game_state_messages"
+          ]
+        },
+        "EffectsAnimator": {
+          "effects": [
+            "alien_explosion",
+            "player_explosion",
+            "ufo_explosion",
+            "bunker_damage"
+          ],
+          "duration": 0.5
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "player_movement": {
+      "description": "Handles player ship movement based on input",
+      "steps": [
+        "1. Read input state from InputHandler",
+        "2. Calculate desired velocity based on input direction",
+        "3. Apply acceleration/deceleration",
+        "4. Clamp velocity to maximum speed",
+        "5. Update position using delta-time",
+        "6. Clamp position to screen bounds"
+      ],
+      "pseudocode": "function updatePlayer(dt):\n  if left_key:\n    target_vel_x = -max_speed\n  elif right_key:\n    target_vel_x = max_speed\n  else:\n    target_vel_x = 0\n  \n  current_vel_x = lerp(current_vel_x, target_vel_x, acceleration * dt)\n  position.x += current_vel_x * dt\n  position.x = clamp(position.x, 0, screen_width - ship_width)"
+    },
+    "alien_formation_movement": {
+      "description": "Calculates alien fleet movement",
+      "steps": [
+        "1. Move entire formation horizontally based on current direction",
+        "2. Check if any alien reaches screen edge (plus margin)",
+        "3. If edge reached:\n   a. Move formation down\n   b. Reverse horizontal direction\n   c. Increase speed based on remaining aliens",
+        "4. Check if formation reached bottom (game over condition)",
+        "5. Apply level-based speed multiplier"
+      ],
+      "pseudocode": "function updateAliens(dt):\n  speed = base_speed * (1 + (total_aliens - remaining_aliens) * 0.01) * (1 + level * 0.2)\n  \n  if direction == RIGHT and rightmost_alien.x > screen_width - edge_margin:\n    moveDown()\n    direction = LEFT\n  elif direction == LEFT and leftmost_alien.x < edge_margin:\n    moveDown()\n    direction = RIGHT\n  else:\n    formation.x += speed * direction * dt"
+    },
+    "bullet_management": {
+      "description": "Handles bullet creation and movement",
+      "steps": [
+        "1. For player bullets:\n   a. Check shoot cooldown\n   b. Check max active bullets\n   c. Get inactive bullet from pool\n   d. Position at player ship + offset\n   e. Set velocity upward",
+        "2. For alien bullets:\n   a. Randomly select shooting alien based on frequency\n   b. Get inactive bullet from pool\n   c. Position below alien\n   d. Set velocity downward",
+        "3. Update all active bullets:\n   a. Move based on velocity and delta-time\n   b. Check if out of bounds\n   c. Return to pool if inactive"
+      ],
+      "pseudocode": "function createPlayerBullet():\n  if current_time - last_shot_time < cooldown or active_bullets >= max_bullets:\n    return\n  \n  bullet = getInactiveBullet(POOL_PLAYER)\n  bullet.position = player.position + (0, -offset)\n  bullet.velocity = (0, -speed)\n  activateBullet(bullet)"
+    },
+    "collision_detection": {
+      "description": "Axis-Aligned Bounding Box collision detection",
+      "steps": [
+        "1. Broad phase: Spatial partitioning to reduce checks",
+        "2. Narrow phase: AABB check between potential colliders",
+        "3. For player bullets:\n   a. Check against all aliens\n   b. Check against UFO\n   c. Check against bunkers",
+        "4. For alien bullets:\n   a. Check against player\n   b. Check against bunkers",
+        "5. On collision:\n   a. Mark entities for removal\n   b. Trigger explosion effects\n   c. Notify score system"
+      ],
+      "pseudocode": "function checkCollisions():\n  for bullet in player_bullets:\n    for alien in aliens:\n      if AABB(bullet, alien):\n        destroyAlien(alien)\n        destroyBullet(bullet)\n        addScore(alien.points)\n        break"
+    },
+    "score_management": {
+      "description": "Handles scoring and lives",
+      "steps": [
+        "1. On alien destroyed:\n   a. Add points based on alien type\n   b. Increment combo counter\n   c. Apply combo multiplier",
+        "2. On UFO destroyed:\n   a. Add random UFO points\n   b. Reset combo",
+        "3. On player hit:\n   a. Decrement lives\n   b. Check game over condition\n   c. Trigger respawn sequence",
+        "4. Persist high score when game ends"
+      ],
+      "pseudocode": "function addPoints(points):\n  current_combo += 1\n  multiplier = 1 + (current_combo // 5) * 0.5\n  score += points * multiplier\n  updateHighScore()"
+    },
+    "level_progression": {
+      "description": "Manages level transitions and difficulty",
+      "steps": [
+        "1. Check if all aliens destroyed",
+        "2. Start level transition:\n   a. Show level complete message\n   b. Increment level counter\n   c. Adjust difficulty parameters",
+        "3. Spawn new wave:\n   a. Select formation pattern\n   b. Position aliens\n   c. Reset movement parameters",
+        "4. Randomly spawn UFOs during play"
+      ],
+      "pseudocode": "function startNewLevel():\n  level += 1\n  alien_speed = base_speed * (1 + level * 0.2)\n  shooting_frequency = max(0.2, 1.0 - level * 0.05)\n  spawnAlienWave()"
+    },
+    "game_state_management": {
+      "description": "Handles game state transitions",
+      "steps": [
+        "1. Menu state:\n   a. Show title and controls\n   b. Wait for start input",
+        "2. Playing state:\n   a. Run main game loop\n   b. Handle pause input",
+        "3. Paused state:\n   a. Freeze all entities\n   b. Show pause menu",
+        "4. Game Over state:\n   a. Show score and high score\n   b. Wait for restart input",
+        "5. Level Transition state:\n   a. Show level complete\n   b. Start new level after delay"
+      ],
+      "pseudocode": "function updateGameState():\n  if state == MENU and start_pressed:\n    state = PLAYING\n    resetGame()\n  elif state == PLAYING and lives <= 0:\n    state = GAME_OVER"
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "fields": {
+        "current_state": "Enum[MENU, PLAYING, PAUSED, GAME_OVER, LEVEL_TRANSITION]",
+        "level": "Integer",
+        "score": "Integer",
+        "lives": "Integer",
+        "high_score": "Integer",
+        "time_in_state": "Float"
+      }
+    },
+    "Player": {
+      "fields": {
+        "position": "Vector2",
+        "velocity": "Vector2",
+        "size": "Vector2",
+        "last_shot_time": "Float",
+        "is_active": "Boolean"
+      }
+    },
+    "Alien": {
+      "fields": {
+        "position": "Vector2",
+        "type": "Enum[SQUID, CRAB, OCTOPUS]",
+        "points": "Integer",
+        "animation_frame": "Integer",
+        "is_active": "Boolean"
+      }
+    },
+    "AlienFormation": {
+      "fields": {
+        "aliens": "Array2D[Alien]",
+        "direction": "Enum[LEFT, RIGHT]",
+        "speed": "Float",
+        "position": "Vector2"
+      }
+    },
+    "Bullet": {
+      "fields": {
+        "position": "Vector2",
+        "velocity": "Vector2",
+        "size": "Vector2",
+        "owner": "Enum[PLAYER, ALIEN]",
+        "is_active": "Boolean"
+      }
+    },
+    "BulletPool": {
+      "fields": {
+        "player_bullets": "Array[Bullet]",
+        "alien_bullets": "Array[Bullet]",
+        "active_count": "Integer"
+      }
+    },
+    "CollisionEvent": {
+      "fields": {
+        "type": "Enum[ALIEN_HIT, PLAYER_HIT, UFO_HIT, BUNKER_HIT]",
+        "position": "Vector2",
+        "entity1": "Entity",
+        "entity2": "Entity",
+        "timestamp": "Float"
+      }
+    },
+    "LevelData": {
+      "fields": {
+        "number": "Integer",
+        "alien_speed": "Float",
+        "shooting_frequency": "Float",
+        "ufo_chance": "Float",
+        "formation_type": "String"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "user_input": {
+      "keyboard": {
+        "bindings": {
+          "ArrowLeft": {
+            "action": "move_left",
+            "repeat_delay": 0.2,
+            "repeat_interval": 0.05
+          },
+          "ArrowRight": {
+            "action": "move_right",
+            "repeat_delay": 0.2,
+            "repeat_interval": 0.05
+          },
+          "Space": {
+            "action": "shoot",
+            "prevent_default": true
+          },
+          "KeyP": {
+            "action": "toggle_pause",
+            "prevent_default": true
+          },
+          "Enter": {
+            "action": "confirm",
+            "contexts": ["MENU", "GAME_OVER"]
+          }
+        }
+      },
+      "touch": {
+        "controls": {
+          "left_zone": {
+            "bounds": [0, 0.3, 0, 1],
+            "action": "move_left"
+          },
+          "right_zone": {
+            "bounds": [0.7, 1, 0, 1],
+            "action": "move_right"
+          },
+          "shoot_button": {
+            "position": [0.85, 0.8],
+            "radius": 40,
+            "action": "shoot"
+          }
+        }
+      },
+      "gamepad": {
+        "optional": true,
+        "bindings": {
+          "axis_left_x": {
+            "action": "move_horizontal",
+            "deadzone": 0.2
+          },
+          "button_0": {
+            "action": "shoot"
+          },
+          "button_9": {
+            "action": "toggle_pause"
+          }
+        }
+      }
+    },
+    "rendering": {
+      "canvas": {
+        "dimensions": [800, 600],
+        "context": "2d",
+        "layers": {
+          "background": {
+            "z-index": 0,
+            "clear_color": "#000000"
+          },
+          "game_objects": {
+            "z-index": 1
+          },
+          "effects": {
+            "z-index": 2
+          }
+        }
+      },
+      "dom_overlays": {
+        "score_display": {
+          "element": "#score",
+          "format": "SCORE: {{score}}"
+        },
+        "high_score_display": {
+          "element": "#high-score",
+          "format": "HI-SCORE: {{highScore}}"
+        },
+        "lives_d

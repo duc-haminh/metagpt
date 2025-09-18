@@ -1,0 +1,133 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>English Language Learning App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- Authentication Screen -->
+        <div id="auth-screen" class="screen">
+            <h2>Login or Register</h2>
+            <form id="auth-form">
+                <input type="email" id="email" placeholder="Email" required />
+                <input type="text" id="username" placeholder="Username" required />
+                <input type="password" id="password" placeholder="Password" required />
+                <div class="auth-buttons">
+                    <button type="submit" id="login-btn">Login</button>
+                    <button type="button" id="register-btn">Register</button>
+                </div>
+            </form>
+            <div id="auth-message" class="message"></div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="main-screen" class="screen hidden">
+            <!-- Header / Navigation -->
+            <header>
+                <h1>English Learning App</h1>
+                <div class="user-info">
+                    <span id="user-name"></span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </header>
+
+            <!-- Dashboard / Home -->
+            <section id="dashboard" class="section">
+                <h2>Dashboard</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <h3>Points</h3>
+                        <p id="points-display">0</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Badges</h3>
+                        <div id="badges-container" class="badges"></div>
+                    </div>
+                </div>
+                <div class="leaderboard-section">
+                    <h3>Leaderboard</h3>
+                    <ul id="leaderboard-list"></ul>
+                </div>
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <ul id="activities-list"></ul>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs -->
+            <nav class="bottom-nav">
+                <button data-section="vocabulary" class="nav-btn active">Vocabulary</button>
+                <button data-section="grammar" class="nav-btn">Grammar</button>
+                <button data-section="listening" class="nav-btn">Listening</button>
+                <button data-section="speaking" class="nav-btn">Speaking</button>
+                <button data-section="profile" class="nav-btn">Profile</button>
+            </nav>
+
+            <!-- Sections -->
+            <section id="vocabulary" class="section active-section">
+                <h2>Vocabulary Flashcards</h2>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="vocab-flashcard">
+                        <div class="front">Word</div>
+                        <div class="back">Definition</div>
+                    </div>
+                </div>
+                <div class="vocab-controls">
+                    <button id="prev-vocab">Previous</button>
+                    <button id="next-vocab">Next</button>
+                </div>
+            </section>
+
+            <section id="grammar" class="section hidden">
+                <h2>Grammar Lessons</h2>
+                <div id="grammar-list"></div>
+            </section>
+
+            <section id="listening" class="section hidden">
+                <h2>Listening Exercises</h2>
+                <div class="listening-exercise">
+                    <audio id="listening-audio" controls></audio>
+                    <button id="load-exercise">Load Exercise</button>
+                </div>
+                <div class="question-section">
+                    <p id="listening-question"></p>
+                    <input type="text" id="listening-answer" placeholder="Your answer" />
+                    <button id="submit-listening-answer">Submit</button>
+                </div>
+                <div id="listening-feedback"></div>
+            </section>
+
+            <section id="speaking" class="section hidden">
+                <h2>Speaking Practice</h2>
+                <button id="record-btn">Start Recording</button>
+                <button id="stop-record-btn" disabled>Stop Recording</button>
+                <div class="voice-controls">
+                    <audio id="voice-playback" controls></audio>
+                </div>
+                <button id="submit-voice" disabled>Submit Recording</button>
+                <div id="speaking-feedback"></div>
+            </section>
+
+            <section id="profile" class="section hidden">
+                <h2>User Profile</h2>
+                <div class="profile-info">
+                    <p><strong>Username:</strong> <span id="profile-username"></span></p>
+                    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                </div>
+                <div class="badges-section">
+                    <h3>Badges Earned</h3>
+                    <div id="profile-badges" class="badges"></div>
+                </div>
+                <div class="points-section">
+                    <h3>Total Points: <span id="profile-points">0</span></h3>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description).",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Fill in the amount field with a valid number.",
+        "Select a category from the dropdown (Food, Transportation, Hotel).",
+        "Select a date using the date picker.",
+        "Fill in the description field with text.",
+        "Click the 'Add Expense' button."
+      ],
+      "expected_result": "The expense is added to the expense history list with all the provided details."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that an expense can be edited.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add a new expense as per TC1.",
+        "Click on the expense in the history list to edit.",
+        "Modify any of the fields (amount, category, date, description).",
+        "Click the 'Save' button."
+      ],
+      "expected_result": "The expense is updated in the expense history list with the modified details."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an expense can be deleted.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add a new expense as per TC1.",
+        "Click on the expense in the history list to delete.",
+        "Click the 'Delete' button.",
+        "Confirm the deletion."
+      ],
+      "expected_result": "The expense is removed from the expense history list."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the expense history is displayed in a list or table format.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add multiple expenses as per TC1.",
+        "View the expense history section."
+      ],
+      "expected_result": "All added expenses are displayed in a list or table format with their details."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are displayed correctly.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add multiple expenses across different categories (Food, Transportation, Hotel).",
+        "View the summary statistics section."
+      ],
+      "expected_result": "Summary statistics (e.g., pie chart or bar graph) are displayed, accurately reflecting the expenses by category."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the UI is interactive with clickable elements.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Click on all buttons (Add, Edit, Delete).",
+        "Interact with dropdowns and date picker."
+      ],
+      "expected_result": "All interactive elements respond to clicks and user inputs as expected."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that the application is responsive on both mobile and desktop devices.",
+      "steps": [
+        "Open the Expense Tracker application on a desktop browser.",
+        "Resize the browser window to mobile dimensions or open the application on a mobile device."
+      ],
+      "expected_result": "The UI adapts to the screen size, maintaining functionality and readability."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that data persists after refreshing the page.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add a new expense as per TC1.",
+        "Refresh the browser page."
+      ],
+      "expected_result": "The added expense remains in the expense history list after the refresh."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify that user input validation works for the expense form.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Attempt to submit the form with empty or invalid fields (e.g., non-numeric amount)."
+      ],
+      "expected_result": "The form displays appropriate error messages and does not submit invalid data."
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Add new expenses with amount, category, date, and description.": [
+        "TC1"
+      ],
+      "Display expense history in a list or table format.": [
+        "TC4"
+      ],
+      "Allow editing and deleting of expenses.": [
+        "TC2",
+        "TC3"
+      ],
+      "Ensure the UI is interactive with clickable elements.": [
+        "TC6"
+      ],
+      "Implement responsive design for mobile and desktop.": [
+        "TC7"
+      ]
+    },
+    "P1": {
+      "Provide summary statistics by category (e.g., pie chart or bar graph).": [
+        "TC5"
+      ],
+      "Add validation for user inputs to prevent errors.": [
+        "TC9"
+      ],
+      "Include a search or filter functionality for expense history.": []
+    },
+    "P2": {
+      "Add user authentication to allow multiple users to track expenses.": [],
+      "Enable data export to CSV or PDF for offline review.": [],
+      "Implement dark mode for better user experience in low-light conditions.": []
+    }
+  },
+  "pass_criteria": {
+    "overall_pass": "All P0 test cases must pass. At least 80% of P1 test cases must pass. P2 test cases are optional and do not affect the overall pass criteria.",
+    "detailed_criteria": {
+      "P0": "100% pass rate required.",
+      "P1": "80% pass rate required.",
+      "P2": "Optional, no pass rate required."
+    }
+  },
+  "test_environment": {
+    "hardware": {
+      "desktop": "Any modern desktop or laptop with a minimum resolution of 1024x768.",
+      "mobile": "Any modern smartphone or tablet with iOS or Android."
+    },
+    "software": {
+      "browsers": "Latest versions of Chrome, Firefox, Safari, and Edge.",
+      "os": "Windows 10/11, macOS latest, iOS latest, Android latest."
+    },
+    "network": "Stable internet connection for initial load (if any resources are online)."
+  },
+  "test_data": {
+    "expense_data": {
+      "amount": [
+        "10.50",
+        "20.00",
+        "15.75"
+      ],
+      "category": [
+        "Food",
+        "Transportation",
+        "Hotel"
+      ],
+      "date": [
+        "2023-10-01",
+        "2023-10-02",
+        "2023-10-03"
+      ],
+      "description": [
+        "Lunch",
+        "Bus fare",
+        "Hotel stay"
+      ]
+    },
+    "invalid_data": {
+      "amount": [
+        "abc",
+        ""
+      ],
+      "category": [
+        ""
+      ],
+      "date": [
+        "",
+        "invalid-date"
+      ],
+      "description": [
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+Here is the detailed integration test plan in JSON format:
+
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test adding a new expense",
+      "steps": [
+        "Load the application",
+        "Fill in the add expense form with valid data",
+        "Submit the form",
+        "Verify the expense is added to the expense list",
+        "Verify the summary statistics are updated"
+      ]
+    },
+    {
+      "id": "TC2",
+      "description": "Test editing an existing expense",
+      "steps": [
+        "Load the application with existing expenses",
+        "Click edit on an expense",
+        "Modify the expense data",
+        "Submit the form",
+        "Verify the expense is updated in the list",
+        "Verify the summary statistics are updated"
+      ]
+    },
+    {
+      "id": "TC3",
+      "description": "Test deleting an expense",
+      "steps": [
+        "Load the application with existing expenses",
+        "Click delete on an expense",
+        "Confirm deletion",
+        "Verify the expense is removed from the list",
+        "Verify the summary statistics are updated"
+      ]
+    },
+    {
+      "id": "TC4",
+      "description": "Test category management",
+      "steps": [
+        "Load the application",
+        "Add expenses with different categories",
+        "Verify the summary section correctly displays all categories",
+        "Verify the statistics show correct category breakdown"
+      ]
+    },
+    {
+      "id": "TC5",
+      "description": "Test data persistence",
+      "steps": [
+        "Load the application",
+        "Add/Edit/Delete expenses",
+        "Refresh the page",
+        "Verify all changes persist in the expense list",
+        "Verify summary statistics are correctly loaded"
+      ]
+    },
+    {
+      "id": "TC6",
+      "description": "Test statistics calculation",
+      "steps": [
+        "Load the application with test data",
+        "Verify the summary section shows correct totals",
+        "Verify category percentages are calculated correctly",
+        "Verify the statistics update when expenses are modified"
+      ]
+    },
+    {
+      "id": "TC7",
+      "description": "Test responsive UI behavior",
+      "steps": [
+        "Load the application on mobile",
+        "Verify mobile layout is displayed",
+        "Load the application on desktop",
+        "Verify desktop layout is displayed",
+        "Resize window between mobile and desktop sizes",
+        "Verify layout adapts correctly"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "UI": ["TC1", "TC2", "TC3", "TC4", "TC5", "TC6", "TC7"],
+    "ExpenseTracker": ["TC1", "TC2", "TC3", "TC4", "TC5", "TC6"],
+    "EventHandlers": ["TC1", "TC2", "TC3", "TC7"],
+    "DataStorage": ["TC5"],
+    "StatisticsCalculator": ["TC4", "TC6"]
+  },
+  "pass_criteria": {
+    "UI": "All UI components render correctly and respond to user interactions",
+    "DataModel": "All data operations (CRUD) work correctly",
+    "Persistence": "All data persists between sessions",
+    "Statistics": "Statistics are calculated and displayed correctly",
+    "Responsiveness": "UI adapts correctly to different screen sizes"
+  },
+  "test_environment": {
+    "browsers": ["Chrome", "Firefox", "Edge"],
+    "devices": ["Desktop", "Mobile"],
+    "screen_sizes": ["Desktop (>=1024px)", "Tablet (768px)", "Mobile (<768px)"]
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "amount": 100,
+        "category": "Food",
+        "date": "2023-01-01",
+        "description": "Groceries"
+      },
+      {
+        "amount": 50,
+        "category": "Transport",
+        "date": "2023-01-02",
+        "description": "Bus fare"
+      },
+      {
+        "amount": 200,
+        "category": "Entertainment",
+        "date": "2023-01-03",
+        "description": "Movie tickets"
+      }
+    ],
+    "categories": ["Food", "Transport", "Entertainment", "Utilities"]
+  }
+}

@@ -1,0 +1,154 @@
+/* style.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 800px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.game-container {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+#hangman-svg {
+    width: 200px;
+    height: 200px;
+}
+
+.hangman-part {
+    stroke: #333;
+    stroke-width: 2;
+    fill: none;
+    opacity: 0;
+}
+
+.word-display {
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.incorrect-letters, .attempts {
+    font-size: 1.2rem;
+    color: #666;
+    margin: 0.5rem 0;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 5px;
+    margin: 1rem 0;
+}
+
+.keyboard button {
+    padding: 10px;
+    font-size: 1.1rem;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.keyboard button.correct {
+    background-color: #90EE90;
+    border-color: #006400;
+}
+
+.keyboard button.incorrect {
+    background-color: #FFB6C1;
+    border-color: #8B0000;
+}
+
+.keyboard button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.difficulty-selector {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.difficulty-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.difficulty-btn.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.control-btn {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#game-over {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.bounce {
+    animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}

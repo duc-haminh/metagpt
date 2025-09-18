@@ -1,0 +1,212 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify word selection and initialization flow",
+      "steps": [
+        "Initialize HangmanGame with all components",
+        "Set difficulty level to 'Easy'",
+        "Call startGame()",
+        "Verify WordManager provides a word of appropriate length for difficulty",
+        "Verify GameEngine receives and initializes with the selected word",
+        "Verify UIController displays correct number of underscores matching word length"
+      ],
+      "expected_result": "Game starts with valid word matching difficulty, UI shows correct initial state"
+    },
+    {
+      "id": "TC2",
+      "description": "Test correct letter guess flow",
+      "steps": [
+        "Initialize game with known test word (e.g., 'TEST')",
+        "Simulate guessing letter 'T' via UIController",
+        "Verify GameEngine updates guessedLetters array",
+        "Verify GameEngine returns true for correct guess",
+        "Verify UIController updates display showing 'T's in correct positions",
+        "Verify incorrect letters display remains unchanged"
+      ],
+      "expected_result": "Correct letter guess updates game state and UI appropriately"
+    },
+    {
+      "id": "TC3",
+      "description": "Test incorrect letter guess flow",
+      "steps": [
+        "Initialize game with known test word (e.g., 'TEST')",
+        "Simulate guessing letter 'A' via UIController",
+        "Verify GameEngine updates incorrectGuesses counter",
+        "Verify GameEngine returns false for incorrect guess",
+        "Verify UIController adds 'A' to incorrect letters display",
+        "Verify hangmanVisual advances to next stage"
+      ],
+      "expected_result": "Incorrect guess updates game state and UI with hangman progression"
+    },
+    {
+      "id": "TC4",
+      "description": "Test win condition detection and flow",
+      "steps": [
+        "Initialize game with known short word (e.g., 'AT')",
+        "Simulate guessing 'A' then 'T' via UIController",
+        "Verify GameEngine detects win condition after last correct guess",
+        "Verify ScoreManager increments win count",
+        "Verify UIController shows win message with correct word",
+        "Verify keyboard is disabled"
+      ],
+      "expected_result": "Winning game updates score and shows win message"
+    },
+    {
+      "id": "TC5",
+      "description": "Test lose condition detection and flow",
+      "steps": [
+        "Initialize game with known word",
+        "Simulate 6 incorrect guesses via UIController",
+        "Verify GameEngine detects lose condition after 6th incorrect guess",
+        "Verify ScoreManager increments loss count",
+        "Verify UIController shows lose message with correct word",
+        "Verify keyboard is disabled"
+      ],
+      "expected_result": "Losing game updates score and shows lose message"
+    },
+    {
+      "id": "TC6",
+      "description": "Test difficulty change flow",
+      "steps": [
+        "Initialize game with 'Medium' difficulty",
+        "Play partial game with some guesses",
+        "Change difficulty to 'Hard' via UI control",
+        "Verify DifficultyManager persists new setting",
+        "Verify game resets with new word matching 'Hard' criteria",
+        "Verify previous game state is cleared"
+      ],
+      "expected_result": "Difficulty change resets game with appropriate new word"
+    },
+    {
+      "id": "TC7",
+      "description": "Test score persistence across sessions",
+      "steps": [
+        "Initialize game and simulate several wins/losses",
+        "Refresh browser or simulate new session",
+        "Verify ScoreManager loads previous scores from localStorage",
+        "Verify UI displays correct persisted scores"
+      ],
+      "expected_result": "Scores persist between sessions and display correctly"
+    },
+    {
+      "id": "TC8",
+      "description": "Test game reset flow",
+      "steps": [
+        "Initialize game and play partial game",
+        "Trigger reset via playAgain button",
+        "Verify GameEngine clears current game state",
+        "Verify WordManager provides new word",
+        "Verify UIController resets all visual elements",
+        "Verify keyboard is re-enabled"
+      ],
+      "expected_result": "Game resets completely with fresh word and clean UI"
+    }
+  ],
+  "component_coverage": {
+    "WordManager": [
+      "TC1",
+      "TC6",
+      "TC8"
+    ],
+    "GameEngine": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC8"
+    ],
+    "UIController": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "ScoreManager": [
+      "TC4",
+      "TC5",
+      "TC7"
+    ],
+    "DifficultyManager": [
+      "TC1",
+      "TC6"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All components initialize and integrate without errors",
+      "Word selection respects difficulty level",
+      "Game state updates correctly for all guess types",
+      "UI accurately reflects game state changes",
+      "Win/lose conditions trigger correct flows",
+      "Scores persist and update correctly",
+      "Difficulty changes take immediate effect"
+    ],
+    "non_functional": [
+      "All state transitions complete within 200ms",
+      "No memory leaks between games",
+      "Local storage operations complete without errors"
+    ]
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Safari latest"
+    ],
+    "devices": [
+      "Desktop 1920x1080",
+      "Tablet 1024x768",
+      "Mobile 375x667"
+    ],
+    "tools": [
+      "Jest test framework",
+      "Browser developer tools",
+      "LocalStorage mock"
+    ]
+  },
+  "test_data": {
+    "word_lists": {
+      "easy": [
+        "CAT",
+        "DOG",
+        "SUN"
+      ],
+      "medium": [
+        "APPLE",
+        "HOUSE",
+        "WATER"
+      ],
+      "hard": [
+        "ELEPHANT",
+        "MOUNTAIN",
+        "KEYBOARD"
+      ]
+    },
+    "predefined_sequences": {
+      "win_sequence": [
+        "A",
+        "T"
+      ],
+      "lose_sequence": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "initial_scores": {
+      "wins": 3,
+      "losses": 2,
+      "streak": 1
+    }
+  }
+}

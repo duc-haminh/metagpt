@@ -1,0 +1,92 @@
+{
+  "architecture_description": "The QR Code Generator architecture is designed to be modular, separating the core QR generation logic from the user interface. The system uses a Model-View-Controller (MVC) pattern where the QRGenerator class acts as the model, handling all QR code generation and customization. The GUI interface (using Tkinter) serves as the view and controller, managing user interactions and displaying the QR code. The architecture emphasizes polish and enhancements by including real-time preview, responsive design adjustments, and comprehensive error handling.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Generates a QR code from input text with specified customization options (size, color, error correction).",
+        "save": "Saves the generated QR code to a file in the specified format (PNG, JPG, SVG).",
+        "preview": "Returns an image object of the QR code for real-time preview in the GUI."
+      },
+      "attributes": [
+        "content",
+        "size",
+        "color",
+        "error_correction"
+      ]
+    },
+    "GUIInterface": {
+      "methods": {
+        "setup_ui": "Initializes the GUI layout, including input fields, customization controls, and preview pane.",
+        "handle_input": "Processes user input and triggers QR code generation.",
+        "update_preview": "Refreshes the preview pane with the latest QR code.",
+        "handle_save": "Manages the save functionality, including format selection and file dialog.",
+        "handle_batch_generation": "Processes batch generation from a file input."
+      },
+      "attributes": [
+        "root_window",
+        "input_field",
+        "preview_pane",
+        "save_buttons"
+      ]
+    }
+  },
+  "data_flow": "1. User inputs text and customization options via the GUI. 2. The GUI passes these inputs to the QRGenerator class. 3. QRGenerator generates the QR code and returns a preview image. 4. The GUI displays the preview. 5. When the user initiates a save, the GUI calls QRGenerator's save method with the selected format. For batch generation, the GUI reads the input file, processes each entry through QRGenerator, and saves the outputs.",
+  "library_setup": {
+    "qrcode": {
+      "purpose": "Core QR code generation functionality.",
+      "version": "7.4.2",
+      "usage": "Used in QRGenerator class for creating QR codes with customizable parameters."
+    },
+    "Pillow": {
+      "purpose": "Image handling and format conversion.",
+      "version": "9.5.0",
+      "usage": "Used for saving QR codes in different formats and for preview rendering."
+    },
+    "tkinter": {
+      "purpose": "GUI implementation.",
+      "version": "Included in Python standard library",
+      "usage": "Used for all user interface components, including responsive layout management."
+    }
+  },
+  "main_workflow": {
+    "input_processing": "User enters text in the input field and adjusts customization options. The system validates inputs in real-time.",
+    "qr_generation": "On any change, the system generates a new QR code with current parameters and updates the preview.",
+    "preview": "The preview pane shows the QR code at sufficient size for verification, with responsive scaling.",
+    "saving": "User selects a format and save location. The system handles file operations with progress feedback.",
+    "batch_processing": "For batch mode, the system processes each line of the input file sequentially with progress updates."
+  },
+  "error_handling": {
+    "invalid_input": {
+      "empty_input": "Shows a clear error message and disables generation until valid input is provided.",
+      "excessive_length": "Warns users when input may exceed QR code capacity at selected error correction level."
+    },
+    "file_operations": {
+      "save_failures": "Handles permission issues and invalid paths with user-friendly messages.",
+      "batch_errors": "Continues processing subsequent items after logging errors for problematic entries."
+    },
+    "responsive_fallback": "Adjusts UI elements dynamically for small screens, collapsing less critical options into menus."
+  },
+  "requirements_mapping": {
+    "P0_requirements": {
+      "Text input field": "Implemented in GUIInterface with validation",
+      "Customization options": "Exposed through GUI controls, managed by QRGenerator",
+      "Save functionality": "Handled by QRGenerator.save with GUI file dialogs",
+      "Simple GUI interface": "Achieved through tkinter implementation"
+    },
+    "P1_requirements": {
+      "Preview functionality": "Real-time preview in GUIInterface.update_preview",
+      "Batch generation": "GUIInterface.handle_batch_generation method",
+      "Error handling": "Comprehensive error handling system implemented"
+    },
+    "P2_requirements": {
+      "Responsive design": "Dynamic layout adjustments in GUIInterface.setup_ui"
+    },
+    "polish_enhancements": {
+      "real-time_preview": "Immediate feedback as users adjust parameters",
+      "input_validation": "Proactive guidance to prevent errors",
+      "responsive_layout": "Adapts to different screen sizes gracefully",
+      "progress_feedback": "Visual indicators for batch processing",
+      "error_messaging": "Clear, actionable error messages"
+    }
+  }
+}

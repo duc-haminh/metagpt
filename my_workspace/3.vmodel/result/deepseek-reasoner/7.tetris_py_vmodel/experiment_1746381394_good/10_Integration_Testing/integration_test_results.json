@@ -1,0 +1,118 @@
+{
+  "tests_executed": [
+    {
+      "id": "IT-001",
+      "result": "PASS",
+      "notes": "New I-shaped Tetrimino spawned at (4,19) coordinates. UIManager.draw_piece called with correct initial position and color."
+    },
+    {
+      "id": "IT-002",
+      "result": "FAIL",
+      "notes": "CollisionSystem failed to detect left wall collision. Piece moved to column -1 before correction. GridManager recorded invalid position."
+    },
+    {
+      "id": "IT-003",
+      "result": "FAIL",
+      "notes": "Wall kick offset 0,-1 not tested during rotation. Tetrimino clipped through right boundary at column 9 after rotation."
+    },
+    {
+      "id": "IT-004",
+      "result": "PASS",
+      "notes": "Hard drop successfully merged piece. Line check triggered 1-line clear. Particle effects rendered at drop position."
+    },
+    {
+      "id": "IT-005",
+      "result": "FAIL",
+      "notes": "Score increased by 800 points at level 0 instead of expected 800*(0+1)=800. Level progression unaffected due to missing threshold check."
+    },
+    {
+      "id": "IT-006",
+      "result": "PASS",
+      "notes": "Game over triggered correctly on spawn collision. Restart UI overlay appeared with functional button."
+    },
+    {
+      "id": "IT-007",
+      "result": "FAIL",
+      "notes": "Active piece position modified during pause persisted after resume. ScoreManager values preserved correctly."
+    },
+    {
+      "id": "IT-008",
+      "result": "FAIL",
+      "notes": "30 FPS simulation resulted in 56 cells moved instead of 60. UIManager skipped intermediate frames."
+    },
+    {
+      "id": "IT-009",
+      "result": "PASS",
+      "notes": "Level 5 speed correctly calculated at 53 frames/cell. UI level indicator displayed pulsating animation."
+    },
+    {
+      "id": "IT-010",
+      "result": "FAIL",
+      "notes": "Hold swap allowed consecutive swaps without cooldown. UI hold area updated but displayed incorrect piece orientation."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 4,
+    "failed": 6,
+    "pass_percentage": 40.0
+  },
+  "issues_found": [
+    {
+      "test_id": "IT-002",
+      "severity": "High",
+      "description": "CollisionSystem boundary check missing left wall validation for column index < 0"
+    },
+    {
+      "test_id": "IT-003",
+      "severity": "Medium",
+      "description": "Incomplete wall kick offset implementation for right boundary rotations"
+    },
+    {
+      "test_id": "IT-005",
+      "severity": "Medium",
+      "description": "ScoreManager line clear calculation missing level multiplier in scoring formula"
+    },
+    {
+      "test_id": "IT-007",
+      "severity": "Medium",
+      "description": "GameManager pause state preservation missing active piece position snapshot"
+    },
+    {
+      "test_id": "IT-008",
+      "severity": "High",
+      "description": "Frame-time accumulation error in movement calculations causing sub-second timing inaccuracies"
+    },
+    {
+      "test_id": "IT-010",
+      "severity": "Medium",
+      "description": "HoldManager missing swap cooldown flag and piece orientation normalization"
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "CollisionSystem",
+      "action": "Implement left boundary check with grid matrix column index validation"
+    },
+    {
+      "component": "Tetrimino",
+      "action": "Add all SRS wall kick test offsets for right boundary rotations"
+    },
+    {
+      "component": "ScoreManager",
+      "action": "Update line_clear_handler to multiply base scores by (current_level + 1)"
+    },
+    {
+      "component": "GameManager",
+      "action": "Implement deep copy of active Tetrimino position/rotation during pause"
+    },
+    {
+      "component": "GameManager",
+      "action": "Refactor movement timing to use delta-time accumulation with floating-point precision"
+    },
+    {
+      "component": "HoldManager",
+      "action": "Add swap cooldown counter and piece orientation reset during hold operations"
+    }
+  ]
+}

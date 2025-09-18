@@ -1,0 +1,168 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "Snake Movement - Direction Change",
+      "description": "Test the snake's ability to change direction correctly",
+      "steps": [
+        "Initialize snake with initial direction UP",
+        "Change direction to RIGHT",
+        "Verify direction is updated to RIGHT",
+        "Change direction to LEFT",
+        "Verify direction remains RIGHT (cannot reverse direction)"
+      ],
+      "expected_result": "Direction changes correctly without reversing"
+    },
+    {
+      "id": "TC2",
+      "name": "Snake Movement - Position Update",
+      "description": "Test the snake's position updates correctly when moving",
+      "steps": [
+        "Initialize snake at position (400, 300) facing RIGHT",
+        "Move snake one step",
+        "Verify new head position is (420, 300)",
+        "Change direction to DOWN",
+        "Move snake one step",
+        "Verify new head position is (420, 320)"
+      ],
+      "expected_result": "Position updates correctly based on direction"
+    },
+    {
+      "id": "TC3",
+      "name": "Snake Growth",
+      "description": "Test the snake grows when eating food",
+      "steps": [
+        "Initialize snake with 3 segments",
+        "Call grow method",
+        "Verify snake body length is now 4",
+        "Verify new segment is added at correct position"
+      ],
+      "expected_result": "Snake grows by one segment"
+    },
+    {
+      "id": "TC4",
+      "name": "Food Generation - Valid Position",
+      "description": "Test food generates at valid positions",
+      "steps": [
+        "Generate new food position",
+        "Verify x coordinate is between 0-780 and divisible by 20",
+        "Verify y coordinate is between 0-580 and divisible by 20",
+        "Verify position doesn't overlap with snake body"
+      ],
+      "expected_result": "Food generates at valid position"
+    },
+    {
+      "id": "TC5",
+      "name": "Collision Detection - Wall",
+      "description": "Test wall collision detection",
+      "steps": [
+        "Place snake head at (0, 300) facing LEFT",
+        "Check collision",
+        "Verify wall collision detected",
+        "Place snake head at (800, 300) facing RIGHT",
+        "Check collision",
+        "Verify wall collision detected"
+      ],
+      "expected_result": "Wall collisions detected correctly"
+    },
+    {
+      "id": "TC6",
+      "name": "Collision Detection - Self",
+      "description": "Test self collision detection",
+      "steps": [
+        "Initialize snake with body [(400,300), (420,300), (420,320), (400,320)]",
+        "Change direction to UP",
+        "Move snake one step",
+        "Check collision",
+        "Verify self collision detected"
+      ],
+      "expected_result": "Self collisions detected correctly"
+    },
+    {
+      "id": "TC7",
+      "name": "Collision Detection - Food",
+      "description": "Test food collision detection",
+      "steps": [
+        "Place snake head at (400, 300)",
+        "Place food at (400, 300)",
+        "Check collision",
+        "Verify food collision detected"
+      ],
+      "expected_result": "Food collisions detected correctly"
+    },
+    {
+      "id": "TC8",
+      "name": "Score Management - Increment",
+      "description": "Test score increments correctly",
+      "steps": [
+        "Initialize score at 0",
+        "Call score increment method",
+        "Verify score is now 10",
+        "Call score increment method 5 times",
+        "Verify score is now 60"
+      ],
+      "expected_result": "Score increments by 10 per food"
+    },
+    {
+      "id": "TC9",
+      "name": "Game State - Pause",
+      "description": "Test game pause functionality",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Send pause command",
+        "Verify state changes to PAUSED",
+        "Send pause command again",
+        "Verify state returns to PLAYING"
+      ],
+      "expected_result": "Game state toggles between PLAYING and PAUSED"
+    },
+    {
+      "id": "TC10",
+      "name": "Game State - Game Over",
+      "description": "Test game over state transition",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Trigger collision event",
+        "Verify state changes to GAME_OVER",
+        "Send restart command",
+        "Verify state returns to PLAYING"
+      ],
+      "expected_result": "Game transitions to GAME_OVER on collision and back to PLAYING on restart"
+    }
+  ],
+  "component_coverage": {
+    "Game": ["TC1", "TC2", "TC3", "TC8", "TC9", "TC10"],
+    "Snake": ["TC1", "TC2", "TC3", "TC5", "TC6"],
+    "Food": ["TC4", "TC7"],
+    "UI": ["TC8", "TC9", "TC10"],
+    "Collision Detection": ["TC5", "TC6", "TC7"],
+    "Score Management": ["TC8"],
+    "Game State": ["TC9", "TC10"]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results",
+    "performance": "Functions should execute within expected time limits",
+    "coverage": "All components must be covered by at least one test case",
+    "consistency": "Results should be consistent across multiple test runs"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard",
+    "software": "Python 3.x, Pygame library",
+    "os": "Windows/Linux/macOS",
+    "dependencies": "Pygame 2.x"
+  },
+  "test_data": {
+    "initial_snake_positions": [
+      [(400, 300)],
+      [(400, 300), (420, 300)],
+      [(400, 300), (420, 300), (420, 320)]
+    ],
+    "food_positions": [
+      (200, 200),
+      (300, 400),
+      (500, 100)
+    ],
+    "score_values": [0, 10, 50, 100, 200],
+    "game_states": ["START", "PLAYING", "PAUSED", "GAME_OVER"]
+  }
+}

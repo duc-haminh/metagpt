@@ -1,0 +1,80 @@
+{
+  "architecture_description": "Layered architecture with decoupled components: 1) GUI Layer (Tkinter/PyQt) handles user interactions 2) Core Generator (qrcode library) manages QR creation 3) Processing Layer (Pillow/svgwrite) handles image customization/export 4) Service Layer manages batch processing and error handling. Components communicate via event-driven pattern with strict input validation and state encapsulation.",
+  "class_diagram": "classDiagram\n    class QRGeneratorApp {\n        +State current_state\n        +ErrorHandler error_handler\n        +initUI()\n        +handleGenerate()\n    }\n    class QRCore {\n        -QRCode qr\n        +generate(data, version, error_correction)\n        +apply_customization(image)\n    }\n    class CustomizationManager {\n        +foreground_color\n        +background_color\n        +size\n        +apply_colors(image)\n        +resize_image(image)\n    }\n    class FileExportManager {\n        +export_png()\n        +export_jpg()\n        +export_svg()\n        +batch_export()\n    }\n    class BatchProcessor {\n        +process_csv(file_path)\n        +validate_batch_data()\n    }\n    class InputValidator {\n        +validate_text_input()\n        +validate_size()\n        +validate_colors()\n    }\n    QRGeneratorApp --> QRCore\n    QRGeneratorApp --> CustomizationManager\n    QRGeneratorApp --> FileExportManager\n    QRGeneratorApp --> BatchProcessor\n    QRGeneratorApp --> InputValidator\n    QRCore --> CustomizationManager\n    FileExportManager --> QRCore",
+  "data_flow": "1. User input \u2192 InputValidator (text/size/color validation)\n2. Validated data \u2192 QRCore (base QR generation)\n3. QR image \u2192 CustomizationManager (color/size adjustments)\n4. Processed image \u2192 PreviewManager (real-time display)\n5. Export request \u2192 FileExportManager (format conversion)\n6. Batch CSV \u2192 BatchProcessor (parallel validation \u2192 QRCore pipeline)\n7. Errors \u2192 ErrorHandler \u2192 StatusBar (context-specific messages)\n8. UI events \u2192 StateManager (track color/size/format changes)",
+  "ui_design": {
+    "components": {
+      "MainWindow": "Resizable container with split panel layout",
+      "InputPanel": {
+        "TextArea": "Multi-line entry with input validation (500 char limit, URL/text detection)",
+        "SizeSlider": "Range 200-1000px with snap intervals (25px steps)",
+        "ColorPickers": "Hex input + color dialogs (foreground/background)",
+        "ErrorCorrectionDropdown": "L/M/Q/H options with tooltips",
+        "BatchUpload": "CSV file picker with template validation",
+        "GenerateButton": "Enabled only after valid input"
+      },
+      "PreviewPanel": {
+        "Canvas": "Dynamic image container with aspect ratio preservation",
+        "ZoomControls": "+/- buttons for detail inspection",
+        "FormatSelector": "PNG/JPG/SVG radio buttons with default resolution settings"
+      },
+      "StatusBar": "Three segments: Input validity (\u2713/\u2717), Export ready state, Last action timestamp"
+    },
+    "interactions": {
+      "RealTimePreview": "Debounced 500ms update after any customization change",
+      "DragDrop": "CSV file drag support with visual feedback",
+      "ErrorVisuals": "Invalid input fields get red border + tooltip explanation",
+      "ExportFlow": "File dialog appears after Save click with format-specific options"
+    }
+  },
+  "state_management": {
+    "StateMachine": {
+      "InputState": {
+        "content_valid": "Boolean (validated by regex)",
+        "current_text": "String (sanitized input)",
+        "selected_error_correction": "Enum (L/M/Q/H)"
+      },
+      "CustomizationState": {
+        "size": "Integer (200-1000)",
+        "fg_color": "Hex string",
+        "bg_color": "Hex string"
+      },
+      "ExportState": {
+        "format": "Enum (PNG/JPG/SVG)",
+        "resolution": "Float (1x-4x for vector)",
+        "batch_progress": "Integer %"
+      },
+      "ErrorState": {
+        "active_errors": "Dict {field: message}",
+        "fatal_error": "Exception object/null"
+      }
+    },
+    "Persistence": "State preserved between actions except on New/Open. Batch progress maintained in temp directory",
+    "Observers": "Preview panel subscribes to CustomizationState changes, GenerateButton enabled by InputState validity"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "TextInput": "InputPanel.TextArea with validation",
+      "SizeCustom": "SizeSlider \u2192 CustomizationManager.resize_image",
+      "PNG/JPG": "FileExportManager.export_png/jpg",
+      "Preview": "PreviewPanel.Canvas with zoom controls",
+      "GUI": "MainWindow layout components",
+      "InputValidation": "InputValidator class + StatusBar"
+    },
+    "P1": {
+      "Colors": "ColorPickers \u2192 CustomizationManager.apply_colors",
+      "SVG": "FileExportManager.export_svg",
+      "BatchCSV": "BatchProcessor + Upload button",
+      "ErrorLevels": "QRCore.generate() parameter"
+    },
+    "P2": {
+      "Responsive": "MainWindow resizing + grid layout",
+      "ErrorMessages": "ErrorState \u2192 StatusBar details",
+      "CustomShapes": "QRCore subclass (future expansion)"
+    },
+    "NonFunctional": {
+      "Offline": "Architecture design without web dependencies",
+      "Performance": "BatchProcessor uses threading for >100 items"
+    }
+  }
+}

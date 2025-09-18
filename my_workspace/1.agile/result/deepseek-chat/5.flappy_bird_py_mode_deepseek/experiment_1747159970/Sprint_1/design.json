@@ -1,0 +1,165 @@
+{
+  "architecture_description": "The Flappy Bird Clone architecture is designed around a main game loop that manages game states, updates game objects (bird and pipes), handles user input, and renders the game. The system uses Pygame for rendering and event handling. Key components include the Bird class for player-controlled movement with gravity, Pipe class for obstacles, and GameManager for overall game state and logic. The architecture follows an object-oriented approach with clear separation of concerns between game objects, game logic, and rendering.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "velocity": {
+          "x": "float",
+          "y": "float"
+        },
+        "acceleration": {
+          "y": "float"
+        },
+        "flap_strength": "float",
+        "image": "pygame.Surface"
+      },
+      "methods": {
+        "flap": "Applies upward velocity",
+        "update": "Updates position based on velocity and gravity",
+        "draw": "Renders bird on screen"
+      }
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "gap_position": "float",
+        "gap_size": "float",
+        "speed": "float",
+        "width": "float",
+        "passed": "bool"
+      },
+      "methods": {
+        "update": "Moves pipe left based on speed",
+        "draw": "Renders pipe on screen",
+        "is_off_screen": "Checks if pipe is off left side"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "high_score": "int",
+        "game_state": "str (menu/playing/paused/game_over)",
+        "pipe_spawn_timer": "float",
+        "pipe_spawn_interval": "float"
+      },
+      "methods": {
+        "spawn_pipe": "Creates new pipe pair",
+        "check_collisions": "Detects bird collisions",
+        "update_score": "Increments score when bird passes pipe",
+        "reset_game": "Resets game state for new game"
+      }
+    }
+  },
+  "data_flow": {
+    "input": "Keyboard events flow to GameManager which routes to Bird (flap) or handles game state changes",
+    "game_objects": "Bird and Pipes update their positions independently each frame",
+    "collision": "GameManager checks collisions between Bird and Pipes/ground each frame",
+    "scoring": "GameManager detects when Bird passes Pipe center to increment score",
+    "rendering": "All game objects draw themselves to the screen each frame"
+  },
+  "pygame_setup": {
+    "window_size": {
+      "width": 800,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "initialization": [
+      "pygame.init()",
+      "screen = pygame.display.set_mode((800, 600))",
+      "clock = pygame.time.Clock()",
+      "pygame.display.set_caption('Flappy Bird Clone')"
+    ],
+    "event_handling": {
+      "key_events": {
+        "SPACE": "Bird flap in playing state",
+        "P": "Toggle pause in playing state",
+        "R": "Reset game in game_over state"
+      },
+      "quit_event": "Handles window close"
+    }
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events (input, quit)",
+      "Clear screen",
+      "If playing state:",
+      "  Update all game objects",
+      "  Check collisions",
+      "  Spawn new pipes as needed",
+      "  Update score",
+      "Draw all game objects",
+      "Draw UI (score, game state messages)",
+      "Update display",
+      "Control frame rate"
+    ],
+    "key_processes": {
+      "pipe_generation": "Uses timer to spawn pipes at regular intervals",
+      "collision_detection": "Rectangle collision between bird and pipes/ground",
+      "score_calculation": "Score increases when bird's x passes pipe's center"
+    }
+  },
+  "state_management": {
+    "states": {
+      "menu": "Shows title and instructions, waits for player to start",
+      "playing": "Normal game operation with active physics and scoring",
+      "paused": "Freezes game objects while maintaining their state",
+      "game_over": "Shows final score and waits for reset"
+    },
+    "transitions": {
+      "menu \u2192 playing": "Space key press",
+      "playing \u2192 paused": "P key press",
+      "paused \u2192 playing": "P key press",
+      "playing \u2192 game_over": "Collision detected",
+      "game_over \u2192 menu": "R key press"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Bird movement and gravity": "Bird class with velocity/acceleration physics",
+      "Pipe generation and movement": "Pipe class and GameManager spawn logic",
+      "Collision detection": "GameManager.check_collisions()"
+    },
+    "P1": {
+      "Scoring system": "GameManager.update_score()",
+      "Game states": "State management system"
+    },
+    "P2": {
+      "Visual polish": "Future enhancement area",
+      "Sound effects": "Future enhancement area"
+    }
+  },
+  "bird_details": {
+    "movement": {
+      "flap": "Space key applies upward velocity (negative y)",
+      "gravity": "Constant downward acceleration applied each frame",
+      "terminal_velocity": "Maximum downward speed limit"
+    },
+    "physics_values": {
+      "initial_position": {
+        "x": 100,
+        "y": 300
+      },
+      "flap_strength": -8,
+      "gravity": 0.5,
+      "terminal_velocity": 10
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "point_condition": "Bird's x position passes pipe's center x position",
+      "per_pipe": "1 point per pipe pair passed",
+      "scoring_prevention": "Only scores once per pipe (tracked with 'passed' flag)"
+    },
+    "implementation": {
+      "check_location": "During pipe update in game loop",
+      "visual_feedback": "Score display updates immediately"
+    }
+  }
+}

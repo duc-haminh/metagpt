@@ -1,0 +1,44 @@
+{
+  "component_diagram": "componentDiagram\n    class Game {\n        +start()\n        +pause()\n        +gameOver()\n        +reset()\n        +update()\n    }\n    class Snake {\n        +move()\n        +grow()\n        +changeDirection()\n        +checkCollision()\n    }\n    class Food {\n        +generate()\n    }\n    class Grid {\n        +draw()\n    }\n    class UIController {\n        +handleInput()\n        +render()\n        +updateScore()\n    }\n    Game --|> Snake\n    Game --|> Food\n    Game --|> Grid\n    Game --|> UIController\n    UIController --|> Game",
+  "component_interactions": {
+    "Game": "Manages game state, coordinates interactions between components, and controls game loop execution",
+    "Snake": "Handles movement logic, growth mechanics, collision detection, and direction changes",
+    "Food": "Generates random food positions within grid boundaries",
+    "Grid": "Provides the game environment and rendering surface for game elements",
+    "UIController": "Processes user input, updates visual elements, and manages score display"
+  },
+  "data_flow": {
+    "input_processing": "User input captured by UIController and passed to Game component",
+    "game_update": "Game processes input, updates Snake position, checks collisions, and manages score",
+    "rendering": "UIController receives updated game state and renders Snake, Food, and score on Grid",
+    "state_transitions": "Game component manages state changes (START, PLAYING, PAUSED, GAME_OVER) and notifies UIController"
+  },
+  "algorithm": {
+    "game_loop": "1. Process input 2. Update game state 3. Check collisions 4. Render frame 5. Repeat at configured interval",
+    "snake_movement": "1. Store current head position 2. Calculate new head position based on direction 3. Add new head to body array 4. Remove tail segment unless growing",
+    "food_generation": "1. Generate random coordinates within grid bounds 2. Verify position doesn't overlap with Snake 3. Store valid position",
+    "collision_detection": "1. Compare head position with grid boundaries (wall collision) 2. Compare head position with body segments (self collision) 3. Compare head position with food position (consumption)"
+  },
+  "interface": {
+    "Game": {
+      "methods": "start(), pause(), gameOver(), reset(), update()",
+      "properties": "state, score, difficulty"
+    },
+    "Snake": {
+      "methods": "move(), grow(), changeDirection(), checkCollision()",
+      "properties": "body, direction"
+    },
+    "Food": {
+      "methods": "generate()",
+      "properties": "position"
+    },
+    "Grid": {
+      "methods": "draw()",
+      "properties": "width, height, cellSize"
+    },
+    "UIController": {
+      "methods": "handleInput(), render(), updateScore()",
+      "properties": "game"
+    }
+  }
+}

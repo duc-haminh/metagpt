@@ -1,0 +1,54 @@
+{
+  "architecture_description": "The Excel Processor architecture is designed to be modular, separating concerns into distinct classes for reading Excel files, merging them, handling null values, and managing the UI. The MainApp class orchestrates the interaction between these components, ensuring a smooth user experience. The system leverages PySimpleGUI for the user interface and pandas for Excel file operations, with additional libraries for format-specific support.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": {
+        "read_file": "Reads an Excel file and returns a pandas DataFrame.",
+        "get_sheet_names": "Returns the list of sheet names in the Excel file.",
+        "get_data": "Returns the data from a specified sheet as a DataFrame."
+      }
+    },
+    "ExcelMerger": {
+      "methods": {
+        "merge_files": "Combines multiple Excel files into a single DataFrame.",
+        "save_merged_file": "Saves the merged DataFrame to a new Excel file."
+      }
+    },
+    "NullHandler": {
+      "methods": {
+        "replace_nulls": "Replaces null values in a DataFrame with 'N/A'.",
+        "skip_nulls": "Removes rows with null values from a DataFrame."
+      }
+    },
+    "MainApp": {
+      "methods": {
+        "setup_ui": "Initializes the PySimpleGUI window and UI elements.",
+        "handle_events": "Processes user interactions like button clicks.",
+        "update_display": "Refreshes the data display area with new content."
+      }
+    }
+  },
+  "data_flow": "The user interacts with the UI to select files and trigger actions. The MainApp class captures these events and delegates tasks to the appropriate classes. For file reading, ExcelReader processes the file and returns data to MainApp for display. Data flows from the UI to the processing classes and back to the UI for visualization.",
+  "library_dependencies": {
+    "PySimpleGUI": "For creating the user interface.",
+    "pandas": "For reading, manipulating, and writing Excel files.",
+    "openpyxl": "For supporting .xlsx file format operations.",
+    "xlrd": "For supporting .xls file format operations."
+  },
+  "main_loop": {
+    "steps": [
+      "Initialize the MainApp and setup the UI.",
+      "Enter the event loop, waiting for user actions.",
+      "On file selection, call ExcelReader to read the file and update the display.",
+      "On preview button click, fetch and display the data without processing.",
+      "Continue listening for events until the window is closed."
+    ]
+  },
+  "state_management": "The application state is managed within the MainApp class, which keeps track of selected files, current data, and user preferences for null handling. The UI state is maintained by PySimpleGUI's window object, which updates dynamically based on user interactions.",
+  "requirements_mapping": {
+    "Read and display Excel files": "Implemented by ExcelReader class and integrated into MainApp for display.",
+    "Basic UI with file selection": "Handled by MainApp's setup_ui and handle_events methods.",
+    "Preview functionality": "MainApp calls ExcelReader to fetch data for preview without further processing.",
+    "Support for both .xlsx and .xls": "ExcelReader uses pandas with openpyxl and xlrd to handle different formats."
+  }
+}

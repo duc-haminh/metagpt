@@ -1,0 +1,295 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "TetriminoGenerator",
+      "description": "Verify 7-bag randomization generates all 7 pieces before repeating",
+      "steps": [
+        "1. Initialize TetriminoGenerator",
+        "2. Generate 7 pieces",
+        "3. Verify all 7 piece types are present",
+        "4. Verify no duplicates in first 7 pieces"
+      ],
+      "expected": "First 7 pieces contain all types with no duplicates"
+    },
+    {
+      "id": "TC-002",
+      "component": "TetriminoGenerator",
+      "description": "Test piece queue maintains 3 preview pieces",
+      "steps": [
+        "1. Initialize TetriminoGenerator",
+        "2. Get next 3 pieces without consuming",
+        "3. Verify queue maintains 3 pieces",
+        "4. Generate new piece and verify queue updates"
+      ],
+      "expected": "Queue always shows next 3 pieces correctly"
+    },
+    {
+      "id": "TC-003",
+      "component": "TetriminoGenerator",
+      "description": "Verify hold system functionality",
+      "steps": [
+        "1. Initialize with empty hold",
+        "2. Hold current piece",
+        "3. Verify hold contains piece",
+        "4. Verify cannot hold again until next piece"
+      ],
+      "expected": "Hold system works with single swap per placement"
+    },
+    {
+      "id": "TC-004",
+      "component": "MovementController",
+      "description": "Test horizontal movement with collision",
+      "steps": [
+        "1. Place piece near left wall",
+        "2. Attempt left move",
+        "3. Verify movement fails",
+        "4. Attempt right move",
+        "5. Verify movement succeeds"
+      ],
+      "expected": "Movement respects boundaries and collisions"
+    },
+    {
+      "id": "TC-005",
+      "component": "MovementController",
+      "description": "Verify soft drop acceleration",
+      "steps": [
+        "1. Start soft drop",
+        "2. Measure fall speed",
+        "3. Verify increased speed",
+        "4. Verify lock delay on collision"
+      ],
+      "expected": "Soft drop accelerates piece and initiates lock delay"
+    },
+    {
+      "id": "TC-006",
+      "component": "MovementController",
+      "description": "Test hard drop immediate placement",
+      "steps": [
+        "1. Position piece above stack",
+        "2. Execute hard drop",
+        "3. Verify immediate placement at lowest point",
+        "4. Verify piece locks"
+      ],
+      "expected": "Hard drop places piece at lowest valid position"
+    },
+    {
+      "id": "TC-007",
+      "component": "CollisionDetector",
+      "description": "Verify standard piece rotation with wall kicks",
+      "steps": [
+        "1. Position piece near right wall",
+        "2. Attempt clockwise rotation",
+        "3. Verify wall kicks are tested in order",
+        "4. Verify successful rotation with offset"
+      ],
+      "expected": "Rotation succeeds with correct wall kick offset"
+    },
+    {
+      "id": "TC-008",
+      "component": "CollisionDetector",
+      "description": "Test I-piece special rotation offsets",
+      "steps": [
+        "1. Create I-piece near center",
+        "2. Rotate 90\u00b0 clockwise",
+        "3. Verify special I-piece offsets applied",
+        "4. Verify no collision"
+      ],
+      "expected": "I-piece uses special rotation offsets correctly"
+    },
+    {
+      "id": "TC-009",
+      "component": "LineClearer",
+      "description": "Verify single line clear and compaction",
+      "steps": [
+        "1. Fill grid row 19 completely",
+        "2. Place piece to trigger clear",
+        "3. Verify line is cleared",
+        "4. Verify rows above shift down"
+      ],
+      "expected": "Single line cleared and grid compacts correctly"
+    },
+    {
+      "id": "TC-010",
+      "component": "LineClearer",
+      "description": "Test Tetris (4-line) clear detection",
+      "steps": [
+        "1. Setup 4 complete lines",
+        "2. Trigger clear",
+        "3. Verify all 4 lines are cleared",
+        "4. Verify proper grid compaction"
+      ],
+      "expected": "Tetris clears 4 lines simultaneously"
+    },
+    {
+      "id": "TC-011",
+      "component": "LineClearer",
+      "description": "Verify T-Spin detection logic",
+      "steps": [
+        "1. Setup T-piece with 3 occupied corners",
+        "2. Perform rotation into position",
+        "3. Verify T-Spin detection",
+        "4. Verify scoring reflects T-Spin"
+      ],
+      "expected": "T-Spin detected when 3+ corners occupied after rotation"
+    },
+    {
+      "id": "TC-012",
+      "component": "ScoreManager",
+      "description": "Test standard line clear scoring",
+      "steps": [
+        "1. Set level to 2",
+        "2. Clear single line",
+        "3. Verify score = 100 * (2 + 1)",
+        "4. Clear double line",
+        "5. Verify score = 300 * (2 + 1)"
+      ],
+      "expected": "Score calculated with correct level multiplier"
+    },
+    {
+      "id": "TC-013",
+      "component": "ScoreManager",
+      "description": "Verify back-to-back scoring",
+      "steps": [
+        "1. Perform Tetris clear",
+        "2. Perform another Tetris",
+        "3. Verify second score has 1.5x multiplier"
+      ],
+      "expected": "Back-to-back clears receive bonus multiplier"
+    },
+    {
+      "id": "TC-014",
+      "component": "ScoreManager",
+      "description": "Test combo system",
+      "steps": [
+        "1. Setup consecutive line clears",
+        "2. Verify combo counter increments",
+        "3. Verify bonus points = 50 * combo count"
+      ],
+      "expected": "Combo bonus added for consecutive line clears"
+    },
+    {
+      "id": "TC-015",
+      "component": "LevelManager",
+      "description": "Verify level progression",
+      "steps": [
+        "1. Start at level 0",
+        "2. Clear 10 lines",
+        "3. Verify level increases to 1",
+        "4. Verify fall speed decreases by 50ms"
+      ],
+      "expected": "Level increases every 10 lines with speed increase"
+    },
+    {
+      "id": "TC-016",
+      "component": "LevelManager",
+      "description": "Test level cap",
+      "steps": [
+        "1. Set level to 14",
+        "2. Clear 10 lines",
+        "3. Verify level caps at 15",
+        "4. Verify speed stops decreasing"
+      ],
+      "expected": "Level stops at cap and speed stabilizes"
+    },
+    {
+      "id": "TC-017",
+      "component": "GameLoop",
+      "description": "Verify state transitions",
+      "steps": [
+        "1. Start in MENU state",
+        "2. Send start command",
+        "3. Verify transition to PLAYING",
+        "4. Send pause command",
+        "5. Verify transition to PAUSED"
+      ],
+      "expected": "Game states transition correctly"
+    },
+    {
+      "id": "TC-018",
+      "component": "GameLoop",
+      "description": "Test game over detection",
+      "steps": [
+        "1. Fill grid to top",
+        "2. Spawn new piece",
+        "3. Verify collision detection",
+        "4. Verify transition to GAME_OVER"
+      ],
+      "expected": "Game detects top-out and ends game"
+    }
+  ],
+  "component_coverage": {
+    "TetriminoGenerator": [
+      "TC-001",
+      "TC-002",
+      "TC-003"
+    ],
+    "MovementController": [
+      "TC-004",
+      "TC-005",
+      "TC-006"
+    ],
+    "CollisionDetector": [
+      "TC-007",
+      "TC-008"
+    ],
+    "LineClearer": [
+      "TC-009",
+      "TC-010",
+      "TC-011"
+    ],
+    "ScoreManager": [
+      "TC-012",
+      "TC-013",
+      "TC-014"
+    ],
+    "LevelManager": [
+      "TC-015",
+      "TC-016"
+    ],
+    "GameLoop": [
+      "TC-017",
+      "TC-018"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "coverage": "All component interfaces and edge cases are tested",
+    "performance": "Movement and collision tests complete within 1ms per operation",
+    "boundary": "All boundary conditions are verified",
+    "error_handling": "Invalid operations are properly rejected"
+  },
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": [
+      "Unit testing framework (e.g., Jest, JUnit)",
+      "Mocking library",
+      "Code coverage tool"
+    ],
+    "dependencies": [
+      "Initialized game grid (10x22)",
+      "Tetrimino rotation tables",
+      "Scoring configuration"
+    ]
+  },
+  "test_data": {
+    "tetrimino_shapes": "All 7 piece types in all rotations",
+    "grid_states": [
+      "Empty grid",
+      "Partially filled grid",
+      "Nearly full grid",
+      "Lines ready for clearing"
+    ],
+    "movement_sequences": [
+      "Left/right with collision",
+      "Rotation near walls",
+      "Drop sequences"
+    ],
+    "scoring_scenarios": [
+      "Single line at level 0",
+      "Tetris at level 5",
+      "Back-to-back T-Spins",
+      "10-line combo"
+    ]
+  }
+}

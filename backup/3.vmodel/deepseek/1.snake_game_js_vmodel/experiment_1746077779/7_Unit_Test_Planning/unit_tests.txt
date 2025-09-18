@@ -1,0 +1,165 @@
+Here's the detailed unit test plan in JSON format:
+
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "name": "GameEngine Initialization",
+      "description": "Test if GameEngine initializes all components correctly",
+      "steps": [
+        "1. Create GameEngine instance",
+        "2. Call startGame()",
+        "3. Verify all components are initialized"
+      ]
+    },
+    {
+      "id": "TC2",
+      "name": "Game Loop Execution",
+      "description": "Test game loop execution at 60fps",
+      "steps": [
+        "1. Start game",
+        "2. Measure frame execution time",
+        "3. Verify average frame time is ~16.67ms"
+      ]
+    },
+    {
+      "id": "TC3",
+      "name": "Input Processing",
+      "description": "Test input processing from InputHandler",
+      "steps": [
+        "1. Simulate keyboard input",
+        "2. Verify direction change in Snake",
+        "3. Test invalid 180-degree turn prevention"
+      ]
+    },
+    {
+      "id": "TC4",
+      "name": "Collision Detection",
+      "description": "Test collision detection system",
+      "steps": [
+        "1. Set Snake position near wall",
+        "2. Verify wall collision detection",
+        "3. Set Snake head to collide with body",
+        "4. Verify self-collision detection"
+      ]
+    },
+    {
+      "id": "TC5",
+      "name": "State Management",
+      "description": "Test state transitions",
+      "steps": [
+        "1. Set initial state to START",
+        "2. Transition to PLAY",
+        "3. Transition to PAUSE",
+        "4. Transition to GAME_OVER",
+        "5. Verify invalid transitions are blocked"
+      ]
+    },
+    {
+      "id": "TC6",
+      "name": "Snake Movement",
+      "description": "Test Snake movement and growth",
+      "steps": [
+        "1. Set initial Snake position",
+        "2. Move Snake in one direction",
+        "3. Verify position update",
+        "4. Trigger growth",
+        "5. Verify segment count increase"
+      ]
+    },
+    {
+      "id": "TC7",
+      "name": "Food Placement",
+      "description": "Test food placement logic",
+      "steps": [
+        "1. Set Snake position",
+        "2. Generate new food position",
+        "3. Verify food doesn't spawn on Snake",
+        "4. Verify food position is within grid"
+      ]
+    },
+    {
+      "id": "TC8",
+      "name": "Score Management",
+      "description": "Test score calculation and persistence",
+      "steps": [
+        "1. Initialize score",
+        "2. Increase score",
+        "3. Verify current score update",
+        "4. Set high score",
+        "5. Verify persistence"
+      ]
+    },
+    {
+      "id": "TC9",
+      "name": "Rendering System",
+      "description": "Test rendering components",
+      "steps": [
+        "1. Set Snake and food positions",
+        "2. Call renderer methods",
+        "3. Verify visual output",
+        "4. Test grid rendering toggle"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": ["TC1", "TC2"],
+    "InputHandler": ["TC3"],
+    "CollisionSystem": ["TC4"],
+    "StateManager": ["TC5"],
+    "Snake": ["TC6"],
+    "Food": ["TC7"],
+    "ScoreManager": ["TC8"],
+    "Renderer": ["TC9"]
+  },
+  "pass_criteria": {
+    "GameEngine": {
+      "initialization": "All components initialized without errors",
+      "game_loop": "Consistent 60fps with no frame drops"
+    },
+    "InputHandler": {
+      "input_processing": "Correct direction changes with invalid turns blocked"
+    },
+    "CollisionSystem": {
+      "detection": "All collision types detected with 100% accuracy"
+    },
+    "StateManager": {
+      "transitions": "Valid transitions succeed, invalid ones fail"
+    },
+    "Snake": {
+      "movement": "Position updates correctly, growth works as expected"
+    },
+    "Food": {
+      "placement": "Valid positions generated without overlaps"
+    },
+    "ScoreManager": {
+      "scoring": "Score updates correctly, high score persists"
+    },
+    "Renderer": {
+      "output": "All elements rendered correctly, grid toggle works"
+    }
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard/mouse",
+    "software": "JavaScript/HTML5 environment",
+    "dependencies": "Browser or Node.js with canvas support",
+    "screen_resolution": "Minimum 1024x768 recommended"
+  },
+  "test_data": {
+    "snake_positions": [
+      {"x": 5, "y": 5},
+      {"x": 5, "y": 6},
+      {"x": 5, "y": 7}
+    ],
+    "food_positions": [
+      {"x": 10, "y": 10},
+      {"x": 3, "y": 8}
+    ],
+    "grid_dimensions": {
+      "width": 20,
+      "height": 20
+    },
+    "score_values": [0, 10, 50, 100],
+    "direction_inputs": ["UP", "DOWN", "LEFT", "RIGHT"]
+  }
+}

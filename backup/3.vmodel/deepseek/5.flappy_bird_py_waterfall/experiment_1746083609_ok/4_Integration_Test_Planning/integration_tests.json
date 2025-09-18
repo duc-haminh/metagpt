@@ -1,0 +1,174 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Test bird flap interaction with physics engine",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Record initial bird y-position and velocity",
+        "Simulate SPACE key press event",
+        "Advance game by 1 frame",
+        "Measure new bird y-position and velocity"
+      ],
+      "expected_result": "Bird y-position should increase (move upward) and velocity should be set to negative flap_strength value"
+    },
+    {
+      "id": "IT-002",
+      "description": "Test pipe generation and scrolling",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Record initial pipe count and positions",
+        "Advance game by 2000ms (exceeding spawn_timer)",
+        "Check pipe list"
+      ],
+      "expected_result": "PipeManager should generate at least one new pipe pair and all pipes should have moved left by scroll_speed * elapsed_time"
+    },
+    {
+      "id": "IT-003",
+      "description": "Test collision detection between bird and pipes",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Position bird at known collision coordinates with pipe",
+        "Advance game by 1 frame",
+        "Check game state"
+      ],
+      "expected_result": "CollisionSystem should detect collision and game should transition to GAME_OVER state"
+    },
+    {
+      "id": "IT-004",
+      "description": "Test score increment when passing pipes",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Position bird just right of pipe center (x=bird.x < pipe.x + pipe_width/2)",
+        "Advance game until bird passes pipe center (x=bird.x > pipe.x + pipe_width/2)",
+        "Check game score"
+      ],
+      "expected_result": "Score should increment by 1 when bird's x-position passes pipe center and pipe.passed should be set to true"
+    },
+    {
+      "id": "IT-005",
+      "description": "Test game state transitions from START to PLAYING to GAME_OVER",
+      "steps": [
+        "Initialize game in START state",
+        "Simulate SPACE key press",
+        "Verify game state",
+        "Force collision condition",
+        "Advance game by 1 frame",
+        "Verify game state"
+      ],
+      "expected_result": "Game should transition from START to PLAYING on key press, then to GAME_OVER upon collision"
+    },
+    {
+      "id": "IT-006",
+      "description": "Test UI rendering for each game state",
+      "steps": [
+        "Set game to START state",
+        "Capture screen output",
+        "Transition to PLAYING state",
+        "Capture screen output",
+        "Transition to GAME_OVER state",
+        "Capture screen output"
+      ],
+      "expected_result": "UIManager should render correct screens for each state (start screen with title, playing screen with game elements, game over screen with score)"
+    },
+    {
+      "id": "IT-007",
+      "description": "Test difficulty increase with score",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Set score to difficulty threshold value",
+        "Advance game to trigger difficulty increase",
+        "Measure pipe scroll_speed and pipe_gap"
+      ],
+      "expected_result": "PipeManager should increase scroll_speed and decrease pipe_gap when score reaches threshold"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "Bird": [
+      "IT-001",
+      "IT-003"
+    ],
+    "PipeManager": [
+      "IT-002",
+      "IT-004",
+      "IT-007"
+    ],
+    "CollisionSystem": [
+      "IT-003",
+      "IT-004"
+    ],
+    "UIManager": [
+      "IT-006"
+    ],
+    "Pipe": [
+      "IT-002",
+      "IT-003",
+      "IT-004"
+    ]
+  },
+  "pass_criteria": {
+    "overall": "All test cases must pass with 100% success rate",
+    "component_specific": {
+      "Physics": "Bird movement must follow gravity and flap mechanics accurately",
+      "Collision": "All collision scenarios must be detected within 1 frame",
+      "State": "State transitions must occur immediately when triggers are met",
+      "Rendering": "UI must update completely within 1 frame after state change",
+      "Scoring": "Score must increment exactly when passing pipe center"
+    }
+  },
+  "test_environment": {
+    "hardware": "Standard PC with display output",
+    "software": "Python 3.x, Pygame 2.x",
+    "dependencies": "No network dependencies required",
+    "configuration": "400x600 window, 60 FPS cap",
+    "test_tools": "Automated test harness with frame-by-step control, screen capture capability"
+  },
+  "test_data": {
+    "bird_positions": [
+      {
+        "x": 100,
+        "y": 300
+      },
+      {
+        "x": 100,
+        "y": 0
+      },
+      {
+        "x": 100,
+        "y": 500
+      }
+    ],
+    "pipe_positions": [
+      {
+        "x": 300,
+        "top_height": 200,
+        "gap_y": 300
+      },
+      {
+        "x": 100,
+        "top_height": 150,
+        "gap_y": 250
+      }
+    ],
+    "scores": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "game_states": [
+      "START",
+      "PLAYING",
+      "GAME_OVER"
+    ]
+  }
+}

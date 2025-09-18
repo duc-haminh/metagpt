@@ -1,0 +1,377 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central orchestrator managing game flow, user input, and module coordination.",
+      "responsibilities": [
+        "Receive and interpret user commands",
+        "Delegate actions to appropriate modules",
+        "Maintain and update shared GameState",
+        "Update UI after each action"
+      ],
+      "inputs": [
+        "User commands",
+        "Module responses"
+      ],
+      "outputs": [
+        "Updated game state",
+        "UI updates"
+      ]
+    },
+    "LocationManager": {
+      "description": "Handles current location data, navigation, and location-specific actions.",
+      "responsibilities": [
+        "Maintain list of locations and their connections",
+        "Update current location based on player movement",
+        "Provide location descriptions and available actions"
+      ],
+      "inputs": [
+        "Navigation commands"
+      ],
+      "outputs": [
+        "Location description",
+        "Available actions"
+      ]
+    },
+    "Character": {
+      "description": "Represents the player character with attributes and ring influence effects.",
+      "responsibilities": [
+        "Store character attributes (strength, agility, wisdom, etc.)",
+        "Apply ring influence effects",
+        "Manage character progression and stats"
+      ],
+      "inputs": [
+        "Attribute modifications",
+        "Ring influence updates"
+      ],
+      "outputs": [
+        "Current attribute states"
+      ]
+    },
+    "Inventory": {
+      "description": "Manages collection of items the player holds.",
+      "responsibilities": [
+        "Add, remove, and list items",
+        "Use items during gameplay",
+        "Serialize inventory for saving/loading"
+      ],
+      "inputs": [
+        "Item pickups",
+        "Item usage commands"
+      ],
+      "outputs": [
+        "Updated item list"
+      ]
+    },
+    "CombatSystem": {
+      "description": "Handles turn-based combat sequences between player and enemies.",
+      "responsibilities": [
+        "Initialize combat with character and enemy stats",
+        "Process turn order and actions",
+        "Calculate damage and update health",
+        "Determine combat outcome"
+      ],
+      "inputs": [
+        "Player actions",
+        "Enemy actions"
+      ],
+      "outputs": [
+        "Updated health and status",
+        "Combat result"
+      ]
+    },
+    "DialogueSystem": {
+      "description": "Manages conversations with NPCs, including branching dialogue options.",
+      "responsibilities": [
+        "Present dialogue options",
+        "Capture player choices",
+        "Branch narrative based on choices",
+        "Update game flags and states"
+      ],
+      "inputs": [
+        "Player dialogue choices"
+      ],
+      "outputs": [
+        "Dialogue progression",
+        "Game state updates"
+      ]
+    },
+    "PuzzleSystem": {
+      "description": "Handles puzzles that influence game progression.",
+      "responsibilities": [
+        "Present puzzles to the player",
+        "Validate solutions",
+        "Update puzzle states and unlocks"
+      ],
+      "inputs": [
+        "Player puzzle solutions"
+      ],
+      "outputs": [
+        "Puzzle state updates",
+        "Progression triggers"
+      ]
+    },
+    "SaveLoadManager": {
+      "description": "Serializes and deserializes game state for saving and loading.",
+      "responsibilities": [
+        "Save current GameState to JSON",
+        "Load GameState from JSON",
+        "Ensure data integrity"
+      ],
+      "inputs": [
+        "Save command",
+        "Load command"
+      ],
+      "outputs": [
+        "Restored or saved GameState"
+      ]
+    },
+    "RingMechanics": {
+      "description": "Applies influence of the One Ring on character attributes and decision-making.",
+      "responsibilities": [
+        "Track ring influence level",
+        "Apply corruption effects periodically or upon events",
+        "Modify character attributes accordingly"
+      ],
+      "inputs": [
+        "Ring influence triggers",
+        "Game events"
+      ],
+      "outputs": [
+        "Modified character attributes"
+      ]
+    },
+    "FellowshipManager": {
+      "description": "Manages the group of characters, affecting combat and story outcomes.",
+      "responsibilities": [
+        "Maintain group composition",
+        "Handle group interactions and morale",
+        "Influence combat and narrative decisions"
+      ],
+      "inputs": [
+        "Recruitment commands",
+        "Group interaction choices"
+      ],
+      "outputs": [
+        "Fellowship status",
+        "Group effects"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "CommandProcessing": {
+      "steps": [
+        "Capture user input",
+        "Parse input to identify command type (move, attack, talk, use item, save, load, etc.)",
+        "Validate command parameters",
+        "Delegate command to relevant module",
+        "Update GameState based on module output",
+        "Trigger UI refresh to reflect new state"
+      ]
+    },
+    "LocationNavigation": {
+      "steps": [
+        "Receive desired location from command",
+        "Validate if movement is possible from current location",
+        "Update current location in GameState",
+        "Retrieve location description and available actions",
+        "Display location info to user"
+      ]
+    },
+    "CombatSequence": {
+      "steps": [
+        "Initialize combat with current character and enemy stats",
+        "While neither side is defeated:",
+        "  - Player chooses action (attack, defend, use item, special move)",
+        "  - Calculate damage, update health and status",
+        "  - Check for defeat conditions",
+        "  - Enemy takes turn (attack, special move)",
+        "  - Calculate damage, update health",
+        "  - Check for defeat conditions",
+        "Determine outcome and update GameState accordingly"
+      ]
+    },
+    "SaveGame": {
+      "steps": [
+        "Serialize GameState object into JSON format",
+        "Write JSON data to save file",
+        "Confirm save success"
+      ]
+    },
+    "LoadGame": {
+      "steps": [
+        "Read JSON data from save file",
+        "Deserialize JSON into GameState object",
+        "Validate data integrity",
+        "Update current game variables with loaded data",
+        "Refresh UI to reflect loaded state"
+      ]
+    },
+    "RingInfluenceApplication": {
+      "steps": [
+        "Check ring influence level at specific intervals or events",
+        "Apply corruption effects to character attributes (e.g., reduce wisdom, increase paranoia)",
+        "Modify decision-making pathways based on corruption status",
+        "Update character's ring influence status"
+      ]
+    },
+    "DialogueBranching": {
+      "steps": [
+        "Present dialogue options to player",
+        "Capture player's choice",
+        "Branch narrative based on choice",
+        "Update game flags and states accordingly",
+        "Proceed to next dialogue or event"
+      ]
+    },
+    "PuzzleSolving": {
+      "steps": [
+        "Display puzzle to player",
+        "Capture player's solution input",
+        "Validate solution against puzzle criteria",
+        "If correct:",
+        "  - Update puzzle state to solved",
+        "  - Trigger progression events",
+        "Else:",
+        "  - Provide feedback and allow retry"
+      ]
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "currentLocation": "String or Location object",
+      "character": "Character object with attributes",
+      "inventory": "List of Item objects",
+      "fellowship": "FellowshipManager object",
+      "ringInfluenceLevel": "Integer (0-100)",
+      "puzzles": "Dictionary of PuzzleID to PuzzleState",
+      "flags": "Dictionary of game flags and states",
+      "combat": "Current combat context or null"
+    },
+    "Location": {
+      "name": "String",
+      "description": "String",
+      "connectedLocations": "List of Location references",
+      "actions": "List of Action objects"
+    },
+    "Character": {
+      "name": "String",
+      "attributes": {
+        "strength": "Integer",
+        "agility": "Integer",
+        "wisdom": "Integer",
+        "charisma": "Integer",
+        "perception": "Integer"
+      },
+      "currentHealth": "Integer",
+      "maxHealth": "Integer",
+      "ringInfluence": "Integer"
+    },
+    "Item": {
+      "name": "String",
+      "description": "String",
+      "type": "String (e.g., weapon, potion, artifact)",
+      "effects": "Dictionary of effect types and values"
+    },
+    "Enemy": {
+      "name": "String",
+      "stats": {
+        "health": "Integer",
+        "attack": "Integer",
+        "defense": "Integer",
+        "specialAbilities": "List of Strings"
+      }
+    },
+    "DialogueOption": {
+      "text": "String",
+      "nextNode": "Reference to next dialogue node or event",
+      "effects": "Optional effects on game flags or states"
+    },
+    "Puzzle": {
+      "id": "String",
+      "description": "String",
+      "solution": "String or pattern",
+      "state": "String (unsolved, solved)"
+    }
+  },
+  "detailed_interfaces": {
+    "UI": {
+      "description": "Console-based interface with color support for immersive experience.",
+      "methods": [
+        "displayText(text: String, color: String): void",
+        "getUserInput(prompt: String): String",
+        "updateLocationDescription(description: String): void",
+        "updateInventoryDisplay(items: List<Item>): void",
+        "updateCharacterStats(stats: Character): void",
+        "showDialogue(options: List<DialogueOption>): void",
+        "showChoices(choices: List<String>): int",
+        "showPuzzle(puzzle: Puzzle): void",
+        "showMessage(message: String): void"
+      ]
+    },
+    "ModuleCommunication": {
+      "description": "Modules interact via method calls and shared GameState object.",
+      "interfaces": [
+        {
+          "from": "GameEngine",
+          "to": "LocationManager",
+          "method": "getLocationDetails(locationID)",
+          "description": "Fetch location description and actions"
+        },
+        {
+          "from": "GameEngine",
+          "to": "CombatSystem",
+          "method": "startCombat(playerStats, enemyStats)",
+          "description": "Initiate combat sequence"
+        },
+        {
+          "from": "GameEngine",
+          "to": "DialogueSystem",
+          "method": "startDialogue(npcID)",
+          "description": "Begin dialogue with NPC"
+        },
+        {
+          "from": "GameEngine",
+          "to": "PuzzleSystem",
+          "method": "presentPuzzle(puzzleID)",
+          "description": "Present puzzle to player"
+        },
+        {
+          "from": "GameEngine",
+          "to": "SaveLoadManager",
+          "method": "saveGame(GameState)",
+          "description": "Serialize and save game state"
+        },
+        {
+          "from": "GameEngine",
+          "to": "SaveLoadManager",
+          "method": "loadGame()",
+          "description": "Deserialize and restore game state"
+        },
+        {
+          "from": "RingMechanics",
+          "to": "Character",
+          "method": "applyRingEffects()",
+          "description": "Modify character attributes based on ring influence"
+        },
+        {
+          "from": "FellowshipManager",
+          "to": "Character",
+          "method": "manageGroup()",
+          "description": "Handle group interactions and effects"
+        }
+      ]
+    },
+    "Text-Based UI Rendering": {
+      "description": "Handles all console output and input, with color coding for immersion.",
+      "methods": [
+        "renderLocation(description: String, actions: List<String>): void",
+        "renderInventory(items: List<Item>): void",
+        "renderCharacterStats(stats: Character): void",
+        "renderDialogue(options: List<DialogueOption>): void",
+        "renderPuzzle(puzzle: Puzzle): void",
+        "promptUser(prompt: String): String",
+        "displayMessage(message: String): void"
+      ]
+    }
+  }
+}

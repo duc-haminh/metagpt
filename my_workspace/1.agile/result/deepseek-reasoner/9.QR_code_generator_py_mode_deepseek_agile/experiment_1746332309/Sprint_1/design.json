@@ -1,0 +1,55 @@
+{
+  "architecture_description": "Three-layer architecture separating core functionality (QR generation), GUI presentation, and image handling. Core uses qrcode library for QR logic, Pillow for image processing, and Tkinter for interface. Components: 1) QR Generator (business logic) 2) GUI Layer (user interaction) 3) Image Processor (format handling). Focused on single-code generation flow with validation and basic preview.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate(data, error_correction, size, fg_color, bg_color)": "Creates QR code as PIL Image object",
+        "save(image, filename, format)": "Handles PNG/JPG export via Pillow",
+        "preview(image, canvas)": "Renders scaled-down version in GUI"
+      }
+    },
+    "GUIApp": {
+      "methods": {
+        "__init__()": "Initializes Tkinter window and components",
+        "create_widgets()": "Builds input fields, preview area, buttons",
+        "handle_generate()": "Triggers validation and QR creation",
+        "update_preview(image)": "Displays generated QR code"
+      }
+    }
+  },
+  "data_flow": "1) User enters text in GUI input field \u2192 2) Input validated (length/content checks) \u2192 3) Valid data sent to QRGenerator \u2192 4) Generated image passed to preview pane \u2192 5) User triggers save \u2192 6) ImageProcessor saves in selected format. Real-time preview updates after generation.",
+  "library_setup": {
+    "qrcode": {
+      "purpose": "QR code matrix generation and error correction",
+      "installation": "pip install qrcode[pil]"
+    },
+    "Pillow": {
+      "purpose": "Image processing and format conversion",
+      "installation": "pip install Pillow"
+    },
+    "tkinter": {
+      "purpose": "GUI components and window management",
+      "installation": "Included with Python standard library"
+    }
+  },
+  "main_workflow": "1) User inputs text/URL \u2192 2) System validates input (non-empty, valid URL pattern) \u2192 3) QRGenerator creates code with selected error correction \u2192 4) Preview updates at 300x300px \u2192 5) User selects format (PNG/JPG) and save location \u2192 6) Image saved at full resolution (default 400x400px)",
+  "error_handling": {
+    "input_errors": {
+      "empty_input": "Disable generate button until valid content",
+      "invalid_url": "Show red border around input field with tooltip"
+    },
+    "save_errors": {
+      "invalid_path": "Show directory creation dialog",
+      "permission_denied": "Display OS error message with retry option"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Text/URL input field": "GUIApp text_area component",
+      "PNG/JPG export": "QRGenerator.save() method with format parameter",
+      "Basic preview window": "GUIApp.update_preview() with canvas scaling",
+      "Input validation": "Data flow step 2 (length/pattern checks)",
+      "Error correction selection": "QRGenerator.generate() error_correction param (L/M/Q/H)"
+    }
+  }
+}

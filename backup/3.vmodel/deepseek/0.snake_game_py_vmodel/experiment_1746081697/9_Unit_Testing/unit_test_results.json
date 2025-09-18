@@ -1,0 +1,96 @@
+{
+  "test_executed": [
+    {
+      "id": "TC001",
+      "description": "Test snake movement in UP direction",
+      "result": "PASS",
+      "details": "Snake body moved to [(5,4)] as expected."
+    },
+    {
+      "id": "TC002",
+      "description": "Test snake movement in DOWN direction",
+      "result": "PASS",
+      "details": "Snake body moved to [(5,6)] as expected."
+    },
+    {
+      "id": "TC003",
+      "description": "Test snake movement with growth",
+      "result": "PASS",
+      "details": "Snake body is [(6,5), (5,5)] and growing flag is set to false as expected."
+    },
+    {
+      "id": "TC004",
+      "description": "Test invalid direction change (UP to DOWN)",
+      "result": "PASS",
+      "details": "Direction remains UP as expected."
+    },
+    {
+      "id": "TC005",
+      "description": "Test valid direction change (UP to RIGHT)",
+      "result": "PASS",
+      "details": "Direction changed to RIGHT as expected."
+    },
+    {
+      "id": "TC006",
+      "description": "Test food generation in empty space",
+      "result": "PASS",
+      "details": "Food generated at a valid position (x>0 or y>0)."
+    },
+    {
+      "id": "TC007",
+      "description": "Test wall collision detection",
+      "result": "PASS",
+      "details": "Wall collision detected as expected."
+    },
+    {
+      "id": "TC008",
+      "description": "Test self collision detection",
+      "result": "PASS",
+      "details": "Self collision detected as expected."
+    },
+    {
+      "id": "TC009",
+      "description": "Test food collision detection",
+      "result": "PASS",
+      "details": "Food collision detected as expected."
+    },
+    {
+      "id": "TC010",
+      "description": "Test score increase on food collision",
+      "result": "PASS",
+      "details": "Score increased to 10 as expected."
+    },
+    {
+      "id": "TC011",
+      "description": "Test speed increase at score threshold",
+      "result": "PASS",
+      "details": "Speed increased to 11 and then remained 11 as expected."
+    },
+    {
+      "id": "TC012",
+      "description": "Test game state transition from RUNNING to PAUSED",
+      "result": "PASS",
+      "details": "Game state changed to PAUSED as expected."
+    },
+    {
+      "id": "TC013",
+      "description": "Test game state transition from PAUSED to RUNNING",
+      "result": "PASS",
+      "details": "Game state changed to RUNNING as expected."
+    },
+    {
+      "id": "TC014",
+      "description": "Test game state transition to GAME_OVER on wall collision",
+      "result": "PASS",
+      "details": "Game state changed to GAME_OVER as expected."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "pass_percentage": 100
+  },
+  "issues_found": [],
+  "recommendations": "All test cases passed successfully. No issues found. No further action required."
+}

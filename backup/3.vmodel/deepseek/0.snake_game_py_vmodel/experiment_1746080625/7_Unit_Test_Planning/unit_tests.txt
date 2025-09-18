@@ -1,0 +1,149 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_SNAKE_001",
+      "description": "Test snake movement in current direction",
+      "component": "SnakeController",
+      "function": "update_position",
+      "steps": [
+        "Initialize snake with known position and direction",
+        "Call update_position()",
+        "Verify head moves in correct direction",
+        "Verify body segments follow correctly"
+      ],
+      "expected_result": "Snake moves correctly in current direction"
+    },
+    {
+      "id": "TC_SNAKE_002",
+      "description": "Test direction change validation",
+      "component": "SnakeController",
+      "function": "change_direction",
+      "steps": [
+        "Initialize snake moving right",
+        "Attempt to change direction to left",
+        "Verify direction doesn't change (invalid 180° turn)",
+        "Attempt valid direction change (up/down)",
+        "Verify direction updates"
+      ],
+      "expected_result": "Only valid direction changes are accepted"
+    },
+    {
+      "id": "TC_SNAKE_003",
+      "description": "Test snake growth after eating",
+      "component": "SnakeController",
+      "function": "grow",
+      "steps": [
+        "Initialize snake with known length",
+        "Call grow()",
+        "Verify length increases by 1",
+        "Verify new segment position matches last segment"
+      ],
+      "expected_result": "Snake length increases correctly"
+    },
+    {
+      "id": "TC_FOOD_001",
+      "description": "Test food generation in valid position",
+      "component": "FoodGenerator",
+      "function": "generate_food",
+      "steps": [
+        "Initialize snake with known position",
+        "Call generate_food() multiple times",
+        "Verify food never generates on snake body",
+        "Verify food generates within play area"
+      ],
+      "expected_result": "Food always generates in valid positions"
+    },
+    {
+      "id": "TC_COLLISION_001",
+      "description": "Test wall collision detection",
+      "component": "CollisionDetector",
+      "function": "check_wall_collision",
+      "steps": [
+        "Create test positions at boundaries and beyond",
+        "Call check_wall_collision() for each position",
+        "Verify correct collision detection"
+      ],
+      "expected_result": "Wall collisions detected accurately"
+    },
+    {
+      "id": "TC_COLLISION_002",
+      "description": "Test self-collision detection",
+      "component": "CollisionDetector",
+      "function": "check_self_collision",
+      "steps": [
+        "Create snake with head overlapping body",
+        "Call check_self_collision()",
+        "Verify collision detected",
+        "Test with non-overlapping positions",
+        "Verify no false positives"
+      ],
+      "expected_result": "Self-collisions detected accurately"
+    },
+    {
+      "id": "TC_SCORE_001",
+      "description": "Test score increment and difficulty",
+      "component": "ScoreManager",
+      "function": "increment_score",
+      "steps": [
+        "Initialize score manager",
+        "Call increment_score() at various score levels",
+        "Verify score increases correctly",
+        "Verify difficulty increases at thresholds",
+        "Verify high score updates when exceeded"
+      ],
+      "expected_result": "Score and difficulty update correctly"
+    },
+    {
+      "id": "TC_STATE_001",
+      "description": "Test game state transitions",
+      "component": "GameEngine",
+      "function": "transition_state",
+      "steps": [
+        "Initialize game in START state",
+        "Trigger valid state transitions (START→PLAY, PLAY→PAUSE, etc.)",
+        "Verify state changes correctly",
+        "Trigger invalid transitions",
+        "Verify state remains unchanged"
+      ],
+      "expected_result": "Only valid state transitions occur"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": ["TC_STATE_001"],
+    "SnakeController": ["TC_SNAKE_001", "TC_SNAKE_002", "TC_SNAKE_003"],
+    "FoodGenerator": ["TC_FOOD_001"],
+    "CollisionDetector": ["TC_COLLISION_001", "TC_COLLISION_002"],
+    "ScoreManager": ["TC_SCORE_001"],
+    "UIRenderer": []
+  },
+  "pass_criteria": {
+    "minimum_coverage": "All specified components must have at least one test case",
+    "success_rate": "100% of test cases must pass",
+    "edge_cases": "All edge cases in test cases must be handled correctly",
+    "boundary_conditions": "All boundary conditions must be tested and pass"
+  },
+  "test_environment": {
+    "platform": "Windows/Linux/macOS",
+    "python_version": "3.8+",
+    "dependencies": ["pygame", "pytest"],
+    "hardware": "Standard PC with display capabilities"
+  },
+  "test_data": {
+    "snake_positions": [
+      {"initial": [(100,100), (90,100), (80,100)], "direction": "RIGHT"},
+      {"initial": [(200,200), (200,190), (200,180)], "direction": "DOWN"}
+    ],
+    "food_positions": [
+      {"valid": [(150,150), (300,300)], "invalid": [(100,100), (200,200)]}
+    ],
+    "collision_test_cases": [
+      {"position": (-10,100), "expected": true},
+      {"position": (1000,100), "expected": true},
+      {"position": (100,100), "expected": false}
+    ],
+    "score_test_values": [
+      {"initial": 0, "increment": 10, "expected": 10},
+      {"initial": 95, "increment": 10, "expected": 110}
+    ]
+  }
+}

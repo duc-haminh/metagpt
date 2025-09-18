@@ -1,0 +1,161 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify character creation with each race option (Hobbit, Elf, Dwarf, Human).",
+      "steps": [
+        "Start the game and navigate to character creation.",
+        "Select 'Hobbit' and confirm creation.",
+        "Repeat for 'Elf', 'Dwarf', and 'Human'."
+      ],
+      "expected_results": [
+        "Character is created successfully with the selected race.",
+        "Race selection is correctly reflected in the character profile.",
+        "Game proceeds to exploration or story start after creation."
+      ]
+    },
+    {
+      "id": "TC002",
+      "description": "Test map navigation between key locations.",
+      "steps": [
+        "Begin game with a created character.",
+        "Use navigation commands or map interface to move to different locations (e.g., Rivendell, Moria, Mordor)."
+      ],
+      "expected_results": [
+        "Player successfully moves to selected locations.",
+        "Location descriptions and available actions update accordingly.",
+        "Map view updates to reflect current location."
+      ]
+    },
+    {
+      "id": "TC003",
+      "description": "Make choices that influence the story path.",
+      "steps": [
+        "Encounter a branching story event.",
+        "Choose different options (e.g., help an NPC, refuse a quest).",
+        "Repeat with alternative choices."
+      ],
+      "expected_results": [
+        "Story branches according to choices made.",
+        "Different narrative outcomes are observed based on decisions.",
+        "Game state updates to reflect choices (e.g., quest status, character relationships)."
+      ]
+    },
+    {
+      "id": "TC004",
+      "description": "Interact with key LOTR characters.",
+      "steps": [
+        "Approach and select dialogue with characters like Gandalf, Aragorn, or Gollum."
+      ],
+      "expected_results": [
+        "Dialogue options are presented appropriately.",
+        "Interactions provide lore, quests, or story advancement.",
+        "Character responses are consistent with lore and previous choices."
+      ]
+    },
+    {
+      "id": "TC005",
+      "description": "Manage inventory items including weapons, armor, and the One Ring.",
+      "steps": [
+        "Open inventory menu.",
+        "Add, remove, or equip items such as weapons, armor, and the One Ring.",
+        "Verify inventory updates and item effects."
+      ],
+      "expected_results": [
+        "Items are correctly added or removed from inventory.",
+        "Equipped items affect gameplay (e.g., combat effectiveness).",
+        "One Ring status impacts narrative or interactions as designed."
+      ]
+    },
+    {
+      "id": "TC006",
+      "description": "Engage in combat with enemies (Orcs, Nazg\u00fbl).",
+      "steps": [
+        "Encounter an enemy during exploration.",
+        "Initiate combat sequence.",
+        "Perform attack, defend, or use items/actions."
+      ],
+      "expected_results": [
+        "Combat initiates correctly with enemy stats displayed.",
+        "Player actions affect enemy health and combat outcome.",
+        "Combat concludes with victory or defeat, and game state updates accordingly."
+      ]
+    },
+    {
+      "id": "TC007",
+      "description": "Complete quests and observe story progression.",
+      "steps": [
+        "Accept and complete a quest or mission.",
+        "Follow quest objectives and interact with relevant characters or locations."
+      ],
+      "expected_results": [
+        "Quest progress is tracked and updated.",
+        "Completing quests triggers narrative events and rewards.",
+        "Game state reflects quest outcomes and influences future story paths."
+      ]
+    },
+    {
+      "id": "TC008",
+      "description": "Test save and load game functionality.",
+      "steps": [
+        "Play the game and reach a specific state.",
+        "Save the game via the save option.",
+        "Exit the game and restart.",
+        "Load the saved game."
+      ],
+      "expected_results": [
+        "Game state is accurately saved and restored.",
+        "Player resumes exactly where they left off, including location, inventory, and story progress."
+      ]
+    },
+    {
+      "id": "TC009",
+      "description": "Verify UI responsiveness and usability across devices.",
+      "steps": [
+        "Access the game on different screen sizes (desktop, tablet, mobile).",
+        "Interact with UI elements: navigation, inventory, choices, save/load."
+      ],
+      "expected_results": [
+        "UI layout adapts appropriately to screen size.",
+        "Buttons and interactive elements are accessible and functional.",
+        "Readability and immersion are maintained across devices."
+      ]
+    }
+  ],
+  "requirements_coverage": {
+    "Character creation with race selection": [
+      "TC001"
+    ],
+    "Map navigation system": [
+      "TC002"
+    ],
+    "Story branching and multiple paths": [
+      "TC003"
+    ],
+    "Inventory system for items": [
+      "TC005"
+    ],
+    "Combat system against enemies": [
+      "TC006"
+    ],
+    "Quests and character interactions": [
+      "TC007"
+    ],
+    "Rich narrative content": [
+      "TC003",
+      "TC007"
+    ],
+    "Save/load game functionality": [
+      "TC008"
+    ],
+    "Responsive UI design": [
+      "TC009"
+    ],
+    "Map and location descriptions": [
+      "TC002"
+    ]
+  },
+  "pass_criteria": "All test cases pass with expected results. No critical bugs or issues remain unresolved. The system demonstrates stability, accurate functionality, and usability across tested scenarios. All core features, including character creation, navigation, story branching, combat, inventory, save/load, and UI responsiveness, meet the acceptance standards defined in the test cases.",
+  "test_environment": "The testing environment should include a modern web browser (e.g., Chrome, Firefox, Edge) on various devices (desktop, tablet, mobile). The environment must support HTML5, CSS3, and JavaScript. Local storage should be enabled for save/load tests. The game should be hosted on a local or staging server accessible via HTTPS. Testing tools may include browser developer tools for debugging and responsiveness testing.",
+  "test_data": "Test data includes predefined character choices (race options), location selections, story decision points, inventory items (weapons, armor, One Ring), and saved game states. Sample story branches and quests should be prepared to verify narrative flow. No sensitive data is required; test data is primarily configuration and state snapshots."
+}

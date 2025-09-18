@@ -1,0 +1,380 @@
+{
+  "component_specs": {
+    "Game": {
+      "description": "Main game controller that manages the game state and coordinates all other components.",
+      "responsibilities": [
+        "Initialize and manage game state (START, PLAYING, PAUSED, GAME_OVER)",
+        "Control the game loop execution",
+        "Coordinate interactions between Snake, Food, Grid, and UIController",
+        "Manage score and difficulty levels",
+        "Handle game state transitions"
+      ],
+      "dependencies": [
+        "Snake",
+        "Food",
+        "Grid",
+        "UIController"
+      ]
+    },
+    "Snake": {
+      "description": "Represents the player-controlled snake entity.",
+      "responsibilities": [
+        "Handle movement logic based on current direction",
+        "Manage growth when food is consumed",
+        "Process direction change requests",
+        "Detect collisions with walls, itself, and food"
+      ],
+      "dependencies": [
+        "Grid"
+      ]
+    },
+    "Food": {
+      "description": "Represents the food that the snake consumes to grow.",
+      "responsibilities": [
+        "Generate random positions within grid boundaries",
+        "Ensure food doesn't spawn on snake body",
+        "Maintain current food position"
+      ],
+      "dependencies": [
+        "Grid"
+      ]
+    },
+    "Grid": {
+      "description": "Provides the game environment and rendering surface.",
+      "responsibilities": [
+        "Maintain grid dimensions and cell size",
+        "Provide coordinate system for game elements",
+        "Handle conversion between grid coordinates and pixel positions"
+      ],
+      "dependencies": []
+    },
+    "UIController": {
+      "description": "Handles user interaction and visual rendering.",
+      "responsibilities": [
+        "Process keyboard input for game control",
+        "Render all game elements on the display",
+        "Update and display score information",
+        "Handle visual feedback for game states"
+      ],
+      "dependencies": [
+        "Game",
+        "Grid"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "game_loop": {
+      "description": "Main game execution cycle",
+      "steps": [
+        "1. Check current game state",
+        "2. If PLAYING:",
+        "   a. Process pending input from UIController",
+        "   b. Call Snake.move()",
+        "   c. Check for collisions using Snake.checkCollision()",
+        "   d. If food consumed:",
+        "      i. Call Snake.grow()",
+        "      ii. Call Food.generate()",
+        "      iii. Increment score",
+        "   e. If wall or self collision detected: transition to GAME_OVER state",
+        "3. Call UIController.render() with current game state",
+        "4. Schedule next frame based on current difficulty level"
+      ]
+    },
+    "snake_movement": {
+      "description": "Process snake movement and growth",
+      "steps": [
+        "1. Store current head position as previous head",
+        "2. Calculate new head position:",
+        "   a. Get current head from body[0]",
+        "   b. Create new head position by offsetting current head based on direction:",
+        "      i. UP: (x, y-1)",
+        "      ii. DOWN: (x, y+1)",
+        "      iii. LEFT: (x-1, y)",
+        "      iv. RIGHT: (x+1, y)",
+        "3. Insert new head at beginning of body array",
+        "4. If not growing: remove last element from body array",
+        "5. If growing: set growing flag to false"
+      ]
+    },
+    "food_generation": {
+      "description": "Generate new food position",
+      "steps": [
+        "1. Generate random x coordinate within grid width",
+        "2. Generate random y coordinate within grid height",
+        "3. Check if position overlaps with any snake body segment",
+        "4. If overlap exists, repeat from step 1",
+        "5. Store valid position"
+      ]
+    },
+    "collision_detection": {
+      "description": "Check for various collision types",
+      "steps": [
+        "1. Wall collision:",
+        "   a. Check if head x < 0 or x >= grid width",
+        "   b. Check if head y < 0 or y >= grid height",
+        "2. Self collision:",
+        "   a. Check if head position exists in body segments 1..n",
+        "3. Food collision:",
+        "   a. Compare head position with food position",
+        "4. Return collision type or NONE"
+      ]
+    }
+  },
+  "data_structures": {
+    "Game": {
+      "state": {
+        "type": "enum",
+        "values": [
+          "START",
+          "PLAYING",
+          "PAUSED",
+          "GAME_OVER"
+        ],
+        "description": "Current game state"
+      },
+      "score": {
+        "type": "number",
+        "description": "Current player score"
+      },
+      "difficulty": {
+        "type": "number",
+        "description": "Game speed multiplier"
+      }
+    },
+    "Snake": {
+      "body": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x": "number",
+            "y": "number"
+          }
+        },
+        "description": "Array of segments representing snake body"
+      },
+      "direction": {
+        "type": "enum",
+        "values": [
+          "UP",
+          "DOWN",
+          "LEFT",
+          "RIGHT"
+        ],
+        "description": "Current movement direction"
+      },
+      "growing": {
+        "type": "boolean",
+        "description": "Flag indicating if snake should grow on next move"
+      }
+    },
+    "Food": {
+      "position": {
+        "type": "object",
+        "properties": {
+          "x": "number",
+          "y": "number"
+        },
+        "description": "Current food position"
+      }
+    },
+    "Grid": {
+      "width": {
+        "type": "number",
+        "description": "Number of grid cells horizontally"
+      },
+      "height": {
+        "type": "number",
+        "description": "Number of grid cells vertically"
+      },
+      "cellSize": {
+        "type": "number",
+        "description": "Pixel size of each grid cell"
+      }
+    },
+    "UIController": {
+      "inputQueue": {
+        "type": "array",
+        "items": "enum",
+        "values": [
+          "UP",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "PAUSE",
+          "START",
+          "RESET"
+        ],
+        "description": "Queue of pending input events"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "Game": {
+      "methods": {
+        "start": {
+          "description": "Start game execution",
+          "parameters": [],
+          "returns": "void"
+        },
+        "pause": {
+          "description": "Pause game execution",
+          "parameters": [],
+          "returns": "void"
+        },
+        "gameOver": {
+          "description": "Handle game over condition",
+          "parameters": [],
+          "returns": "void"
+        },
+        "reset": {
+          "description": "Reset game to initial state",
+          "parameters": [],
+          "returns": "void"
+        },
+        "update": {
+          "description": "Process one game frame update",
+          "parameters": [],
+          "returns": "void"
+        }
+      }
+    },
+    "Snake": {
+      "methods": {
+        "move": {
+          "description": "Move snake based on current direction",
+          "parameters": [],
+          "returns": "void"
+        },
+        "grow": {
+          "description": "Set growing flag to increase length on next move",
+          "parameters": [],
+          "returns": "void"
+        },
+        "changeDirection": {
+          "description": "Update movement direction if valid",
+          "parameters": [
+            {
+              "name": "newDirection",
+              "type": "enum",
+              "values": [
+                "UP",
+                "DOWN",
+                "LEFT",
+                "RIGHT"
+              ]
+            }
+          ],
+          "returns": "void"
+        },
+        "checkCollision": {
+          "description": "Check for collisions with walls, self, or food",
+          "parameters": [
+            {
+              "name": "foodPosition",
+              "type": "object",
+              "properties": {
+                "x": "number",
+                "y": "number"
+              }
+            }
+          ],
+          "returns": {
+            "type": "enum",
+            "values": [
+              "WALL",
+              "SELF",
+              "FOOD",
+              "NONE"
+            ]
+          }
+        }
+      }
+    },
+    "Food": {
+      "methods": {
+        "generate": {
+          "description": "Generate new food position",
+          "parameters": [
+            {
+              "name": "snakeBody",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": "number",
+                  "y": "number"
+                }
+              }
+            }
+          ],
+          "returns": "void"
+        }
+      }
+    },
+    "Grid": {
+      "methods": {
+        "draw": {
+          "description": "Render game elements on display",
+          "parameters": [
+            {
+              "name": "snakeBody",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": "number",
+                  "y": "number"
+                }
+              }
+            },
+            {
+              "name": "foodPosition",
+              "type": "object",
+              "properties": {
+                "x": "number",
+                "y": "number"
+              }
+            }
+          ],
+          "returns": "void"
+        }
+      }
+    },
+    "UIController": {
+      "methods": {
+        "handleInput": {
+          "description": "Process user input events",
+          "parameters": [],
+          "returns": "void"
+        },
+        "render": {
+          "description": "Update visual display with current game state",
+          "parameters": [
+            {
+              "name": "gameState",
+              "type": "enum",
+              "values": [
+                "START",
+                "PLAYING",
+                "PAUSED",
+                "GAME_OVER"
+              ]
+            }
+          ],
+          "returns": "void"
+        },
+        "updateScore": {
+          "description": "Display current score",
+          "parameters": [
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "returns": "void"
+        }
+      }
+    }
+  }
+}

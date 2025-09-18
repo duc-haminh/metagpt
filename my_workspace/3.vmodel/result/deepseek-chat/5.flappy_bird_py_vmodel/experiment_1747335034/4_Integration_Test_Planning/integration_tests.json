@@ -1,0 +1,191 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Test bird physics integration with game controller",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Simulate space key press to trigger flap",
+        "Verify bird's y-position decreases (moves up)",
+        "Let 1 second pass without input",
+        "Verify bird's y-position increases (gravity effect)"
+      ],
+      "expected_result": "Bird responds to flap input and gravity correctly"
+    },
+    {
+      "id": "IT-002",
+      "description": "Test pipe generation and collision detection",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Advance game clock by pipe spawn rate duration",
+        "Verify new pipe pair appears in PipeSystem",
+        "Position bird at known collision coordinates with pipe",
+        "Verify CollisionSystem detects collision"
+      ],
+      "expected_result": "Pipes generate at correct intervals and collisions are detected"
+    },
+    {
+      "id": "IT-003",
+      "description": "Test score system integration with pipe passing",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Position bird between pipe pair without collision",
+        "Move pipe past bird's x-position",
+        "Verify ScoreSystem increments score",
+        "Verify UI displays updated score"
+      ],
+      "expected_result": "Score increments when bird passes pipes and updates in UI"
+    },
+    {
+      "id": "IT-004",
+      "description": "Test game state transitions",
+      "steps": [
+        "Initialize game in START state",
+        "Simulate space key press",
+        "Verify transition to PLAYING state",
+        "Trigger collision detection",
+        "Verify transition to GAME_OVER state",
+        "Simulate space key press",
+        "Verify transition back to START state"
+      ],
+      "expected_result": "All state transitions occur as specified"
+    },
+    {
+      "id": "IT-005",
+      "description": "Test UI rendering pipeline",
+      "steps": [
+        "Initialize game in START state",
+        "Verify all start screen elements are visible",
+        "Transition to PLAYING state",
+        "Verify game screen elements are layered correctly",
+        "Trigger GAME_OVER state",
+        "Verify game over screen overlays game screen"
+      ],
+      "expected_result": "UI elements render in correct order per state"
+    },
+    {
+      "id": "IT-006",
+      "description": "Test difficulty progression",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Simulate scoring 5 points",
+        "Verify PipeSystem increases scroll_speed",
+        "Verify pipe spawn rate decreases"
+      ],
+      "expected_result": "Game difficulty increases with score"
+    }
+  ],
+  "component_coverage": {
+    "GameController": [
+      "IT-001",
+      "IT-004"
+    ],
+    "Bird": [
+      "IT-001"
+    ],
+    "PipeSystem": [
+      "IT-002",
+      "IT-006"
+    ],
+    "CollisionSystem": [
+      "IT-002",
+      "IT-004"
+    ],
+    "ScoreSystem": [
+      "IT-003",
+      "IT-006"
+    ],
+    "UIManager": [
+      "IT-003",
+      "IT-005"
+    ],
+    "Pipe": [
+      "IT-002"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All state transitions work as designed",
+      "Physics calculations produce expected movement",
+      "Collision detection is accurate to within 2 pixels",
+      "Score increments at correct pipe passing events",
+      "UI elements render in correct z-order"
+    ],
+    "performance": [
+      "Game maintains 60 FPS during normal operation",
+      "State transitions complete within 1 frame",
+      "No visible stuttering during pipe generation"
+    ],
+    "reliability": [
+      "No crashes during 100 consecutive state transitions",
+      "Score resets properly after game over",
+      "No memory leaks after 10 game cycles"
+    ]
+  },
+  "test_environment": {
+    "hardware": [
+      "Standard PC with dedicated GPU",
+      "Mobile test device (optional)"
+    ],
+    "software": [
+      "Python 3.8+",
+      "Pygame 2.0+",
+      "Test framework (pytest)"
+    ],
+    "test_tools": [
+      "Mock input generator",
+      "Frame rate monitor",
+      "Screen capture for visual validation"
+    ]
+  },
+  "test_data": {
+    "bird_positions": [
+      {
+        "x": 100,
+        "y": 300
+      },
+      {
+        "x": 100,
+        "y": 0
+      },
+      {
+        "x": 100,
+        "y": 500
+      }
+    ],
+    "pipe_configurations": [
+      {
+        "gap_center": 300,
+        "gap_size": 150
+      },
+      {
+        "gap_center": 200,
+        "gap_size": 120
+      },
+      {
+        "gap_center": 400,
+        "gap_size": 180
+      }
+    ],
+    "simulated_scores": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "timing_values": [
+      {
+        "spawn_rate": 1500,
+        "scroll_speed": 3
+      },
+      {
+        "spawn_rate": 1200,
+        "scroll_speed": 4
+      },
+      {
+        "spawn_rate": 900,
+        "scroll_speed": 5
+      }
+    ]
+  }
+}

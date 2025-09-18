@@ -1,0 +1,130 @@
+{
+  "architecture_description": "The Flappy Bird Clone architecture is designed around a main GameManager class that orchestrates the game state, bird movement, pipe generation, and scoring. The Bird class handles physics-based movement with gravity, while the Pipe class manages pipe positions and gaps. The scoring system increments when the bird passes through a pipe gap, and collision detection ensures the game ends upon impact with pipes or the ground.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "velocity": {
+          "x": "float",
+          "y": "float"
+        },
+        "acceleration": {
+          "y": "float (gravity)"
+        }
+      },
+      "methods": [
+        "flap()",
+        "update_position()",
+        "check_collision()"
+      ]
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "gap_size": "int",
+        "speed": "float",
+        "passed": "boolean (scoring flag)"
+      },
+      "methods": [
+        "move()",
+        "is_off_screen()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "game_state": "enum (menu, playing, paused, game_over)",
+        "pipes": "list[Pipe]",
+        "last_pipe_time": "float (for generation timing)"
+      },
+      "methods": [
+        "generate_pipe()",
+        "update_score()",
+        "check_collisions()",
+        "reset_game()"
+      ]
+    }
+  },
+  "data_flow": {
+    "input": "Keyboard events flow to GameManager, which delegates to Bird.flap() or state changes",
+    "physics": "Bird.update_position() modifies position based on velocity/gravity each frame",
+    "pipes": "GameManager generates/moves pipes, checks if Bird passed them (scoring)",
+    "rendering": "All objects draw themselves based on current positions/states",
+    "collisions": "GameManager checks Bird against pipes/ground, triggers game over"
+  },
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "event_handling": {
+      "KEYDOWN": "Spacebar triggers flap in playing state, ESC pauses",
+      "MOUSEBUTTONDOWN": "Handles menu/restart button clicks"
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "1. Process input events (flap/pause)",
+      "2. If playing:",
+      "   a. Update bird position (gravity)",
+      "   b. Move pipes left",
+      "   c. Generate new pipes periodically",
+      "   d. Check if bird passed pipe (score++)",
+      "   e. Check collisions (game over if true)",
+      "3. Draw all objects based on current state",
+      "4. Cap frame rate to 60 FPS"
+    ]
+  },
+  "state_management": {
+    "states": {
+      "menu": "Shows start button, waits for input",
+      "playing": "Active game with physics/scoring",
+      "paused": "Freezes game, shows resume button",
+      "game_over": "Stops gameplay, shows score + restart"
+    },
+    "transitions": {
+      "menu -> playing": "Start button click",
+      "playing -> paused": "ESC key",
+      "paused -> playing": "Resume button",
+      "any -> menu": "Reset button (game over/menu)"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Bird movement": "Bird class physics",
+      "Pipe generation": "GameManager.generate_pipe()",
+      "Collisions": "GameManager.check_collisions()"
+    },
+    "P1": {
+      "Scoring": "GameManager.update_score() when pipe.passed",
+      "Game states": "State management system"
+    }
+  },
+  "bird_details": {
+    "flap_force": -10.0,
+    "gravity": 0.5,
+    "max_velocity": 10.0,
+    "start_position": [
+      100,
+      300
+    ]
+  },
+  "scoring_system": {
+    "rules": [
+      "Score increments by 1 when bird's x position passes a pipe's x position",
+      "Each pipe pair (top+bottom) counts once",
+      "Score resets to 0 on game over"
+    ],
+    "implementation": {
+      "Pipe.passed": "Flag set when scored to prevent duplicate counts",
+      "visual_feedback": "Score display animates briefly on increment"
+    }
+  }
+}

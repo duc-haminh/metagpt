@@ -1,0 +1,78 @@
+{
+  "test_executed": [
+    {
+      "id": "TC-UI-01",
+      "description": "Test ExpenseList renders correctly with empty list",
+      "result": "PASS",
+      "details": "Empty state message displayed correctly"
+    },
+    {
+      "id": "TC-UI-02",
+      "description": "Test ExpenseList sorting by amount (ascending)",
+      "result": "PASS",
+      "details": "Expenses ordered from smallest to largest amount"
+    },
+    {
+      "id": "TC-UI-03",
+      "description": "Test AddExpenseForm validation shows error",
+      "result": "PASS",
+      "details": "Validation error shown for negative amount"
+    },
+    {
+      "id": "TC-UI-04",
+      "description": "Test StatisticsView renders pie chart with data",
+      "result": "PASS",
+      "details": "Pie chart rendered with correct segments"
+    },
+    {
+      "id": "TC-EM-01",
+      "description": "Test ExpenseProcessor validates expense amount",
+      "result": "PASS",
+      "details": "Error returned for negative amount"
+    },
+    {
+      "id": "TC-EM-02",
+      "description": "Test ExpenseProcessor generates unique ID",
+      "result": "PASS",
+      "details": "Unique IDs generated for each expense"
+    },
+    {
+      "id": "TC-EM-03",
+      "description": "Test CategoryManager validates category",
+      "result": "PASS",
+      "details": "Error returned for invalid category"
+    },
+    {
+      "id": "TC-EM-04",
+      "description": "Test StatisticsEngine calculates category percentage",
+      "result": "PASS",
+      "details": "Category percentages calculated correctly"
+    },
+    {
+      "id": "TC-STORAGE-01",
+      "description": "Test StorageHandler saves and loads expense",
+      "result": "PASS",
+      "details": "Data persisted and loaded correctly"
+    },
+    {
+      "id": "TC-STORAGE-02",
+      "description": "Test Serializer handles date object",
+      "result": "PASS",
+      "details": "Date object serialized/deserialized correctly"
+    },
+    {
+      "id": "TC-STORAGE-03",
+      "description": "Test fallback to in-memory when storage fails",
+      "result": "PASS",
+      "details": "In-memory storage used when localStorage fails"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "pass_percentage": 100
+  },
+  "issues_found": [],
+  "recommendations": []
+}

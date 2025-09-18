@@ -1,0 +1,86 @@
+{
+  "tests_executed": [
+    {
+      "id": "IT-001",
+      "description": "Verify game initialization and start transition",
+      "result": "PASS",
+      "details": "Game successfully transitioned from START to RUNNING state. Snake appeared on canvas and score displayed 0."
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify input handling and snake movement integration",
+      "result": "PASS",
+      "details": "Snake changed direction according to arrow key inputs and moved continuously in the grid."
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify food collision and scoring integration",
+      "result": "PASS",
+      "details": "Score incremented correctly, snake grew by one segment, and new food appeared at a different position after collision."
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify wall collision and game over state",
+      "result": "PASS",
+      "details": "Game correctly transitioned to GAME_OVER state and displayed game over screen with final score when snake hit wall."
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify self-collision and game over state",
+      "result": "PASS",
+      "details": "Game properly transitioned to GAME_OVER state when snake collided with itself."
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify pause functionality integration",
+      "result": "FAIL",
+      "details": "Game paused correctly but still accepted direction inputs while paused, causing immediate direction change when resumed."
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify difficulty scaling integration",
+      "result": "PASS",
+      "details": "Game speed increased progressively as score increased."
+    },
+    {
+      "id": "IT-008",
+      "description": "Verify UI updates during gameplay",
+      "result": "PASS",
+      "details": "Score updated in real-time and buttons enabled/disabled correctly according to game state."
+    },
+    {
+      "id": "IT-009",
+      "description": "Verify high score storage integration",
+      "result": "PASS",
+      "details": "High score persisted between sessions and displayed correctly after page reload."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 9,
+    "passed": 8,
+    "failed": 1,
+    "pass_percentage": 88.89
+  },
+  "issues_found": [
+    {
+      "test_id": "IT-006",
+      "description": "Input handling during pause state",
+      "severity": "Medium",
+      "details": "The game continues to accept and buffer direction inputs while paused, causing unexpected direction changes when unpaused. This violates the expected behavior where inputs should be ignored during pause."
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "Input handling during pause state",
+      "recommendation": "Modify the InputHandler to completely ignore all direction inputs when game is in PAUSED state. Clear any buffered inputs when entering pause state.",
+      "component": "InputHandler",
+      "priority": "Medium"
+    },
+    {
+      "issue": "N/A",
+      "recommendation": "Consider adding visual feedback when game is paused (e.g., dimmed screen or 'PAUSED' text)",
+      "component": "Renderer",
+      "priority": "Low"
+    }
+  ]
+}

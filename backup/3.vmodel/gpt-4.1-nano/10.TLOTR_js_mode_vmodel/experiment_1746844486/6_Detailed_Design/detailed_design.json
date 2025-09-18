@@ -1,0 +1,479 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "Purpose": "Central coordinator managing game flow, processing user input, and updating all components.",
+      "Responsibilities": [
+        "Interpret user commands",
+        "Route commands to appropriate systems",
+        "Aggregate outputs for display",
+        "Manage game state transitions"
+      ],
+      "Inputs": [
+        "User commands",
+        "Component responses"
+      ],
+      "Outputs": [
+        "Narrative text",
+        "Options for next actions"
+      ]
+    },
+    "LocationManager": {
+      "Purpose": "Manage current location, connected locations, and location descriptions.",
+      "Responsibilities": [
+        "Track player's current location",
+        "Validate movement commands",
+        "Provide location descriptions and connected locations"
+      ],
+      "Inputs": [
+        "Move commands",
+        "Location data"
+      ],
+      "Outputs": [
+        "Current location object",
+        "Location description"
+      ]
+    },
+    "CharacterSystem": {
+      "Purpose": "Manage player and NPC character attributes and states.",
+      "Responsibilities": [
+        "Create and initialize characters",
+        "Update attributes (health, power, corruption)",
+        "Track character progression"
+      ],
+      "Inputs": [
+        "Commands affecting characters",
+        "NPC interactions"
+      ],
+      "Outputs": [
+        "Character state data"
+      ]
+    },
+    "InventorySystem": {
+      "Purpose": "Manage items held by the player and NPCs.",
+      "Responsibilities": [
+        "Add/remove items",
+        "Track item quantities and effects",
+        "Handle item usage"
+      ],
+      "Inputs": [
+        "Item pickup commands",
+        "Item usage commands"
+      ],
+      "Outputs": [
+        "Updated inventory list"
+      ]
+    },
+    "CombatSystem": {
+      "Purpose": "Handle turn-based combat sequences.",
+      "Responsibilities": [
+        "Initiate combat",
+        "Determine turn order based on stats",
+        "Process attack, defense, and special actions",
+        "Update health and status effects",
+        "Detect combat end conditions"
+      ],
+      "Inputs": [
+        "Combat initiation commands",
+        "Player/AI actions"
+      ],
+      "Outputs": [
+        "Combat logs",
+        "Updated combatant states"
+      ]
+    },
+    "DialogueSystem": {
+      "Purpose": "Facilitate conversations with NPCs using dialogue trees.",
+      "Responsibilities": [
+        "Present dialogue options",
+        "Process player responses",
+        "Trigger story events based on choices"
+      ],
+      "Inputs": [
+        "Interaction commands",
+        "Dialogue choices"
+      ],
+      "Outputs": [
+        "Dialogue text",
+        "Branching story flags"
+      ]
+    },
+    "PuzzleSystem": {
+      "Purpose": "Manage puzzles and challenges within the game.",
+      "Responsibilities": [
+        "Present puzzles",
+        "Evaluate player solutions",
+        "Update game flags upon completion",
+        "Trigger subsequent events"
+      ],
+      "Inputs": [
+        "Player puzzle input"
+      ],
+      "Outputs": [
+        "Puzzle status",
+        "Event triggers"
+      ]
+    },
+    "SaveLoadManager": {
+      "Purpose": "Serialize and deserialize game state for saving/loading.",
+      "Responsibilities": [
+        "Save current game state to storage",
+        "Restore game state from storage"
+      ],
+      "Inputs": [
+        "Save/Load commands",
+        "GameState object"
+      ],
+      "Outputs": [
+        "Persisted data",
+        "Restored game state"
+      ]
+    },
+    "RingMechanics": {
+      "Purpose": "Manage influence and effects of the One Ring.",
+      "Responsibilities": [
+        "Monitor ring influence levels",
+        "Apply effects such as corruption or power boosts",
+        "Trigger story consequences based on influence"
+      ],
+      "Inputs": [
+        "Game events",
+        "Player actions"
+      ],
+      "Outputs": [
+        "Modified character attributes",
+        "Story flags"
+      ]
+    },
+    "FellowshipManager": {
+      "Purpose": "Track companions, their statuses, and influence on story.",
+      "Responsibilities": [
+        "Manage fellowship members",
+        "Update member statuses",
+        "Influence story paths based on fellowship dynamics"
+      ],
+      "Inputs": [
+        "Player choices",
+        "Event outcomes"
+      ],
+      "Outputs": [
+        "Fellowship status",
+        "Story branching data"
+      ]
+    },
+    "Location": {
+      "Attributes": {
+        "name": "String",
+        "description": "String",
+        "connectedLocations": "List of Location objects",
+        "items": "List of Item objects",
+        "NPCs": "List of NPC objects",
+        "puzzles": "List of Puzzle objects"
+      }
+    },
+    "Character": {
+      "Attributes": {
+        "name": "String",
+        "attributes": {
+          "health": "Integer",
+          "power": "Integer",
+          "corruption": "Integer",
+          "ringInfluence": "Integer"
+        },
+        "location": "Location object",
+        "inventory": "List of Item objects",
+        "status": "String (e.g., active, incapacitated)"
+      }
+    },
+    "Item": {
+      "Attributes": {
+        "name": "String",
+        "description": "String",
+        "effects": "List of Effects",
+        "usable": "Boolean"
+      }
+    },
+    "NPC": {
+      "Attributes": {
+        "name": "String",
+        "dialogueTree": "DialogueTree object",
+        "location": "Location object",
+        "faction": "String"
+      }
+    },
+    "Combatant": {
+      "Attributes": {
+        "character": "Character object",
+        "stats": {
+          "attack": "Integer",
+          "defense": "Integer",
+          "speed": "Integer",
+          "health": "Integer"
+        }
+      }
+    },
+    "Puzzle": {
+      "Attributes": {
+        "description": "String",
+        "challenges": "List of Challenge objects",
+        "isSolved": "Boolean"
+      }
+    },
+    "GameState": {
+      "Attributes": {
+        "currentLocation": "Location object",
+        "playerCharacter": "Character object",
+        "inventory": "List of Item objects",
+        "fellowship": "Fellowship object",
+        "ringInfluenceLevel": "Integer",
+        "storyFlags": "Dictionary",
+        "ongoingEvents": "List of Event objects"
+      }
+    },
+    "Ring": {
+      "Attributes": {
+        "influence": "Integer",
+        "effects": "List of Effects"
+      }
+    },
+    "Fellowship": {
+      "Attributes": {
+        "members": "List of Character objects",
+        "resources": "Dictionary",
+        "status": "String"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Navigation Algorithm": {
+      "Steps": [
+        "Receive move command from user",
+        "Validate target location exists in current location.connectedLocations",
+        "Update currentLocation in GameState",
+        "Retrieve location description and connected locations",
+        "Render location description to UI"
+      ],
+      "Edge Cases": [
+        "Invalid location: notify user",
+        "Already at target location"
+      ]
+    },
+    "Dialogue Handling": {
+      "Steps": [
+        "Player initiates interaction with NPC",
+        "Retrieve NPC's dialogueTree",
+        "Present current dialogue node options",
+        "Await player response",
+        "Process response: update story flags or trigger events",
+        "Move to next dialogue node or end conversation"
+      ],
+      "Edge Cases": [
+        "No further dialogue options",
+        "Invalid response input"
+      ]
+    },
+    "Combat Sequence": {
+      "Steps": [
+        "Initiate combat: select combatants",
+        "Determine turn order based on speed attribute",
+        "For each turn:",
+        "  - Present available actions",
+        "  - Receive player or AI action",
+        "  - Calculate damage, update health",
+        "  - Apply status effects",
+        "Check for combat end conditions (all enemies defeated or player incapacitated)",
+        "Conclude combat and update game state"
+      ],
+      "Edge Cases": [
+        "Player attempts invalid action",
+        "Combat ends prematurely"
+      ]
+    },
+    "Puzzle Evaluation": {
+      "Steps": [
+        "Present puzzle description and challenge",
+        "Receive player input",
+        "Compare input against correct solution",
+        "If correct:",
+        "  - Mark puzzle as solved",
+        "  - Trigger subsequent events or unlock areas",
+        "Else:",
+        "  - Provide feedback and allow retry"
+      ],
+      "Edge Cases": [
+        "Invalid input format",
+        "Repeated incorrect attempts"
+      ]
+    },
+    "Save/Load": {
+      "Steps": [
+        "On save:",
+        "  - Serialize GameState object into JSON or binary format",
+        "  - Write to persistent storage",
+        "On load:",
+        "  - Read data from storage",
+        "  - Deserialize into GameState object",
+        "  - Restore all component states accordingly"
+      ],
+      "Edge Cases": [
+        "Corrupted save data",
+        "Version mismatch"
+      ]
+    },
+    "Ring Influence Update": {
+      "Steps": [
+        "Trigger upon specific events or periodically",
+        "Adjust ringInfluence level based on player actions",
+        "Apply effects to character attributes (e.g., increase power, increase corruption)",
+        "Check for thresholds triggering story events",
+        "Update game flags accordingly"
+      ],
+      "Edge Cases": [
+        "Ring influence exceeds maximum",
+        "Negative influence adjustments"
+      ]
+    },
+    "Story Branching": {
+      "Steps": [
+        "Evaluate storyFlags and player choices",
+        "Determine available options and paths",
+        "Present options to player",
+        "Update storyFlags based on selection",
+        "Guide narrative flow accordingly"
+      ],
+      "Edge Cases": [
+        "Conflicting flags",
+        "Unreachable story branches"
+      ]
+    },
+    "Fellowship Management": {
+      "Steps": [
+        "Update members' statuses based on events",
+        "Track resources and morale",
+        "Determine available actions based on fellowship state",
+        "Influence story outcomes based on fellowship dynamics"
+      ],
+      "Edge Cases": [
+        "Member incapacitation",
+        "Resource depletion"
+      ]
+    }
+  },
+  "data_structures": {
+    "Location": {
+      "name": "String",
+      "description": "String",
+      "connectedLocations": "List of Location references",
+      "items": "List of Item references",
+      "NPCs": "List of NPC references",
+      "puzzles": "List of Puzzle references"
+    },
+    "Character": {
+      "name": "String",
+      "attributes": {
+        "health": "Integer",
+        "power": "Integer",
+        "corruption": "Integer",
+        "ringInfluence": "Integer"
+      },
+      "location": "Location reference",
+      "inventory": "List of Item references",
+      "status": "String"
+    },
+    "Item": {
+      "name": "String",
+      "description": "String",
+      "effects": "List of Effect objects",
+      "usable": "Boolean"
+    },
+    "DialogueTree": {
+      "nodes": "Dictionary of DialogueNode objects keyed by node ID"
+    },
+    "DialogueNode": {
+      "id": "String",
+      "text": "String",
+      "responses": "List of Response objects",
+      "nextNode": "String (ID of next node)"
+    },
+    "Response": {
+      "text": "String",
+      "nextNode": "String",
+      "flags": "Dictionary of flags to set or check"
+    },
+    "Puzzle": {
+      "description": "String",
+      "challenges": "List of Challenge objects",
+      "isSolved": "Boolean"
+    },
+    "GameState": {
+      "currentLocation": "Location reference",
+      "playerCharacter": "Character object",
+      "inventory": "List of Item references",
+      "fellowship": "Fellowship object",
+      "ringInfluenceLevel": "Integer",
+      "storyFlags": "Dictionary",
+      "ongoingEvents": "List of Event objects"
+    },
+    "Fellowship": {
+      "members": "List of Character references",
+      "resources": "Dictionary",
+      "status": "String"
+    }
+  },
+  "detailed_interfaces": {
+    "User Interface (UI)": {
+      "Type": "Text-based terminal interface",
+      "Features": [
+        "Display descriptive text with color highlights",
+        "Show options for player actions",
+        "Input prompt for commands",
+        "Display game status info (health, inventory, location)"
+      ],
+      "Protocols": [
+        "Input parsing to identify commands",
+        "Output rendering with color and formatting"
+      ]
+    },
+    "Input Handler": {
+      "Purpose": "Parse user input and translate into game commands",
+      "Methods": [
+        "parseCommand(inputString): returns command object",
+        "validateCommand(command): returns boolean",
+        "forwardCommand(command): invokes GameEngine methods"
+      ]
+    },
+    "Game Engine API": {
+      "Methods": [
+        "processInput(command): processes user command",
+        "getCurrentState(): returns current descriptive output",
+        "saveGame(): triggers SaveLoadManager to serialize state",
+        "loadGame(): triggers Load to restore state",
+        "renderOutput(): compiles component outputs into display text"
+      ],
+      "Data": "GameState object"
+    },
+    "Persistence Interface": {
+      "Methods": [
+        "saveData(GameState): writes data to file",
+        "loadData(): reads data from file and returns GameState"
+      ],
+      "Formats": [
+        "JSON serialization",
+        "Binary serialization (optional)"
+      ]
+    },
+    "External Modules": {
+      "Colorama": {
+        "Purpose": "Enable colored text output in terminal",
+        "Usage": "Wrap output strings with color codes"
+      },
+      "Dialogue Scripts": {
+        "Purpose": "External files containing dialogue trees",
+        "Format": "JSON or XML files loaded at runtime"
+      },
+      "Location Descriptions": {
+        "Purpose": "External data source for rich location descriptions",
+        "Format": "JSON files mapped to location IDs"
+      }
+    }
+  }
+}

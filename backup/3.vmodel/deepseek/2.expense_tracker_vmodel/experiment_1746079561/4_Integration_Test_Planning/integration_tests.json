@@ -1,0 +1,125 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that adding a new expense via UI updates ExpenseManager and persists data in localStorage",
+      "steps": [
+        "Open the Expense Tracker application",
+        "Fill in the add expense form with valid data",
+        "Submit the form",
+        "Observe UI updates expense list and total expenses",
+        "Check localStorage to confirm expense data is saved"
+      ],
+      "expected_result": "Expense appears in the expense table, total expenses update, data stored in localStorage matches the new expense"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify editing an existing expense updates ExpenseManager and localStorage",
+      "steps": [
+        "Select an expense from the expense table",
+        "Open the edit modal and modify expense details",
+        "Submit the changes",
+        "Observe expense list update with new data",
+        "Verify localStorage reflects the updated expense"
+      ],
+      "expected_result": "Expense data in the list and localStorage are updated accordingly"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify deleting an expense removes it from UI, ExpenseManager, and localStorage",
+      "steps": [
+        "Click delete button on an expense row",
+        "Confirm deletion if prompted",
+        "Check expense list to ensure expense is removed",
+        "Verify localStorage no longer contains the deleted expense"
+      ],
+      "expected_result": "Expense is removed from UI and localStorage"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify statistics section updates correctly after expense data changes",
+      "steps": [
+        "Add, edit, or delete expenses",
+        "Observe the statistics section (pie chart and totals table)",
+        "Ensure statistics reflect current expense data accurately"
+      ],
+      "expected_result": "Statistics are recalculated and displayed correctly based on current expenses"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify data persistence across sessions",
+      "steps": [
+        "Add expenses and refresh the page",
+        "Check that expenses are loaded from localStorage and displayed correctly"
+      ],
+      "expected_result": "Expenses persist and display correctly after page reload"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify responsive UI components adapt correctly on different screen sizes",
+      "steps": [
+        "Resize browser window to mobile dimensions",
+        "Check that form and expense list stack vertically",
+        "Ensure charts adapt size or simplify as specified"
+      ],
+      "expected_result": "UI layout adjusts appropriately for mobile and desktop views"
+    }
+  ],
+  "component_coverage": {
+    "UI": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "ExpenseManager": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "Storage": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC5"
+    ],
+    "Statistics": [
+      "TC4"
+    ],
+    "localStorage": [
+      "TC1",
+      "TC3",
+      "TC5"
+    ]
+  },
+  "pass_criteria": "All test cases execute successfully with expected UI updates, data consistency between components, correct persistence in localStorage, and proper responsiveness. No critical bugs or data discrepancies are observed.",
+  "test_environment": {
+    "browser": "Latest Chrome, Firefox, Edge",
+    "device": "Desktop and mobile devices",
+    "network": "Offline mode for localStorage testing",
+    "tools": "Browser developer tools for inspecting localStorage and UI rendering"
+  },
+  "test_data": [
+    {
+      "amount": 50,
+      "category": "Food",
+      "date": "2024-04-01",
+      "description": "Groceries"
+    },
+    {
+      "amount": 20,
+      "category": "Transportation",
+      "date": "2024-04-02",
+      "description": "Bus fare"
+    },
+    {
+      "amount": 150,
+      "category": "Hotel",
+      "date": "2024-04-03",
+      "description": "Weekend stay"
+    }
+  ]
+}

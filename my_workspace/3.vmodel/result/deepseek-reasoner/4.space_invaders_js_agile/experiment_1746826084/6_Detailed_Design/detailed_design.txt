@@ -1,0 +1,154 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Core game loop coordinator using fixed timestep (16ms)",
+      "methods": {
+        "processInput()": "Poll input devices and distribute normalized commands",
+        "update(deltaTime)": "Call entity update methods in sequence: Player -> Aliens -> Bullets",
+        "detectCollisions()": "Invoke collision checks through CollisionSystem",
+        "render()": "Draw all entities through RenderSystem",
+        "handleState()": "Check for state transitions between frames"
+      },
+      "dependencies": ["PlayerShipController", "CollisionSystem", "GameStateController"]
+    },
+    "PlayerShipController": {
+      "movement": "Horizontal movement clamped to screen bounds (5% padding)",
+      "controls": "Left/Right arrows (digital), analog input normalized to [-1,1]",
+      "fire_mechanism": "Spacebar with 500ms cooldown enforced in code",
+      "hitbox": "Rectangle (48x24px) centered on ship position",
+      "dependencies": ["InputHandler", "BulletManager"]
+    },
+    "AlienFleetManager": {
+      "formation": "Grid of 5x11 aliens with 32px horizontal/24px vertical spacing",
+      "movement_pattern": "Sine wave horizontal (amplitude: 4% screen width) + vertical descent on edge contact",
+      "ufo_spawn": "Random edge spawn every 8-12 seconds using Poisson process",
+      "shooting_logic": "Bottom-row aliens fire every 2s ± random 0-500ms variance",
+      "data_store": "Array of active aliens with {type, position, pointValue}",
+      "dependencies": ["LevelManager", "BulletManager"]
+    },
+    "BulletManager": {
+      "projectile_types": {
+        "player": "Vertical (up) 900px/s, 8x16px hitbox",
+        "alien": "Vertical (down) 600px/s, 8x8px hitbox",
+        "ufo": "Diagonal 450px/s with random angle ±15°"
+      },
+      "object_pools": "Separate LRU pools (max 32 projectiles each)",
+      "movement_calculation": "Position += direction * speed * deltaTime",
+      "dependencies": ["CollisionSystem"]
+    },
+    "CollisionSystem": {
+      "detection_method": "AABB with spatial partitioning grid (64x64 cells)",
+      "checks_per_frame": {
+        "player_bullets": "vs aliens + ufo + bunkers",
+        "alien_bullets": "vs player + bunkers",
+        "aliens": "vs screen bounds for descent"
+      },
+      "event_handling": "Immediate destruction of collided entities",
+      "dependencies": ["ScoreTracker", "GameStateController"]
+    },
+    "ScoreTracker": {
+      "scoring_rules": {
+        "basic_alien": 50,
+        "middle_alien": 100,
+        "top_alien": 150,
+        "ufo": "Random 300-600 points"
+      },
+      "life_system": "3 initial lives, lose on alien bullet hit",
+      "persistence": "High score preserved via localStorage",
+      "dependencies": ["UIManager"]
+    },
+    "LevelManager": {
+      "progression_rules": {
+        "speed_increase": "Linear 8% per 10 kills",
+        "stage_clear": "Exponential 1.5x speed multiplier on full fleet elimination",
+        "ufo_curve": "Spawn probability increases by 0.5% per second of play"
+      },
+      "dependencies": ["AlienFleetManager", "ScoreTracker"]
+    },
+    "GameStateController": {
+      "states": ["START_MENU", "PLAYING", "PAUSED", "GAME_OVER", "HIGH_SCORE"],
+      "transitions": {
+        "PAUSE": "ESC during PLAYING",
+        "RESUME": "Any key during PAUSED",
+        "RESTART": "ENTER during GAME_OVER"
+      },
+      "persisted_data": "Current score maintained through state changes",
+      "dependencies": ["RenderSystem"]
+    }
+  },
+  "detailed_algorithms": {
+    "alien_movement": {
+      "horizontal": "x += cos(gameTime * speedMultiplier) * amplitude * deltaTime",
+      "descent": "When formation edge >95% screen width: y += 32px, reverse direction",
+      "speed_calc": "baseSpeed * (1 + (0.08 * Math.floor(kills/10))) * (1.5^clearedLevels)"
+    },
+    "collision_detection": {
+      "aabb_check": "return (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)",
+      "spatial_optimization": "Entities bucketed into 64x64 grid cells, only check adjacent cells"
+    },
+    "bullet_pooling": {
+      "reuse_logic": "Find oldest inactive bullet, reset position/direction",
+      "lru_update": "Mark bullet as MRU on spawn/hit"
+    },
+    "ufo_spawning": {
+      "probability": "lambda = 0.005 + (0.0005 * elapsedMinutes), check against Math.random() < 1 - Math.exp(-lambda * deltaTime)",
+      "movement": "Spawn at random edge, move horizontally at 300px/s ± random direction"
+    },
+    "difficulty_curve": {
+      "linear_phase": "speedMultiplier = 1 + 0.08 * Math.floor(totalKills / 10)",
+      "exponential_phase": "On full fleet elimination: speedMultiplier *= 1.5"
+    },
+    "game_loop": {
+      "timestep": "const STEP = 16; while (accumulator >= STEP) { update(STEP); accumulator -= STEP; }",
+      "render_interpolation": "Entity positions += velocity * (accumulator / STEP)"
+    }
+  },
+  "data_structures": {
+    "Alien": {
+      "type": "enum [SQUID, CRAB, OCTO]",
+      "position": "{x: number, y: number}",
+      "points": "number",
+      "animationFrame": "number"
+    },
+    "BulletPool": {
+      "owner": "enum [PLAYER, ALIEN, UFO]",
+      "pool": "Array<{active: bool, x: number, y: number, dir: number}>",
+      "lruIndex": "number"
+    },
+    "SpatialGrid": {
+      "cellSize": 64,
+      "grid": "Map<string, Array<Entity>>"
+    },
+    "GameState": {
+      "current": "string",
+      "previous": "string",
+      "persistedScore": "number"
+    }
+  },
+  "detailed_interfaces": {
+    "PlayerShipController": {
+      "move(direction: number, deltaTime: number)": "Update position: x = clamp(x + (direction * 480 * deltaTime), 0.05*width, 0.95*width)",
+      "fire(): boolean": "Returns true if shot was fired (cooldown expired)",
+      "getHitbox(): {left: number, right: number, top: number, bottom: number}"
+    },
+    "AlienFleetManager": {
+      "updatePositions(deltaTime: number, speedMultiplier: number)": "Implement wave movement pattern",
+      "getShootingCandidates(): Array<Alien>": "Return bottom-row aliens with line-of-sight"
+    },
+    "BulletManager": {
+      "addProjectile(type: string, x: number, y: number, dir: number)": "Returns projectile ID or null if pool full",
+      "pruneOffscreen(buffer: number = 32)": "Remove projectiles >buffer pixels outside viewport"
+    },
+    "CollisionSystem": {
+      "checkBulletCollisions(bullets: Array, targets: Array)": "Return array of {bulletId, targetId} pairs"
+    },
+    "LevelManager": {
+      "getCurrentStage(): number": "Returns Math.floor(totalKills / 55)",
+      "getUfoSpawnChance(deltaTime: number): number"
+    },
+    "GameStateController": {
+      "showOverlay(text: string)": "Display centered text with current score",
+      "saveHighScore(name: string)": "Persist to localStorage"
+    }
+  }
+}

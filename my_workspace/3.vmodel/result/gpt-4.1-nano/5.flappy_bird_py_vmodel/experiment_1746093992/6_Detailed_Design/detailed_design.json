@@ -1,0 +1,320 @@
+{
+  "component_specs": {
+    "GameController": {
+      "description": "Main orchestrator managing game states, user input, and component interactions.",
+      "responsibilities": [
+        "Initialize game components",
+        "Process user input",
+        "Manage game states (Start, Playing, GameOver)",
+        "Coordinate updates for Bird, PipeManager, ScoreManager, UI, and DifficultyManager",
+        "Handle game over conditions"
+      ],
+      "methods": [
+        "initialize()",
+        "process_input(event)",
+        "update()",
+        "change_state(new_state)",
+        "reset_game()"
+      ]
+    },
+    "Bird": {
+      "description": "Represents the player's character, handling movement and physics.",
+      "responsibilities": [
+        "Maintain position, velocity, and acceleration",
+        "Respond to flap commands",
+        "Update position based on physics",
+        "Render bird sprite"
+      ],
+      "methods": [
+        "flap()",
+        "update_physics(delta_time)",
+        "get_bounding_box()",
+        "render()"
+      ],
+      "attributes": {
+        "position": "Vector2D (x, y)",
+        "velocity": "float",
+        "acceleration": "float (gravity)",
+        "size": "width, height"
+      }
+    },
+    "PipeManager": {
+      "description": "Handles creation, movement, and removal of pipes.",
+      "responsibilities": [
+        "Generate pipes at intervals with randomized gaps",
+        "Move pipes leftward based on current speed",
+        "Remove pipes that exit the screen",
+        "Provide pipe positions for rendering and collision detection"
+      ],
+      "methods": [
+        "generate_pipe()",
+        "update_pipes(delta_time)",
+        "get_pipes()",
+        "reset()"
+      ],
+      "attributes": {
+        "pipes": "List of Pipe objects",
+        "spawn_interval": "float",
+        "time_since_last_spawn": "float",
+        "pipe_speed": "float",
+        "gap_size": "float"
+      }
+    },
+    "Pipe": {
+      "description": "Represents individual pipe obstacle.",
+      "attributes": {
+        "x_position": "float",
+        "gap_y": "float",
+        "width": "float",
+        "height": "float",
+        "top_pipe_rect": "Rect",
+        "bottom_pipe_rect": "Rect"
+      }
+    },
+    "CollisionDetection": {
+      "description": "Provides collision checking between Bird and pipes or ground.",
+      "methods": [
+        "check_collision(bird, pipes)",
+        "check_ground_collision(bird)",
+        "check_pipe_collision(bird, pipe)"
+      ]
+    },
+    "UI": {
+      "description": "Handles rendering of all visual elements and menus.",
+      "responsibilities": [
+        "Render background, bird, pipes",
+        "Display score",
+        "Show menus and game over screens"
+      ],
+      "methods": [
+        "render_game(bird, pipes, score)",
+        "render_start_menu()",
+        "render_game_over()",
+        "update_score_display(score)"
+      ]
+    },
+    "ScoreManager": {
+      "description": "Tracks and updates the player's score.",
+      "attributes": {
+        "score": "int"
+      },
+      "methods": [
+        "increment()",
+        "reset()",
+        "get_score()"
+      ]
+    },
+    "DifficultyManager": {
+      "description": "Adjusts game difficulty based on score.",
+      "attributes": {
+        "current_score": "int",
+        "pipe_speed": "float",
+        "gap_size": "float"
+      },
+      "methods": [
+        "update_difficulty(score)",
+        "get_pipe_speed()",
+        "get_gap_size()"
+      ]
+    },
+    "Physics": {
+      "description": "Provides physics calculations for Bird movement.",
+      "methods": [
+        "apply_gravity(velocity, delta_time)",
+        "apply_flap_impulse(velocity, flap_strength)"
+      ],
+      "constants": {
+        "gravity": "9.8 m/s^2",
+        "flap_strength": "initial upward velocity"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Game Loop": {
+      "steps": [
+        "Initialize all components",
+        "While game is running:",
+        "  - Capture user input events",
+        "  - Process input (e.g., flap command)",
+        "  - Update game state via GameController.update()",
+        "  - Render current frame via UI.render_game()",
+        "  - Maintain consistent frame rate (e.g., 60 FPS)"
+      ]
+    },
+    "Bird Flap": {
+      "algorithm": [
+        "On space bar press:",
+        "  - Call Bird.flap()",
+        "  - Bird applies upward velocity using Physics.apply_flap_impulse()",
+        "  - Trigger wing flap animation (if any)"
+      ]
+    },
+    "Pipe Generation": {
+      "algorithm": [
+        "In PipeManager.update_pipes(delta_time):",
+        "  - Increment time_since_last_spawn by delta_time",
+        "  - If time_since_last_spawn >= spawn_interval:",
+        "      - Call generate_pipe()",
+        "      - Reset time_since_last_spawn",
+        "generate_pipe():",
+        "  - Randomize gap_y within allowed range",
+        "  - Create new Pipe object with position at right edge of screen",
+        "  - Append to pipes list"
+      ]
+    },
+    "Pipe Movement": {
+      "algorithm": [
+        "In PipeManager.update_pipes(delta_time):",
+        "  - For each pipe in pipes:",
+        "      - Move pipe.x_position leftward by pipe_speed * delta_time",
+        "  - Remove pipes where pipe.x_position + width < 0 (off-screen)"
+      ]
+    },
+    "Collision Detection": {
+      "algorithm": [
+        "For each frame:",
+        "  - Check Bird's bounding box against each pipe's bounding boxes",
+        "  - If Bird's bounding box intersects with any pipe or ground/ceiling:",
+        "      - Trigger game over",
+        "  - Else continue"
+      ]
+    },
+    "Scoring": {
+      "algorithm": [
+        "For each pipe:",
+        "  - If Bird's x position passes pipe's x position + width and not yet scored:",
+        "      - Increment score",
+        "      - Mark pipe as scored to prevent multiple increments"
+      ]
+    },
+    "Difficulty Adjustment": {
+      "algorithm": [
+        "In DifficultyManager.update_difficulty(score):",
+        "  - If score crosses certain thresholds:",
+        "      - Increase pipe_speed",
+        "      - Decrease gap_size",
+        "  - Else maintain or reduce difficulty"
+      ]
+    },
+    "State Management": {
+      "algorithm": [
+        "On user input:",
+        "  - If game is in 'Start' state and user presses start:",
+        "      - Transition to 'Playing'",
+        "  - If collision detected:",
+        "      - Transition to 'GameOver'",
+        "  - On restart command:",
+        "      - Reset components and transition to 'Start'"
+      ]
+    },
+    "Physics Application": {
+      "apply_gravity": [
+        "velocity += gravity * delta_time",
+        "position.y += velocity * delta_time"
+      ],
+      "apply_flap_impulse": [
+        "velocity = -flap_strength"
+      ]
+    }
+  },
+  "data_structures": {
+    "Vector2D": {
+      "description": "Represents 2D coordinates or velocities.",
+      "attributes": {
+        "x": "float",
+        "y": "float"
+      }
+    },
+    "Pipe": {
+      "attributes": {
+        "x_position": "float",
+        "gap_y": "float",
+        "width": "float",
+        "height": "float",
+        "top_pipe_rect": "Rect",
+        "bottom_pipe_rect": "Rect",
+        "scored": "bool"
+      }
+    },
+    "GameState": {
+      "possible_values": [
+        "Start",
+        "Playing",
+        "GameOver"
+      ]
+    },
+    "UI Elements": {
+      "background": "Image or color",
+      "bird_sprite": "Image",
+      "pipes": "List of Pipe objects",
+      "score_display": "Text object",
+      "menus": "Start menu, Game Over screen"
+    }
+  },
+  "detailed_interfaces": {
+    "User Input Interface": {
+      "description": "Captures keyboard events and forwards to GameController.",
+      "methods": [
+        "on_key_press(event):",
+        "  - If event.key == SPACE:",
+        "      - Call GameController.process_input('flap')"
+      ]
+    },
+    "GameController Interface": {
+      "methods": [
+        "initialize()",
+        "process_input(command)",
+        "update()",
+        "change_state(new_state)",
+        "reset_game()"
+      ]
+    },
+    "Physics Engine Interface": {
+      "methods": [
+        "apply_gravity(velocity, delta_time): float",
+        "apply_flap_impulse(velocity): float"
+      ],
+      "constants": {
+        "gravity": "9.8 m/s^2",
+        "flap_strength": "initial upward velocity (e.g., 250 units/sec)"
+      }
+    },
+    "PipeManager Interface": {
+      "methods": [
+        "generate_pipe()",
+        "update_pipes(delta_time)",
+        "get_pipes()",
+        "reset()"
+      ]
+    },
+    "CollisionDetection Interface": {
+      "methods": [
+        "check_collision(bird, pipes): bool",
+        "check_ground_collision(bird): bool",
+        "check_pipe_collision(bird, pipe): bool"
+      ]
+    },
+    "ScoreManager Interface": {
+      "methods": [
+        "increment()",
+        "reset()",
+        "get_score()"
+      ]
+    },
+    "DifficultyManager Interface": {
+      "methods": [
+        "update_difficulty(score)",
+        "get_pipe_speed()",
+        "get_gap_size()"
+      ]
+    },
+    "UI Renderer Interface": {
+      "methods": [
+        "render_game(bird, pipes, score)",
+        "render_start_menu()",
+        "render_game_over()",
+        "update_score_display(score)"
+      ]
+    }
+  }
+}

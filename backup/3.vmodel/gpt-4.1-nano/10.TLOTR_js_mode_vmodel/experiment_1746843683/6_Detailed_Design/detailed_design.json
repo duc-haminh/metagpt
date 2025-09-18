@@ -1,0 +1,303 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "Purpose": "Orchestrates overall game flow, manages component interactions, and maintains game state.",
+      "Responsibilities": [
+        "Initialize game components",
+        "Main game loop control",
+        "Handle user input routing",
+        "Manage game state updates",
+        "Trigger save/load operations",
+        "Detect game-ending conditions"
+      ],
+      "Inputs": "User commands, game events",
+      "Outputs": "Updated game state, UI prompts"
+    },
+    "LocationManager": {
+      "Purpose": "Manage current location data, navigation, and environment descriptions.",
+      "Responsibilities": [
+        "Store location data including description, items, NPCs, and connections",
+        "Handle navigation commands (move north, south, etc.)",
+        "Provide location descriptions and available actions",
+        "Check puzzle or event triggers upon entering locations"
+      ],
+      "Inputs": "Navigation commands, game events",
+      "Outputs": "Location data, environment descriptions"
+    },
+    "CharacterSystem": {
+      "Purpose": "Manage player and NPC character states, including attributes and morality.",
+      "Responsibilities": [
+        "Create and initialize characters",
+        "Track stats (health, strength, agility, morality)",
+        "Handle character progression and leveling",
+        "Manage Fellowship members and their states",
+        "Implement Ring mechanics affecting morality and story"
+      ],
+      "Inputs": "Player actions, story events",
+      "Outputs": "Character status updates, morality levels"
+    },
+    "InventorySystem": {
+      "Purpose": "Track and manage game items, including the Ring and other artifacts.",
+      "Responsibilities": [
+        "Add, remove, and list items",
+        "Handle item interactions and usage",
+        "Update inventory based on game events",
+        "Check for special items affecting game mechanics"
+      ],
+      "Inputs": "Item pickup/drop/use commands",
+      "Outputs": "Updated inventory list, item effects"
+    },
+    "CombatEngine": {
+      "Purpose": "Coordinate turn-based combat sequences.",
+      "Responsibilities": [
+        "Initialize combat scenarios",
+        "Determine turn order based on character stats",
+        "Process attack, defense, and special actions",
+        "Calculate damage and update health",
+        "Determine victory or defeat",
+        "Trigger post-combat events"
+      ],
+      "Inputs": "Combat triggers, player and enemy actions",
+      "Outputs": "Combat results, updated character stats"
+    },
+    "DialogueSystem": {
+      "Purpose": "Manage conversations with NPCs, influencing story branches.",
+      "Responsibilities": [
+        "Present dialogue options",
+        "Capture player responses",
+        "Branch storylines based on choices",
+        "Update game variables based on dialogue outcomes"
+      ],
+      "Inputs": "Player dialogue choices",
+      "Outputs": "Dialogue text, story progression"
+    },
+    "PuzzleSystem": {
+      "Purpose": "Present puzzles and validate solutions.",
+      "Responsibilities": [
+        "Display puzzle challenges",
+        "Accept user input for solutions",
+        "Validate solutions against puzzle logic",
+        "Apply consequences of success or failure"
+      ],
+      "Inputs": "Player puzzle responses",
+      "Outputs": "Puzzle outcomes, game state updates"
+    },
+    "SaveLoadManager": {
+      "Purpose": "Serialize and deserialize game state for saving/loading.",
+      "Responsibilities": [
+        "Serialize current game data into JSON",
+        "Write data to disk",
+        "Read data from disk",
+        "Restore game state from saved data"
+      ],
+      "Inputs": "Save or load commands",
+      "Outputs": "Persisted game data, restored game state"
+    },
+    "UIRenderer": {
+      "Purpose": "Display game information and capture user input via console.",
+      "Responsibilities": [
+        "Render location descriptions, options, and game status",
+        "Display dialogue, combat, and puzzle prompts",
+        "Show inventory and character stats",
+        "Capture user input reliably",
+        "Use colorama for visual cues"
+      ],
+      "Inputs": "Game data to display",
+      "Outputs": "User input commands"
+    }
+  },
+  "detailed_algorithms": {
+    "Main Loop": {
+      "Steps": [
+        "Display current location and options via UIRenderer",
+        "Capture user input",
+        "Parse input to identify action type",
+        "Invoke corresponding subsystem methods (move, interact, combat, dialogue, puzzle, inventory)",
+        "Update game state based on outcomes",
+        "Check for game-ending conditions",
+        "Prompt for save if requested",
+        "Repeat until game ends"
+      ]
+    },
+    "Combat Algorithm": {
+      "Steps": [
+        "Initialize combat scenario with CombatSystem",
+        "Determine turn order based on character speed or stats",
+        "While neither side is defeated:",
+        "  - Player chooses attack or action",
+        "  - Calculate damage, update health",
+        "  - Check for victory/defeat",
+        "  - Enemy takes turn, perform attack or special move",
+        "  - Calculate damage, update health",
+        "  - Check for victory/defeat",
+        "Conclude combat, update game state accordingly"
+      ]
+    },
+    "Dialogue Algorithm": {
+      "Steps": [
+        "Present dialogue options to player",
+        "Capture player choice",
+        "Branch story based on choice",
+        "Update relevant game variables",
+        "Proceed to next story segment or action"
+      ]
+    },
+    "Puzzle Algorithm": {
+      "Steps": [
+        "Display puzzle challenge",
+        "Capture user input",
+        "Validate input against puzzle solution",
+        "If correct:",
+        "  - Apply success effects (unlock area, gain item)",
+        "Else:",
+        "  - Apply failure effects (retry, penalty)"
+      ]
+    },
+    "Save/Load Algorithm": {
+      "Steps": [
+        "To save:",
+        "  - Serialize game state objects into JSON",
+        "  - Write JSON to file",
+        "To load:",
+        "  - Read JSON from file",
+        "  - Deserialize into game state objects",
+        "  - Restore game context"
+      ]
+    }
+  },
+  "data_structures": {
+    "Location": {
+      "name": "String",
+      "description": "String",
+      "connections": "Dictionary<String, Location> (direction: location)",
+      "items": "List<Item>",
+      "NPCs": "List<NPC>",
+      "puzzle": "Optional<Puzzle>"
+    },
+    "Character": {
+      "name": "String",
+      "health": "Integer",
+      "strength": "Integer",
+      "agility": "Integer",
+      "morality": "Integer (0-100)",
+      "status": "String (e.g., alive, dead)",
+      "inventory": "List<Item>"
+    },
+    "Item": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "effects": "Dictionary<String, Any>",
+      "usable": "Boolean"
+    },
+    "Fellowship": {
+      "members": "List<Character>",
+      "ringBearer": "Character",
+      "morality": "Integer"
+    },
+    "GameState": {
+      "player": "Character",
+      "currentLocation": "Location",
+      "fellowship": "Fellowship",
+      "ringMechanics": "RingMechanics",
+      "inventory": "List<Item>",
+      "storyVariables": "Dictionary<String, Any>",
+      "gameProgress": "String (e.g., ongoing, completed)"
+    },
+    "Combat": {
+      "player": "Character",
+      "enemy": "Character",
+      "turnOrder": "List<Character>",
+      "currentTurn": "Character"
+    },
+    "Dialogue": {
+      "npc": "Character",
+      "dialogueOptions": "List<DialogueOption>",
+      "currentBranch": "String"
+    },
+    "Puzzle": {
+      "description": "String",
+      "solution": "String or pattern",
+      "hints": "List<String>"
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngine": {
+      "Methods": {
+        "startGame()": "Initialize components and start main loop",
+        "saveGame()": "Invoke SaveLoadManager to serialize current state",
+        "loadGame()": "Invoke SaveLoadManager to restore previous state",
+        "processInput(input)": "Route input to appropriate subsystem",
+        "updateState()": "Update game state after actions",
+        "checkEndConditions()": "Determine if game should end"
+      }
+    },
+    "LocationManager": {
+      "Methods": {
+        "getCurrentLocation()": "Return current Location object",
+        "moveTo(direction)": "Update current location based on direction",
+        "getLocationDescription()": "Return description and details of current location",
+        "triggerLocationEvents()": "Handle puzzles or events upon entering location"
+      }
+    },
+    "CharacterSystem": {
+      "Methods": {
+        "createCharacter(name, attributes)": "Create new character",
+        "updateCharacterStats(character, changes)": "Modify stats",
+        "progressCharacter(character, experience)": "Handle leveling",
+        "updateMorality(character, delta)": "Adjust morality based on actions",
+        "getFellowshipMembers()": "Return list of fellowship members"
+      }
+    },
+    "InventorySystem": {
+      "Methods": {
+        "addItem(item)": "Add item to inventory",
+        "removeItem(itemId)": "Remove item",
+        "useItem(itemId)": "Use item and apply effects",
+        "listItems()": "Return list of current items"
+      }
+    },
+    "CombatEngine": {
+      "Methods": {
+        "initiateCombat(player, enemy)": "Set up combat scenario",
+        "executeTurn(attacker, defender)": "Process attack and damage",
+        "determineTurnOrder()": "Decide sequence based on stats",
+        "checkVictory()": "Determine if combat ends",
+        "concludeCombat()": "Finalize combat results"
+      }
+    },
+    "DialogueSystem": {
+      "Methods": {
+        "startDialogue(npc)": "Begin conversation",
+        "presentOptions(options)": "Display choices",
+        "selectOption(choice)": "Process player selection",
+        "branchStory(choice)": "Advance story based on choice"
+      }
+    },
+    "RingMechanics": {
+      "Methods": {
+        "applyRingEffect(character)": "Modify morality and story impact",
+        "checkRingStatus()": "Determine if Ring influence triggers events",
+        "updateMorality(delta)": "Adjust morality based on Ring influence"
+      }
+    },
+    "SaveLoadManager": {
+      "Methods": {
+        "saveGame(state)": "Serialize and write to disk",
+        "loadGame()": "Read from disk and deserialize",
+        "serialize(state)": "Convert game state to JSON",
+        "deserialize(jsonData)": "Restore game state from JSON"
+      }
+    },
+    "UIRenderer": {
+      "Methods": {
+        "displayLocation(location)": "Show description and options",
+        "displayDialogue(dialogue)": "Show dialogue text and choices",
+        "displayCombat(combat)": "Show combat interface",
+        "displayInventory(items)": "List inventory items",
+        "captureInput()": "Get user input from console",
+        "showMessage(message)": "Display messages with colorama cues"
+      }
+    }
+  }
+}

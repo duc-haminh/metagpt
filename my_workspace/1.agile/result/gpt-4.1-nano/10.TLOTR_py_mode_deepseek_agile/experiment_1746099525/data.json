@@ -1,0 +1,37 @@
+// data.json
+{
+  "characters": {
+    "elrond": {
+      "name": "Elrond",
+      "role": "Lord of Rivendell",
+      "description": "An wise and noble Elf-lord, keeper of ancient secrets."
+    }
+  },
+  "dialogues": {
+    "elrond_intro": {
+      "character": "elrond",
+      "lines": [
+        "Welcome, traveler. Your journey is just beginning.",
+        "Will you seek wisdom or forge ahead into the unknown?"
+      ],
+      "choices": [
+        { "text": "Ask for guidance", "next": "elrond_guidance" },
+        { "text": "Venture forth alone", "next": "elrond_no_guidance" }
+      ]
+    },
+    "elrond_guidance": {
+      "character": "elrond",
+      "lines": [
+        "Wisdom is the light in darkness. Trust in your heart and the allies you find."
+      ],
+      "choices": []
+    },
+    "elrond_no_guidance": {
+      "character": "elrond",
+      "lines": [
+        "Very well. May the stars guide you on your path."
+      ],
+      "choices": []
+    }
+  }
+}

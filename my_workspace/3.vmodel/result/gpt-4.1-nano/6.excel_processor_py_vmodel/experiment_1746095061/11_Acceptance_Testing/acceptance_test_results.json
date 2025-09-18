@@ -1,0 +1,72 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC001",
+      "result": "Passed",
+      "notes": "Successfully loaded a single .xlsx file; filename displayed; data preview enabled."
+    },
+    {
+      "id": "TC002",
+      "result": "Passed",
+      "notes": "Successfully loaded a .xls file; filename displayed; data preview available."
+    },
+    {
+      "id": "TC003",
+      "result": "Passed",
+      "notes": "Multiple files selected and listed correctly in the file listbox."
+    },
+    {
+      "id": "TC004",
+      "result": "Passed",
+      "notes": "Selected file's content displayed in a scrollable table with correct data and formatting."
+    },
+    {
+      "id": "TC005",
+      "result": "Passed",
+      "notes": "Multiple files merged successfully; prompt to save or automatic save confirmed."
+    },
+    {
+      "id": "TC006",
+      "result": "Passed",
+      "notes": "Null values replaced with 'N/A' as expected; updated data displayed."
+    },
+    {
+      "id": "TC007",
+      "result": "Passed",
+      "notes": "Rows with nulls omitted when 'Skip nulls' option selected; output verified."
+    },
+    {
+      "id": "TC008",
+      "result": "Passed",
+      "notes": "Both .xlsx and .xls files loaded successfully; data previews accurate."
+    },
+    {
+      "id": "TC009",
+      "result": "Passed",
+      "notes": "Corrupted/invalid files triggered error message; application did not crash."
+    },
+    {
+      "id": "TC010",
+      "result": "Passed",
+      "notes": "Merged data saved as new Excel file; file contains correct combined data."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "requirements_verified": {
+    "File selection and loading": "Verified (TC001, TC002, TC003, TC008, TC009)",
+    "Display full content of Excel files with scrollable view": "Verified (TC004)",
+    "Merge multiple Excel files into one": "Verified (TC005)",
+    "Handle null values (replace with 'N/A' or skip)": "Verified (TC006, TC007)",
+    "Preview selected Excel files": "Verified (TC004)",
+    "UI for file selection, merging, and null handling": "Verified (TC001, TC002, TC003, TC004, TC005, TC006, TC007)",
+    "Support both .xlsx and .xls formats": "Verified (TC008)",
+    "Export merged data to a new Excel file": "Verified (TC010)",
+    "Error handling and user notifications": "Verified (TC009)"
+  },
+  "issues_found": "No issues were identified during testing. All functionalities performed as expected, and error handling was appropriate for invalid files.",
+  "recommendations": "Maintain current implementation and consider additional testing with larger datasets and more complex null handling scenarios. Ensure user notifications are clear and accessible. Regularly update dependencies to support new Excel formats or features."
+}

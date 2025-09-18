@@ -1,0 +1,91 @@
+{
+  "architecture_description": "The system architecture for the Flappy Bird Clone is modular, consisting of core classes that manage game entities and a game manager that orchestrates the game flow. Pygame handles rendering, input, and timing. The Bird class manages physics-based movement responding to player input, while the Pipe class handles obstacle positioning and movement. The GameManager maintains game state, score, and difficulty level, coordinating interactions between components. The main game loop processes events, updates game entities, checks collisions, updates scores, and manages state transitions, ensuring smooth gameplay and responsiveness.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": "tuple (x, y)",
+        "velocity": "float",
+        "gravity": "float",
+        "flap_strength": "float"
+      },
+      "methods": [
+        "update()",
+        "flap()",
+        "draw()"
+      ]
+    },
+    "Pipe": {
+      "properties": {
+        "position": "tuple (x, y)",
+        "gap_height": "int",
+        "pipe_width": "int",
+        "scroll_speed": "float"
+      },
+      "methods": [
+        "update()",
+        "draw()",
+        "is_off_screen()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "game_state": "enum (menu, playing, game_over)",
+        "difficulty_level": "int",
+        "pipes": "list of Pipe objects",
+        "bird": "Bird object"
+      },
+      "methods": [
+        "start_game()",
+        "update()",
+        "handle_collisions()",
+        "increase_difficulty()",
+        "reset()"
+      ]
+    }
+  },
+  "data_flow": "Player input (space bar or mouse click) triggers Bird.flap(), which updates the bird's velocity. The main game loop calls Bird.update() to apply gravity and update position. Pipes are generated and moved leftward via Pipe.update(). Collision detection checks Bird against Pipes and ground; upon collision, game state switches to game over. When the bird passes a pipe, score increments. GameManager manages the overall flow, updating game state, score, and difficulty, and passing data between components for rendering and logic.",
+  "pygame_setup": {
+    "window_size": "400x600 pixels",
+    "frame_rate": "60 FPS",
+    "initialization": [
+      "pygame.init()",
+      "screen = pygame.display.set_mode((400, 600))",
+      "pygame.display.set_caption('Flappy Bird Clone')",
+      "clock = pygame.time.Clock()"
+    ],
+    "event_handling": "Set up event loop to listen for QUIT, KEYDOWN (space), and MOUSEBUTTONDOWN events for flap actions."
+  },
+  "game_loop": {
+    "structure": [
+      "while running:",
+      "   handle_events()",
+      "   if game_state == 'playing':",
+      "       update_bird()",
+      "       update_pipes()",
+      "       check_collisions()",
+      "       update_score()",
+      "       possibly_increase_difficulty()",
+      "   render_all()",
+      "   clock.tick(60)"
+    ],
+    "details": {
+      "handle_events": "Process input events; on space or mouse click, call Bird.flap().",
+      "update_bird": "Apply gravity, update position, animate wings.",
+      "update_pipes": "Move pipes leftward, generate new pipes as needed.",
+      "check_collisions": "Detect collision between bird and pipes or ground.",
+      "update_score": "Increment when bird passes pipes.",
+      "possibly_increase_difficulty": "Gradually increase pipe speed or gap size based on score."
+    }
+  },
+  "state_management": "Game states are managed via a variable 'game_state' with values 'menu', 'playing', 'game_over'. Transitions occur on user input or collision events. In 'menu', display start screen; in 'playing', run game logic; in 'game_over', show final score and restart option.",
+  "requirements_mapping": {
+    "Basic bird physics and pipe generation": "Implemented in Bird and Pipe classes with update methods and properties.",
+    "Collision detection": "Handled in GameManager's handle_collisions() method.",
+    "Score system": "Managed in GameManager, incremented when bird passes pipes.",
+    "Game states (menu, game over)": "Controlled via game_state variable with transitions.",
+    "Visual feedback": "Rendered in draw() methods of Bird and Pipe, and score display.",
+    "Sound effects": "Planned for future extension, integrated via Pygame mixer.",
+    "Difficulty progression": "Implemented by increasing pipe speed or adjusting gap size based on score."
+  }
+}

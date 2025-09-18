@@ -1,0 +1,213 @@
+{
+  "test_cases": [
+    {
+      "id": "FR-01",
+      "description": "File extension validation failure",
+      "component": "File_Reader",
+      "steps": [
+        "Attempt to read 'invalid.csv'",
+        "Check error handling response"
+      ],
+      "expected_result": "Raises InvalidExtensionError with supported formats list"
+    },
+    {
+      "id": "FR-02",
+      "description": "Successful .xlsx file read with openpyxl",
+      "component": "File_Reader",
+      "steps": [
+        "Load 'test_16384cols.xlsx'",
+        "Verify column count and engine usage"
+      ],
+      "expected_result": "DataFrame with 16384 columns using openpyxl engine"
+    },
+    {
+      "id": "DM-01",
+      "description": "Merge 3 compatible DataFrames",
+      "component": "Data_Merger",
+      "steps": [
+        "Provide 3 DataFrames with identical structure",
+        "Execute merge"
+      ],
+      "expected_result": "Merged DataFrame with sum of source rows"
+    },
+    {
+      "id": "DM-02",
+      "description": "Column mismatch error during merge",
+      "component": "Data_Merger",
+      "steps": [
+        "Attempt merge with different column sets",
+        "Check validation response"
+      ],
+      "expected_result": "Raises ColumnMismatchError with column details"
+    },
+    {
+      "id": "NH-01",
+      "description": "Null replacement strategy validation",
+      "component": "Null_Handler",
+      "steps": [
+        "Apply 'replace' strategy to mixed-type DataFrame",
+        "Check replacement values"
+      ],
+      "expected_result": "All nulls replaced per data type defaults"
+    },
+    {
+      "id": "NH-02",
+      "description": "Row skipping with threshold parameter",
+      "component": "Null_Handler",
+      "steps": [
+        "Apply 'skip' strategy with threshold=2",
+        "Verify remaining rows"
+      ],
+      "expected_result": "Rows with >2 nulls removed"
+    },
+    {
+      "id": "UI-01",
+      "description": "Preview pane rendering validation",
+      "component": "UI_Controller",
+      "steps": [
+        "Load sample data",
+        "Check table element updates"
+      ],
+      "expected_result": "Preview shows first 100 rows with proper null symbols"
+    },
+    {
+      "id": "UI-02",
+      "description": "State persistence after file selection",
+      "component": "UI_Controller",
+      "steps": [
+        "Select multiple valid files",
+        "Check internal state tracking"
+      ],
+      "expected_result": "selected_files list matches input order"
+    },
+    {
+      "id": "DD-01",
+      "description": "Column width enforcement",
+      "component": "Data_Display",
+      "steps": [
+        "Load wide-column data",
+        "Check display rendering"
+      ],
+      "expected_result": "All columns limited to 15 chars with truncation"
+    },
+    {
+      "id": "DD-02",
+      "description": "Vertical scroll functionality",
+      "component": "Data_Display",
+      "steps": [
+        "Load 10k row dataset",
+        "Test scroll actions"
+      ],
+      "expected_result": "Smooth navigation with 5-row steps"
+    },
+    {
+      "id": "EH-01",
+      "description": "Critical error handling workflow",
+      "component": "Error_Handler",
+      "steps": [
+        "Simulate MemoryError",
+        "Check recovery actions"
+      ],
+      "expected_result": "Abort process with proper logging and user alert"
+    },
+    {
+      "id": "EH-02",
+      "description": "Validation error formatting",
+      "component": "Error_Handler",
+      "steps": [
+        "Trigger ColumnMismatchError",
+        "Check dialog contents"
+      ],
+      "expected_result": "Error dialog shows validation category with context"
+    }
+  ],
+  "component_coverage": {
+    "UI_Controller": [
+      "UI-01",
+      "UI-02"
+    ],
+    "File_Reader": [
+      "FR-01",
+      "FR-02"
+    ],
+    "Data_Merger": [
+      "DM-01",
+      "DM-02"
+    ],
+    "Null_Handler": [
+      "NH-01",
+      "NH-02"
+    ],
+    "Data_Display": [
+      "DD-01",
+      "DD-02"
+    ],
+    "Error_Handler": [
+      "EH-01",
+      "EH-02"
+    ]
+  },
+  "pass_criteria": {
+    "success_rate": "100% of test cases must pass",
+    "coverage": "95%+ code coverage across components",
+    "performance": "File reads <2s for 250MB, merges <5s for 1M rows",
+    "error_handling": "All simulated errors properly caught and handled"
+  },
+  "test_environment": {
+    "python": "3.10+",
+    "libraries": {
+      "pandas": "2.0.3+",
+      "openpyxl": "3.1.2+",
+      "xlrd": "2.0.1+",
+      "PySimpleGUI": "4.60.0+"
+    },
+    "hardware": {
+      "memory": "16GB RAM minimum",
+      "storage": "1GB free disk space"
+    },
+    "mocking": {
+      "UI_elements": "Mocked PySimpleGUI components",
+      "file_io": "In-memory file simulation"
+    }
+  },
+  "test_data": {
+    "excel_files": [
+      {
+        "type": "valid",
+        "formats": [
+          ".xls",
+          ".xlsx"
+        ],
+        "sizes": [
+          "10KB",
+          "249MB"
+        ],
+        "content": [
+          "Mixed data types with nulls",
+          "16384-column template",
+          "1M-row sample"
+        ]
+      },
+      {
+        "type": "invalid",
+        "cases": [
+          "255MB oversized file",
+          "CSV with .xls extension",
+          "Corrupted header file"
+        ]
+      }
+    ],
+    "data_variants": {
+      "null_patterns": [
+        "Consecutive null blocks",
+        "Scattered single nulls",
+        "Full-null columns"
+      ],
+      "merge_scenarios": [
+        "Identical schemas",
+        "Partial column overlap",
+        "Type mismatches"
+      ]
+    }
+  }
+}

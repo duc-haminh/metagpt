@@ -1,0 +1,93 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC-001",
+      "description": "Test reading valid Excel file",
+      "status": "passed",
+      "details": "DataFrame loaded successfully with correct dimensions and metadata"
+    },
+    {
+      "id": "TC-002",
+      "description": "Test reading invalid file format",
+      "status": "passed",
+      "details": "ParserError raised with descriptive message as expected"
+    },
+    {
+      "id": "TC-003",
+      "description": "Test reading empty Excel file",
+      "status": "passed",
+      "details": "EmptyDataError raised with appropriate warning message"
+    },
+    {
+      "id": "TC-004",
+      "description": "Test merging two compatible DataFrames",
+      "status": "passed",
+      "details": "Merged DataFrame contains all rows with correct column order"
+    },
+    {
+      "id": "TC-005",
+      "description": "Test merging DataFrames with different columns",
+      "status": "passed",
+      "details": "Merged DataFrame contains union of columns with null-filled missing values"
+    },
+    {
+      "id": "TC-006",
+      "description": "Test skip null handling strategy",
+      "status": "passed",
+      "details": "Rows with nulls removed successfully, row count reduced appropriately"
+    },
+    {
+      "id": "TC-007",
+      "description": "Test fill_na null handling strategy",
+      "status": "passed",
+      "details": "All nulls replaced with 'N/A', row count remains unchanged"
+    },
+    {
+      "id": "TC-008",
+      "description": "Test UI table rendering with sample data",
+      "status": "failed",
+      "details": "Table headers displayed correctly but only first 50 rows shown instead of 100"
+    },
+    {
+      "id": "TC-009",
+      "description": "Test UI file browser path validation",
+      "status": "passed",
+      "details": "Correct validation results returned for both valid and invalid paths"
+    },
+    {
+      "id": "TC-010",
+      "description": "Test error handling for file not found",
+      "status": "passed",
+      "details": "Error properly logged and user-friendly message generated"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 9,
+    "failed": 1,
+    "success_rate": "90%"
+  },
+  "issues_found": [
+    {
+      "test_id": "TC-008",
+      "component": "DataDisplay",
+      "issue": "Table preview shows only 50 rows instead of the expected 100 rows",
+      "severity": "medium",
+      "impact": "Users see less data than expected in preview"
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "DataDisplay",
+      "action": "Update show_preview function to display full 100 rows as specified",
+      "priority": "medium",
+      "estimated_effort": "1 hour"
+    },
+    {
+      "component": "All",
+      "action": "Review all test results to ensure no regression issues were introduced",
+      "priority": "low",
+      "estimated_effort": "2 hours"
+    }
+  ]
+}

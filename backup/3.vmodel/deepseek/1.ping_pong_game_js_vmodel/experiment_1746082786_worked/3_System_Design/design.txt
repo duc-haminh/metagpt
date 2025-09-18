@@ -1,0 +1,213 @@
+Here is the complete JSON content for your design document:
+
+{
+  "architecture_description": "The architecture of the Ping Pong Game is designed to be modular and event-driven, with clear separation of concerns. The game is built using HTML for structure, CSS for styling, and JavaScript for game logic. The main components include the Game Engine, Player Controls, Ball Physics, Score Tracker, and UI Manager. The Game Engine orchestrates the game loop, while Player Controls handle user input. Ball Physics manages the ball's movement and collision detection. The Score Tracker updates and displays scores, and the UI Manager handles all visual elements and game states. The system uses event listeners to respond to user input and update the game state accordingly.",
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "GameEngine",
+        "attributes": ["gameState", "players", "ball", "scoreTracker", "uiManager"],
+        "methods": ["startGame()", "pauseGame()", "endGame()", "updateGame()"]
+      },
+      {
+        "name": "Player",
+        "attributes": ["id", "score", "paddle"],
+        "methods": ["movePaddle()", "updateScore()"]
+      },
+      {
+        "name": "Paddle",
+        "attributes": ["x", "y", "width", "height", "speed"],
+        "methods": ["move()", "checkCollision()"]
+      },
+      {
+        "name": "Ball",
+        "attributes": ["x", "y", "radius", "speedX", "speedY"],
+        "methods": ["move()", "checkCollision()", "reset()"]
+      },
+      {
+        "name": "ScoreTracker",
+        "attributes": ["player1Score", "player2Score"],
+        "methods": ["updateScore()", "displayScore()"]
+      },
+      {
+        "name": "UIManager",
+        "attributes": ["gameCanvas", "scoreDisplay", "gameStateDisplay"],
+        "methods": ["render()", "updateUI()", "showGameState()"]
+      }
+    ],
+    "relationships": [
+      "GameEngine has 2 Players",
+      "Player has 1 Paddle",
+      "GameEngine has 1 Ball",
+      "GameEngine has 1 ScoreTracker",
+      "GameEngine has 1 UIManager"
+    ]
+  },
+  "data_flow": {
+    "description": "The data flow in the game is as follows: 1) User input (keyboard) is captured by the Player Controls and sent to the Game Engine. 2) The Game Engine updates the Paddle positions based on the input. 3) The Ball's position is updated by the Ball Physics module, which checks for collisions with Paddles and walls. 4) If a collision is detected, the Ball's direction and speed are updated, and the Score Tracker is notified if a point is scored. 5) The Score Tracker updates the scores and sends the new values to the UI Manager. 6) The UI Manager updates the display to reflect the current game state, scores, and any visual effects. 7) The Game Engine manages the game loop, ensuring smooth updates and transitions between game states.",
+    "components": [
+      {
+        "name": "Player Controls",
+        "inputs": ["keyboard events"],
+        "outputs": ["paddle movement data"]
+      },
+      {
+        "name": "Game Engine",
+        "inputs": ["paddle movement data", "collision data", "score updates"],
+        "outputs": ["game state updates", "render commands"]
+      },
+      {
+        "name": "Ball Physics",
+        "inputs": ["current ball position", "collision data"],
+        "outputs": ["new ball position", "collision events"]
+      },
+      {
+        "name": "Score Tracker",
+        "inputs": ["collision events"],
+        "outputs": ["score updates"]
+      },
+      {
+        "name": "UI Manager",
+        "inputs": ["render commands", "score updates", "game state updates"],
+        "outputs": ["visual updates", "audio feedback"]
+      }
+    ]
+  },
+  "ui_design": {
+    "components": [
+      {
+        "name": "Game Canvas",
+        "description": "The main playing area where the game is rendered. It includes the paddles, ball, and walls. The canvas is centered on the screen with a dark background.",
+        "behavior": "Renders the game elements in real-time based on the current game state."
+      },
+      {
+        "name": "Score Display",
+        "description": "Located at the top of the screen, it shows the current scores for both players. The scores are displayed in a contrasting color for visibility.",
+        "behavior": "Updates whenever a player scores a point."
+      },
+      {
+        "name": "Game State Display",
+        "description": "A modal overlay that appears when the game is paused or over. It includes buttons to resume, restart, or exit the game.",
+        "behavior": "Appears when the game state changes to 'paused' or 'game over' and disappears when the game resumes."
+      },
+      {
+        "name": "Paddles",
+        "description": "Rectangular paddles on either side of the screen. The left paddle is controlled by the W/S keys, and the right paddle is controlled by the arrow keys.",
+        "behavior": "Moves vertically based on user input and collides with the ball."
+      },
+      {
+        "name": "Ball",
+        "description": "A circular ball that moves around the screen. It changes direction when it collides with paddles or walls.",
+        "behavior": "Moves at a constant speed, accelerates after a set number of hits, and resets when a point is scored."
+      }
+    ],
+    "interactions": [
+      {
+        "event": "Key press (W/S or arrow keys)",
+        "action": "Paddle moves up or down"
+      },
+      {
+        "event": "Ball collides with paddle",
+        "action": "Ball changes direction, sound effect plays, visual effect is triggered"
+      },
+      {
+        "event": "Ball passes paddle",
+        "action": "Opponent scores a point, ball resets"
+      },
+      {
+        "event": "Game state changes (pause, game over)",
+        "action": "Game State Display appears"
+      }
+    ]
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "START",
+        "description": "Initial state when the game loads. The ball is stationary, and players are ready to start.",
+        "transitions": ["START -> PLAYING (on start button press)"]
+      },
+      {
+        "name": "PLAYING",
+        "description": "Active game state. The ball is moving, and players are interacting.",
+        "transitions": ["PLAYING -> PAUSED (on pause button press)", "PLAYING -> GAME_OVER (when a player reaches the winning score)"]
+      },
+      {
+        "name": "PAUSED",
+        "description": "Game is paused. The ball and paddles are stationary.",
+        "transitions": ["PAUSED -> PLAYING (on resume button press)", "PAUSED -> START (on restart button press)"]
+      },
+      {
+        "name": "GAME_OVER",
+        "description": "Final state when a player wins. The winning player is displayed.",
+        "transitions": ["GAME_OVER -> START (on restart button press)"]
+      }
+    ],
+    "variables": [
+      {
+        "name": "gameState",
+        "description": "Current state of the game (START, PLAYING, PAUSED, GAME_OVER)."
+      },
+      {
+        "name": "player1Score",
+        "description": "Score of the left player."
+      },
+      {
+        "name": "player2Score",
+        "description": "Score of the right player."
+      },
+      {
+        "name": "ballSpeed",
+        "description": "Current speed of the ball, increases after a set number of hits."
+      },
+      {
+        "name": "hitCount",
+        "description": "Number of consecutive hits without scoring, used to increase ball speed."
+      }
+    ]
+  },
+  "requirement_mapping": {
+    "PRD_Requirements": [
+      {
+        "requirement": "Implement paddle controls (W/S and arrow keys)",
+        "implementation": "Player class handles paddle movement via keyboard input."
+      },
+      {
+        "requirement": "Add ball movement and collision detection",
+        "implementation": "Ball class manages movement and collision with paddles and walls."
+      },
+      {
+        "requirement": "Display real-time scores",
+        "implementation": "ScoreTracker updates and displays scores via UIManager."
+      },
+      {
+        "requirement": "Set up game states (START, PAUSED, GAME_OVER)",
+        "implementation": "GameEngine manages state transitions and updates."
+      },
+      {
+        "requirement": "Increase ball speed after a set number of hits",
+        "implementation": "Ball class adjusts speed based on hitCount."
+      },
+      {
+        "requirement": "Add sound effects for collisions and scoring",
+        "implementation": "UIManager triggers audio feedback on collision events."
+      },
+      {
+        "requirement": "Include visual feedback on ball hit",
+        "implementation": "UIManager renders visual effects on collision."
+      },
+      {
+        "requirement": "Add background music",
+        "implementation": "UIManager manages background audio playback."
+      },
+      {
+        "requirement": "Implement countdown timer",
+        "implementation": "GameEngine handles countdown before game start."
+      },
+      {
+        "requirement": "Include settings menu",
+        "implementation": "UIManager provides UI for adjusting settings."
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "architecture_description": "The Excel Processor follows a layered architecture with GUI, application logic, and data processing layers. Built on PySimpleGUI for frontend interactions and pandas for backend operations, it employs a Model-View-Controller pattern. Core components include File Handler (xlrd/openpyxl), Data Merger (pandas.concat), and Null Processor (fillna/dropna). State management maintains file paths, preview data, and processing parameters.",
+  "class_diagram": "classDiagram\n  class ExcelProcessorApp {\n    +main_window: sg.Window\n    +current_data: DataFrame\n    +run()\n    -initialize_ui()\n    -handle_events()\n  }\n  class FileHandler {\n    +read_excel(path: str) DataFrame\n    +write_excel(data: DataFrame, path: str)\n    -validate_extension(path: str) bool\n  }\n  class DataMerger {\n    +merge_files(file_list: list) DataFrame\n  }\n  class NullHandler {\n    +process(data: DataFrame, mode: str, replacement: str) DataFrame\n  }\n  class ErrorHandler {\n    +log_error(message: str)\n    +display_user_error(context: str)\n  }\n  ExcelProcessorApp --> FileHandler\n  ExcelProcessorApp --> DataMerger\n  ExcelProcessorApp --> NullHandler\n  ExcelProcessorApp --> ErrorHandler",
+  "data_flow": "1. User selects files via GUI -> FileHandler validates/reads -> Raw data stored in buffer\n2. Preview request -> Display first 100 rows in scrollable table\n3. Merge command -> DataMerger concatenates DataFrames -> Stores merged data\n4. Null handling selection -> NullHandler modifies DataFrame -> Updates preview\n5. Export -> FileHandler writes final DataFrame to disk\n6. Errors -> ErrorHandler captures exceptions -> Shows alert + logs details",
+  "ui_design": {
+    "MainWindow": {
+      "Components": [
+        {
+          "name": "FileBrowser",
+          "type": "Input/Button",
+          "behavior": "Opens system dialog for multi-select Excel files, updates SelectedFilesListbox"
+        },
+        {
+          "name": "SelectedFilesListbox",
+          "type": "Listbox",
+          "behavior": "Scrollable list showing selected file paths with tooltip on hover"
+        },
+        {
+          "name": "PreviewTable",
+          "type": "Table",
+          "behavior": "Displays first 100 rows with horizontal/vertical scrollbars, auto-column width"
+        },
+        {
+          "name": "NullHandlingDropdown",
+          "type": "Combo",
+          "behavior": "Options: 'Replace with N/A', 'Skip Rows', 'No Action'. Disables Merge button until selection"
+        },
+        {
+          "name": "StatusBar",
+          "type": "Text",
+          "behavior": "Shows real-time updates: '3 files loaded', 'Merging...', 'Saved to output.xlsx'"
+        }
+      ],
+      "Interactions": [
+        "Browse button enables Merge only when \u22651 valid files selected",
+        "Preview button disabled until files selected",
+        "Double-click listbox item removes it from selection"
+      ]
+    }
+  },
+  "state_management": {
+    "States": {
+      "selected_files": {
+        "type": "list[str]",
+        "handler": "Updated via FileBrowser events, max 50 files"
+      },
+      "current_data": {
+        "type": "DataFrame",
+        "handler": "Stores active dataset (raw/merged/cleaned), max 1M rows"
+      },
+      "processing_status": {
+        "type": "enum",
+        "values": [
+          "Idle",
+          "Reading",
+          "Merging",
+          "Cleaning",
+          "Exporting"
+        ],
+        "handler": "Controls UI element states via background threads"
+      },
+      "null_mode": {
+        "type": "str",
+        "handler": "Persists last user selection between sessions"
+      }
+    },
+    "ErrorStates": {
+      "invalid_files": "Tracked in separate list, excluded from processing",
+      "last_error": "Stores exception details for debug logging"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Read files": "FileHandler.read_excel() with xlrd/openpyxl",
+      "Merge files": "DataMerger.merge_files() using pandas.concat",
+      "UI elements": "MainWindow components with PySimpleGUI",
+      "Preview pane": "PreviewTable component with DataFrame head",
+      "Null handling": "NullHandler.process() with fillna/dropna"
+    },
+    "P1": {
+      "Progress indicators": "StatusBar updates during processing stages",
+      "Error handling": "ErrorHandler class with modal dialogs",
+      ".xls support": "FileHandler uses xlrd for Excel 97-2003"
+    },
+    "P2": {
+      "Export logs": "ErrorHandler.log_error() writes to timestamped file",
+      "Custom null values": "NullHandler.replacement parameter expansion",
+      "Theme toggle": "UI config stored in settings.json"
+    }
+  }
+}

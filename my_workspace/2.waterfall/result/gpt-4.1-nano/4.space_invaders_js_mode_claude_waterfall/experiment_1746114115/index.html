@@ -1,0 +1,38 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Space Invaders</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Start Screen Overlay -->
+    <div id="startScreen" class="overlay">
+        <div class="start-menu">
+            <h1>Space Invaders</h1>
+            <button id="startButton">Start</button>
+        </div>
+    </div>
+    <!-- Game Over Screen Overlay -->
+    <div id="gameOverScreen" class="overlay">
+        <div class="game-over">
+            <h1>Game Over</h1>
+            <p id="finalScore"></p>
+            <button id="restartButton">Restart</button>
+        </div>
+    </div>
+    <!-- Canvas for game rendering -->
+    <canvas id="gameCanvas"></canvas>
+    <!-- UI overlays for score and lives -->
+    <div id="uiContainer">
+        <div id="scoreDisplay">Score: 0</div>
+        <div id="livesDisplay">Lives: 3</div>
+    </div>
+    <!-- Audio elements for sound effects -->
+    <audio id="shootSound" src="https://actions.google.com/sounds/v1/alarms/laser.ogg" preload="auto"></audio>
+    <audio id="explosionSound" src="https://actions.google.com/sounds/v1/explosions/explosion.ogg" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

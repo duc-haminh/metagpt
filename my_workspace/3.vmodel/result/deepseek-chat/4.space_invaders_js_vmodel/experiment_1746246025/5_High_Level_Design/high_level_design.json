@@ -1,0 +1,74 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        component PlayerShipController\n        component AlienFleetManager\n        component BulletManager\n        component CollisionDetectionSystem\n        component ScoreAndLivesTracker\n        component LevelManager\n        component GameStateController\n    }\n    component UI {\n        component GameScreen\n        component StartScreen\n        component PauseScreen\n        component GameOverScreen\n    }\n    component InputHandler {\n        component KeyboardInput\n        component TouchInput\n    }\n    GameEngine -- UI: Renders game state\n    GameEngine -- InputHandler: Receives user input\n    PlayerShipController -- BulletManager: Fires bullets\n    AlienFleetManager -- BulletManager: Fires bullets\n    BulletManager -- CollisionDetectionSystem: Checks collisions\n    CollisionDetectionSystem -- ScoreAndLivesTracker: Updates score/lives\n    CollisionDetectionSystem -- LevelManager: Notifies alien deaths\n    GameStateController -- UI: Controls screen transitions",
+  "component_interactions": {
+    "PlayerShipController": "Handles player movement and shooting. Receives input from InputHandler, creates bullets via BulletManager, and notifies GameStateController when lives are depleted.",
+    "AlienFleetManager": "Manages alien formation, movement patterns, and shooting. Coordinates with LevelManager for difficulty adjustments and notifies ScoreAndLivesTracker when aliens are destroyed.",
+    "BulletManager": "Manages all bullet instances (player and alien). Updates positions and provides collision data to CollisionDetectionSystem.",
+    "CollisionDetectionSystem": "Checks collisions between bullets/aliens, bullets/player, and bullets/bunkers. Notifies affected components and ScoreAndLivesTracker about score changes.",
+    "ScoreAndLivesTracker": "Maintains score and lives count. Updates UI and manages high score persistence.",
+    "LevelManager": "Controls game difficulty by adjusting alien speed and firing rate. Triggers level transitions and UFO appearances.",
+    "GameStateController": "Manages game state machine (start, play, pause, game over). Coordinates transitions between UI screens and pauses/resumes game loop."
+  },
+  "data_flow": {
+    "input_flow": "1. Keyboard/touch events \u2192 InputHandler \u2192 PlayerShipController (movement) or BulletManager (shooting)\n2. Pause/restart commands \u2192 InputHandler \u2192 GameStateController",
+    "game_loop_flow": "1. GameEngine updates all components (positions, states)\n2. BulletManager updates bullet positions\n3. AlienFleetManager updates alien positions and may spawn bullets\n4. CollisionDetectionSystem checks all collisions\n5. ScoreAndLivesTracker receives collision results\n6. LevelManager evaluates level progression\n7. GameStateController evaluates win/lose conditions",
+    "rendering_flow": "1. GameEngine collects render data from all components\n2. UI components receive render commands\n3. Canvas is cleared and redrawn each frame",
+    "state_transitions": "1. StartScreen \u2192 PlayState (via play button)\n2. PlayState \u2194 PauseState (via pause/resume)\n3. PlayState \u2192 GameOverState (lives depleted)\n4. GameOverState \u2192 StartState (via restart)"
+  },
+  "algorithms": {
+    "game_loop": "1. Process inputs\n2. Update game state if not paused\n   2.1 Update all object positions\n   2.2 Check collisions\n   2.3 Handle destruction/scoring\n   2.4 Check win/lose conditions\n3. Render frame\n4. Repeat at 60fps",
+    "collision_detection": "For each bullet:\n   1. Check intersection with alien grid (per-pixel or bounding box)\n   2. Check intersection with player (bounding box)\n   3. Check intersection with bunkers (pixel-perfect for destructible parts)\n   4. Remove collided objects and trigger effects",
+    "alien_movement": "1. Move entire formation horizontally\n2. When edge reached:\n   2.1 Move formation down\n   2.2 Reverse horizontal direction\n3. Speed increases based on LevelManager settings",
+    "level_progression": "1. When all aliens destroyed:\n   1.1 Increment level\n   1.2 Reset alien formation\n   1.3 Increase speed parameters\n2. Random UFO spawn chance increases with level"
+  },
+  "interfaces": {
+    "user_interface": {
+      "input": "Keyboard (arrows + space) or touch (virtual buttons)",
+      "output": "HTML5 Canvas rendering at 800x600 resolution"
+    },
+    "component_interfaces": {
+      "PlayerShipController": {
+        "methods": [
+          "move(direction)",
+          "fireBullet()",
+          "takeDamage()"
+        ],
+        "events": [
+          "playerDeath",
+          "bulletFired"
+        ]
+      },
+      "AlienFleetManager": {
+        "methods": [
+          "updateFormation()",
+          "spawnUFO()"
+        ],
+        "events": [
+          "alienDestroyed",
+          "formationReachedBottom"
+        ]
+      },
+      "BulletManager": {
+        "methods": [
+          "addBullet(x,y,isPlayerBullet)",
+          "updateBullets()"
+        ],
+        "events": [
+          "bulletOutOfBounds"
+        ]
+      },
+      "GameStateController": {
+        "methods": [
+          "setState(newState)",
+          "isPaused()"
+        ],
+        "events": [
+          "stateChanged"
+        ]
+      }
+    },
+    "persistence_interface": {
+      "high_score": "LocalStorage API for persisting high scores between sessions"
+    }
+  }
+}

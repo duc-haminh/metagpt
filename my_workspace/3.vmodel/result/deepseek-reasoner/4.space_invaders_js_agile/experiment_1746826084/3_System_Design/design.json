@@ -1,0 +1,53 @@
+{
+  "architecture_description": "The system follows a component-based architecture with decoupled game logic and rendering. Core components include: Game Engine (manages game loop and coordination), Entity Manager (handles game objects), Collision System (AABB detection), Input Handler (keyboard/touch abstraction), UI Controller (DOM interactions), and State Manager (game state machine). Uses HTML5 Canvas for rendering with separate logic/display layers.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameLoop()\n        +start()\n        +pause()\n        +reset()\n    }\n    class EntityManager {\n        +addEntity()\n        +removeEntity()\n        +getEntitiesByType()\n    }\n    class PlayerShip {\n        -position\n        +move()\n        +fire()\n        +takeDamage()\n    }\n    class AlienInvader {\n        -movementPattern\n        +updatePosition()\n        +fire()\n    }\n    class CollisionSystem {\n        +checkCollisions()\n        +projectileHitDetection()\n    }\n    class InputHandler {\n        +handleKeyboard()\n        +handleTouch()\n        +getInputState()\n    }\n    class UIManager {\n        +updateScore()\n        +updateLives()\n        +showGameOver()\n    }\n    class StateManager {\n        -currentState\n        +transitionTo()\n        +getState()\n    }\n    GameEngine --> EntityManager\n    GameEngine --> CollisionSystem\n    GameEngine --> InputHandler\n    GameEngine --> UIManager\n    GameEngine --> StateManager\n    EntityManager --> PlayerShip\n    EntityManager --> AlienInvader\n    EntityManager --> Projectile\n    EntityManager --> Bunker\n    EntityManager --> UFO",
+  "data_flow": "1. InputHandler captures keyboard/touch events and converts to normalized input state\n2. GameEngine processes input state during game loop update phase\n3. EntityManager updates all entity positions (player ship, aliens, projectiles)\n4. CollisionSystem checks collisions between:\n   - Player projectiles \u2194 Aliens\n   - Alien projectiles \u2194 Player\n   - All projectiles \u2194 Bunkers\n   - Player \u2194 Alien invasion zone\n5. Score/lives updates sent to UIManager\n6. CanvasRenderer draws all entities based on current positions\n7. StateManager controls game flow transitions between states\n8. AudioSystem plays sound effects based on collision events",
+  "ui_design": {
+    "canvas": "800x600 centered play area using Canvas API, scales to 90% viewport on mobile",
+    "score_display": "Top-left DOM element with dynamic text updating via UIManager",
+    "lives_counter": "Top-right with ship icons matching remaining lives",
+    "control_buttons": {
+      "start": "Floating button in canvas center (mobile: bottom toolbar)",
+      "pause": "Top-right icon button with overlay when activated"
+    },
+    "mobile_overlay": "Semi-transparent touch zones:\n- Left/right arrows (bottom 20%)\n- Fire button (right edge)\n- Dynamic pause button",
+    "game_over_screen": "Centered overlay with final score and retry button",
+    "ufo_indicator": "Flashing border effect when UFO spawns"
+  },
+  "state_management": {
+    "states": {
+      "START": "Shows title screen and menu buttons",
+      "PLAYING": "Active game loop processing inputs",
+      "PAUSED": "Frozen game state with overlay",
+      "GAME_OVER": "Final score display with restart option"
+    },
+    "transitions": {
+      "START \u2192 PLAYING": "On 'Play' click/tap",
+      "PLAYING \u2192 PAUSED": "Pause button or ESC key",
+      "PAUSED \u2192 PLAYING": "Resume button",
+      "PLAYING \u2192 GAME_OVER": "0 lives remaining",
+      "GAME_OVER \u2192 START": "On retry button click"
+    },
+    "persistence": "Score preserved through pause/resume cycles"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Player controls": "InputHandler + PlayerShip class",
+      "Alien movement": "AlienManager with sine-wave pattern algorithm",
+      "Collision detection": "CollisionSystem using AABB checks every 16ms",
+      "Score system": "UIManager with incrementing value store",
+      "Game states": "StateManager with transition hooks"
+    },
+    "P1": {
+      "Destructible bunkers": "Bunker class with health states in EntityManager",
+      "Alien shooting": "AlienInvader.fire() with random interval",
+      "UFO system": "UFO spawner in GameEngine with Poisson distribution",
+      "Difficulty scaling": "LevelManager increasing alien speed every 10 kills"
+    },
+    "P2": {
+      "Mobile controls": "Touch overlay with dynamic positioning",
+      "Particle effects": "CanvasRenderer explosion animation system",
+      "Audio": "WebAudio API integration with spatial effects"
+    }
+  }
+}

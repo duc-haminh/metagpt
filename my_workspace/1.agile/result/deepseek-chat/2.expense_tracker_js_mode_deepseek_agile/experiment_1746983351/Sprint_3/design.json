@@ -1,0 +1,46 @@
+{
+  "architecture_description": "The architecture for Expense Tracker Pro's categories and filtering system is designed to be modular and user-centric. It consists of a CategoryManager class that handles all category-related operations, a FilterEngine for applying various filters to expenses, and a UI layer that interacts with these components. The system uses localStorage for persistence, ensuring categories and filter preferences are maintained between sessions. The architecture supports hierarchical categories (parent/child relationships) and multiple filter criteria (date ranges, amounts, categories).",
+  "class_diagram": "classDiagram\n    class CategoryManager {\n        +categories: Array\n        +addCategory(name, color, parentId)\n        +editCategory(id, newData)\n        +deleteCategory(id)\n        +getAllCategories()\n        +getCategoryById(id)\n    }\n    \n    class FilterEngine {\n        +filters: Object\n        +applyFilters(expenses)\n        +setDateFilter(startDate, endDate)\n        +setCategoryFilter(categoryIds)\n        +setAmountFilter(min, max)\n        +clearFilters()\n    }\n    \n    class ExpenseManager {\n        +expenses: Array\n        +getFilteredExpenses(filters)\n    }\n    \n    CategoryManager -- ExpenseManager : manages categories for\n    FilterEngine -- ExpenseManager : applies filters to",
+  "data_flow": "1. User actions in the UI (adding/editing categories or setting filters) trigger calls to CategoryManager or FilterEngine\n2. CategoryManager persists category changes to localStorage after each operation\n3. When filters are applied, FilterEngine receives the criteria and processes them\n4. FilterEngine requests filtered expenses from ExpenseManager\n5. ExpenseManager retrieves all expenses from localStorage, applies the filters, and returns results\n6. UI components receive the filtered data and update the display accordingly\n7. The dashboard visualizations update based on the currently filtered dataset",
+  "ui_design": {
+    "category_management": {
+      "category_selector": "Dropdown component with color-coded options, supports hierarchical display of parent/child categories",
+      "category_editor": "Modal form for creating/editing categories with fields for name, color, and parent category selection",
+      "behavior": "Real-time validation during category editing, immediate persistence to localStorage on save"
+    },
+    "filter_interface": {
+      "date_filter": "Dual date picker for range selection with preset options (Today, This Week, This Month)",
+      "category_filter": "Multi-select component showing color-coded category chips",
+      "amount_filter": "Dual input field for minimum/maximum amount with currency formatting",
+      "behavior": "Filters apply immediately as they are changed, with visual feedback showing active filters"
+    },
+    "filtered_results": {
+      "expense_list": "Displays filtered expenses with category colors, sortable by date/amount/category",
+      "summary_cards": "Shows aggregated totals for the filtered dataset",
+      "charts": "Pie chart showing category distribution, bar chart showing trends for filtered period"
+    }
+  },
+  "state_management": {
+    "categories": "Managed by CategoryManager class, persisted in localStorage under 'expenseCategories' key",
+    "filter_state": "Maintained by FilterEngine, includes current filter criteria (date range, categories, amount range)",
+    "ui_state": "Tracks which categories are expanded in hierarchical views, current sort order of results",
+    "persistence": "Filter preferences are persisted in localStorage to maintain state between sessions"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "localStorage integration": "Categories and filter preferences are persisted using localStorage",
+      "Basic dashboard": "Dashboard updates dynamically based on current filters"
+    },
+    "P1": {
+      "Categories and tags": "Implemented through CategoryManager with full CRUD operations",
+      "Reports generation": "Filter system enables generation of time-based reports (weekly/monthly)"
+    },
+    "P2": {
+      "Advanced visualizations": "Charts respond to category filters showing distribution of filtered data"
+    },
+    "User Stories": {
+      "add expenses with categories": "Category selector integrated into expense form with visual feedback",
+      "see monthly reports": "Date filter enables easy selection of monthly periods"
+    }
+  }
+}

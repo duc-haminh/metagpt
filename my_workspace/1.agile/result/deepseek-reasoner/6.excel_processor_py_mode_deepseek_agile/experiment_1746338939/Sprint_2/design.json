@@ -1,0 +1,86 @@
+{
+  "architecture_description": "The architecture follows a modular MVC-like pattern with clear separation between UI (PySimpleGUI), data processing (pandas), and business logic. Key UI components are optimized for data display with a scrollable table area, real-time preview updates, and status feedback. The layered design enables independent development of file handling, merging, and null value operations while maintaining responsive visualization.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(file_path)",
+        "get_sheet_names()",
+        "get_data(sheet_name)"
+      ],
+      "purpose": "Handles Excel format detection and data loading using appropriate engine"
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(file_paths)",
+        "save_merged_file(output_path)"
+      ],
+      "purpose": "Manages concatenation of multiple DataFrames with format preservation"
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(df)",
+        "skip_nulls(df)"
+      ],
+      "purpose": "Applies selected null handling strategy to DataFrame"
+    },
+    "MainApp": {
+      "methods": [
+        "setup_ui()",
+        "handle_events()",
+        "update_table(data)"
+      ],
+      "purpose": "Manages GUI state, event routing, and display coordination"
+    }
+  },
+  "data_flow": {
+    "steps": [
+      "User selects files via UI buttons \u2192 MainApp stores paths",
+      "Preview request \u2192 ExcelReader loads data \u2192 MainApp updates table",
+      "Merge action \u2192 ExcelMerger processes files \u2192 Result stored in memory",
+      "Null handling selection \u2192 NullHandler modifies data \u2192 Updated DF sent to UI",
+      "All actions update status bar via MainApp state monitoring"
+    ],
+    "display_optimizations": [
+      "Lazy loading for large files with progress indicator",
+      "Virtual table rendering for >1000 rows",
+      "Column width auto-adjust based on content"
+    ]
+  },
+  "library_dependencies": {
+    "PySimpleGUI": "UI layout and event handling",
+    "pandas": "DataFrame operations and Excel I/O",
+    "openpyxl": ".xlsx file format support",
+    "xlrd": "Legacy .xls file parsing"
+  },
+  "main_loop": {
+    "structure": [
+      "Initialize MainApp and UI components",
+      "Event loop: [Read window events \u2192 Route to handler \u2192 Update display]",
+      "Key events: 'Preview' (load+show), 'Merge' (combine+store), 'Handle Nulls' (clean+refresh)",
+      "Table updates use pandas.DataFrame.values for direct GUI integration",
+      "Error handling wraps all file operations with user-friendly messages"
+    ]
+  },
+  "state_management": {
+    "managed_state": {
+      "loaded_files": "List of selected file paths with metadata",
+      "current_data": "Active DataFrame shown in preview",
+      "merged_data": "Combined DataFrame awaiting export",
+      "ui_state": {
+        "null_handling_mode": "Current selected null strategy",
+        "display_settings": "Column visibility/sorting state"
+      }
+    },
+    "persistence": "All state kept in memory during session, reset on exit"
+  },
+  "requirements_mapping": {
+    "Scrollable view": "PySimpleGUI.Table with scrollbars and auto-size",
+    "Preview button": "MainApp.update_table() triggered on click",
+    "File selection": "MainApp file browser integration",
+    "Null handling UI": "Dropdown bound to NullHandler methods",
+    "Status updates": "Realtime status bar text modifications",
+    "Format support": "ExcelReader engine detection (openpyxl/xlrd)",
+    "Data display": "DataFrame \u2192 Table conversion with type formatting",
+    "UI responsiveness": "Async operations with progress indicators"
+  }
+}

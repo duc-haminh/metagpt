@@ -1,0 +1,27 @@
+{
+  "architecture_description": "Component-based architecture with dedicated modules for physics calculations and collision resolution. Core elements include: 1) Game Loop using requestAnimationFrame for smooth updates 2) Vector-based ball movement system 3) Collision detection subsystem handling paddle/wall interactions 4) Physics engine managing bounce angles and speed changes. All collision math operates in normalized coordinates for resolution independence.",
+  "class_diagram": "classDiagram\n  class GameEngine {\n    +canvas: HTMLCanvasElement\n    +startGame()\n    +update()\n    +detectCollisions()\n  }\n  class Ball {\n    -position: {x, y}\n    -velocity: {dx, dy}\n    +updatePosition()\n    +reset()\n    +calculateBounceAngle(paddleY)\n  }\n  class Paddle {\n    -position: {x, y}\n    +move()\n    +getHitZone()\n  }\n  class CollisionDetector {\n    +checkPaddleCollision(ball, paddle)\n    +checkWallCollision(ball, canvas)\n    <<static>>\n  }\n  class ScoreManager {\n    +updateScore()\n    +reset()\n  }\n  GameEngine --> Ball\n  GameEngine --> Paddle\n  GameEngine --> CollisionDetector\n  GameEngine --> ScoreManager",
+  "data_flow": "1. Game loop triggers position updates\n2. Ball calculates new position using velocity\n3. CollisionDetector checks wall/paddle intersections\n4. On collision:\n   a) Ball calculates new trajectory\n   b) ScoreManager updates if wall collision was goal\n   c) UI updates visual feedback\n5. Updated positions rendered to canvas\n6. Velocity adjustments applied for subsequent frame",
+  "ui_design": {
+    "BallRendering": "Dynamic ball drawn with Canvas API, position updated every frame\nGlow effect applied during collision events",
+    "CollisionFeedback": {
+      "PaddleHit": "Brief paddle size increase + color change\nSubtle screen shake on scoring collisions",
+      "WallHit": "Minimal particle effect at impact point"
+    },
+    "ScoreDisplay": "Top-mounted counters updated immediately after goal detection\nNumbers animate on change using CSS transforms"
+  },
+  "state_management": {
+    "GameStates": {
+      "PLAY": "Continuous collision checks/updates",
+      "PAUSE": "Freezes ball/paddle positions",
+      "RESET": "Resets positions/scores while maintaining difficulty"
+    },
+    "TransitionLogic": "State changes managed through boolean flags in GameEngine\nCollision detection disabled during PAUSE/RESET states"
+  },
+  "requirements_mapping": {
+    "P0.Collision": "CollisionDetector class implements AABB checks\nBall class handles bounce angle calculations",
+    "P0.Physics": "Ball velocity updated through dx/dy vectors\nBounce logic preserves 95% speed on paddle hits",
+    "P1.Responsive": "Canvas scaling handled through viewport meta tags\nCollision math uses relative coordinates",
+    "P2.Physics": "Ball acceleration implemented via velocity multiplier\nAdvanced bounce angles based on paddle hit zone"
+  }
+}

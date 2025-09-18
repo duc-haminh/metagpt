@@ -1,0 +1,140 @@
+{
+  "tests_executed": [
+    {
+      "id": "FR-01",
+      "status": "pass",
+      "execution_time": "0.12s",
+      "notes": "Correctly rejected .csv file with detailed supported formats list"
+    },
+    {
+      "id": "FR-02",
+      "status": "pass",
+      "execution_time": "1.98s",
+      "notes": "Successfully read 16384 columns using openpyxl engine"
+    },
+    {
+      "id": "DM-01",
+      "status": "fail",
+      "execution_time": "3.45s",
+      "notes": "Merged row count mismatch (expected 3000 rows, got 2998)"
+    },
+    {
+      "id": "DM-02",
+      "status": "pass",
+      "execution_time": "0.08s",
+      "notes": "Properly detected column mismatch with schema details"
+    },
+    {
+      "id": "NH-01",
+      "status": "fail",
+      "execution_time": "0.75s",
+      "notes": "String columns show empty strings instead of 'N/A' placeholder"
+    },
+    {
+      "id": "NH-02",
+      "status": "pass",
+      "execution_time": "0.32s",
+      "notes": "Correctly removed rows with >2 null values"
+    },
+    {
+      "id": "UI-01",
+      "status": "partial_pass",
+      "execution_time": "1.22s",
+      "notes": "Null symbols shown but column headers misaligned"
+    },
+    {
+      "id": "UI-02",
+      "status": "pass",
+      "execution_time": "0.15s",
+      "notes": "File order preserved in internal state tracking"
+    },
+    {
+      "id": "DD-01",
+      "status": "fail",
+      "execution_time": "0.89s",
+      "notes": "Numeric columns exceeding 15 chars not properly truncated"
+    },
+    {
+      "id": "DD-02",
+      "status": "pass",
+      "execution_time": "2.10s",
+      "notes": "Smooth scrolling maintained through 10k rows"
+    },
+    {
+      "id": "EH-01",
+      "status": "fail",
+      "execution_time": "0.04s",
+      "notes": "MemoryError handling leaked raw traceback to UI"
+    },
+    {
+      "id": "EH-02",
+      "status": "pass",
+      "execution_time": "0.07s",
+      "notes": "Validation error dialog displayed required context"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 12,
+    "passed": 7,
+    "failed": 4,
+    "partial_pass": 1,
+    "success_rate": "58.3%",
+    "performance_compliance": {
+      "file_read": "1.98s (<2s requirement met)",
+      "data_merge": "3.45s (<5s requirement met)"
+    }
+  },
+  "issues_found": [
+    {
+      "component": "Data_Merger",
+      "issue": "Row count discrepancy during merge operation",
+      "severity": "high",
+      "details": "2 rows missing from merged output, potential index mismatch"
+    },
+    {
+      "component": "Null_Handler",
+      "issue": "Inconsistent null replacement strategy",
+      "severity": "medium",
+      "details": "String columns not receiving type-appropriate null placeholder"
+    },
+    {
+      "component": "Data_Display",
+      "issue": "Column width enforcement failure",
+      "severity": "medium",
+      "details": "Numeric values with >15 digits not truncated correctly"
+    },
+    {
+      "component": "Error_Handler",
+      "issue": "Unhandled exception leakage",
+      "severity": "critical",
+      "details": "Raw Python traceback visible in UI during MemoryError test"
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "Data_Merger",
+      "action": "Implement merge index reset and validate input row counts",
+      "priority": "high"
+    },
+    {
+      "component": "Null_Handler",
+      "action": "Add type-specific null replacement rules in configuration",
+      "priority": "medium"
+    },
+    {
+      "component": "Data_Display",
+      "action": "Implement width enforcement using pandas styler functions",
+      "priority": "medium"
+    },
+    {
+      "component": "Error_Handler",
+      "action": "Add exception sanitization layer before UI display",
+      "priority": "critical"
+    },
+    {
+      "component": "UI_Controller",
+      "action": "Fix column header alignment in preview pane",
+      "priority": "low"
+    }
+  ]
+}

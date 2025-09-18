@@ -1,0 +1,191 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify bird responds to space bar press with upward movement",
+      "steps": [
+        "Launch the game",
+        "Press space bar once",
+        "Observe bird movement"
+      ],
+      "expected_result": "Bird moves upward when space bar is pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify gravity affects bird when no input is given",
+      "steps": [
+        "Launch the game",
+        "Do not press any keys",
+        "Observe bird movement"
+      ],
+      "expected_result": "Bird gradually falls due to gravity"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify pipes scroll from right to left",
+      "steps": [
+        "Start the game",
+        "Observe pipe movement"
+      ],
+      "expected_result": "Pipes move continuously from right to left of screen"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify collision detection with pipes",
+      "steps": [
+        "Start the game",
+        "Navigate bird into a pipe",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to game over state upon pipe collision"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify collision detection with ground",
+      "steps": [
+        "Start the game",
+        "Let bird fall to the ground",
+        "Observe game state"
+      ],
+      "expected_result": "Game transitions to game over state upon ground collision"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify score increases when passing through pipes",
+      "steps": [
+        "Start the game",
+        "Successfully navigate bird through pipe gap",
+        "Observe score display"
+      ],
+      "expected_result": "Score increments by 1 after passing through pipe gap"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify game state transitions (start -> playing -> game over)",
+      "steps": [
+        "Launch the game",
+        "Press space to start",
+        "Crash into pipe or ground",
+        "Observe screen changes"
+      ],
+      "expected_result": "Game progresses through all states correctly with appropriate UI for each state"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify game restart functionality",
+      "steps": [
+        "Reach game over state",
+        "Press space bar",
+        "Observe game behavior"
+      ],
+      "expected_result": "Game resets to initial playing state with bird at starting position and score at 0"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify increasing difficulty with higher scores",
+      "steps": [
+        "Start the game",
+        "Achieve multiple successful pipe passes",
+        "Observe pipe speed"
+      ],
+      "expected_result": "Pipe scrolling speed increases as player score increases"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify bird animation during flapping",
+      "steps": [
+        "Start the game",
+        "Press space bar multiple times",
+        "Observe bird sprite"
+      ],
+      "expected_result": "Bird sprite shows flapping animation with each key press"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify UI elements visibility",
+      "steps": [
+        "Launch the game",
+        "Progress through all game states",
+        "Observe UI elements"
+      ],
+      "expected_result": "All required UI elements are visible and correctly displayed in each game state"
+    }
+  ],
+  "requirements_coverage": {
+    "Bird controlled by space bar/key press to flap wings": [
+      "TC1",
+      "TC2"
+    ],
+    "Pipes that scroll from right to left": [
+      "TC3"
+    ],
+    "Collision detection with pipes and ground": [
+      "TC4",
+      "TC5"
+    ],
+    "Score tracking when passing through pipes": [
+      "TC6"
+    ],
+    "Game over when bird hits pipes or ground": [
+      "TC4",
+      "TC5"
+    ],
+    "Game states (start, playing, game over)": [
+      "TC7"
+    ],
+    "Increasing difficulty as score rises": [
+      "TC9"
+    ],
+    "Colorful UI with score display": [
+      "TC11"
+    ],
+    "Gravity physics for bird movement": [
+      "TC2"
+    ],
+    "Animated bird flapping": [
+      "TC10"
+    ],
+    "Implement bird movement with gravity and flap mechanics": [
+      "TC1",
+      "TC2"
+    ],
+    "Create scrolling pipes with collision detection": [
+      "TC3",
+      "TC4"
+    ],
+    "Track and display score": [
+      "TC6"
+    ],
+    "Handle game over state and restart functionality": [
+      "TC7",
+      "TC8"
+    ],
+    "Design basic UI for start and game over screens": [
+      "TC11"
+    ],
+    "Add animations for bird flapping": [
+      "TC10"
+    ],
+    "Increase game speed as score rises": [
+      "TC9"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_pass": "All P0 requirements must be verified by passing tests",
+    "full_pass": "All test cases must pass successfully",
+    "acceptance_threshold": "At least 90% of test cases must pass, with all P0 requirements verified"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard input",
+    "software": "Python 3.x with Pygame installed",
+    "display": "Minimum 800x600 resolution",
+    "controls": "Keyboard with functioning space bar"
+  },
+  "test_data": {
+    "bird_start_position": "Center-left of screen (approximately 100px from left edge)",
+    "pipe_gap_size": "Approximately 150px vertical gap between pipes",
+    "initial_pipe_spacing": "Approximately 300px between pipe pairs",
+    "gravity_value": "Approximately 0.5px/frame\u00b2 downward acceleration",
+    "flap_force": "Approximately -8px/frame upward velocity when flapping"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "component_specs": {
+    "WordManager": {
+      "responsibilities": [
+        "Fetch words from API with TLS encryption",
+        "Maintain static word lists (easy: 4-5 letters, medium: 6-7 letters, hard: 8+ letters)",
+        "Implement substitution cipher (A=1, B=2,... Z=26)",
+        "Cache words for 24h with localStorage",
+        "Provide masked word (e.g., 1-2-3 for A-B-C)"
+      ],
+      "error_handling": "API retry (3 attempts), fallback to static words after 5s timeout"
+    },
+    "GameManager": {
+      "state_machine": {
+        "states": [
+          "INIT",
+          "ACTIVE",
+          "PAUSED",
+          "WON",
+          "LOST"
+        ],
+        "transitions": {
+          "START": "INIT \u2192 ACTIVE",
+          "CORRECT_GUESS": "ACTIVE \u2192 ACTIVE",
+          "INCORRECT_GUESS": "ACTIVE \u2192 ACTIVE/LOST",
+          "QUIT": "ACTIVE \u2192 PAUSED"
+        }
+      },
+      "validation_rules": {
+        "allowed_chars": "A-Z (case insensitive)",
+        "duplicate_penalty": "Ignore repeated letters without penalty",
+        "max_attempts": "Difficulty-based (easy:8, medium:6, hard:5)"
+      }
+    },
+    "UIRenderer": {
+      "elements": {
+        "canvas": "SVG with 7 path elements for hangman stages",
+        "keyboard": "Virtual QWERTY layout with state classes (correct, incorrect, unused)",
+        "hud": "Current score, remaining attempts, masked word display"
+      },
+      "animations": {
+        "correct_guess": "Letter bounce (200ms spring)",
+        "incorrect_guess": "Shake (horizontal 5px displacement)",
+        "game_over": "Confetti particle system (50 elements)"
+      }
+    },
+    "ScoreManager": {
+      "storage": {
+        "high_scores": "Top 10 per difficulty",
+        "session_stats": "Wins/losses ratio, average attempts",
+        "auto_save": "Every state change with JSON serialization"
+      },
+      "retention": "30-day rolling window for detailed stats"
+    },
+    "DifficultyManager": {
+      "parameters": {
+        "word_length": "Easy:4-5, Medium:6-7, Hard:8+",
+        "hint_system": "Easy:2 free letters, Medium:1, Hard:0",
+        "attempts": "Easy:8, Medium:6, Hard:5"
+      },
+      "persistence": "Cookies + localStorage sync"
+    },
+    "UserInputHandler": {
+      "sources": [
+        "DOM keyboard events",
+        "virtual keyboard clicks",
+        "hardware keyboard"
+      ],
+      "sanitization": {
+        "regex": "/^[a-zA-Z]$/",
+        "timeout": "500ms debounce",
+        "case_normalization": "Always uppercase"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Word_Selection": {
+      "steps": [
+        "Check localStorage for cached API words",
+        "If online: fetch from https://wordapi.example?difficulty=${level}",
+        "On failure: select from preloaded list (easy:500 words, medium:300, hard:200)",
+        "Apply cipher: charCodeAt(0) - 64 \u2192 hyphen-separated string",
+        "Store original word in SessionStorage with XOR encryption"
+      ],
+      "example": "DOG \u2192 4-15-7"
+    },
+    "Letter_Validation": {
+      "pseudocode": [
+        "function validate(letter):",
+        "  if letter.length != 1 \u2192 return INVALID",
+        "  if !letter.match(/[A-Z]/i) \u2192 return INVALID",
+        "  upperLetter = letter.toUpperCase()",
+        "  if guessedLetters.includes(upperLetter) \u2192 return DUPLICATE",
+        "  return VALID"
+      ]
+    },
+    "Hangman_Drawing": {
+      "stages": [
+        {
+          "incorrectCount": 0,
+          "visible": "gallows base"
+        },
+        {
+          "incorrectCount": 1,
+          "visible": "head"
+        },
+        {
+          "incorrectCount": 2,
+          "visible": "body"
+        },
+        {
+          "incorrectCount": 3,
+          "visible": "left arm"
+        },
+        {
+          "incorrectCount": 4,
+          "visible": "right arm"
+        },
+        {
+          "incorrectCount": 5,
+          "visible": "left leg"
+        },
+        {
+          "incorrectCount": 6,
+          "visible": "face (eyes & mouth)"
+        }
+      ],
+      "render_logic": "Set path.style.opacity = (stage <= incorrectCount) ? 1 : 0"
+    },
+    "Game_State_Transitions": {
+      "conditions": {
+        "WIN": "maskedWord.replace(/-/g, '') === decryptedWord",
+        "LOSE": "incorrectCount >= maxAttempts",
+        "PAUSE": "15m inactivity timeout"
+      }
+    },
+    "Score_Calculation": {
+      "formula": [
+        "base = wordLength * 10",
+        "multiplier = (maxAttempts - incorrectCount) * difficultyFactor",
+        "total = base * multiplier",
+        "difficultyFactor: easy=1, medium=1.5, hard=2"
+      ],
+      "example": "6-letter word (medium) with 2 errors \u2192 6*10 * (6-2)*1.5 = 360"
+    },
+    "Difficulty_Adjustments": {
+      "rules": {
+        "easy": {
+          "wordLength": "4-5",
+          "hints": 2,
+          "attempts": 8,
+          "animationSpeed": "1x"
+        },
+        "medium": {
+          "wordLength": "6-7",
+          "hints": 1,
+          "attempts": 6,
+          "animationSpeed": "1.2x"
+        },
+        "hard": {
+          "wordLength": "8+",
+          "hints": 0,
+          "attempts": 5,
+          "animationSpeed": "1.5x"
+        }
+      }
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "encryptedWord": "string (1-2-3 format)",
+      "guessedLetters": "Array<string> (uppercase)",
+      "incorrectCount": "number (0-6)",
+      "remainingTime": "number (seconds)",
+      "difficultyLevel": "enum('easy','medium','hard')",
+      "hintsUsed": "number"
+    },
+    "ScoreSchema": {
+      "highScore": "number",
+      "totalWins": "number",
+      "totalLosses": "number",
+      "averageAttempts": "number (float)"
+    },
+    "DifficultySettings": {
+      "wordLengthRange": "{min: number, max: number}",
+      "maxAttempts": "number",
+      "hintCount": "number",
+      "scoreMultiplier": "number"
+    },
+    "EncryptionResult": {
+      "original": "string (encrypted)",
+      "masked": "string (1-2-3 format)"
+    },
+    "EventPayloads": {
+      "gameStateUpdate": {
+        "maskedWord": "string",
+        "incorrectCount": "number",
+        "remainingAttempts": "number"
+      },
+      "scoreUpdated": {
+        "totalScore": "number",
+        "newHighScore": "boolean"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "Public_Methods": {
+      "WordManager": {
+        "fetchWord(difficulty)": {
+          "params": "difficulty: string",
+          "returns": "Promise<{ encrypted: string, masked: string }>",
+          "throws": "NetworkError if offline after retries"
+        }
+      },
+      "GameManager": {
+        "processGuess(letter)": {
+          "params": "letter: string",
+          "returns": "{ valid: boolean, positions: number[], isNew: boolean }"
+        }
+      },
+      "UIRenderer": {
+        "updateState(state)": {
+          "params": "state: { maskedWord: string, incorrectCount: number }"
+        }
+      }
+    },
+    "Events": {
+      "gameStateUpdate": {
+        "type": "CustomEvent",
+        "payload": {
+          "maskedWord": "string",
+          "guessedLetters": "string[]",
+          "remainingAttempts": "number"
+        }
+      },
+      "scoreUpdated": {
+        "type": "CustomEvent",
+        "payload": {
+          "total": "number",
+          "isHighScore": "boolean",
+          "difficulty": "string"
+        }
+      }
+    },
+    "Storage_Schema": {
+      "hangmanScores": {
+        "structure": {
+          "easy": "ScoreSchema",
+          "medium": "ScoreSchema",
+          "hard": "ScoreSchema"
+        },
+        "versioning": "v1.0.3"
+      },
+      "gameState": {
+        "encryption": "XOR with window.navigator.userAgent as key",
+        "ttl": "3600000ms (1 hour)"
+      }
+    }
+  }
+}

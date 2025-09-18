@@ -1,0 +1,48 @@
+// data.json
+{
+    "locations": {
+        "shire": {
+            "id": "shire",
+            "name": "The Shire",
+            "type": "Settlement",
+            "description": "Rolling green hills dotted with hobbit holes. The Party Tree stands tall in the distance.",
+            "unlock_requirements": {
+                "items": [],
+                "quests": [],
+                "previous_locations": 0
+            },
+            "connections": [
+                {
+                    "target": "rivendell",
+                    "path_type": "Road",
+                    "travel_time": 120,
+                    "required_quest": "fellowship"
+                },
+                {
+                    "target": "old_forest",
+                    "path_type": "Secret",
+                    "travel_time": 45
+                }
+            ]
+        },
+        "rivendell": {
+            "id": "rivendell",
+            "name": "Rivendell",
+            "type": "Settlement",
+            "description": "The Last Homely House glimmers beneath cascading waterfalls. Elven nobles walk the marble bridges.",
+            "unlock_requirements": {
+                "items": ["elven_invitation"],
+                "quests": ["fellowship"],
+                "previous_locations": 1
+            },
+            "connections": [
+                {
+                    "target": "moria",
+                    "path_type": "Mountain",
+                    "travel_time": 180,
+                    "required_item": "mithril_map"
+                }
+            ]
+        }
+    }
+}

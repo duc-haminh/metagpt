@@ -1,0 +1,53 @@
+{
+  "architecture_description": "Client-side browser architecture following MVC pattern with game engine core. Components: 1) Game Engine (logic/state) 2) Rendering Module (Canvas) 3) Input Handler (controls) 4) UI Manager 5) Physics Engine 6) AI Module. Uses HTML5 Canvas for rendering and requestAnimationFrame for smooth updates. All components communicate through centralized game coordinator.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        -gameState\n        -score\n        +startGame()\n        +pauseGame()\n        +resetGame()\n        +update()\n    }\n    class Paddle {\n        -position\n        -speed\n        -dimensions\n        +move()\n        +resetPosition()\n    }\n    class Ball {\n        -position\n        -velocity\n        +reset()\n        +updatePosition()\n    }\n    class InputHandler {\n        -keyStates\n        -touchStart\n        +handleKeyboard()\n        +handleTouch()\n    }\n    class CollisionSystem {\n        +checkPaddleCollision()\n        +checkWallCollision()\n        +handleScore()\n    }\n    class UIManager {\n        -scoreElements\n        -buttons\n        +updateScore()\n        +toggleControls()\n        +showGameOver()\n    }\n    class StateManager {\n        -currentState\n        +transitionTo()\n        +getState()\n    }\n    class AIOpponent {\n        -difficulty\n        +calculateMove()\n    }\n    GameEngine --> Paddle\n    GameEngine --> Ball\n    GameEngine --> CollisionSystem\n    GameEngine --> AIOpponent\n    GameEngine --> StateManager\n    InputHandler --> GameEngine\n    UIManager --> GameEngine\n    StateManager --> UIManager",
+  "data_flow": "1) Input events captured by InputHandler\n2) Control signals sent to GameEngine\n3) Physics Engine calculates ball/paddle positions\n4) CollisionSystem detects interactions\n5) Score updates sent to UIManager\n6) StateManager updates game status\n7) Rendering Module draws frame\n8) AIOpponent receives ball data and adjusts paddle\nContinuous loop via requestAnimationFrame with 60fps target",
+  "ui_design": {
+    "canvas": "800x400px dark background with white borders. Responsive scaling via CSS transforms. Renders paddles/ball at 60fps",
+    "score_display": "Top-positioned LCD-style numbers (00 : 00) with glow effect. Updates via DOM manipulation",
+    "control_buttons": "Three styled buttons (Start, Pause, Reset) with hover states. Hidden during active gameplay on mobile",
+    "touch_overlays": "Semi-transparent zones (left/right 30% of screen) for mobile swipe control. Only visible on touch devices",
+    "game_over_modal": "Centered overlay with victory message and restart button. Activated when score reaches 11",
+    "responsive_behavior": "Layout switches at 768px breakpoint. Canvas scales 90% width. Buttons stack vertically on mobile"
+  },
+  "state_management": {
+    "states": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER",
+      "RESET"
+    ],
+    "transitions": {
+      "START": "Initial state with idle ball. Accepts Start button/keyboard Enter",
+      "PLAYING": "Active gameplay. Can transition to PAUSED (Esc key/button) or GAME_OVER (score 11)",
+      "PAUSED": "Frozen gameplay. Resume via Pause button or Esc key",
+      "GAME_OVER": "Final state showing winner. Reset via button or Space key",
+      "RESET": "Transient state that reinitializes positions/scores then returns to START"
+    },
+    "persistence": "Maintains scores until reset. No server-side storage per PRD requirements"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Paddle controls": "InputHandler class + Paddle.move()",
+      "Ball collisions": "CollisionSystem methods",
+      "Score tracking": "UIManager.updateScore()",
+      "Game start/reset": "StateManager transitions",
+      "Canvas rendering": "Rendering Module animation loop"
+    },
+    "P1": {
+      "Pause/Resume": "StateManager PAUSED handling",
+      "AI opponent": "AIOpponent.calculateMove()",
+      "Mobile controls": "Touch overlay logic in InputHandler",
+      "Responsive layout": "CSS media queries + UIManager.toggleControls()",
+      "Game over screen": "Modal in UI Design"
+    },
+    "P2": {
+      "Difficulty levels": "AIOpponent.difficulty property (unimplemented)",
+      "Sound effects": "Comment placeholders in collision methods",
+      "Performance": "RAF optimization in rendering loop",
+      "Animations": "Canvas particle system stubs",
+      "High scores": "localStorage references in UIManager"
+    }
+  }
+}

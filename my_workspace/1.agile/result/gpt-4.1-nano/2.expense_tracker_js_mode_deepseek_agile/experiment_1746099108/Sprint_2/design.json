@@ -1,0 +1,61 @@
+{
+  "architecture_description": "The Expense Tracker Pro employs a client-side architecture utilizing vanilla JavaScript, HTML, and CSS. Data persistence is managed through localStorage, enabling offline use and single-user data management. The application is structured into modular UI components that interact with a centralized data model. User interactions trigger CRUD operations on expenses and categories, with updates reflected immediately in the UI. The architecture emphasizes simplicity, responsiveness, and ease of maintenance, with clear separation between data handling, UI rendering, and user interaction logic.",
+  "data_model": {
+    "expenses": [
+      {
+        "id": "string (UUID or timestamp)",
+        "amount": "number",
+        "category": "string",
+        "tags": [
+          "string"
+        ],
+        "date": "ISO date string",
+        "description": "string"
+      }
+    ],
+    "categories": [
+      {
+        "name": "string",
+        "color": "string (hex code or color name)",
+        "tags": [
+          "string"
+        ]
+      }
+    ],
+    "localStorageKeys": {
+      "expenses": "expenses",
+      "categories": "categories"
+    }
+  },
+  "ui_components": {
+    "ExpenseForm": {
+      "description": "A form component for adding and editing expenses, including fields for amount, category, tags, date, and description.",
+      "behavior": "Validates input, triggers create or update operations, and resets after submission."
+    },
+    "CategoryManager": {
+      "description": "UI for creating, editing, and deleting categories, with color pickers and tag inputs.",
+      "behavior": "Updates category list and persists changes to localStorage."
+    },
+    "ExpenseList": {
+      "description": "Displays a list of expenses with options to edit or delete each expense.",
+      "behavior": "Reflects real-time CRUD updates, supports filtering by category or date."
+    },
+    "Dashboard": {
+      "description": "Visualizes expense data through charts and summary cards.",
+      "behavior": "Updates dynamically based on current expense data."
+    },
+    "Navigation": {
+      "description": "Responsive menu or tabs for switching between dashboard, expense list, category management, and reports.",
+      "behavior": "Ensures smooth navigation across different views."
+    }
+  },
+  "data_flow": "User interactions with UI components (e.g., submitting the expense form, deleting an expense, editing categories) invoke JavaScript functions that modify the data model. These functions perform CRUD operations on localStorage, then trigger UI re-rendering to reflect the latest data. Data fetching occurs during initial load and after each operation to keep the UI synchronized with stored data. Visual components like charts and summary cards update automatically in response to data changes, ensuring real-time feedback.",
+  "state_management": "The application maintains a centralized state object in JavaScript that holds current expenses, categories, and UI states (e.g., selected filters). This state is synchronized with localStorage on load and after each CRUD operation. Changes to the state trigger re-rendering of UI components. Event listeners handle user interactions, updating the state and localStorage accordingly. This approach ensures consistency and simplifies data flow management without external libraries.",
+  "requirements_mapping": {
+    "expenseCRUD": "Implemented through JavaScript functions for create, read, update, and delete operations on expenses, with data stored in localStorage. UI components invoke these functions on user actions.",
+    "categories": "Users can define, edit, and delete categories via CategoryManager component, with data persisted in localStorage. Tags and colors enhance organization.",
+    "dashboard": "Displays expense summaries and charts that update dynamically based on expense data, providing quick insights.",
+    "reports": "Generates weekly and monthly summaries by filtering expense data, with options to view or export reports.",
+    "budgetTracking": "Allows setting category budgets, with alerts or visual indicators when limits are approached or exceeded, integrated into the expense and category data models."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test paddle movement for Player 1 using keyboard controls",
+      "expected_result": "Player 1's paddle moves up and down as per keyboard input."
+    },
+    {
+      "id": "TC2",
+      "description": "Test paddle movement for Player 2 using keyboard controls",
+      "expected_result": "Player 2's paddle moves up and down as per keyboard input."
+    },
+    {
+      "id": "TC3",
+      "description": "Test ball collision with Player 1's paddle",
+      "expected_result": "Ball bounces off Player 1's paddle and changes direction."
+    },
+    {
+      "id": "TC4",
+      "description": "Test ball collision with Player 2's paddle",
+      "expected_result": "Ball bounces off Player 2's paddle and changes direction."
+    },
+    {
+      "id": "TC5",
+      "description": "Test ball collision with top and bottom walls",
+      "expected_result": "Ball bounces off the top and bottom walls and changes direction."
+    },
+    {
+      "id": "TC6",
+      "description": "Test scoring for Player 1 when Player 2 misses the ball",
+      "expected_result": "Player 1's score increases by 1."
+    },
+    {
+      "id": "TC7",
+      "description": "Test scoring for Player 2 when Player 1 misses the ball",
+      "expected_result": "Player 2's score increases by 1."
+    },
+    {
+      "id": "TC8",
+      "description": "Test game start state",
+      "expected_result": "Game starts with both paddles in default positions and ball in center."
+    },
+    {
+      "id": "TC9",
+      "description": "Test game pause state",
+      "expected_result": "Game pauses, and no paddle or ball movement occurs."
+    },
+    {
+      "id": "TC10",
+      "description": "Test game over state when a player reaches the winning score",
+      "expected_result": "Game ends, and the winner is displayed."
+    },
+    {
+      "id": "TC11",
+      "description": "Test ball speed increase after a set number of hits",
+      "expected_result": "Ball speed increases after the defined number of paddle hits."
+    },
+    {
+      "id": "TC12",
+      "description": "Test sound effect when ball hits a paddle",
+      "expected_result": "A sound effect plays when the ball collides with a paddle."
+    },
+    {
+      "id": "TC13",
+      "description": "Test sound effect when a player scores",
+      "expected_result": "A sound effect plays when a player scores a point."
+    }
+  ],
+  "requirement_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8",
+      "TC9",
+      "TC10"
+    ],
+    "P1": [
+      "TC11",
+      "TC12",
+      "TC13"
+    ],
+    "P2": []
+  },
+  "pass_criteria": {
+    "paddle_movement": "Paddles must respond to keyboard inputs without delay.",
+    "ball_physics": "Ball must bounce off paddles and walls with accurate physics.",
+    "scoring": "Scores must update correctly when a player misses the ball.",
+    "game_states": "Game must transition between start, pause, and game over states correctly.",
+    "ball_speed": "Ball speed must increase after the defined number of hits.",
+    "sound_effects": "Sound effects must play on paddle collision and scoring."
+  },
+  "test_environment": {
+    "browser": "Latest version of Chrome, Firefox, or Edge",
+    "os": "Windows 10/11, macOS, or Linux",
+    "screen_resolution": "1920x1080 recommended",
+    "audio": "Speakers or headphones for sound effect testing"
+  },
+  "test_data": {
+    "paddle_controls": "Keyboard keys for Player 1 (e.g., W/S) and Player 2 (e.g., Up/Down Arrow).",
+    "ball_initial_position": "Ball starts at the center of the screen.",
+    "score_initial_values": "Both players start with a score of 0.",
+    "hit_count_for_speed_increase": "Ball speed increases after 5 hits (configurable)."
+  }
+}

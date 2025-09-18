@@ -1,0 +1,39 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        [Game Logic]\n        [Collision Detection]\n        [Difficulty Scaling]\n    }\n    component Snake {\n        [Movement]\n        [Growth]\n        [Direction Change]\n    }\n    component Food {\n        [Position Generation]\n    }\n    component Renderer {\n        [Canvas Drawing]\n        [UI Updates]\n    }\n    component InputHandler {\n        [Keyboard Inputs]\n    }\n    component UIController {\n        [Button Handling]\n        [Score Display]\n    }\n    GameEngine -- Snake: Updates position/direction\n    GameEngine -- Food: Checks/generates position\n    GameEngine -- Renderer: Sends game state\n    GameEngine -- InputHandler: Receives direction changes\n    GameEngine -- UIController: Manages game states\n    Renderer -- UIController: Updates score/UI",
+  "component_interactions": "1. GameEngine orchestrates the game by interacting with all other components.\n2. InputHandler sends user input (direction changes) to GameEngine, which updates the Snake's direction.\n3. GameEngine updates the Snake's position and checks for collisions with Food or itself/walls.\n4. If Food is eaten, GameEngine triggers Snake growth, updates the score, and requests new Food position.\n5. GameEngine sends the current game state (snake position, food position, score) to Renderer for display.\n6. UIController manages UI elements (buttons, score) based on game state received from GameEngine.\n7. Renderer draws the game elements on canvas and updates UI elements via UIController.",
+  "data_flow": "1. Input Flow:\n   - Keyboard events -> InputHandler (keys pressed) -> GameEngine (direction changes) -> Snake (update direction).\n2. Game State Flow:\n   - GameEngine (game loop) -> Snake (move) -> GameEngine (check collisions) -> [Food (new position) or Game Over].\n3. Rendering Flow:\n   - GameEngine (current state) -> Renderer (draw snake/food) -> Canvas (visual output).\n4. UI Flow:\n   - GameEngine (score/state changes) -> UIController (update buttons/score display).\n   - Button clicks -> UIController (handle events) -> GameEngine (start/pause/reset).\n5. Storage Flow:\n   - GameEngine (score updates) -> UIController (store high score in localStorage).",
+  "algorithms": {
+    "Game Loop": "1. Process inputs (direction changes).\n2. Move snake in current direction.\n3. Check for collisions:\n   a. With food: grow snake, increase score, generate new food.\n   b. With walls/self: end game.\n4. Update difficulty based on score.\n5. Render new frame.\n6. Repeat at interval (speed depends on difficulty).",
+    "Collision Detection": "1. Check if snake head position equals:\n   a. Any wall boundary (game over).\n   b. Any segment of snake body (game over).\n   c. Food position (eat food).",
+    "Food Generation": "1. Randomly generate x,y coordinates within grid.\n2. Verify position doesn't overlap with snake body.\n3. If overlapping, regenerate.",
+    "Snake Movement": "1. Create new head in current direction.\n2. If not growing, remove tail segment.\n3. Update body array with new head position.",
+    "Difficulty Scaling": "1. Calculate speed multiplier based on score.\n2. Adjust game loop interval inversely to multiplier."
+  },
+  "interfaces": {
+    "GameEngine": {
+      "Public Methods": "startGame(), pauseGame(), endGame(), update(), getState()",
+      "Events Emitted": "stateChange, scoreUpdate, gameOver"
+    },
+    "Renderer": {
+      "Public Methods": "drawSnake(body), drawFood(position), drawScore(score), drawGameOver(finalScore)",
+      "Dependencies": "HTMLCanvasElement, CanvasRenderingContext2D"
+    },
+    "InputHandler": {
+      "Public Methods": "listenForInputs(), getCurrentDirection()",
+      "Events Handled": "keydown, keyup"
+    },
+    "UIController": {
+      "Public Methods": "updateUI(state, score), handleButtonClicks()",
+      "Events Handled": "click (start/pause buttons)",
+      "Storage": "localStorage (high score)"
+    },
+    "Snake": {
+      "Public Methods": "move(), grow(), changeDirection(newDirection), getHeadPosition()",
+      "Properties": "body (array of segments), direction (string)"
+    },
+    "Food": {
+      "Public Methods": "generateNewPosition(snakeBody), getPosition()",
+      "Properties": "position (x,y coordinates)"
+    }
+  }
+}

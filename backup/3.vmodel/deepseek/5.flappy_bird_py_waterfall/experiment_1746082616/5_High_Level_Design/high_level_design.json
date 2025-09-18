@@ -1,0 +1,55 @@
+{
+  "component_diagram": "componentDiagram\n    component GameLoop {\n        interface update\n        interface render\n    }\n    component BirdController {\n        interface handle_input\n        interface update_position\n    }\n    component PipeGenerator {\n        interface generate_pipes\n        interface update_pipes\n    }\n    component CollisionDetector {\n        interface check_collision\n    }\n    component ScoreManager {\n        interface update_score\n        interface get_score\n    }\n    component PhysicsEngine {\n        interface apply_gravity\n        interface apply_movement\n    }\n    component UIRenderer {\n        interface render_ui\n        interface render_game_objects\n    }\n    GameLoop --> BirdController\n    GameLoop --> PipeGenerator\n    GameLoop --> CollisionDetector\n    GameLoop --> ScoreManager\n    GameLoop --> PhysicsEngine\n    GameLoop --> UIRenderer\n    BirdController --> PhysicsEngine\n    PipeGenerator --> PhysicsEngine\n    CollisionDetector --> PhysicsEngine",
+  "component_interactions": {
+    "GameLoop": "Orchestrates the game state and updates all other components. It calls update methods on BirdController, PipeGenerator, CollisionDetector, ScoreManager, and PhysicsEngine, then triggers UIRenderer to display the current state.",
+    "BirdController": "Handles user input (space bar) to make the bird flap. Updates the bird's position by interacting with PhysicsEngine.",
+    "PipeGenerator": "Generates pipes at intervals and updates their positions via PhysicsEngine. Notifies ScoreManager when a pipe is passed.",
+    "CollisionDetector": "Checks for collisions between the bird and pipes/ground using PhysicsEngine. Informs GameLoop if a collision occurs.",
+    "ScoreManager": "Tracks and updates the score when the bird passes a pipe. Provides score data to UIRenderer.",
+    "PhysicsEngine": "Manages gravity and movement for the bird and pipes. Provides collision data to CollisionDetector.",
+    "UIRenderer": "Renders all game objects (bird, pipes) and UI elements (score, messages) based on data from other components."
+  },
+  "data_flow": {
+    "input_handling": "User presses space bar \u2192 BirdController.handle_input() \u2192 PhysicsEngine.apply_movement()",
+    "pipe_management": "PipeGenerator.generate_pipes() creates new pipes \u2192 PipeGenerator.update_pipes() \u2192 PhysicsEngine.apply_movement() updates positions",
+    "collision_checking": "PhysicsEngine provides positions \u2192 CollisionDetector.check_collision() \u2192 GameLoop receives collision status",
+    "score_updating": "PipeGenerator detects passed pipe \u2192 ScoreManager.update_score() \u2192 UIRenderer.render_ui() displays new score",
+    "rendering_loop": "GameLoop gathers all state data \u2192 UIRenderer.render_game_objects() and render_ui() draw frames"
+  },
+  "algorithms": {
+    "game_loop": "1. Process input\n2. Update game state (bird, pipes, score)\n3. Check collisions\n4. Render frame\n5. Repeat at 60fps",
+    "pipe_generation": "1. Every X seconds:\n   - Create pipe pair with random gap\n   - Add to active pipes list\n2. Scroll all pipes left\n3. Remove off-screen pipes",
+    "collision_detection": "1. Check bird vs ground\n2. For each pipe:\n   - Check bird vs pipe body (rectangle collision)\n   - Check bird vs pipe gap (score zone)\n3. Return first collision found",
+    "score_calculation": "1. When bird x-position > pipe x-position + width:\n   - Increment score\n   - Play sound effect",
+    "physics_calculation": "1. Apply gravity to bird y-velocity\n2. Apply flap force when triggered\n3. Update positions: position += velocity * delta_time"
+  },
+  "interfaces": {
+    "GameLoop": {
+      "update()": "Calls update methods on all components",
+      "render()": "Triggers rendering of all game elements"
+    },
+    "BirdController": {
+      "handle_input(key)": "Processes space bar presses",
+      "get_position()": "Returns current bird position"
+    },
+    "PipeGenerator": {
+      "generate_pipes()": "Creates new pipe obstacles",
+      "get_pipes()": "Returns list of active pipes"
+    },
+    "CollisionDetector": {
+      "check_collision(bird, pipes, ground)": "Returns collision status"
+    },
+    "ScoreManager": {
+      "update_score()": "Increments score",
+      "get_score()": "Returns current score"
+    },
+    "PhysicsEngine": {
+      "apply_gravity(object)": "Updates vertical velocity",
+      "apply_movement(object)": "Updates position"
+    },
+    "UIRenderer": {
+      "render_ui(score, game_state)": "Draws UI elements",
+      "render_game_objects(bird, pipes)": "Draws game sprites"
+    }
+  }
+}

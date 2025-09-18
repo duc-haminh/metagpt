@@ -1,0 +1,303 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_Character_Creation_Valid",
+      "description": "Verify creation of a character with valid attributes initializes correctly.",
+      "input": {
+        "health": 100,
+        "stamina": 50,
+        "ring_corruption": 10,
+        "experience": 0,
+        "level": 1
+      },
+      "expected_output": {
+        "attributes": {
+          "health": 100,
+          "stamina": 50,
+          "ring_corruption": 10,
+          "experience": 0,
+          "level": 1
+        },
+        "fellowship": [],
+        "ring_mechanics": {
+          "corruption_level": 10
+        }
+      }
+    },
+    {
+      "id": "TC_Navigation_ValidDirection",
+      "description": "Test navigation with a valid direction from current location.",
+      "input": {
+        "current_location": "L1",
+        "direction": "north"
+      },
+      "preconditions": {
+        "location_data": {
+          "L1": {
+            "location_id": "L1",
+            "description": "A forest clearing",
+            "exits": {
+              "north": "L2",
+              "east": "L3"
+            }
+          },
+          "L2": {
+            "location_id": "L2",
+            "description": "A mountain path",
+            "exits": {
+              "south": "L1"
+            }
+          }
+        }
+      },
+      "expected_output": {
+        "new_location": "L2",
+        "location_description": "A mountain path"
+      }
+    },
+    {
+      "id": "TC_Inventory_AddItem",
+      "description": "Verify adding an item updates inventory correctly.",
+      "input": {
+        "initial_inventory": [],
+        "item": {
+          "item_id": "I001",
+          "name": "Ring of Power",
+          "description": "A powerful artifact",
+          "type": "artifact",
+          "effects": [
+            "increase influence"
+          ]
+        }
+      },
+      "expected_output": {
+        "inventory": [
+          {
+            "item_id": "I001",
+            "name": "Ring of Power"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC_Combat_CalculateDamage",
+      "description": "Test damage calculation during combat based on attack and defense.",
+      "input": {
+        "attacker": {
+          "attack": 20
+        },
+        "defender": {
+          "defense": 10,
+          "health": 100
+        }
+      },
+      "expected_output": {
+        "damage": 10,
+        "defender_health": 90
+      }
+    },
+    {
+      "id": "TC_Dialogue_Branching",
+      "description": "Verify dialogue branching based on player choice.",
+      "input": {
+        "dialogue_node": {
+          "node_id": "N1",
+          "npc_text": "Greetings, traveler. Will you help us?",
+          "response_options": [
+            {
+              "option_text": "Yes",
+              "next_node": "N2",
+              "consequences": [
+                "player_helped"
+              ]
+            },
+            {
+              "option_text": "No",
+              "next_node": "N3",
+              "consequences": [
+                "player_declined"
+              ]
+            }
+          ]
+        },
+        "player_choice": "Yes"
+      },
+      "expected_output": {
+        "next_node": "N2",
+        "consequences": [
+          "player_helped"
+        ]
+      }
+    },
+    {
+      "id": "TC_RingMechanics_ThresholdCross",
+      "description": "Test ring corruption level crossing a threshold triggers event.",
+      "input": {
+        "current_corruption": 24,
+        "action_increase": 2
+      },
+      "expected_output": {
+        "new_corruption": 26,
+        "trigger_event": "Moderate influence triggered"
+      }
+    },
+    {
+      "id": "TC_SaveLoad_Serialization",
+      "description": "Verify game state serialization and deserialization correctness.",
+      "input": {
+        "game_state": {
+          "current_location": "L1",
+          "player_attributes": {
+            "health": 80,
+            "stamina": 40,
+            "ring_corruption": 20,
+            "experience": 150,
+            "level": 2
+          },
+          "inventory": [
+            {
+              "item_id": "I001",
+              "name": "Ring of Power"
+            }
+          ],
+          "fellowship": [],
+          "ring_corruption": 20,
+          "quest_flags": {
+            "quest1": true
+          },
+          "story_progress": "Reached mountain pass"
+        }
+      },
+      "expected_output": {
+        "serialized_json": "<JSON string representing the game state>",
+        "deserialized_state": {
+          "current_location": "L1",
+          "player_attributes": {
+            "health": 80,
+            "stamina": 40,
+            "ring_corruption": 20,
+            "experience": 150,
+            "level": 2
+          },
+          "inventory": [
+            {
+              "item_id": "I001",
+              "name": "Ring of Power"
+            }
+          ],
+          "fellowship": [],
+          "ring_corruption": 20,
+          "quest_flags": {
+            "quest1": true
+          },
+          "story_progress": "Reached mountain pass"
+        }
+      }
+    }
+  ],
+  "component_coverage": {
+    "Game Engine Core": [
+      "TC_Navigation_ValidDirection",
+      "TC_Combat_CalculateDamage",
+      "TC_Dialogue_Branching",
+      "TC_SaveLoad_Serialization"
+    ],
+    "Location Manager": [
+      "TC_Navigation_ValidDirection"
+    ],
+    "Character System": [
+      "TC_Character_Creation_Valid"
+    ],
+    "Inventory System": [
+      "TC_Inventory_AddItem"
+    ],
+    "Combat Engine": [
+      "TC_Combat_CalculateDamage"
+    ],
+    "Dialogue System": [
+      "TC_Dialogue_Branching"
+    ],
+    "Ring Mechanics": [
+      "TC_RingMechanics_ThresholdCross"
+    ],
+    "Save/Load Manager": [
+      "TC_SaveLoad_Serialization"
+    ]
+  },
+  "pass_criteria": "All test cases pass without errors, with outputs matching expected results, and no critical failures in component interactions.",
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": "Python 3.8+, unittest framework, mock library",
+    "dependencies": [
+      "Colorama for UI rendering",
+      "json for serialization"
+    ]
+  },
+  "test_data": {
+    "locations": {
+      "L1": {
+        "location_id": "L1",
+        "description": "A forest clearing",
+        "exits": {
+          "north": "L2",
+          "east": "L3"
+        }
+      },
+      "L2": {
+        "location_id": "L2",
+        "description": "A mountain path",
+        "exits": {
+          "south": "L1"
+        }
+      }
+    },
+    "items": [
+      {
+        "item_id": "I001",
+        "name": "Ring of Power",
+        "description": "A powerful artifact",
+        "type": "artifact",
+        "effects": [
+          "increase influence"
+        ]
+      }
+    ],
+    "dialogue_nodes": {
+      "N1": {
+        "node_id": "N1",
+        "npc_text": "Greetings, traveler. Will you help us?",
+        "response_options": [
+          {
+            "option_text": "Yes",
+            "next_node": "N2",
+            "consequences": [
+              "player_helped"
+            ]
+          },
+          {
+            "option_text": "No",
+            "next_node": "N3",
+            "consequences": [
+              "player_declined"
+            ]
+          }
+        ]
+      }
+    },
+    "game_state": {
+      "current_location": "L1",
+      "player_attributes": {
+        "health": 100,
+        "stamina": 50,
+        "ring_corruption": 10,
+        "experience": 0,
+        "level": 1
+      },
+      "inventory": [],
+      "fellowship": [],
+      "ring_corruption": 10,
+      "quest_flags": {},
+      "story_progress": ""
+    }
+  }
+}

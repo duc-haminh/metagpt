@@ -1,0 +1,74 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that the snake can be controlled using arrow keys or WASD",
+      "expected_result": "The snake moves in the direction corresponding to the pressed key (up, down, left, right)."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that food appears randomly on the grid",
+      "expected_result": "Food appears at random positions on the grid when the game starts and after the snake eats the previous food."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that the snake grows when it eats food",
+      "expected_result": "The length of the snake increases by one segment after eating food."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the game ends when the snake collides with the grid boundary",
+      "expected_result": "The game ends and the 'Game Over' screen is displayed when the snake hits the grid boundary."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that the game ends when the snake collides with itself",
+      "expected_result": "The game ends and the 'Game Over' screen is displayed when the snake collides with itself."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the score increases when the snake eats food",
+      "expected_result": "The score increases by one point each time the snake eats food."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that the game can be paused and resumed",
+      "expected_result": "The game pauses when the pause button is pressed and resumes when the resume button is pressed."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the game speed increases with higher scores",
+      "expected_result": "The speed of the snake increases as the player's score increases."
+    }
+  ],
+  "requirement_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7"
+    ],
+    "P1": [
+      "TC8"
+    ],
+    "P2": []
+  },
+  "pass_criteria": {
+    "all_p0": "All P0 test cases must pass.",
+    "p1_p2": "At least 50% of P1 test cases must pass. P2 test cases are optional."
+  },
+  "test_environment": {
+    "browser": "Latest version of Chrome, Firefox, Edge, or Safari",
+    "os": "Windows 10, macOS 10.15, or Ubuntu 20.04",
+    "screen_resolution": "1920x1080",
+    "network": "Stable internet connection (if required for any features)"
+  },
+  "test_data": {
+    "snake_start_position": "Initial position of the snake (e.g., center of the grid).",
+    "food_position": "Position of the food on the grid.",
+    "score": "Initial score (e.g., 0)."
+  }
+}

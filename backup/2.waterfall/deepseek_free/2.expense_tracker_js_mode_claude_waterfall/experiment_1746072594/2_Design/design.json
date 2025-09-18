@@ -1,0 +1,173 @@
+{
+  "architecture_description": "The Expense Tracker application follows a client-side architecture with a single-page application (SPA) approach. The architecture consists of three main layers: Presentation Layer (UI components), Business Logic Layer (handles data processing and application logic), and Data Layer (manages data persistence). The application uses HTML for structure, CSS for styling, and JavaScript for functionality. The UI is built with responsive design principles to work on both mobile and desktop devices. Data is stored locally using the browser's localStorage API, ensuring persistence across sessions. The application includes features for adding, viewing, filtering expenses, visualizing spending patterns, setting budgets, and exporting data.",
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "ExpenseTracker",
+        "attributes": [
+          "expenses: Array",
+          "categories: Array",
+          "currentBudget: Number"
+        ],
+        "methods": [
+          "addExpense()",
+          "getExpenses()",
+          "filterExpenses()",
+          "calculateTotal()",
+          "setBudget()",
+          "saveToLocalStorage()",
+          "loadFromLocalStorage()",
+          "exportToCSV()"
+        ]
+      },
+      {
+        "name": "Expense",
+        "attributes": [
+          "id: String",
+          "category: String",
+          "amount: Number",
+          "date: Date",
+          "description: String"
+        ],
+        "methods": []
+      },
+      {
+        "name": "UI",
+        "attributes": [
+          "expenseForm: HTMLElement",
+          "expenseTable: HTMLElement",
+          "filterPanel: HTMLElement",
+          "chartContainer: HTMLElement",
+          "budgetDisplay: HTMLElement"
+        ],
+        "methods": [
+          "renderExpenses()",
+          "renderCharts()",
+          "updateBudgetDisplay()",
+          "showFilteredResults()",
+          "toggleForm()"
+        ]
+      }
+    ],
+    "relationships": [
+      "ExpenseTracker -- Expense: contains",
+      "ExpenseTracker -- UI: updates"
+    ]
+  },
+  "data_flow": {
+    "description": "1. User interacts with UI components (form inputs, buttons, filters). 2. UI captures user input and sends it to ExpenseTracker class methods. 3. ExpenseTracker processes the data (adds new expense, filters data, calculates totals). 4. Processed data is stored in localStorage. 5. ExpenseTracker updates UI components with new data. 6. UI renders updated views (table, charts, budget display). 7. For exports, ExpenseTracker retrieves data from storage and converts to CSV format for download.",
+    "steps": [
+      "User submits new expense via form",
+      "ExpenseTracker validates and creates new Expense object",
+      "Expense added to expenses array",
+      "Data saved to localStorage",
+      "UI updated with new expense in table",
+      "Charts and budget display refreshed",
+      "User applies filters",
+      "Filtered data retrieved and displayed",
+      "User exports data",
+      "CSV generated and downloaded"
+    ]
+  },
+  "ui_design": {
+    "components": [
+      {
+        "name": "Navigation Bar",
+        "description": "Fixed at top of screen, contains app title and menu options for different views (Dashboard, Expenses, Budget)",
+        "behavior": "Remains visible on all screens, responsive to window size"
+      },
+      {
+        "name": "Dashboard",
+        "description": "Summary view showing current month's spending, budget status, and quick stats",
+        "behavior": "Displays key metrics at a glance, updates when data changes"
+      },
+      {
+        "name": "Expense Form",
+        "description": "Modal form for adding new expenses with fields for category, amount, date, and description",
+        "behavior": "Appears when 'Add Expense' button clicked, validates input before submission"
+      },
+      {
+        "name": "Expense Table",
+        "description": "Sortable table displaying all expenses with columns for date, category, amount, description",
+        "behavior": "Supports sorting by column, pagination for large datasets"
+      },
+      {
+        "name": "Filter Panel",
+        "description": "Collapsible panel with controls for filtering by category, date range, amount range",
+        "behavior": "Updates results in real-time as filters are adjusted"
+      },
+      {
+        "name": "Charts Section",
+        "description": "Visualizations including pie chart (categories) and line chart (spending over time)",
+        "behavior": "Updates when data changes, supports interactive elements"
+      },
+      {
+        "name": "Budget Tracker",
+        "description": "Displays progress bar showing spending vs budget, remaining amount",
+        "behavior": "Updates in real-time, color changes when approaching/exceeding budget"
+      },
+      {
+        "name": "Export Button",
+        "description": "Button to download current view (filtered or all) as CSV",
+        "behavior": "Triggers file download with formatted CSV data"
+      }
+    ],
+    "interactions": [
+      "Form submission updates all relevant views",
+      "Filter changes update table and charts",
+      "Budget changes refresh dashboard",
+      "Window resize triggers responsive layout adjustments"
+    ]
+  },
+  "state_management": {
+    "data_state": {
+      "expenses": "Array of Expense objects stored in localStorage",
+      "categories": "Predefined list of expense categories",
+      "currentBudget": "User-defined budget amount",
+      "filters": "Current filter settings (category, date range, amount)"
+    },
+    "ui_state": {
+      "active_view": "Current screen (dashboard, expenses, budget)",
+      "form_visibility": "Whether expense form is visible",
+      "sort_settings": "Current table sort column and direction",
+      "filter_panel_visibility": "Whether filter panel is expanded"
+    },
+    "management_approach": "Application state is managed by the ExpenseTracker class which acts as a central store. UI components subscribe to state changes and update accordingly. LocalStorage is used for persistent data, while in-memory objects handle temporary state."
+  },
+  "requirement_mapping": {
+    "PRD_requirements": [
+      {
+        "requirement": "Add expense with category, amount, and date",
+        "implementation": "Expense form with validation, Expense class, addExpense method"
+      },
+      {
+        "requirement": "View expense history in tabular format",
+        "implementation": "Sortable table component with pagination"
+      },
+      {
+        "requirement": "Filter expenses by category, date, or amount",
+        "implementation": "Filter panel with controls, filterExpenses method"
+      },
+      {
+        "requirement": "Local storage for data persistence",
+        "implementation": "saveToLocalStorage and loadFromLocalStorage methods"
+      },
+      {
+        "requirement": "Responsive design for mobile and desktop",
+        "implementation": "CSS media queries, responsive UI components"
+      },
+      {
+        "requirement": "Visualization for spending patterns",
+        "implementation": "Charts section with pie and line charts"
+      },
+      {
+        "requirement": "Budget tracking and alerts",
+        "implementation": "Budget tracker component with progress display"
+      },
+      {
+        "requirement": "Export data to CSV",
+        "implementation": "Export button, exportToCSV method"
+      }
+    ]
+  }
+}

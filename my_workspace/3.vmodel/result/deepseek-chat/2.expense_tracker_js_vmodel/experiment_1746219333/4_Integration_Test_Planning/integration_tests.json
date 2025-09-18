@@ -1,0 +1,229 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify successful expense addition flow from UI to storage",
+      "steps": [
+        "Load application in browser",
+        "Fill out add expense form with valid data",
+        "Submit form",
+        "Verify expense appears in table",
+        "Refresh browser and verify expense persists"
+      ],
+      "expected_result": "Expense is displayed in table and remains after refresh"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify expense editing flow with persistence",
+      "steps": [
+        "Preload test data with at least one expense",
+        "Click edit button on expense row",
+        "Modify amount and description in edit modal",
+        "Submit changes",
+        "Verify table updates immediately",
+        "Refresh browser and verify changes persist"
+      ],
+      "expected_result": "Edited expense shows updated values in UI and storage"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify expense deletion flow with confirmation",
+      "steps": [
+        "Preload test data with at least one expense",
+        "Click delete button on expense row",
+        "Confirm deletion in modal",
+        "Verify expense disappears from table",
+        "Refresh browser and verify expense remains deleted"
+      ],
+      "expected_result": "Expense is removed from UI and storage"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify statistics calculation and display",
+      "steps": [
+        "Preload test data with expenses in multiple categories",
+        "Navigate to statistics section",
+        "Verify summary cards show correct totals",
+        "Verify category breakdown matches test data",
+        "Add new expense and verify statistics update automatically"
+      ],
+      "expected_result": "Statistics display accurate calculations that update in real-time"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify table sorting functionality",
+      "steps": [
+        "Preload test data with multiple expenses",
+        "Click amount column header to sort ascending",
+        "Verify rows ordered by amount ascending",
+        "Click same header again to sort descending",
+        "Verify rows ordered by amount descending",
+        "Repeat for date column"
+      ],
+      "expected_result": "Table sorts correctly by all sortable columns"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify responsive layout adaptation",
+      "steps": [
+        "Load application on desktop browser",
+        "Resize window to mobile breakpoint (768px)",
+        "Verify table transforms to card stack",
+        "Verify form fields stack vertically",
+        "Resize to smallest breakpoint (480px)",
+        "Verify font size and padding adjustments"
+      ],
+      "expected_result": "UI adapts correctly to all defined breakpoints"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify form validation handling",
+      "steps": [
+        "Attempt to submit empty form",
+        "Verify amount validation error appears",
+        "Enter negative number in amount field",
+        "Verify positive number validation error",
+        "Select future date",
+        "Verify date validation error",
+        "Enter 101 characters in description",
+        "Verify length validation error"
+      ],
+      "expected_result": "All form validations prevent submission and show appropriate errors"
+    },
+    {
+      "id": "IT-008",
+      "description": "Verify localStorage fallback behavior",
+      "steps": [
+        "Disable localStorage in browser",
+        "Perform add expense operation",
+        "Verify warning message appears",
+        "Verify expense appears in table",
+        "Refresh browser",
+        "Verify expense does not persist"
+      ],
+      "expected_result": "Application degrades gracefully with warning when localStorage unavailable"
+    }
+  ],
+  "component_coverage": {
+    "Expense": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004"
+    ],
+    "ExpenseTracker": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-008"
+    ],
+    "StorageService": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-008"
+    ],
+    "UIController": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "Header": [
+      "IT-004"
+    ],
+    "Add Expense Form": [
+      "IT-001",
+      "IT-007"
+    ],
+    "Expense Table": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-005",
+      "IT-006"
+    ],
+    "Statistics Section": [
+      "IT-004"
+    ],
+    "Modals": [
+      "IT-002",
+      "IT-003"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without errors",
+      "UI components correctly reflect data model state",
+      "All CRUD operations persist correctly",
+      "Statistics calculations match expected values",
+      "Form validation prevents invalid submissions"
+    ],
+    "non_functional": [
+      "UI updates occur within 500ms of data changes",
+      "Mobile layouts render correctly at defined breakpoints",
+      "Warning appears within 1 second of localStorage failure"
+    ]
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Safari latest"
+    ],
+    "viewports": [
+      "Desktop (1280x1024)",
+      "Tablet (768x1024)",
+      "Mobile (375x667)"
+    ],
+    "storage": [
+      "localStorage enabled",
+      "localStorage disabled (for fallback test)"
+    ],
+    "tools": [
+      "Browser developer tools",
+      "Screen ruler for layout verification"
+    ]
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "id": "test1",
+        "amount": 100,
+        "category": "Food",
+        "date": "2023-01-01",
+        "description": "Test expense 1"
+      },
+      {
+        "id": "test2",
+        "amount": 200,
+        "category": "Transport",
+        "date": "2023-01-02",
+        "description": "Test expense 2"
+      },
+      {
+        "id": "test3",
+        "amount": 150,
+        "category": "Food",
+        "date": "2023-01-03",
+        "description": "Test expense 3"
+      }
+    ],
+    "categories": [
+      "Food",
+      "Transport",
+      "Entertainment",
+      "Utilities"
+    ],
+    "invalid_inputs": {
+      "negative_amount": -50,
+      "future_date": "2050-01-01",
+      "long_description": "This description is intentionally longer than one hundred characters to test the validation of the description field maximum length requirement"
+    }
+  }
+}

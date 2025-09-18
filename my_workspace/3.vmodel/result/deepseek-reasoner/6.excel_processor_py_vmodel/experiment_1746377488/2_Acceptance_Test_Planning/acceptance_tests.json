@@ -1,0 +1,146 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Read valid .xlsx and .xls files",
+      "steps": [
+        "Launch application",
+        "Select 1 .xlsx and 1 .xls file via Browse button",
+        "Click Preview"
+      ],
+      "expected": "Preview pane displays data from both files with format headers preserved"
+    },
+    {
+      "id": "TC2",
+      "description": "Merge 3 valid Excel files",
+      "steps": [
+        "Select 3 files with compatible columns",
+        "Click Merge without null handling"
+      ],
+      "expected": "Output file contains all rows from input files in selection order"
+    },
+    {
+      "id": "TC3",
+      "description": "Merge files with conflicting headers",
+      "steps": [
+        "Select 2 files with mismatched column names",
+        "Attempt merge"
+      ],
+      "expected": "Error message shown: 'Column mismatch detected. Unable to merge files'"
+    },
+    {
+      "id": "TC4",
+      "description": "Null value replacement",
+      "steps": [
+        "Select file with null values",
+        "Choose 'Replace with N/A' in null handling dropdown",
+        "Merge files"
+      ],
+      "expected": "Output file contains 0 nulls, all replaced with 'N/A' strings"
+    },
+    {
+      "id": "TC5",
+      "description": "Null row exclusion",
+      "steps": [
+        "Select file with 5 completely null rows",
+        "Choose 'Skip Rows' in null handling",
+        "Merge files"
+      ],
+      "expected": "Output row count = input row count - 5"
+    },
+    {
+      "id": "TC6",
+      "description": "File selection UI validation",
+      "steps": [
+        "Click Browse button",
+        "Select 10 Excel files"
+      ],
+      "expected": "Listbox shows all 10 filenames with vertical scrollbar activated"
+    },
+    {
+      "id": "TC7",
+      "description": "Data preview functionality",
+      "steps": [
+        "Select 5MB .xls file",
+        "Click Preview button"
+      ],
+      "expected": "First 100 rows appear in scrollable table within 5 seconds"
+    },
+    {
+      "id": "TC8",
+      "description": "Scrollable preview pane test",
+      "steps": [
+        "Preview 500-row file",
+        "Attempt vertical scrolling"
+      ],
+      "expected": "User can scroll through entire dataset with smooth navigation"
+    },
+    {
+      "id": "TC9",
+      "description": "Invalid file handling",
+      "steps": [
+        "Select corrupted .xlsx file",
+        "Click Preview"
+      ],
+      "expected": "Red status message: 'Invalid or corrupted file: [filename]'"
+    },
+    {
+      "id": "TC10",
+      "description": "Legacy .xls format support",
+      "steps": [
+        "Select Excel 97-2003 (.xls) file",
+        "Preview and merge"
+      ],
+      "expected": "Full data processing identical to .xlsx handling"
+    }
+  ],
+  "requirements_coverage": {
+    "Read and display .xlsx/.xls files": [
+      "TC1",
+      "TC10"
+    ],
+    "Merge multiple Excel files into one": [
+      "TC2",
+      "TC3"
+    ],
+    "UI with file selection, Preview, and Merge buttons": [
+      "TC1",
+      "TC6"
+    ],
+    "Scrollable data preview pane": [
+      "TC7",
+      "TC8"
+    ],
+    "Null value handling (replace/skip)": [
+      "TC4",
+      "TC5"
+    ],
+    "Support for Excel 97-2003 (.xls) format": [
+      "TC10"
+    ],
+    "Error handling for invalid files": [
+      "TC9"
+    ]
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 requirements must pass 100% of associated test cases",
+    "optional": "90% of P1 test cases (TC9, TC10) must pass",
+    "defect_tolerance": "Maximum 2 non-P0 defects with workaround available"
+  },
+  "test_environment": {
+    "os": "Windows 10/11 and macOS 12+",
+    "python": "3.9+ with pandas=2.0.3, PySimpleGUI=4.60.5, openpyxl=3.1.2, xlrd=2.0.1",
+    "hardware": "Minimum 4GB RAM, 2GHz dual-core CPU"
+  },
+  "test_data": {
+    "valid_files": [
+      "Sample1.xlsx (5 columns, 1000 rows, mixed data types)",
+      "Sample2.xls (legacy format, 3 columns, 500 rows)",
+      "NullData.xlsx (contains 20% nulls across columns)"
+    ],
+    "invalid_files": [
+      "Corrupted.xlsx (invalid file structure)",
+      "TextFile.txt (non-Excel format)"
+    ]
+  }
+}

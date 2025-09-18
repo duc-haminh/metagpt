@@ -1,0 +1,79 @@
+{
+  "architecture_description": "The system architecture for the Flappy Bird Clone is modular and event-driven, built around core classes representing game entities and a central GameManager handling game states and score tracking. Pygame initializes the game window and manages the main loop, which processes user input, updates game entities, detects collisions, and renders visuals. The architecture ensures smooth gameplay, responsive controls, and accurate score tracking, with clear separation between game logic, rendering, and state management.",
+  "class_diagram": {
+    "classes": {
+      "Bird": {
+        "properties": [
+          "position (x, y)",
+          "velocity (y)",
+          "gravity",
+          "flap_strength"
+        ],
+        "methods": [
+          "update()",
+          "flap()",
+          "draw()"
+        ]
+      },
+      "Pipe": {
+        "properties": [
+          "position (x, y)",
+          "gap_height",
+          "pipe_width",
+          "scroll_speed"
+        ],
+        "methods": [
+          "update()",
+          "draw()",
+          "is_passed(bird_x)"
+        ]
+      },
+      "GameManager": {
+        "properties": [
+          "score",
+          "game_state (menu, playing, game_over)",
+          "difficulty_level"
+        ],
+        "methods": [
+          "start_game()",
+          "end_game()",
+          "update_score()",
+          "increase_difficulty()",
+          "change_state(new_state)"
+        ]
+      }
+    }
+  },
+  "data_flow": "User input (space bar or mouse click) triggers Bird.flap(), updating bird's velocity. The main game loop calls update() on Bird and Pipe objects, which modify their positions based on physics and scroll speed. Collision detection checks Bird against Pipes and ground; upon collision, GameManager.change_state('game_over') is invoked. When the Bird passes a Pipe (detected via Pipe.is_passed()), GameManager.update_score() increments the score and triggers visual feedback. The GameManager manages game states, transitioning between menu, playing, and game over, based on events and conditions. Difficulty progression is handled by GameManager.increase_difficulty() over time or score milestones.",
+  "pygame_setup": {
+    "window_size": [
+      400,
+      600
+    ],
+    "frame_rate": 60,
+    "initialization": "pygame.init(), set_mode(400, 600), set_caption('Flappy Bird Clone')",
+    "event_handling": "pygame.event.get() loop, handling QUIT, KEYDOWN (space), MOUSEBUTTONDOWN"
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events: check for quit, flap input",
+      "Update game entities: bird.update(), pipes.update()",
+      "Check collisions: bird vs pipes, bird vs ground",
+      "If collision: GameManager.change_state('game_over')",
+      "If bird passes pipe: GameManager.update_score()",
+      "Render all entities and UI elements",
+      "If in 'playing' state: check for difficulty increase via GameManager.increase_difficulty()",
+      "Maintain frame rate with pygame.time.Clock.tick(60)"
+    ]
+  },
+  "state_management": "Game states are managed via a property in GameManager. The main loop checks current state and executes corresponding logic: 'menu' displays start screen and waits for input, 'playing' runs game updates and rendering, 'game_over' shows final score and restart options. Transitions occur through GameManager.change_state() method, triggered by user input or collision events.",
+  "requirements_mapping": {
+    "Basic bird physics and pipe generation": "Implemented in Bird and Pipe classes with update methods",
+    "Collision detection": "Handled in main loop with collision checks between Bird and Pipes/ground",
+    "Score system": "Managed by GameManager.update_score() when Bird passes pipes",
+    "Game states (menu, game over)": "Controlled via GameManager.change_state() and state property",
+    "Visual feedback": "Score display updated in real-time; game over screen shows final score",
+    "Sound effects": "Optional, integrated within event handling and state transitions",
+    "Difficulty progression": "Implemented via GameManager.increase_difficulty() based on score or time"
+  }
+}

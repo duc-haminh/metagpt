@@ -1,0 +1,231 @@
+{
+  "Module_Specifications": {
+    "VocabularyManagementModule": {
+      "Description": "Handles the creation, retrieval, updating, and deletion of vocabulary entries.",
+      "Functions": {
+        "addWord": {
+          "Parameters": [
+            "word",
+            "definition",
+            "example",
+            "category",
+            "difficulty"
+          ],
+          "Returns": "Success or error message"
+        },
+        "editWord": {
+          "Parameters": [
+            "wordId",
+            "newDefinition",
+            "newExample"
+          ],
+          "Returns": "Success or error message"
+        },
+        "deleteWord": {
+          "Parameters": [
+            "wordId"
+          ],
+          "Returns": "Success or error message"
+        },
+        "searchWords": {
+          "Parameters": [
+            "query"
+          ],
+          "Returns": "List of matching words"
+        }
+      }
+    },
+    "FlashcardModule": {
+      "Description": "Facilitates the display and interaction with flashcards for vocabulary learning.",
+      "Functions": {
+        "displayFlashcard": {
+          "Parameters": [
+            "wordId"
+          ],
+          "Returns": "Flashcard object with word and translation"
+        },
+        "flipCard": {
+          "Returns": "Flipped card view (translation or word)"
+        },
+        "playAudio": {
+          "Parameters": [
+            "wordId"
+          ],
+          "Returns": "Audio playback of the word pronunciation"
+        }
+      },
+      "Types": [
+        "English-Vietnamese",
+        "Vietnamese-English"
+      ]
+    },
+    "QuizModule": {
+      "Description": "Generates quizzes to test vocabulary knowledge.",
+      "Functions": {
+        "generateQuiz": {
+          "Parameters": [
+            "type"
+          ],
+          "Returns": "Quiz object with questions"
+        },
+        "submitAnswer": {
+          "Parameters": [
+            "answer"
+          ],
+          "Returns": "Feedback on the answer"
+        },
+        "getFeedback": {
+          "Returns": "Feedback on quiz performance"
+        }
+      },
+      "QuestionTypes": [
+        "Multiple Choice",
+        "Fill-in-the-Blank"
+      ]
+    },
+    "ProgressTrackingModule": {
+      "Description": "Tracks user learning progress and statistics.",
+      "Functions": {
+        "getProgress": {
+          "Parameters": [
+            "userId"
+          ],
+          "Returns": "User progress data"
+        },
+        "getQuizScores": {
+          "Parameters": [
+            "userId"
+          ],
+          "Returns": "List of quiz scores"
+        }
+      }
+    },
+    "UserInterfaceModule": {
+      "Description": "Manages user interactions and displays information.",
+      "Functions": {
+        "navigateTo": {
+          "Parameters": [
+            "section"
+          ],
+          "Returns": "Navigates to the specified section"
+        },
+        "updateProgressDisplay": {
+          "Parameters": [
+            "progress"
+          ],
+          "Returns": "Updates the progress display"
+        },
+        "showFlashcard": {
+          "Parameters": [
+            "flashcard"
+          ],
+          "Returns": "Displays the specified flashcard"
+        },
+        "showQuiz": {
+          "Parameters": [
+            "quiz"
+          ],
+          "Returns": "Displays the specified quiz"
+        }
+      }
+    },
+    "TextToSpeechIntegrationModule": {
+      "Description": "Provides pronunciation support for vocabulary.",
+      "Functions": {
+        "speak": {
+          "Parameters": [
+            "text"
+          ],
+          "Returns": "Audio playback of the text"
+        }
+      }
+    }
+  },
+  "Algorithms": {
+    "SpacedRepetitionAlgorithm": {
+      "Description": "Optimizes the review schedule of vocabulary based on user performance.",
+      "Input": "User progress data",
+      "Output": "Next review date for each word"
+    },
+    "QuizQuestionGeneration": {
+      "Description": "Generates quiz questions based on vocabulary data.",
+      "Input": "Vocabulary list, question type",
+      "Output": "List of quiz questions"
+    },
+    "ProgressCalculation": {
+      "Description": "Calculates user progress based on learned words and quiz scores.",
+      "Input": "User progress data",
+      "Output": "Progress percentage"
+    }
+  },
+  "Data_Structures": {
+    "VocabularyDataStructure": {
+      "Word": {
+        "id": "string",
+        "english": "string",
+        "vietnamese": "string",
+        "definition": "string",
+        "example": "string",
+        "category": "string",
+        "difficulty": "string"
+      },
+      "UserProgress": {
+        "userId": "string",
+        "wordsLearned": "array of Word IDs",
+        "quizScores": "array of scores",
+        "lastUpdated": "date"
+      },
+      "Settings": {
+        "userId": "string",
+        "preferences": {
+          "theme": "string",
+          "textSize": "string",
+          "highContrastMode": "boolean"
+        }
+      }
+    }
+  },
+  "Module_Test_Criteria": {
+    "VocabularyManagementModule": {
+      "Criteria": [
+        "Verify successful addition of new words",
+        "Ensure editing updates the correct word",
+        "Confirm deletion removes the word from storage",
+        "Check search functionality returns correct results"
+      ]
+    },
+    "FlashcardModule": {
+      "Criteria": [
+        "Ensure flashcards display correct word and translation",
+        "Verify card flipping functionality works",
+        "Check audio playback for correct pronunciation"
+      ]
+    },
+    "QuizModule": {
+      "Criteria": [
+        "Verify quiz generation produces expected question types",
+        "Ensure answers are evaluated correctly",
+        "Check feedback is accurate and informative"
+      ]
+    },
+    "ProgressTrackingModule": {
+      "Criteria": [
+        "Confirm progress data is accurately tracked",
+        "Ensure quiz scores are recorded correctly"
+      ]
+    },
+    "UserInterfaceModule": {
+      "Criteria": [
+        "Verify navigation between sections works smoothly",
+        "Ensure progress display updates correctly",
+        "Check flashcard and quiz displays are functional"
+      ]
+    },
+    "TextToSpeechIntegrationModule": {
+      "Criteria": [
+        "Verify audio playback for all vocabulary entries",
+        "Ensure text-to-speech functionality is responsive"
+      ]
+    }
+  }
+}

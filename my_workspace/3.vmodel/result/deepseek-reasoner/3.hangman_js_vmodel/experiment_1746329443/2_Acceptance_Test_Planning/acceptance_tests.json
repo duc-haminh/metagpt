@@ -1,0 +1,175 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "description": "Dynamic word selection from predefined list",
+      "steps": [
+        "Start new game",
+        "Check displayed word pattern"
+      ],
+      "expected": "Word length matches selected difficulty: Easy (4-5 letters), Medium (6-7), Hard (8+)"
+    },
+    {
+      "id": "TC-02",
+      "description": "API fallback mechanism",
+      "steps": [
+        "Disable network connectivity",
+        "Start new game"
+      ],
+      "expected": "Game uses predefined word list when API unavailable"
+    },
+    {
+      "id": "TC-03",
+      "description": "Letter validation handling",
+      "steps": [
+        "Enter valid letter",
+        "Enter duplicate letter",
+        "Enter non-alphabet character"
+      ],
+      "expected": [
+        "Valid: Updates word display or hangman",
+        "Duplicate: Error message",
+        "Invalid: Rejection with feedback"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "description": "Hangman drawing progression",
+      "steps": [
+        "Make 6 incorrect guesses"
+      ],
+      "expected": "Drawing completes in 6 stages with 1s animations. Game ends on 6th error"
+    },
+    {
+      "id": "TC-05",
+      "description": "Win condition verification",
+      "steps": [
+        "Guess all letters correctly within 6 attempts"
+      ],
+      "expected": "Victory message displays. Score increases. Restart option appears"
+    },
+    {
+      "id": "TC-06",
+      "description": "Lose condition verification",
+      "steps": [
+        "Make 6 incorrect guesses"
+      ],
+      "expected": "Loss message displays with correct word. Score remains unchanged"
+    },
+    {
+      "id": "TC-07",
+      "description": "Score persistence",
+      "steps": [
+        "Win a game",
+        "Refresh browser",
+        "Check score display"
+      ],
+      "expected": "Score retains value using localStorage"
+    },
+    {
+      "id": "TC-08",
+      "description": "Difficulty level impact",
+      "steps": [
+        "Set to Easy, start game",
+        "Repeat for Medium/Hard"
+      ],
+      "expected": "Word complexity increases with difficulty level"
+    },
+    {
+      "id": "TC-09",
+      "description": "Responsive UI validation",
+      "steps": [
+        "Resize browser to mobile (320px), tablet (768px), desktop (1200px)"
+      ],
+      "expected": "All UI components remain functional and properly proportioned"
+    },
+    {
+      "id": "TC-10",
+      "description": "Restart functionality",
+      "steps": [
+        "Complete game (win/lose)",
+        "Click restart button"
+      ],
+      "expected": "New word generated, score retained, UI reset"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC-01",
+      "TC-02",
+      "TC-03",
+      "TC-04",
+      "TC-05",
+      "TC-06",
+      "TC-10"
+    ],
+    "P1": [
+      "TC-07",
+      "TC-08",
+      "TC-09"
+    ],
+    "P2": [
+      "TC-02"
+    ]
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass",
+    "optional": "90% of P1 and 80% of P2 test cases must pass",
+    "defect_tolerance": "No critical bugs in core gameplay loop or score tracking"
+  },
+  "test_environment": {
+    "platforms": [
+      "Windows 10",
+      "macOS Monterey",
+      "iOS 15",
+      "Android 12"
+    ],
+    "browsers": [
+      "Chrome 112+",
+      "Firefox 110+",
+      "Safari 15.4+"
+    ],
+    "screen_resolutions": [
+      "Desktop: 1920x1080",
+      "Tablet: 1024x768",
+      "Mobile: 375x667"
+    ],
+    "network_conditions": [
+      "Online",
+      "Offline"
+    ]
+  },
+  "test_data": {
+    "predefined_words": {
+      "easy": [
+        "cake",
+        "tree",
+        "book"
+      ],
+      "medium": [
+        "guitar",
+        "puzzle",
+        "jacket"
+      ],
+      "hard": [
+        "kaleidoscope",
+        "extravagant",
+        "xylophone"
+      ]
+    },
+    "api_mock_data": {
+      "endpoint": "https://api.hangmanwords.com",
+      "sample_response": {
+        "easy": {
+          "word": "apple"
+        },
+        "medium": {
+          "word": "banana"
+        },
+        "hard": {
+          "word": "chrysanthemum"
+        }
+      }
+    }
+  }
+}

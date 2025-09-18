@@ -1,0 +1,70 @@
+{
+  "deployment_instructions": {
+    "package_includes": [
+      "Source code with threading implementation",
+      "Updated requirements.txt with xlrd==2.0.1",
+      "Column validation handlers",
+      "Error handling wrappers for file operations",
+      "Progress bar integration",
+      "Configurable preview limit setting"
+    ],
+    "delivery_method": "Compressed ZIP archive hosted on enterprise artifact repository",
+    "validation_steps": [
+      "Verify SHA-256 checksum of package",
+      "Confirm successful installation via test script",
+      "Run smoke tests with sample Excel files"
+    ]
+  },
+  "installation_steps": [
+    "1. Ensure Python 3.8+ is installed",
+    "2. Download deployment package from internal repository",
+    "3. Extract files: unzip excel_processor_v1.2.zip",
+    "4. Install dependencies: pip install -r requirements.txt",
+    "5. Set environment variable: export CONFIG_PATH=./app_settings.cfg",
+    "6. Launch application: python main.py"
+  ],
+  "user_guide": {
+    "basic_operation": "Execute 'python main.py' and select Excel file through GUI",
+    "key_features": [
+      "Automatic type detection for columns",
+      "Statistical summary generation (mean, median, mode)",
+      "CSV conversion with encoding selection",
+      "Progress visualization for files >10,000 rows",
+      "Preview limitation (default 100 rows) configurable in settings"
+    ],
+    "advanced_usage": [
+      "Batch processing: place multiple files in /input directory",
+      "Customize output formats through config/app_settings.cfg",
+      "Enable debug mode: add --debug flag during launch"
+    ]
+  },
+  "known_issues": [
+    {
+      "issue": "Memory-intensive operations on files >1GB",
+      "workaround": "Split large files using included splitter utility"
+    },
+    {
+      "issue": "Special characters in sheet names may cause encoding errors",
+      "workaround": "Rename sheets to use ASCII characters only"
+    }
+  ],
+  "system_requirements": {
+    "minimum": {
+      "os": "Windows 10 / Ubuntu 20.04+ / macOS 10.15+",
+      "memory": "4GB RAM",
+      "storage": "500MB disk space",
+      "python": "3.8+ with Tkinter support"
+    },
+    "recommended": {
+      "memory": "8GB RAM",
+      "processor": "4-core CPU 2.4GHz+"
+    }
+  },
+  "future_enhancements": [
+    "Cloud storage integration (AWS S3/Azure Blob)",
+    "Multi-sheet workbook analysis mode",
+    "Machine learning-based data type detection",
+    "PDF report generation",
+    "Real-time collaborative editing support"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "architecture_description": "The UI architecture prioritizes a responsive, themeable design using CSS custom properties and modular JavaScript components. It separates concerns into layout management (Flexbox/Grid), dynamic styling (theme controller), and interactive elements (canvas, controls). Responsiveness is achieved through media queries and viewport-aware scaling, while visual polish is handled via CSS transitions, animated sprites, and a centralized style configuration.",
+  "class_diagram": "classDiagram\n    class UIManager {\n        +handleResize()\n        +toggleTheme()\n        +updateScoreDisplay()\n    }\n    class LayoutManager {\n        +setDesktopLayout()\n        +setMobileLayout()\n    }\n    class StyleController {\n        +activeTheme\n        +applyTheme()\n        +getColorPalette()\n    }\n    class CanvasRenderer {\n        +drawSnake()\n        +drawFood()\n        +clearFrame()\n    }\n    class ScoreDisplay {\n        +updateCurrentScore()\n        +showHighScore()\n    }\n    class DifficultySelector {\n        +setGameSpeed()\n    }\n    class GameOverModal {\n        +show()\n        +hide()\n    }\n    class TouchControlHandler {\n        +detectSwipe()\n        +showVirtualPad()\n    }\n    class ThemeSwitcher {\n        +cycleTheme()\n    }\n    UIManager --> LayoutManager\n    UIManager --> StyleController\n    UIManager --> CanvasRenderer\n    UIManager --> ScoreDisplay\n    StyleController --> CanvasRenderer\n    LayoutManager --> TouchControlHandler",
+  "data_flow": "1. User interactions (theme selection, difficulty change) trigger StyleController/DifficultySelector updates\n2. StyleController propagates color changes through CSS custom properties (--snake-color, --food-color)\n3. CanvasRenderer reads theme properties and redraws game elements\n4. ScoreDisplay receives updates from game state and fetches high scores from localStorage\n5. LayoutManager detects viewport changes and switches between desktop/mobile UI modes\n6. TouchControlHandler converts swipe gestures to direction events for mobile play",
+  "ui_design": {
+    "CanvasRenderer": {
+      "behavior": "Uses HTML5 Canvas with double buffering for smooth animations. Dynamically scales based on device pixel ratio. Applies theme colors from CSS variables."
+    },
+    "ScoreDisplay": {
+      "behavior": "Glowing text effect with CSS text-shadow. Flips animation on score update. Pulls high scores from localStorage with timestamp."
+    },
+    "DifficultySelector": {
+      "behavior": "Dropdown with custom-styled options using CSS :checked pseudo-class. Shows speed preview tooltip on hover."
+    },
+    "ThemeSwitcher": {
+      "behavior": "Button with gradient border. Cycles through themes (dark/neon/pastel) with smooth color transitions. Stores preference in localStorage."
+    },
+    "GameOverModal": {
+      "behavior": "Centered overlay with backdrop blur. Entrance animation using CSS @keyframes. Includes confetti particle effect on new high score."
+    },
+    "TouchControlHandler": {
+      "behavior": "Semi-transparent directional pad overlay on mobile. Shows touch ripple feedback on press. Disables cursor hover states on touch devices."
+    }
+  },
+  "state_management": {
+    "VisualState": {
+      "theme": "Stored in CSS custom properties and JavaScript theme registry",
+      "responsiveLayout": "Media query listeners update LayoutManager state",
+      "animations": "CSS transitions for simple effects, requestAnimationFrame for complex animations"
+    },
+    "GameStateSync": {
+      "score": "Observable JavaScript object triggering ScoreDisplay updates",
+      "difficulty": "Dropdown value bound to game speed parameter",
+      "gameOver": "Boolean flag triggering modal display logic"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Score tracking": "ScoreDisplay component with localStorage integration",
+      "Game-over screen": "Animated GameOverModal with restart handler"
+    },
+    "P1": {
+      "Difficulty levels": "Styled DifficultySelector dropdown with speed presets",
+      "Mobile controls": "TouchControlHandler with virtual directional pad"
+    },
+    "P2": {
+      "Custom themes": "ThemeSwitcher and StyleController with color palettes",
+      "Visual polish": "CSS transitions, particle effects, and responsive scaling logic"
+    },
+    "UserStories": {
+      "High-score tracker": "ScoreDisplay.showHighScore() with localStorage",
+      "Touch controls": "TouchControlHandler.detectSwipe()",
+      "Visual themes": "StyleController.applyTheme() system"
+    }
+  }
+}

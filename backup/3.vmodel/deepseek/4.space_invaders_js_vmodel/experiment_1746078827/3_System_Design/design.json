@@ -1,0 +1,179 @@
+{
+  "architecture_description": "The Space Invaders game architecture is designed as a modular, event-driven system using HTML, CSS, and JavaScript. The core components include a Game Engine that manages the game loop, a Renderer for drawing game elements, Input Handlers for player controls, and various Game Objects (Player, Aliens, Bullets, Bunkers, UFO). The system uses a component-based design where each game object has specific behaviors and properties. The architecture supports multiple game states and implements collision detection through a centralized system. The UI is separated from game logic, with score and lives displayed in an overlay. The game is optimized for performance using requestAnimationFrame and efficient collision detection algorithms.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameState: string\n        +score: number\n        +lives: number\n        +level: number\n        +startGame()\n        +pauseGame()\n        +endGame()\n        +nextLevel()\n        +update()\n        +render()\n    }\n    \n    class Renderer {\n        +canvas: HTMLCanvasElement\n        +ctx: CanvasRenderingContext2D\n        +drawPlayer()\n        +drawAliens()\n        +drawBullets()\n        +drawBunkers()\n        +drawUFO()\n        +drawUI()\n    }\n    \n    class InputHandler {\n        +keys: object\n        +setupKeyboardControls()\n        +setupTouchControls()\n        +getInputState()\n    }\n    \n    class Player {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +speed: number\n        +moveLeft()\n        +moveRight()\n        +shoot()\n    }\n    \n    class Alien {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +type: string\n        +points: number\n        +move()\n        +shoot()\n    }\n    \n    class Bullet {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +speed: number\n        +direction: number\n        +update()\n    }\n    \n    class Bunker {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +health: number\n    }\n    \n    class UFO {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +speed: number\n        +points: number\n        +move()\n    }\n    \n    class CollisionSystem {\n        +checkCollisions()\n        +bulletHitAlien()\n        +bulletHitPlayer()\n        +bulletHitBunker()\n    }\n    \n    GameEngine --> Renderer\n    GameEngine --> InputHandler\n    GameEngine --> Player\n    GameEngine --> Alien\n    GameEngine --> Bullet\n    GameEngine --> Bunker\n    GameEngine --> UFO\n    GameEngine --> CollisionSystem",
+  "data_flow": "1. Input flows from keyboard/touch events to InputHandler, which translates them into game commands\n2. GameEngine processes these commands during the update phase, modifying game object states\n3. Player movement updates are sent to the Player object\n4. Shooting commands create new Bullet objects\n5. Alien movement patterns are calculated by the Alien objects\n6. Random alien shooting creates enemy Bullet objects\n7. CollisionSystem checks all Bullet positions against other game objects\n8. Collision events trigger score updates, object destruction, and game state changes\n9. GameEngine updates score, lives, and level progression based on game events\n10. Renderer receives all game object states and draws them to the canvas\n11. UI elements (score, lives) are updated based on GameEngine state\n12. Game state changes (start/pause/game over) control the game loop execution",
+  "ui_design": {
+    "game_canvas": {
+      "description": "Primary game area where all game objects are rendered",
+      "dimensions": "800x600px (responsive scaling for mobile)",
+      "background": "Black with starfield pattern",
+      "position": "Centered in viewport"
+    },
+    "score_display": {
+      "description": "Shows current player score",
+      "position": "Top-left corner",
+      "style": "White retro font with green glow",
+      "behavior": "Updates immediately when points are scored"
+    },
+    "lives_display": {
+      "description": "Shows remaining player lives",
+      "position": "Top-right corner",
+      "style": "White retro font with red indicators",
+      "behavior": "Decrements when player is hit, shows ship icons"
+    },
+    "player_ship": {
+      "description": "Player-controlled ship at bottom of screen",
+      "appearance": "Green triangular ship with cockpit detail",
+      "behavior": "Moves smoothly left/right within canvas bounds"
+    },
+    "aliens": {
+      "description": "Rows of different colored alien enemies",
+      "types": [
+        {
+          "color": "red",
+          "points": 30,
+          "width": 40,
+          "height": 30
+        },
+        {
+          "color": "blue",
+          "points": 20,
+          "width": 35,
+          "height": 25
+        },
+        {
+          "color": "green",
+          "points": 10,
+          "width": 30,
+          "height": 20
+        }
+      ],
+      "formation": "5 rows of 11 aliens, arranged in grid",
+      "movement": "Side-to-side with periodic downward steps"
+    },
+    "bullets": {
+      "player": {
+        "appearance": "Vertical yellow line",
+        "speed": "10px/frame upward"
+      },
+      "alien": {
+        "appearance": "Vertical red line",
+        "speed": "7px/frame downward"
+      }
+    },
+    "bunkers": {
+      "description": "Defensive structures between player and aliens",
+      "count": 4,
+      "appearance": "Green pixel-art barriers with damage states",
+      "behavior": "Show visual damage as health decreases"
+    },
+    "ufo": {
+      "description": "Special flying enemy for bonus points",
+      "appearance": "White elongated ship with red details",
+      "behavior": "Random appearance, moves horizontally at top"
+    },
+    "game_controls": {
+      "start_button": {
+        "position": "Center screen when game not active",
+        "behavior": "Starts or resumes game when clicked"
+      },
+      "pause_button": {
+        "position": "Top-center when game is running",
+        "behavior": "Toggles pause state when clicked"
+      },
+      "game_over": {
+        "appearance": "Large 'GAME OVER' text with final score",
+        "behavior": "Appears when lives reach zero, offers restart"
+      }
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing title and start button",
+        "transitions": {
+          "start_game": "RUNNING"
+        }
+      },
+      "RUNNING": {
+        "description": "Normal gameplay state",
+        "transitions": {
+          "pause": "PAUSED",
+          "lose_life": "CHECK_LIVES",
+          "level_complete": "LEVEL_TRANSITION"
+        }
+      },
+      "PAUSED": {
+        "description": "Game paused with overlay",
+        "transitions": {
+          "resume": "RUNNING",
+          "quit": "START"
+        }
+      },
+      "CHECK_LIVES": {
+        "description": "Brief state after player hit",
+        "transitions": {
+          "has_lives": "RUNNING",
+          "no_lives": "GAME_OVER"
+        }
+      },
+      "LEVEL_TRANSITION": {
+        "description": "Brief state between levels",
+        "transitions": {
+          "next_level": "RUNNING"
+        }
+      },
+      "GAME_OVER": {
+        "description": "Final state showing score and restart option",
+        "transitions": {
+          "restart": "START"
+        }
+      }
+    },
+    "state_variables": {
+      "score": "Persists through all states, reset on new game",
+      "lives": "Reset to 3 on new game",
+      "level": "Increments after each level completion",
+      "difficulty": "Scales with level number",
+      "high_score": "Persisted via localStorage"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "player_ship_movement": "Implemented in Player class with InputHandler integration",
+      "player_shooting": "Player.shoot() method creates Bullet objects",
+      "alien_movement": "Alien.move() handles grid pattern with GameEngine timing",
+      "collision_detection": "CollisionSystem checks all bullet-object interactions",
+      "score_tracking": "GameEngine manages score with UI updates",
+      "lives_system": "GameEngine tracks lives with CHECK_LIVES state",
+      "game_states": "Full state machine implemented in GameEngine"
+    },
+    "P1": {
+      "alien_shooting": "Alien.shoot() randomly creates enemy bullets",
+      "bunkers": "Bunker class with health and damage visualization",
+      "difficulty_progression": "GameEngine increases speed and firing rate by level",
+      "ufo": "UFO class with random appearance and special scoring"
+    },
+    "P2": {
+      "sound_effects": "Not shown in architecture but would use Web Audio API",
+      "high_scores": "localStorage integration in GameEngine",
+      "mobile_design": "InputHandler supports touch controls",
+      "visual_effects": "Renderer includes explosion animations"
+    },
+    "user_stories": {
+      "move_ship": "Player class with InputHandler integration",
+      "shoot_aliens": "Player shooting and collision system",
+      "score_display": "UI elements updated by GameEngine",
+      "bunker_cover": "Bunker class and collision handling",
+      "difficulty": "Level progression in GameEngine",
+      "ufo_bonus": "UFO class with special scoring"
+    },
+    "product_goals": {
+      "engaging_experience": "Complete game loop with visual feedback",
+      "responsive_controls": "InputHandler with keyboard and touch support",
+      "challenging_levels": "Difficulty scaling by level",
+      "feedback": "Visual and score updates for all actions",
+      "performance": "Optimized rendering and collision detection"
+    }
+  }
+}

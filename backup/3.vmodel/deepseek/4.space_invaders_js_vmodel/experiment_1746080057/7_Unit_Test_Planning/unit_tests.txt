@@ -1,0 +1,237 @@
+Here is the detailed unit test plan in JSON format:
+
+{
+  "test_case": [
+    {
+      "id": "TC001",
+      "description": "Player ship moves left within bounds",
+      "steps": [
+        "1. Set player position to center of screen",
+        "2. Call movePlayer('left')",
+        "3. Verify position decreases by moveSpeed",
+        "4. Verify position doesn't go below minimum bound"
+      ],
+      "expected_result": "Player moves left within screen bounds"
+    },
+    {
+      "id": "TC002",
+      "description": "Player ship moves right within bounds",
+      "steps": [
+        "1. Set player position to center of screen",
+        "2. Call movePlayer('right')",
+        "3. Verify position increases by moveSpeed",
+        "4. Verify position doesn't exceed maximum bound"
+      ],
+      "expected_result": "Player moves right within screen bounds"
+    },
+    {
+      "id": "TC003",
+      "description": "Player ship cannot move beyond left boundary",
+      "steps": [
+        "1. Set player position to minimum x position",
+        "2. Call movePlayer('left')",
+        "3. Verify position remains unchanged"
+      ],
+      "expected_result": "Player position doesn't change when at left boundary"
+    },
+    {
+      "id": "TC004",
+      "description": "Player ship cannot move beyond right boundary",
+      "steps": [
+        "1. Set player position to maximum x position",
+        "2. Call movePlayer('right')",
+        "3. Verify position remains unchanged"
+      ],
+      "expected_result": "Player position doesn't change when at right boundary"
+    },
+    {
+      "id": "TC005",
+      "description": "Player ship fires bullet when allowed",
+      "steps": [
+        "1. Set lastFired to 0",
+        "2. Call fireBullet()",
+        "3. Verify new bullet exists in bullet manager",
+        "4. Verify lastFired is updated"
+      ],
+      "expected_result": "New bullet created when cooldown expired"
+    },
+    {
+      "id": "TC006",
+      "description": "Player cannot fire during cooldown period",
+      "steps": [
+        "1. Set lastFired to current frame",
+        "2. Call fireBullet()",
+        "3. Verify no new bullet created"
+      ],
+      "expected_result": "No bullet created during cooldown"
+    },
+    {
+      "id": "TC007",
+      "description": "Alien fleet moves horizontally",
+      "steps": [
+        "1. Initialize alien fleet",
+        "2. Call updateFleetPosition()",
+        "3. Verify all aliens moved by horizontalSpeed"
+      ],
+      "expected_result": "All aliens move horizontally by correct amount"
+    },
+    {
+      "id": "TC008",
+      "description": "Alien fleet reverses direction at boundary",
+      "steps": [
+        "1. Position fleet at right boundary",
+        "2. Call updateFleetPosition()",
+        "3. Verify direction reversed",
+        "4. Verify fleet moved down by verticalStep"
+      ],
+      "expected_result": "Fleet reverses direction and moves down at boundary"
+    },
+    {
+      "id": "TC009",
+      "description": "Alien bullet creation",
+      "steps": [
+        "1. Set shooting probability to 100%",
+        "2. Call getShootingAliens()",
+        "3. Verify bottom alien in each column is selected",
+        "4. Verify bullet created for each"
+      ],
+      "expected_result": "Correct aliens selected and bullets created"
+    },
+    {
+      "id": "TC010",
+      "description": "Bullet moves correctly",
+      "steps": [
+        "1. Create player bullet",
+        "2. Call updateBullets()",
+        "3. Verify position changed by playerBulletSpeed",
+        "4. Repeat for alien bullet with alienBulletSpeed"
+      ],
+      "expected_result": "Bullets move at correct speeds in correct directions"
+    },
+    {
+      "id": "TC011",
+      "description": "Collision detection between bullet and alien",
+      "steps": [
+        "1. Position bullet overlapping alien",
+        "2. Call checkBulletCollision()",
+        "3. Verify bullet marked for removal",
+        "4. Verify alien marked for removal",
+        "5. Verify score increased"
+      ],
+      "expected_result": "Collision detected and resolved correctly"
+    },
+    {
+      "id": "TC012",
+      "description": "No collision when not overlapping",
+      "steps": [
+        "1. Position bullet far from alien",
+        "2. Call checkBulletCollision()",
+        "3. Verify no entities marked for removal"
+      ],
+      "expected_result": "No false collision detected"
+    },
+    {
+      "id": "TC013",
+      "description": "Player hit detection",
+      "steps": [
+        "1. Position alien bullet overlapping player",
+        "2. Call checkPlayerCollision()",
+        "3. Verify lives decreased",
+        "4. Verify invulnerability activated"
+      ],
+      "expected_result": "Player hit detected and handled"
+    },
+    {
+      "id": "TC014",
+      "description": "Score increases correctly",
+      "steps": [
+        "1. Set current score to 0",
+        "2. Call addPoints(100)",
+        "3. Verify score increased by 100"
+      ],
+      "expected_result": "Score updated correctly"
+    },
+    {
+      "id": "TC015",
+      "description": "Life lost when hit",
+      "steps": [
+        "1. Set lives to 3",
+        "2. Call loseLife()",
+        "3. Verify lives decreased to 2"
+      ],
+      "expected_result": "Life count decreased"
+    },
+    {
+      "id": "TC016",
+      "description": "Level progression",
+      "steps": [
+        "1. Set current level to 1",
+        "2. Call nextLevel()",
+        "3. Verify level increased to 2",
+        "4. Verify speed increased"
+      ],
+      "expected_result": "Level and difficulty increased"
+    },
+    {
+      "id": "TC017",
+      "description": "Game state transition",
+      "steps": [
+        "1. Set current state to START",
+        "2. Call setState('PLAYING')",
+        "3. Verify state changed",
+        "4. Verify game initialized"
+      ],
+      "expected_result": "State transition successful"
+    }
+  ],
+  "component_coverage": {
+    "PlayerController": ["TC001", "TC002", "TC003", "TC004", "TC005", "TC006", "TC013"],
+    "AlienManager": ["TC007", "TC008", "TC009"],
+    "BulletManager": ["TC005", "TC006", "TC010"],
+    "CollisionSystem": ["TC011", "TC012", "TC013"],
+    "ScoreTracker": ["TC011", "TC014", "TC015"],
+    "LevelManager": ["TC016"],
+    "GameStateController": ["TC017"]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results",
+    "coverage": "All components must be covered by at least one test case",
+    "boundary": "All boundary conditions must be tested",
+    "edge_cases": "Edge cases must be considered and tested"
+  },
+  "test_environment": {
+    "hardware": "Standard PC",
+    "software": "JavaScript runtime (Node.js/browser)",
+    "dependencies": "Game engine framework",
+    "tools": "Unit testing framework (Jest/Mocha)"
+  },
+  "test_data": {
+    "player": {
+      "initial_position": {"x": 400, "y": 500},
+      "move_speed": 5,
+      "cooldown": 15
+    },
+    "aliens": {
+      "rows": 5,
+      "columns": 11,
+      "horizontal_speed": 1,
+      "vertical_step": 10
+    },
+    "bullets": {
+      "player_speed": -7,
+      "alien_speed": 4,
+      "max_player_bullets": 1
+    },
+    "collision": {
+      "hitbox_sizes": {
+        "player": {"width": 50, "height": 30},
+        "alien": {"width": 40, "height": 40},
+        "bullet": {"width": 5, "height": 15}
+      }
+    },
+    "scoring": {
+      "alien_points": 100,
+      "initial_lives": 3
+    }
+  }
+}

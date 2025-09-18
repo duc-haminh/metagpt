@@ -1,0 +1,222 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Main controller that orchestrates game flow, initializes components, and manages the game loop.",
+      "responsibilities": ["Initialize game components", "Start, pause, restart game", "Manage game states", "Invoke rendering and physics updates"]
+    },
+    "GameLogic": {
+      "description": "Core logic managing game rules, updating game state based on inputs and physics.",
+      "responsibilities": ["Process user inputs", "Update paddle positions", "Handle scoring", "Manage game states"]
+    },
+    "GameState": {
+      "description": "Represents current status of the game (Idle, Playing, Paused, GameOver).",
+      "attributes": ["currentState", "scoreLeft", "scoreRight", "hitCount", "ballSpeed"]
+    },
+    "Renderer": {
+      "description": "Handles drawing game elements onto the Canvas.",
+      "responsibilities": ["Draw paddles", "Draw ball", "Draw scores", "Visual effects"]
+    },
+    "Canvas": {
+      "description": "HTML5 Canvas element used for rendering graphics.",
+      "responsibilities": ["Render game visuals"]
+    },
+    "PhysicsEngine": {
+      "description": "Calculates physics for ball movement and collision detection.",
+      "responsibilities": ["Update ball position", "Apply physics rules", "Detect collisions"]
+    },
+    "BallPhysics": {
+      "description": "Calculates new position and velocity of the ball based on physics.",
+      "attributes": ["position", "velocity", "direction"]
+    },
+    "CollisionDetection": {
+      "description": "Detects collisions between ball, paddles, and walls.",
+      "responsibilities": ["Check intersections", "Notify game logic on collision"]
+    },
+    "ScoreManager": {
+      "description": "Tracks and updates player scores.",
+      "attributes": ["scoreLeft", "scoreRight"],
+      "responsibilities": ["Increment scores", "Check for game over"]
+    },
+    "ScoreDisplay": {
+      "description": "Handles rendering of scores on the Canvas."
+    },
+    "SoundManager": {
+      "description": "Plays sound effects for game events.",
+      "responsibilities": ["Play hit sound", "Play score sound"]
+    },
+    "PaddleControllerLeft": {
+      "description": "Captures user input for left paddle (W/S keys).",
+      "responsibilities": ["Detect key presses", "Update paddle position"]
+    },
+    "PaddleControllerRight": {
+      "description": "Captures user input for right paddle (Up/Down arrows).",
+      "responsibilities": ["Detect key presses", "Update paddle position"]
+    },
+    "GameStateController": {
+      "description": "Manages game states and transitions.",
+      "responsibilities": ["Start game", "Pause game", "Restart game", "Handle game over"]
+    }
+  },
+  "detailed_algorithms": {
+    "PaddleControlAlgorithm": {
+      "description": "Handles user input to move paddles within bounds.",
+      "steps": [
+        "Listen for keydown and keyup events",
+        "On key press W/S or Up/Down, set paddle movement direction",
+        "On key release, stop paddle movement",
+        "Update paddle position each frame based on movement direction and speed",
+        "Ensure paddle stays within game boundaries"
+      ]
+    },
+    "BallPhysicsUpdate": {
+      "description": "Calculates new ball position each frame.",
+      "steps": [
+        "Calculate new position: position += velocity * deltaTime",
+        "Apply current velocity and direction",
+        "If speed increase condition met (e.g., after certain hits), increase velocity",
+        "Update ball position accordingly"
+      ]
+    },
+    "CollisionDetection": {
+      "description": "Detects collisions between ball, paddles, and walls.",
+      "steps": [
+        "Check if ball intersects with paddle bounding boxes",
+        "Check if ball hits top or bottom walls",
+        "If collision with paddle: reflect ball's horizontal direction, trigger hit effects",
+        "If collision with wall: reflect ball's vertical direction",
+        "If ball passes beyond paddle (missed): notify ScoreManager"
+      ]
+    },
+    "ScoreUpdate": {
+      "description": "Updates scores when a point is scored.",
+      "steps": [
+        "Detect if ball passes beyond left or right boundary",
+        "Increment opponent’s score",
+        "Check for game over condition",
+        "Reset ball position to center",
+        "Reset hit count and adjust speed if necessary"
+      ]
+    },
+    "GameStateTransition": {
+      "description": "Handles transitions between game states.",
+      "steps": [
+        "On start button: set state to Playing, initialize scores and variables",
+        "On pause button: set state to Paused, halt game loop",
+        "On restart button: reset scores, positions, and set state to Idle or Playing",
+        "On game over: set state to GameOver, stop game loop"
+      ]
+    },
+    "SpeedAdjustmentAlgorithm": {
+      "description": "Increases ball speed after a set number of hits.",
+      "steps": [
+        "Maintain hit count variable",
+        "After each paddle hit, increment hit count",
+        "If hit count reaches threshold (e.g., 5 hits), increase ball velocity",
+        "Reset hit count after speed increase"
+      ]
+    },
+    "SoundTriggering": {
+      "description": "Plays appropriate sounds on events.",
+      "steps": [
+        "On collision with paddle or wall: trigger hit sound",
+        "On scoring: trigger score sound",
+        "On game start, pause, restart: play corresponding sounds if applicable"
+      ]
+    }
+  },
+  "data_structures": {
+    "Paddle": {
+      "attributes": {
+        "position": {"x": "number", "y": "number"},
+        "size": {"width": "number", "height": "number"},
+        "speed": "number",
+        "movementDirection": "string" // 'up', 'down', or 'none'
+      }
+    },
+    "Ball": {
+      "attributes": {
+        "position": {"x": "number", "y": "number"},
+        "velocity": {"x": "number", "y": "number"},
+        "speed": "number",
+        "radius": "number"
+      }
+    },
+    "Score": {
+      "attributes": {
+        "playerLeft": "integer",
+        "playerRight": "integer"
+      }
+    },
+    "GameState": {
+      "attributes": {
+        "state": "string", // 'Idle', 'Playing', 'Paused', 'GameOver'
+        "hitCount": "integer",
+        "ballSpeed": "number"
+      }
+    },
+    "SoundEffects": {
+      "hitSound": "Audio object or file reference",
+      "scoreSound": "Audio object or file reference"
+    }
+  },
+  "detailed_interfaces": {
+    "UserInputInterface": {
+      "description": "Handles keyboard events for paddle control and UI buttons.",
+      "methods": [
+        "onKeyDown(event)",
+        "onKeyUp(event)",
+        "onButtonClick(buttonId)"
+      ],
+      "events": [
+        "W/S keys for left paddle",
+        "Up/Down arrows for right paddle",
+        "Start, Pause, Restart buttons"
+      ]
+    },
+    "RenderingInterface": {
+      "description": "Provides methods to draw game elements on Canvas.",
+      "methods": [
+        "drawPaddle(paddle)",
+        "drawBall(ball)",
+        "drawScores(score)",
+        "drawVisualEffects(effect)"
+      ],
+      "parameters": {
+        "paddle": "Paddle object",
+        "ball": "Ball object",
+        "score": "Score object",
+        "effect": "Visual effect parameters"
+      }
+    },
+    "AudioInterface": {
+      "description": "Provides methods to play sound effects.",
+      "methods": [
+        "playHitSound()",
+        "playScoreSound()"
+      ],
+      "parameters": []
+    },
+    "GameControlInterface": {
+      "description": "Provides methods for game state management.",
+      "methods": [
+        "startGame()",
+        "pauseGame()",
+        "restartGame()",
+        "endGame()"
+      ],
+      "events": [
+        "User clicks start/pause/restart buttons",
+        "Game over condition met"
+      ]
+    },
+    "DataCommunication": {
+      "description": "Defines how modules pass data via function calls or events.",
+      "methods": [
+        "updatePaddlePosition(paddleId, position)",
+        "updateBallState(position, velocity)",
+        "updateScores(leftScore, rightScore)",
+        "notifyCollision(collisionType)"
+      ]
+    }
+  }
+}

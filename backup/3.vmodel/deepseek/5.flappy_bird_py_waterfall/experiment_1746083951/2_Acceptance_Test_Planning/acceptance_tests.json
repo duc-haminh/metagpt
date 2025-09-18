@@ -1,0 +1,149 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify bird responds to space bar input by flapping and gaining altitude.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Press the space bar once."
+      ],
+      "expected_result": "The bird flaps its wings and moves upward."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify bird descends due to gravity when no input is given.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Do not press any keys."
+      ],
+      "expected_result": "The bird gradually descends toward the ground."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify pipes are generated and scroll from right to left.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Observe the pipe movement."
+      ],
+      "expected_result": "Pipes appear on the right side of the screen and move leftward."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify score increments when bird passes a pair of pipes.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Navigate the bird through a pair of pipes."
+      ],
+      "expected_result": "The score increases by 1."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify collision detection between bird and pipes.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Navigate the bird into a pipe."
+      ],
+      "expected_result": "The game transitions to the game over state."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify collision detection between bird and ground.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Let the bird fall to the ground."
+      ],
+      "expected_result": "The game transitions to the game over state."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify game starts from the start screen.",
+      "steps": [
+        "Launch the game."
+      ],
+      "expected_result": "The start screen is displayed with the game title and instructions."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify game over screen is displayed upon collision.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Trigger a collision (with pipe or ground)."
+      ],
+      "expected_result": "The game over screen is displayed with the final score and restart option."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify difficulty increases as score rises.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Pass multiple pairs of pipes to increase the score.",
+        "Observe pipe generation and gap size."
+      ],
+      "expected_result": "Pipes appear more frequently and gaps become narrower as the score increases."
+    },
+    {
+      "id": "TC10",
+      "description": "Verify bird has animated flapping when space bar is pressed.",
+      "steps": [
+        "Launch the game and start playing.",
+        "Press the space bar multiple times."
+      ],
+      "expected_result": "The bird's wings animate with each flap."
+    }
+  ],
+  "requirements_coverage": {
+    "Gameplay": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC9"
+    ],
+    "Controls": [
+      "TC1"
+    ],
+    "Obstacles": [
+      "TC3",
+      "TC9"
+    ],
+    "Collision Detection": [
+      "TC5",
+      "TC6"
+    ],
+    "Scoring": [
+      "TC4"
+    ],
+    "Game States": [
+      "TC7",
+      "TC8"
+    ],
+    "Difficulty": [
+      "TC9"
+    ],
+    "UI": [
+      "TC7",
+      "TC8"
+    ],
+    "Physics": [
+      "TC1",
+      "TC2"
+    ],
+    "Animation": [
+      "TC10"
+    ]
+  },
+  "pass_criteria": {
+    "criteria": "All test cases must pass with expected results. Any deviation from expected results constitutes a failure."
+  },
+  "test_environment": {
+    "os": "Windows 10/11, macOS, or Linux",
+    "software": "Python 3.x, Pygame library",
+    "hardware": "Standard PC or laptop with keyboard input",
+    "display": "Minimum resolution of 800x600"
+  },
+  "test_data": {
+    "description": "No external test data is required. The game generates pipes and scores dynamically during gameplay."
+  }
+}

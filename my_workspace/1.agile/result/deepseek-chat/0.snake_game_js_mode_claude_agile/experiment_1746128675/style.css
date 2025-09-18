@@ -1,0 +1,122 @@
+/* style.css */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #121212;
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+}
+
+.game-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+canvas {
+    border: 4px solid #4CAF50;
+    border-radius: 8px;
+    background-color: #1E1E1E;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+}
+
+.score-display {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px #4CAF50;
+    transition: transform 0.1s;
+}
+
+.score-display.increase {
+    transform: scale(1.1);
+}
+
+.game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(30, 30, 30, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    display: none;
+    border: 3px solid #f44336;
+    box-shadow: 0 0 30px rgba(244, 67, 54, 0.5);
+}
+
+.game-over-screen h2 {
+    color: #f44336;
+    margin-top: 0;
+    animation: shake 0.5s;
+}
+
+.final-score {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.restart-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: 'Press Start 2P', cursive;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.restart-button:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}
+
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-button {
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin: 5px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-button:active {
+    background-color: #4CAF50;
+    transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+    .mobile-controls {
+        display: flex;
+    }
+    canvas {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}

@@ -1,0 +1,77 @@
+{
+  "architecture_description": "The QR Code Generator architecture is designed to be modular, with a clear separation between the core QR generation logic and the user interface. The system leverages Python's qrcode library for QR code generation and Pillow for image handling. Customization options are integrated into the QR generation process, allowing users to modify size, color, and error correction levels. The architecture supports both GUI and CLI interfaces, with the GUI being the primary focus for customization features.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Generates a QR code from input text with customizable size, color, and error correction level.",
+        "save": "Saves the generated QR code to a file in specified formats (PNG, JPG, SVG).",
+        "preview": "Displays a preview of the QR code in the GUI."
+      },
+      "attributes": {
+        "text": "The input text to be encoded in the QR code.",
+        "size": "The size of the QR code (adjustable via customization options).",
+        "color": "The color of the QR code (adjustable via customization options).",
+        "error_correction": "The error correction level of the QR code (adjustable via customization options)."
+      }
+    },
+    "GUIInterface": {
+      "methods": {
+        "display_customization_panel": "Renders the customization options (size slider, color picker, error correction dropdown).",
+        "update_preview": "Updates the preview area with the latest QR code based on current customization settings.",
+        "handle_save": "Handles the save action, including format selection and file dialog."
+      },
+      "attributes": {
+        "customization_panel": "UI component for customization options.",
+        "preview_area": "UI component for displaying the QR code preview."
+      }
+    }
+  },
+  "data_flow": {
+    "input_text": "User inputs text via the GUI text field.",
+    "customization_settings": "User adjusts customization options (size, color, error correction) via the GUI panel.",
+    "qr_generation": "The QRGenerator class processes the input text and customization settings to generate a QR code.",
+    "preview": "The generated QR code is displayed in the preview area of the GUI.",
+    "save": "User selects a save format and location; the QRGenerator saves the QR code to the specified file."
+  },
+  "library_setup": {
+    "qrcode": {
+      "purpose": "Core QR code generation functionality.",
+      "customization_support": "Supports size, color, and error correction level adjustments."
+    },
+    "Pillow": {
+      "purpose": "Image handling for saving QR codes in various formats (PNG, JPG).",
+      "customization_support": "Enables color manipulation and format conversion."
+    },
+    "tkinter": {
+      "purpose": "GUI implementation for user interaction and customization options.",
+      "customization_support": "Provides UI components like sliders, color pickers, and dropdowns."
+    }
+  },
+  "main_workflow": {
+    "input_text_processing": "User enters text in the GUI text field.",
+    "customization": "User adjusts size, color, and error correction level via the customization panel.",
+    "qr_code_generation": "QRGenerator generates the QR code based on input text and customization settings.",
+    "preview_display": "The generated QR code is displayed in the preview area.",
+    "saving_to_file": "User selects a save format and location; the QR code is saved accordingly."
+  },
+  "error_handling": {
+    "invalid_input": "Displays an error message if the input text is empty or too long.",
+    "save_failures": "Displays an error message if the file cannot be saved (e.g., permission issues, invalid path).",
+    "customization_errors": "Validates customization settings (e.g., color format, size limits) and provides feedback."
+  },
+  "requirements_mapping": {
+    "customization_options": {
+      "size": "Mapped to the size slider in the GUI customization panel.",
+      "color": "Mapped to the color picker in the GUI customization panel.",
+      "error_correction_level": "Mapped to the dropdown in the GUI customization panel."
+    },
+    "user_stories": {
+      "customize_size_and_color": "Implemented via the customization panel in the GUI.",
+      "adjust_error_correction": "Implemented via the error correction dropdown in the GUI.",
+      "preview_before_saving": "Implemented via the preview area in the GUI."
+    },
+    "product_goals": {
+      "customization_options": "Achieved through the integration of size, color, and error correction settings in the QRGenerator and GUI."
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that the left paddle moves up when W key is pressed and held",
+      "steps": [
+        "Load the game in a supported browser",
+        "Press and hold the W key",
+        "Observe the left paddle movement"
+      ],
+      "expected_result": "The left paddle moves upward smoothly and continuously while W is held down"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that the left paddle moves down when S key is pressed and held",
+      "steps": [
+        "Load the game",
+        "Press and hold the S key",
+        "Observe the left paddle movement"
+      ],
+      "expected_result": "The left paddle moves downward smoothly and continuously while S is held down"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that the right paddle moves up when Up Arrow key is pressed and held",
+      "steps": [
+        "Load the game",
+        "Press and hold the Up Arrow key",
+        "Observe the right paddle movement"
+      ],
+      "expected_result": "The right paddle moves upward smoothly and continuously while Up Arrow is held down"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the right paddle moves down when Down Arrow key is pressed and held",
+      "steps": [
+        "Load the game",
+        "Press and hold the Down Arrow key",
+        "Observe the right paddle movement"
+      ],
+      "expected_result": "The right paddle moves downward smoothly and continuously while Down Arrow is held down"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify ball bounces off the paddles accurately",
+      "steps": [
+        "Start the game",
+        "Position paddles to intercept the ball",
+        "Observe the ball's movement upon collision with paddles"
+      ],
+      "expected_result": "The ball bounces back in a realistic manner, changing direction upon paddle contact"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify ball bounces off the top and bottom walls",
+      "steps": [
+        "Start the game",
+        "Allow the ball to reach the top or bottom boundary",
+        "Observe the ball's movement"
+      ],
+      "expected_result": "The ball bounces off the walls and continues in the opposite vertical direction"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify score updates when a player misses the ball",
+      "steps": [
+        "Start the game",
+        "Allow the ball to pass beyond a paddle without interception",
+        "Observe the score display"
+      ],
+      "expected_result": "The opposing player's score increments by one, and the game resets the ball position"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify game start, pause, and restart controls",
+      "steps": [
+        "Load the game",
+        "Click the start button",
+        "Observe game begins",
+        "Click the pause button",
+        "Observe game pauses",
+        "Click the restart button",
+        "Observe game resets and starts anew"
+      ],
+      "expected_result": "Game transitions correctly between start, pause, and restart states with appropriate visual cues"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify ball speed increases after a set number of hits",
+      "steps": [
+        "Start the game",
+        "Allow the ball to hit paddles multiple times",
+        "Observe the ball's speed after the specified number of hits"
+      ],
+      "expected_result": "Ball speed increases at the designated hit count, making the game more challenging"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify sound effects play on paddle hit and scoring",
+      "steps": [
+        "Start the game",
+        "Hit the ball with a paddle",
+        "Observe if sound plays",
+        "Score a point",
+        "Observe if scoring sound plays"
+      ],
+      "expected_result": "Appropriate sound effects are audible during paddle hits and scoring events"
+    },
+    {
+      "id": "TC11",
+      "description": "Verify visual effects occur when the ball is hit",
+      "steps": [
+        "Start the game",
+        "Hit the ball with a paddle",
+        "Observe visual effects such as glow or particles"
+      ],
+      "expected_result": "Visual effects are visible at the moment of ball contact with paddles"
+    }
+  ],
+  "requirements_coverage": {
+    "Render game elements (paddles, ball, scores)": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "Implement paddle controls (W/S and Up/Down)": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "Implement ball physics and collision detection": [
+      "TC5",
+      "TC6"
+    ],
+    "Track and display scores": [
+      "TC7"
+    ],
+    "Manage game states (start, pause, game over)": [
+      "TC8"
+    ],
+    "Increase ball speed after certain hits": [
+      "TC9"
+    ],
+    "Add sound effects for hits and scores": [
+      "TC10"
+    ],
+    "Add visual effects on ball hit": [
+      "TC11"
+    ],
+    "Design responsive UI layout": [
+      "TC8"
+    ]
+  },
+  "pass_criteria": "All test cases pass with expected results, indicating that paddle controls, ball physics, collision detection, scoring, game states, speed increase, sound, and visual effects function correctly and reliably across supported devices.",
+  "test_environment": "Modern web browser (e.g., Chrome, Firefox, Edge) on desktop and mobile devices with support for HTML5 Canvas, JavaScript, and Audio API. The environment should have stable internet connection, and the game should be accessible via local or hosted URL. Screen sizes should vary to test responsiveness.",
+  "test_data": "No specific external data required. Test data includes user interactions such as key presses, mouse clicks on control buttons, and gameplay scenarios to trigger scoring and speed changes."
+}

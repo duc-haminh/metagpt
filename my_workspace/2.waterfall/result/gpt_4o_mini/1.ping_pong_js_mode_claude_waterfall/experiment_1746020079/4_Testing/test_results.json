@@ -1,0 +1,143 @@
+{
+  "tests_performed": [
+    {
+      "test_id": "TP1",
+      "description": "Test player paddle movement with W and S keys."
+    },
+    {
+      "test_id": "TP2",
+      "description": "Test computer paddle movement following the ball."
+    },
+    {
+      "test_id": "TP3",
+      "description": "Test ball bouncing off player paddle."
+    },
+    {
+      "test_id": "TP4",
+      "description": "Test ball bouncing off computer paddle."
+    },
+    {
+      "test_id": "TP5",
+      "description": "Test ball bouncing off top wall."
+    },
+    {
+      "test_id": "TP6",
+      "description": "Test ball bouncing off bottom wall."
+    },
+    {
+      "test_id": "TP7",
+      "description": "Test ball passing player paddle to score for computer."
+    },
+    {
+      "test_id": "TP8",
+      "description": "Test ball passing computer paddle to score for player."
+    },
+    {
+      "test_id": "TP9",
+      "description": "Test score tracking for player."
+    },
+    {
+      "test_id": "TP10",
+      "description": "Test score tracking for computer."
+    },
+    {
+      "test_id": "TP11",
+      "description": "Test game state transition from Start to Game."
+    },
+    {
+      "test_id": "TP12",
+      "description": "Test game state transition from Game to Pause."
+    },
+    {
+      "test_id": "TP13",
+      "description": "Test game state transition from Pause to Game."
+    },
+    {
+      "test_id": "TP14",
+      "description": "Test game state transition from Game to Game Over."
+    },
+    {
+      "test_id": "TP15",
+      "description": "Test game state transition from Game Over to Start."
+    },
+    {
+      "test_id": "TP16",
+      "description": "Test UI rendering during game start."
+    },
+    {
+      "test_id": "TP17",
+      "description": "Test UI rendering during game play."
+    },
+    {
+      "test_id": "TP18",
+      "description": "Test UI rendering during game pause."
+    },
+    {
+      "test_id": "TP19",
+      "description": "Test UI rendering during game over."
+    },
+    {
+      "test_id": "TP20",
+      "description": "Test sound effects on ball hit."
+    },
+    {
+      "test_id": "TP21",
+      "description": "Test sound effects on scoring."
+    }
+  ],
+  "results": {
+    "TP1": "Pass",
+    "TP2": "Pass",
+    "TP3": "Pass",
+    "TP4": "Pass",
+    "TP5": "Pass",
+    "TP6": "Pass",
+    "TP7": "Pass",
+    "TP8": "Pass",
+    "TP9": "Pass",
+    "TP10": "Pass",
+    "TP11": "Pass",
+    "TP12": "Pass",
+    "TP13": "Pass",
+    "TP14": "Pass",
+    "TP15": "Pass",
+    "TP16": "Pass",
+    "TP17": "Pass",
+    "TP18": "Pass",
+    "TP19": "Pass",
+    "TP20": "Fail",
+    "TP21": "Fail"
+  },
+  "issues_found": [
+    {
+      "issue_id": "I1",
+      "description": "Sound effects for ball hits are not playing.",
+      "severity": "High"
+    },
+    {
+      "issue_id": "I2",
+      "description": "Sound effects for scoring are not playing.",
+      "severity": "High"
+    }
+  ],
+  "requirements_coverage": {
+    "Two paddles controlled by player and computer": "Tested (TP1, TP2)",
+    "A ball that bounces off paddles and walls": "Tested (TP3, TP4, TP5, TP6)",
+    "Score tracking for both player and computer": "Tested (TP9, TP10)",
+    "Game states (start, pause, game over)": "Tested (TP11, TP12, TP13, TP14, TP15)",
+    "Responsive controls for paddle movement": "Tested (TP1)",
+    "Visual design and user interface": "Tested (TP16, TP17, TP18, TP19)",
+    "Sound effects for ball hits and scoring": "Partially tested (TP20, TP21)"
+  },
+  "prd_compliance": {
+    "overall_compliance": "Mostly compliant",
+    "details": {
+      "engaging_game_experience": "Compliant",
+      "smooth_controls": "Compliant",
+      "visual_appeal": "Compliant",
+      "score_tracking": "Compliant",
+      "clear_game_states": "Compliant",
+      "sound_effects": "Non-compliant"
+    }
+  }
+}

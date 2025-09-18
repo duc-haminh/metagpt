@@ -1,0 +1,33 @@
+{
+  "component_diagram": "componentDiagram\n    [Game Loop] --> [Bird Controller]\n    [Game Loop] --> [Pipe Generator]\n    [Game Loop] --> [Collision Detector]\n    [Game Loop] --> [Score Manager]\n    [Game Loop] --> [Physics Engine]\n    [Game Loop] --> [UI Renderer]\n    [Bird Controller] --> [Physics Engine]\n    [Pipe Generator] --> [Physics Engine]\n    [Collision Detector] --> [Physics Engine]\n    [Collision Detector] --> [Score Manager]\n    [UI Renderer] --> [Score Manager]",
+  "component_interactions": {
+    "Game Loop": "Orchestrates the game flow by coordinating all other components. It runs at 60 FPS and sequences the update and render cycles.",
+    "Bird Controller": "Handles player input (SPACE key) to make the bird flap and communicates with Physics Engine for movement calculations.",
+    "Pipe Generator": "Creates new pipe obstacles at regular intervals and manages their movement. Adjusts parameters based on difficulty level.",
+    "Collision Detector": "Checks for collisions between the bird and pipes/ground using pygame.mask for pixel-perfect detection. Triggers game over state.",
+    "Score Manager": "Tracks and updates the current score when pipes are passed. Manages high score persistence between game sessions.",
+    "Physics Engine": "Handles gravity, velocity, and position calculations for the bird and pipes. Provides collision data to Collision Detector.",
+    "UI Renderer": "Manages all visual elements including the bird, pipes, background, and UI text (score, game over screen). Handles animations."
+  },
+  "data_flow": {
+    "input_processing": "Keyboard input \u2192 Game Loop \u2192 Bird Controller (flap command) \u2192 Physics Engine (update bird velocity)",
+    "physics_calculation": "Physics Engine \u2192 Updates positions for Bird and Pipes \u2192 Provides data to Collision Detector and UI Renderer",
+    "collision_handling": "Collision Detector \u2192 Checks Physics Engine data \u2192 Notifies Game Loop (game over) and Score Manager (score update)",
+    "rendering_cycle": "UI Renderer collects data from Physics Engine, Score Manager \u2192 Draws all elements to screen buffer \u2192 Presents final frame",
+    "difficulty_progression": "Score Manager \u2192 Notifies Pipe Generator to increase speed/reduce gap \u2192 Physics Engine adjusts movement parameters"
+  },
+  "algorithms": {
+    "game_loop": "1. Process input events\n2. Update game state (physics, collisions, score)\n3. Render all game objects\n4. Cap at 60 FPS\n5. Repeat until game over",
+    "bird_physics": "1. Apply constant gravity to velocity\n2. On flap: set negative velocity (flap_strength)\n3. Update position using velocity\n4. Constrain to screen bounds",
+    "pipe_management": "1. Spawn new pipe pair every 1500ms\n2. Move all pipes left at current speed\n3. Remove off-screen pipes\n4. Adjust speed/gap based on difficulty",
+    "collision_detection": "1. Check if bird hits ground/ceiling\n2. For each pipe:\n   a. Check bounding box overlap\n   b. If overlap, perform pixel-perfect mask collision\n3. Return collision status",
+    "score_calculation": "1. Track rightmost x-position of each pipe\n2. When pipe.x < bird.x and not already passed:\n   a. Increment score\n   b. Mark pipe as passed\n3. Update high score if needed"
+  },
+  "interfaces": {
+    "user_input": "Keyboard interface (SPACE key only) for controlling bird flaps",
+    "graphical_output": "400x600 pixel screen with color graphics via Pygame.Surface",
+    "physics_interface": "Exposes:\n- Position/velocity updates\n- Gravity constant\n- Collision masks",
+    "scoring_interface": "Provides:\n- Current score getter/setter\n- High score persistence\n- Difficulty level tracking",
+    "rendering_interface": "Accepts:\n- Sprite images and positions\n- UI text elements\n- Animation frame data"
+  }
+}

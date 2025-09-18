@@ -1,0 +1,284 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central controller managing game flow, coordinating all subsystems.",
+      "responsibilities": [
+        "Initialize game",
+        "Main game loop",
+        "Process user commands",
+        "Update game state",
+        "Coordinate component interactions"
+      ],
+      "methods": [
+        "start()",
+        "load()",
+        "save()",
+        "mainLoop()",
+        "handleInput(command)",
+        "updateState()"
+      ]
+    },
+    "LocationManager": {
+      "description": "Handles current location data and movement within the game world.",
+      "attributes": {
+        "currentLocation": "Location object"
+      },
+      "methods": [
+        "moveTo(destination)",
+        "getLocationDescription()",
+        "getAvailableExits()"
+      ],
+      "location": {
+        "name": "String",
+        "description": "String",
+        "exits": "Map<String, String> (direction -> location name)",
+        "objects": [
+          "List of objects or items present"
+        ]
+      }
+    },
+    "CharacterSystem": {
+      "description": "Manages NPCs, player characters, their stats, and interactions.",
+      "attributes": {
+        "characters": "List of Character objects"
+      },
+      "methods": [
+        "interact(character)",
+        "manageStats(character, action)",
+        "getCharacterInfo()"
+      ],
+      "character": {
+        "name": "String",
+        "role": "Player/NPC",
+        "stats": {
+          "health": "Integer",
+          "strength": "Integer",
+          "intelligence": "Integer",
+          "corruption": "Integer"
+        },
+        "inventory": "List of Item objects",
+        "dialogueOptions": "List of DialogueOption objects"
+      }
+    },
+    "InventorySystem": {
+      "description": "Tracks items held by the player, including special items like the One Ring.",
+      "attributes": {
+        "items": "List of Item objects"
+      },
+      "methods": [
+        "addItem(item)",
+        "removeItem(item)",
+        "listItems()",
+        "hasItem(itemName)"
+      ],
+      "item": {
+        "name": "String",
+        "description": "String",
+        "effects": "Optional effects or properties",
+        "type": "e.g., weapon, potion, ring"
+      }
+    },
+    "CombatEngine": {
+      "description": "Handles turn-based combat sequences.",
+      "attributes": {},
+      "methods": [
+        "startCombat(enemy)",
+        "attack(attacker, defender)",
+        "defend(character)",
+        "calculateDamage(attacker, defender)",
+        "checkEndConditions()"
+      ],
+      "combatFlow": {
+        "turnOrder": "List of characters",
+        "damageCalculation": "Based on stats and weapon effects",
+        "statusEffects": "Apply and resolve effects each turn"
+      }
+    },
+    "DialogueSystem": {
+      "description": "Manages conversations with NPCs.",
+      "attributes": {},
+      "methods": [
+        "startDialogue(character)",
+        "chooseResponse(responseOption)",
+        "getDialogueText()"
+      ],
+      "dialogue": {
+        "text": "String",
+        "responses": [
+          "List of ResponseOption objects"
+        ]
+      }
+    },
+    "SaveLoadManager": {
+      "description": "Handles game state persistence.",
+      "methods": [
+        "saveGame(gameState)",
+        "loadGame()"
+      ],
+      "storageFormat": "JSON serialized GameState object"
+    },
+    "UIRenderer": {
+      "description": "Displays text, choices, and game status to the player.",
+      "methods": [
+        "displayText(text)",
+        "displayChoices(choices)",
+        "updateDisplay()"
+      ],
+      "display": {
+        "locationDescription": "String",
+        "dialogueText": "String",
+        "combatStatus": "String",
+        "inventoryList": "String",
+        "gameOverMessage": "String"
+      }
+    },
+    "RingMechanics": {
+      "description": "Monitors and applies effects of the One Ring's corruption.",
+      "attributes": {
+        "corruptionLevel": "Integer"
+      },
+      "methods": [
+        "applyCorruption()",
+        "checkCorruptionLevel()",
+        "affectGameplay()"
+      ],
+      "effects": {
+        "statsImpact": "Reduces character morality, influences combat and dialogue",
+        "thresholds": {
+          "low": "Minor effects",
+          "high": "Potential loss of control or story branching"
+        }
+      }
+    },
+    "FellowshipManager": {
+      "description": "Manages party members and resource sharing.",
+      "attributes": {
+        "members": "List of Character objects",
+        "resources": "Shared resources"
+      },
+      "methods": [
+        "manageMembers()",
+        "manageResources()"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "MainGameLoop": {
+      "steps": [
+        "Capture user input from UIRenderer",
+        "Parse command and send to GameEngine.handleInput()",
+        "GameEngine processes command, updates game state",
+        "Update relevant components (LocationManager, CharacterSystem, etc.)",
+        "Render updated state via UIRenderer",
+        "Repeat"
+      ]
+    },
+    "MovementAlgorithm": {
+      "validateMove": "Check if destination exists in current location exits",
+      "updateLocation": "LocationManager.moveTo(destination)",
+      "fetchDescription": "LocationManager.getLocationDescription()",
+      "display": "UIRenderer.displayText(description)"
+    },
+    "InteractionAlgorithm": {
+      "identifyTarget": "Based on user command, determine NPC or object",
+      "triggerInteraction": "Call DialogueSystem.startDialogue() or other relevant system",
+      "processInteraction": "Update game state based on interaction outcome",
+      "display": "Show dialogue or interaction result via UIRenderer"
+    },
+    "CombatAlgorithm": {
+      "initiate": "CombatEngine.startCombat(enemy)",
+      "playerTurn": "Player chooses attack or defend",
+      "attack": "Calculate damage via CombatEngine.calculateDamage()",
+      "updateHealth": "Reduce health points of attacker/defender",
+      "checkEnd": "Determine if combat ends (health <= 0 or victory)",
+      "resolve": "Display outcome, update game state"
+    },
+    "SaveLoadAlgorithm": {
+      "save": "Serialize current GameState to JSON, write to file",
+      "load": "Read JSON from file, deserialize into GameState object",
+      "errorHandling": "Validate data integrity, handle exceptions"
+    },
+    "RingCorruptionAlgorithm": {
+      "periodicCheck": "At each turn or time interval, check corruption level",
+      "applyEffects": "Adjust character stats based on corruption",
+      "triggerConsequences": "If corruption exceeds threshold, trigger story events or character transformations"
+    },
+    "StoryBranchingAlgorithm": {
+      "trackFlags": "Maintain boolean or enumerated flags for story states",
+      "evaluateConditions": "Check flags to determine available choices",
+      "determineOutcome": "Branch story paths based on flags and player decisions"
+    }
+  },
+  "data_structures": {
+    "Location": {
+      "name": "String",
+      "description": "String",
+      "exits": "Map<String, String>",
+      "objects": "List<Object>"
+    },
+    "Character": {
+      "name": "String",
+      "role": "String",
+      "stats": {
+        "health": "Integer",
+        "strength": "Integer",
+        "intelligence": "Integer",
+        "corruption": "Integer"
+      },
+      "inventory": "List<Item>",
+      "dialogueOptions": "List<DialogueOption>"
+    },
+    "Item": {
+      "name": "String",
+      "description": "String",
+      "effects": "Map<String, Object>",
+      "type": "String"
+    },
+    "DialogueOption": {
+      "text": "String",
+      "nextDialogue": "Dialogue or null",
+      "effect": "Optional effect on game state"
+    },
+    "GameState": {
+      "playerLocation": "String",
+      "playerStats": "Map<String, Integer>",
+      "inventory": "List<Item>",
+      "flags": "Map<String, Boolean>",
+      "ringCorruptionLevel": "Integer",
+      "fellowshipMembers": "List<Character>"
+    }
+  },
+  "detailed_interfaces": {
+    "UserInput": {
+      "description": "Text commands entered by the player, e.g., 'go north', 'talk to Gandalf', 'use ring'.",
+      "format": "String",
+      "processing": "Parsed by GameEngine.handleInput()"
+    },
+    "GameCommands": {
+      "move": "move <direction>",
+      "interact": "talk to <character>",
+      "inventory": "show inventory",
+      "use": "use <item>",
+      "attack": "attack <enemy>",
+      "save": "save game",
+      "load": "load game",
+      "quit": "quit game"
+    },
+    "DataPersistence": {
+      "save": "Serialize GameState to JSON string, write to file or database",
+      "load": "Read JSON string, deserialize into GameState object",
+      "errorHandling": "Validate data integrity, handle file errors"
+    },
+    "ComponentCommunication": {
+      "Method Calls": [
+        "GameEngine calls LocationManager.moveTo()",
+        "GameEngine calls CharacterSystem.interact()",
+        "GameEngine calls CombatEngine.startCombat()",
+        "GameEngine calls DialogueSystem.startDialogue()",
+        "GameEngine calls SaveLoadManager.saveGame() or loadGame()",
+        "UIRenderer displays data received from other components"
+      ],
+      "Data Exchange": "Objects like Location, Character, Item, GameState passed as parameters or returned values"
+    }
+  }
+}

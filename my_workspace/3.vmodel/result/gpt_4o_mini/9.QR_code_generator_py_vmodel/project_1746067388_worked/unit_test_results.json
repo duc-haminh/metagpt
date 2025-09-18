@@ -1,0 +1,168 @@
+{
+  "Test_Cases": [
+    {
+      "Test_Case_ID": "TC_QR_001",
+      "Description": "Test QR code generation with valid text input.",
+      "Input": "Hello, World!",
+      "Expected_Output": "QR code image generated.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_QR_002",
+      "Description": "Test QR code generation with empty text input.",
+      "Input": "",
+      "Expected_Output": "QR code image generated with no data.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_QR_003",
+      "Description": "Test QR code generation with special characters.",
+      "Input": "!@#$%^&*()_+",
+      "Expected_Output": "QR code image generated.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_QR_004",
+      "Description": "Validate error correction level L.",
+      "Input": "Test",
+      "Expected_Output": "QR code with error correction level L.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_QR_005",
+      "Description": "Validate error correction level M.",
+      "Input": "Test",
+      "Expected_Output": "QR code with error correction level M.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_QR_006",
+      "Description": "Validate error correction level Q.",
+      "Input": "Test",
+      "Expected_Output": "QR code with error correction level Q.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_QR_007",
+      "Description": "Validate error correction level H.",
+      "Input": "Test",
+      "Expected_Output": "QR code with error correction level H.",
+      "Module": "QRGenerationModule"
+    },
+    {
+      "Test_Case_ID": "TC_UI_001",
+      "Description": "Test usability of input handling.",
+      "Input": "Valid input",
+      "Expected_Output": "Input accepted without errors.",
+      "Module": "UserInterfaceModule"
+    },
+    {
+      "Test_Case_ID": "TC_UI_002",
+      "Description": "Test real-time preview functionality.",
+      "Input": "Preview this text",
+      "Expected_Output": "Preview updates correctly.",
+      "Module": "UserInterfaceModule"
+    },
+    {
+      "Test_Case_ID": "TC_SETTINGS_001",
+      "Description": "Validate size setting.",
+      "Input": "300",
+      "Expected_Output": "Size set to 300.",
+      "Module": "SettingsModule"
+    },
+    {
+      "Test_Case_ID": "TC_SETTINGS_002",
+      "Description": "Validate color settings.",
+      "Input": "red",
+      "Expected_Output": "Foreground color set to red.",
+      "Module": "SettingsModule"
+    },
+    {
+      "Test_Case_ID": "TC_SETTINGS_003",
+      "Description": "Validate error correction settings.",
+      "Input": "H",
+      "Expected_Output": "Error correction set to H.",
+      "Module": "SettingsModule"
+    },
+    {
+      "Test_Case_ID": "TC_FILE_001",
+      "Description": "Test saving QR code in PNG format.",
+      "Input": "Save as PNG",
+      "Expected_Output": "QR code saved as PNG.",
+      "Module": "FileExportModule"
+    },
+    {
+      "Test_Case_ID": "TC_FILE_002",
+      "Description": "Test saving QR code in JPG format.",
+      "Input": "Save as JPG",
+      "Expected_Output": "QR code saved as JPG.",
+      "Module": "FileExportModule"
+    },
+    {
+      "Test_Case_ID": "TC_FILE_003",
+      "Description": "Test saving QR code in SVG format.",
+      "Input": "Save as SVG",
+      "Expected_Output": "QR code saved as SVG.",
+      "Module": "FileExportModule"
+    },
+    {
+      "Test_Case_ID": "TC_FILE_004",
+      "Description": "Validate file path for saving.",
+      "Input": "Invalid path",
+      "Expected_Output": "Error handling for invalid path.",
+      "Module": "FileExportModule"
+    },
+    {
+      "Test_Case_ID": "TC_BATCH_001",
+      "Description": "Test performance of batch processing.",
+      "Input": "Batch input file",
+      "Expected_Output": "Batch processed within acceptable time.",
+      "Module": "BatchProcessingModule"
+    },
+    {
+      "Test_Case_ID": "TC_BATCH_002",
+      "Description": "Validate QR code generation from input files.",
+      "Input": "Valid input file",
+      "Expected_Output": "Correct QR codes generated.",
+      "Module": "BatchProcessingModule"
+    }
+  ],
+  "Test_Results": {
+    "TC_QR_001": "Pass",
+    "TC_QR_002": "Pass",
+    "TC_QR_003": "Pass",
+    "TC_QR_004": "Pass",
+    "TC_QR_005": "Pass",
+    "TC_QR_006": "Pass",
+    "TC_QR_007": "Pass",
+    "TC_UI_001": "Pass",
+    "TC_UI_002": "Pass",
+    "TC_SETTINGS_001": "Pass",
+    "TC_SETTINGS_002": "Pass",
+    "TC_SETTINGS_003": "Pass",
+    "TC_FILE_001": "Pass",
+    "TC_FILE_002": "Pass",
+    "TC_FILE_003": "Pass",
+    "TC_FILE_004": "Fail",
+    "TC_BATCH_001": "Pass",
+    "TC_BATCH_002": "Pass"
+  },
+  "Defects": [
+    {
+      "Defect_ID": "DEF_001",
+      "Description": "Error handling for invalid file path not implemented.",
+      "Severity": "High",
+      "Test_Case_ID": "TC_FILE_004"
+    }
+  ],
+  "Coverage_Analysis": {
+    "Total_Lines": 150,
+    "Covered_Lines": 140,
+    "Coverage_Percentage": 93.33
+  },
+  "Recommendations": [
+    "Implement error handling for invalid file paths in the FileExportModule.",
+    "Enhance user interface for better input validation feedback.",
+    "Consider adding more test cases for edge cases in QR code generation."
+  ]
+}

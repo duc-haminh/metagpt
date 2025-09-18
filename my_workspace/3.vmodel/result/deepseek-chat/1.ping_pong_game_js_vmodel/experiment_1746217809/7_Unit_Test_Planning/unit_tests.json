@@ -1,0 +1,381 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Test paddle movement up within bounds",
+      "component": "PaddleControllers",
+      "steps": [
+        "Initialize paddle at position y = 300",
+        "Set direction to -1 (up)",
+        "Call update_paddle_positions with deltaTime = 0.016 (60 FPS)",
+        "Verify new y position is 295.2 (300 - 300*0.016)"
+      ],
+      "expected_result": "Paddle moves up by 4.8 pixels"
+    },
+    {
+      "id": "TC002",
+      "description": "Test paddle movement down within bounds",
+      "component": "PaddleControllers",
+      "steps": [
+        "Initialize paddle at position y = 300",
+        "Set direction to 1 (down)",
+        "Call update_paddle_positions with deltaTime = 0.016",
+        "Verify new y position is 304.8 (300 + 300*0.016)"
+      ],
+      "expected_result": "Paddle moves down by 4.8 pixels"
+    },
+    {
+      "id": "TC003",
+      "description": "Test paddle upper boundary constraint",
+      "component": "PaddleControllers",
+      "steps": [
+        "Initialize paddle at position y = 2",
+        "Set direction to -1 (up)",
+        "Call update_paddle_positions with deltaTime = 0.016",
+        "Verify y position is clamped to 0"
+      ],
+      "expected_result": "Paddle stops at top boundary"
+    },
+    {
+      "id": "TC004",
+      "description": "Test paddle lower boundary constraint",
+      "component": "PaddleControllers",
+      "steps": [
+        "Initialize paddle at position y = 498 (canvas_height - paddle_height - 2)",
+        "Set direction to 1 (down)",
+        "Call update_paddle_positions with deltaTime = 0.016",
+        "Verify y position is clamped to 500 (canvas_height - paddle_height)"
+      ],
+      "expected_result": "Paddle stops at bottom boundary"
+    },
+    {
+      "id": "TC005",
+      "description": "Test ball movement with initial velocity",
+      "component": "BallPhysics",
+      "steps": [
+        "Initialize ball at center (400,300) with velocity (1,0.5)",
+        "Call update_position with deltaTime = 0.016 and speed = 400",
+        "Verify new position is (406.4, 303.2)"
+      ],
+      "expected_result": "Ball moves according to velocity and speed"
+    },
+    {
+      "id": "TC006",
+      "description": "Test ball top wall collision",
+      "component": "BallPhysics",
+      "steps": [
+        "Initialize ball at position (400, 5) with velocity (1,-1) and radius 10",
+        "Call check_wall_collisions with canvas_height = 600",
+        "Verify y-velocity is inverted (1,1)"
+      ],
+      "expected_result": "Ball bounces off top wall"
+    },
+    {
+      "id": "TC007",
+      "description": "Test ball paddle collision trajectory adjustment (top third)",
+      "component": "BallPhysics",
+      "steps": [
+        "Initialize ball with velocity (1,0)",
+        "Call adjust_trajectory with hit_factor = 0.5",
+        "Verify new velocity is (-1, 0.5) (x reversed, y adjusted)"
+      ],
+      "expected_result": "Ball trajectory adjusted based on paddle hit position"
+    },
+    {
+      "id": "TC008",
+      "description": "Test ball speed increase after paddle hit",
+      "component": "BallPhysics",
+      "steps": [
+        "Initialize ball with speed = 400 and speed_multiplier = 1.0",
+        "Call increase_speed with max_speed_multiplier = 2.0",
+        "Verify speed_multiplier is 1.05 and speed is 420"
+      ],
+      "expected_result": "Ball speed increases by 5%"
+    },
+    {
+      "id": "TC009",
+      "description": "Test ball speed cap",
+      "component": "BallPhysics",
+      "steps": [
+        "Initialize ball with speed_multiplier = 1.95",
+        "Call increase_speed with max_speed_multiplier = 2.0",
+        "Verify speed_multiplier is clamped to 2.0"
+      ],
+      "expected_result": "Ball speed does not exceed maximum multiplier"
+    },
+    {
+      "id": "TC010",
+      "description": "Test paddle collision detection (true case)",
+      "component": "CollisionDetection",
+      "steps": [
+        "Initialize ball at (50, 300) with radius 10",
+        "Initialize paddle at (40, 250) with width 15, height 100",
+        "Call check_paddle_collisions",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Collision between ball and paddle detected"
+    },
+    {
+      "id": "TC011",
+      "description": "Test paddle collision detection (false case)",
+      "component": "CollisionDetection",
+      "steps": [
+        "Initialize ball at (100, 100) with radius 10",
+        "Initialize paddle at (40, 250) with width 15, height 100",
+        "Call check_paddle_collisions",
+        "Verify no collision is detected"
+      ],
+      "expected_result": "No collision between ball and paddle"
+    },
+    {
+      "id": "TC012",
+      "description": "Test scoring on left wall collision",
+      "component": "ScoreManager",
+      "steps": [
+        "Initialize scores at 0-0",
+        "Simulate left wall collision",
+        "Call increment_score for player2",
+        "Verify player2 score is 1"
+      ],
+      "expected_result": "Player 2 score increments on left wall collision"
+    },
+    {
+      "id": "TC013",
+      "description": "Test scoring on right wall collision",
+      "component": "ScoreManager",
+      "steps": [
+        "Initialize scores at 0-0",
+        "Simulate right wall collision",
+        "Call increment_score for player1",
+        "Verify player1 score is 1"
+      ],
+      "expected_result": "Player 1 score increments on right wall collision"
+    },
+    {
+      "id": "TC014",
+      "description": "Test win condition detection",
+      "component": "ScoreManager",
+      "steps": [
+        "Initialize player1 score at 10, player2 at 5",
+        "Call increment_score for player1",
+        "Call check_win_condition with winning_score = 11",
+        "Verify win condition is true"
+      ],
+      "expected_result": "Win condition detected when score reaches 11"
+    },
+    {
+      "id": "TC015",
+      "description": "Test game state transition from START to PLAYING",
+      "component": "GameEngine",
+      "steps": [
+        "Initialize game in START state",
+        "Trigger start_game event",
+        "Verify current state is PLAYING"
+      ],
+      "expected_result": "Game transitions from START to PLAYING state"
+    },
+    {
+      "id": "TC016",
+      "description": "Test game state transition from PLAYING to PAUSED",
+      "component": "GameEngine",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Trigger pause_game event",
+        "Verify current state is PAUSED"
+      ],
+      "expected_result": "Game transitions from PLAYING to PAUSED state"
+    },
+    {
+      "id": "TC017",
+      "description": "Test game state transition from GAME_OVER to START",
+      "component": "GameEngine",
+      "steps": [
+        "Initialize game in GAME_OVER state",
+        "Trigger restart_game event",
+        "Verify current state is START and scores are reset"
+      ],
+      "expected_result": "Game resets and transitions to START state"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC015",
+      "TC016",
+      "TC017"
+    ],
+    "PaddleControllers": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004"
+    ],
+    "BallPhysics": [
+      "TC005",
+      "TC006",
+      "TC007",
+      "TC008",
+      "TC009"
+    ],
+    "CollisionDetection": [
+      "TC010",
+      "TC011"
+    ],
+    "ScoreManager": [
+      "TC012",
+      "TC013",
+      "TC014"
+    ]
+  },
+  "pass_criteria": {
+    "execution": "All test cases must execute without errors",
+    "coverage": "All specified components must have at least one test case",
+    "accuracy": "Actual results must match expected results for all test cases",
+    "boundary": "All boundary conditions must be properly tested",
+    "edge_cases": "Edge cases must be handled appropriately"
+  },
+  "test_environment": {
+    "platform": "Node.js 16+ or modern browser environment",
+    "dependencies": [
+      "jest",
+      "jsdom (for browser API simulation if needed)"
+    ],
+    "timeout": "5000ms per test case",
+    "resources": [
+      "Mock canvas API",
+      "Mock audio API"
+    ]
+  },
+  "test_data": {
+    "paddle_positions": [
+      {
+        "initial_y": 300,
+        "direction": -1,
+        "expected_y": 295.2
+      },
+      {
+        "initial_y": 300,
+        "direction": 1,
+        "expected_y": 304.8
+      },
+      {
+        "initial_y": 2,
+        "direction": -1,
+        "expected_y": 0
+      },
+      {
+        "initial_y": 498,
+        "direction": 1,
+        "expected_y": 500
+      }
+    ],
+    "ball_physics": [
+      {
+        "initial_pos": [
+          400,
+          300
+        ],
+        "velocity": [
+          1,
+          0.5
+        ],
+        "expected_pos": [
+          406.4,
+          303.2
+        ]
+      },
+      {
+        "initial_velocity": [
+          1,
+          0
+        ],
+        "hit_factor": 0.5,
+        "expected_velocity": [
+          -1,
+          0.5
+        ]
+      },
+      {
+        "initial_speed": 400,
+        "initial_multiplier": 1.0,
+        "expected_speed": 420
+      },
+      {
+        "initial_multiplier": 1.95,
+        "expected_multiplier": 2.0
+      }
+    ],
+    "collision_data": [
+      {
+        "ball_pos": [
+          50,
+          300
+        ],
+        "paddle_pos": [
+          40,
+          250
+        ],
+        "expected_collision": true
+      },
+      {
+        "ball_pos": [
+          100,
+          100
+        ],
+        "paddle_pos": [
+          40,
+          250
+        ],
+        "expected_collision": false
+      }
+    ],
+    "score_data": [
+      {
+        "initial_scores": [
+          0,
+          0
+        ],
+        "scoring_player": 2,
+        "expected_scores": [
+          0,
+          1
+        ]
+      },
+      {
+        "initial_scores": [
+          0,
+          0
+        ],
+        "scoring_player": 1,
+        "expected_scores": [
+          1,
+          0
+        ]
+      },
+      {
+        "initial_scores": [
+          10,
+          5
+        ],
+        "scoring_player": 1,
+        "win_condition": true
+      }
+    ],
+    "state_transitions": [
+      {
+        "initial_state": "START",
+        "event": "start_game",
+        "expected_state": "PLAYING"
+      },
+      {
+        "initial_state": "PLAYING",
+        "event": "pause_game",
+        "expected_state": "PAUSED"
+      },
+      {
+        "initial_state": "GAME_OVER",
+        "event": "restart_game",
+        "expected_state": "START"
+      }
+    ]
+  }
+}

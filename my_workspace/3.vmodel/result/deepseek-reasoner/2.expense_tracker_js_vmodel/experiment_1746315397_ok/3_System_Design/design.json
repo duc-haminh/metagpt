@@ -1,0 +1,58 @@
+{
+  "architecture_description": "The Expense Tracker follows a client-side MVC pattern with three main layers: 1) UI Layer (HTML/CSS components and event handlers) 2) Data Management Layer (Expense model and storage controller) 3) Utilities Layer (validation, statistics). All data persists in localStorage with real-time DOM updates. The architecture supports CRUD operations through decoupled modules that communicate via custom events.",
+  "class_diagram": "classDiagram\n  class ExpenseTracker {\n    +expenses: Array\n    +init()\n    +addExpense(expenseData)\n    +updateExpense(id, newData)\n    +deleteExpense(id)\n    +getCategoryStats()\n  }\n  class Expense {\n    +id: string\n    +amount: number\n    +category: string\n    +date: Date\n    +description: string\n    +constructor(data)\n  }\n  class StorageService {\n    +key: string\n    +save(data)\n    +load()\n    +delete(id)\n  }\n  class ExpenseListUI {\n    +container: HTMLElement\n    +renderList(expenses)\n    +handleEditClick(event)\n    +handleDeleteClick(event)\n  }\n  class ExpenseFormUI {\n    +formElement: HTMLFormElement\n    +getFormData()\n    +resetForm()\n    +validateInputs()\n  }\n  class StatsManager {\n    +calculateTotals(expenses)\n    +renderChart()\n  }\n  ExpenseTracker --> StorageService\n  ExpenseTracker --> Expense\n  ExpenseTracker --> StatsManager\n  ExpenseListUI --> ExpenseTracker\n  ExpenseFormUI --> ExpenseTracker",
+  "data_flow": "1. User interaction (form submit/edit/delete) triggers UI event\n2. Event handlers in ExpenseFormUI/ExpenseListUI capture action\n3. ExpenseTracker receives processed data through method calls\n4. StorageService persists updated data to localStorage\n5. Updated expense array propagates to:\n   - ExpenseListUI for re-render\n   - StatsManager for recalculations\n6. Chart.js updates visualization data-binding\n7. All DOM updates use responsive CSS rules for device adaptation",
+  "ui_design": {
+    "components": {
+      "HeaderPanel": "Displays app title and monthly total (computed from expenses array)",
+      "InputForm": "Contains:\n- Amount (number input with validation)\n- Category (dropdown with predefined options)\n- Date (HTML5 date picker)\n- Description (text area)\n- Add/Update button (context-sensitive)",
+      "ExpenseList": "Scrollable container with expense cards:\n- Each card shows all expense properties\n- Edit/Delete buttons per card\n- Filter toggle for categories\n- Sorted by date descending",
+      "SummaryPanel": "Displays:\n- Pie chart (Chart.js) of category percentages\n- Total amounts per category\n- Responsive layout (collapsible on mobile)",
+      "ActionButtons": "Context-aware buttons that switch mode between Add/Update based on user selection"
+    },
+    "behavior": {
+      "FormSubmission": "Validates inputs, highlights errors, dispatches add/update event",
+      "InlineEditing": "Clicking edit button populates form with selected expense data",
+      "RealTimeUpdates": "Any data change triggers immediate re-render of affected components",
+      "ResponsiveRules": "Media queries switch between:\n- Single column (mobile)\n- Two-column grid (desktop)\n- Chart/List stacking order"
+    }
+  },
+  "state_management": {
+    "ClientState": {
+      "expenses": "Array of Expense objects maintained in memory, synced with localStorage",
+      "currentCategoryFilter": "Active category filter (default: 'All')",
+      "selectedExpenseId": "ID of expense being edited (null in add mode)",
+      "uiState": "Tracks responsive breakpoint, dark/light theme, chart visibility"
+    },
+    "Persistence": {
+      "localStorageKey": "expense-tracker-data (stores serialized expenses array)",
+      "SyncMechanism": "Window 'storage' event listener for cross-tab sync"
+    },
+    "EventTypes": [
+      "EXPENSE_ADDED",
+      "EXPENSE_UPDATED",
+      "EXPENSE_DELETED",
+      "FILTER_CHANGED",
+      "THEME_TOGGLED"
+    ]
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Add expenses": "ExpenseFormUI + StorageService.save()",
+      "Display history": "ExpenseListUI.renderList()",
+      "Edit/Delete": "ExpenseTracker.update/deleteExpense() + event handlers",
+      "Responsive design": "CSS Grid/Flexbox + media queries",
+      "Data persistence": "StorageService class with localStorage integration"
+    },
+    "P1": {
+      "Category stats": "StatsManager.calculateTotals()",
+      "Predefined categories": "Category dropdown enum in ExpenseFormUI",
+      "Input validation": "ExpenseFormUI.validateInputs()"
+    },
+    "P2": {
+      "Visual charts": "StatsManager.renderChart() using Chart.js",
+      "CSV export": "Not implemented in current architecture",
+      "Theme toggle": "UIState management + CSS variable swapping"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify player ship movement with arrow keys",
+      "steps": [
+        "Launch the game",
+        "Press the left arrow key",
+        "Press the right arrow key"
+      ],
+      "expected_result": "Player ship moves left when left arrow key is pressed and right when right arrow key is pressed. Movement is smooth and responsive."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify player ship shooting with spacebar",
+      "steps": [
+        "Launch the game",
+        "Press the spacebar"
+      ],
+      "expected_result": "A bullet is fired from the player ship upwards when the spacebar is pressed. Only one bullet can be on screen at a time."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify alien movement patterns",
+      "steps": [
+        "Launch the game",
+        "Observe alien movement"
+      ],
+      "expected_result": "Aliens move side-to-side and descend gradually. Movement speed increases as the number of aliens decreases."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify alien shooting mechanics",
+      "steps": [
+        "Launch the game",
+        "Observe alien behavior"
+      ],
+      "expected_result": "Aliens shoot bullets at random intervals. Bullets move downward towards the player ship."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify bullet collision detection with aliens",
+      "steps": [
+        "Launch the game",
+        "Shoot at an alien"
+      ],
+      "expected_result": "When a player bullet hits an alien, the alien is destroyed, and the player's score increases."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify player bullet collision with bunkers",
+      "steps": [
+        "Launch the game",
+        "Shoot at a bunker"
+      ],
+      "expected_result": "When a player bullet hits a bunker, the bunker is partially destroyed (if applicable) or the bullet is stopped."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify alien bullet collision with player ship",
+      "steps": [
+        "Launch the game",
+        "Allow an alien bullet to hit the player ship"
+      ],
+      "expected_result": "When an alien bullet hits the player ship, the player loses a life, and the ship respawns (if lives remain)."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify score tracking",
+      "steps": [
+        "Launch the game",
+        "Destroy an alien"
+      ],
+      "expected_result": "Score increases when an alien is destroyed. Different aliens may award different points."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify lives system",
+      "steps": [
+        "Launch the game",
+        "Lose all lives by getting hit by alien bullets"
+      ],
+      "expected_result": "Player starts with 3 lives. Each hit reduces lives by 1. When all lives are lost, game over state is triggered."
+    },
+    {
+      "id": "TC10",
+      "description": "Verify game state transitions",
+      "steps": [
+        "Launch the game",
+        "Press 'Play'",
+        "Press 'Pause' during gameplay",
+        "Trigger game over"
+      ],
+      "expected_result": "Game transitions correctly between start, play, pause, and game over states. Appropriate screens are displayed for each state."
+    },
+    {
+      "id": "TC11",
+      "description": "Verify UFO appearance and behavior",
+      "steps": [
+        "Launch the game",
+        "Play until a UFO appears"
+      ],
+      "expected_result": "UFO appears randomly at the top of the screen, moving horizontally. Destroying it awards bonus points."
+    },
+    {
+      "id": "TC12",
+      "description": "Verify level progression and difficulty increase",
+      "steps": [
+        "Launch the game",
+        "Destroy all aliens to complete a level"
+      ],
+      "expected_result": "When all aliens are destroyed, the game progresses to the next level with increased alien movement speed."
+    },
+    {
+      "id": "TC13",
+      "description": "Verify touch controls (if implemented)",
+      "steps": [
+        "Launch the game on a touch device",
+        "Use on-screen controls to move and shoot"
+      ],
+      "expected_result": "Player ship moves and shoots correctly using touch controls. Controls are responsive and intuitive."
+    }
+  ],
+  "requirements_coverage": {
+    "Player ship controlled by arrow keys or touch": [
+      "TC1",
+      "TC13"
+    ],
+    "Rows of alien invaders that move side-to-side and descend": [
+      "TC3"
+    ],
+    "Player can shoot bullets to destroy aliens": [
+      "TC2",
+      "TC5"
+    ],
+    "Aliens shoot back at random intervals": [
+      "TC4",
+      "TC7"
+    ],
+    "Score tracking": [
+      "TC5",
+      "TC8",
+      "TC11"
+    ],
+    "Lives system (typically 3 lives)": [
+      "TC7",
+      "TC9"
+    ],
+    "Game states (start, pause, game over)": [
+      "TC10"
+    ],
+    "Bunkers that provide cover but can be destroyed": [
+      "TC6"
+    ],
+    "Increasing difficulty as levels progress": [
+      "TC12"
+    ],
+    "UFO that appears occasionally for bonus points": [
+      "TC11"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_pass": "All P0 requirements must be verified with all associated test cases passing",
+    "full_pass": "All P0 and P1 requirements must be verified with all associated test cases passing",
+    "bonus_features": "P2 requirements are optional but desirable for full feature completeness"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard or touch-enabled mobile device",
+    "software": "Modern web browser (Chrome, Firefox, Safari, Edge)",
+    "network": "No network requirements (game runs locally)"
+  },
+  "test_data": {
+    "initial_game_state": "Game starts with player ship at bottom, aliens at top in formation",
+    "special_cases": "UFO appearance timing may need extended play sessions to verify"
+  }
+}

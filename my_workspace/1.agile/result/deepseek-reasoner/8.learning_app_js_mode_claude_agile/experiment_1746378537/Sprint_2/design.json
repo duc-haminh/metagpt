@@ -1,0 +1,24 @@
+{
+  "architecture_description": "The app follows a client-server architecture with frontend components built using HTML/CSS/JavaScript and a lightweight backend for content delivery. Core components include: 1) Exercise Manager handling vocabulary flashcards, grammar quizzes, and pronunciation modules 2) Feedback System providing real-time correction 3) Progress Tracker storing user data 4) Content Storage for learning materials. Interactive elements are client-side rendered with API calls for content updates. User progress is stored locally (localStorage) with optional cloud sync.",
+  "class_diagram": "classDiagram\n    class User {\n      +String id\n      +String learningLevel\n      +accessProgressTracker()\n    }\n    class ExerciseManager {\n      +VocabularyExercise vocabulary\n      +GrammarExercise grammar\n      +PronunciationExercise pronunciation\n      +loadExercise()\n      +validateAnswer()\n    }\n    class FeedbackSystem {\n      +String correction\n      +AudioBuffer audio\n      +provideTextFeedback()\n      +playAudioExample()\n    }\n    class ProgressTracker {\n      +Map completedExercises\n      +calculateAccuracy()\n      +updateDashboard()\n    }\n    class ContentStorage {\n      +JSON flashcards\n      +JSON grammarRules\n      +Audio[] pronunciations\n      +fetchContent()\n    }\n    User --> ExerciseManager\n    ExerciseManager --> ContentStorage\n    ExerciseManager --> FeedbackSystem\n    ExerciseManager --> ProgressTracker\n    ProgressTracker --> ContentStorage",
+  "data_flow": "1. User initiates exercise -> ExerciseManager fetches content from ContentStorage\n2. User submits answer -> ExerciseManager validates using predefined rules\n3. Validation results -> FeedbackSystem generates corrections/audio\n4. Processed results -> ProgressTracker updates metrics\n5. Updated progress -> ContentStorage (localStorage) persists data\n6. Dashboard UI <- ProgressTracker fetches latest metrics\n7. Media files are streamed from ContentStorage CDN on demand",
+  "ui_design": {
+    "vocabulary": "Flip cards with word/image front, definition/usage back. Animated flip transition. Incorrect guesses trigger red highlight pulse.",
+    "grammar": "Drag-drop sentence builder with color-coded slots. Incorrect drops snap back with shake animation. Correct matches show green check overlay.",
+    "pronunciation": "Audio player with waveform visualization. Play/pitch comparison toggle. Record button (P2) disabled in initial release.",
+    "feedback": "Inline text corrections under exercise area. Toast notifications for quiz completion. Error-specific help buttons appear after 3 wrong attempts",
+    "progress": "Central donut chart shows completion %. Heatmap calendar tracks daily activity. Accuracy sparklines animate on data update"
+  },
+  "state_management": {
+    "exercise_states": "Finite state machine per exercise: LOADING -> ACTIVE -> VALIDATING -> COMPLETED. Current state stored in ExerciseManager",
+    "progress": "Persisted in localStorage with structure: {lastActive: timestamp, vocab: {known: [], struggling: []}, grammarScores: Map<ruleId, accuracy>}",
+    "ui_state": "Collapsible panels state managed via CSS classes. Mobile/detected via media queries. Dark mode preference stored in localStorage"
+  },
+  "requirements_mapping": {
+    "vocabulary_practice": "Implemented via VocabularyExercise class using ContentStorage flashcards with spaced repetition algorithm",
+    "grammar_feedback": "GrammarExercise.validateAnswer() compares to pattern rules, FeedbackSystem provides color-coded corrections",
+    "progress_tracking": "ProgressTracker aggregates localStorage data, dashboard updates via D3.js visualizations",
+    "audio_guides": "PronunciationExercise links to ContentStorage audio files, FeedbackSystem handles playback",
+    "responsive_ui": "CSS Grid layout with media query breakpoints. Touch targets scale via viewport units"
+  }
+}

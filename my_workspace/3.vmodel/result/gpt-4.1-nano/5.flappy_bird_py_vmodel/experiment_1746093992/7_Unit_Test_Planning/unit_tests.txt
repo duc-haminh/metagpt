@@ -1,0 +1,124 @@
+{
+  "test_cases": [
+    {
+      "name": "test_bird_flap_increases_upward_velocity",
+      "description": "Verify that calling Bird.flap() sets the bird's velocity to a negative value representing upward movement.",
+      "component": "Bird",
+      "input": "None (call flap())",
+      "expected_output": "velocity == -Physics.flap_strength"
+    },
+    {
+      "name": "test_bird_update_physics_applies_gravity",
+      "description": "Ensure that update_physics() correctly applies gravity to velocity and updates position.",
+      "component": "Bird",
+      "input": "delta_time",
+      "expected_output": "position.y increases by velocity * delta_time after applying gravity"
+    },
+    {
+      "name": "test_generate_pipe_creates_pipe_within_bounds",
+      "description": "Verify that generate_pipe() creates a pipe with gap_y within allowed range.",
+      "component": "PipeManager",
+      "input": "None",
+      "expected_output": "Pipe object with gap_y within predefined min and max bounds"
+    },
+    {
+      "name": "test_update_pipes_moves_pipes_left",
+      "description": "Check that update_pipes() moves each pipe leftward based on pipe_speed and delta_time.",
+      "component": "PipeManager",
+      "input": "delta_time",
+      "expected_output": "Each pipe's x_position decreases by pipe_speed * delta_time"
+    },
+    {
+      "name": "test_collision_detection_detects_collision_with_pipe",
+      "description": "Verify that check_pipe_collision() returns true when bird intersects with a pipe.",
+      "component": "CollisionDetection",
+      "input": "bird, pipe with overlapping bounding boxes",
+      "expected_output": "True"
+    },
+    {
+      "name": "test_collision_detection_no_collision_when_bird_far",
+      "description": "Verify that check_pipe_collision() returns false when bird is not intersecting with pipe.",
+      "component": "CollisionDetection",
+      "input": "bird, pipe with non-overlapping bounding boxes",
+      "expected_output": "False"
+    },
+    {
+      "name": "test_score_increment_when_bird_passes_pipe",
+      "description": "Ensure that score increments when bird passes a pipe and not already scored.",
+      "component": "ScoreManager",
+      "input": "pipe.x_position + pipe.width < bird.position.x",
+      "expected_output": "score increases by 1"
+    },
+    {
+      "name": "test_game_state_transition_start_to_playing",
+      "description": "Verify that pressing start transitions game state from 'Start' to 'Playing'.",
+      "component": "GameController",
+      "input": "user input event: start command",
+      "expected_output": "game_state == 'Playing'"
+    },
+    {
+      "name": "test_game_over_on_collision",
+      "description": "Verify that collision triggers transition to 'GameOver' state.",
+      "component": "GameController",
+      "input": "collision detected",
+      "expected_output": "game_state == 'GameOver'"
+    },
+    {
+      "name": "test_reset_game_resets_components",
+      "description": "Ensure reset_game() resets Bird position, PipeManager pipes, ScoreManager score, and game state.",
+      "component": "GameController",
+      "input": "None",
+      "expected_output": "Bird position reset, pipes cleared, score reset, game state to 'Start'"
+    },
+    {
+      "name": "test_apply_gravity_in_physics",
+      "description": "Verify that apply_gravity() correctly updates velocity and position.",
+      "component": "Physics",
+      "input": "initial velocity, delta_time",
+      "expected_output": "velocity += gravity * delta_time; position.y += velocity * delta_time"
+    },
+    {
+      "name": "test_apply_flap_impulse_sets_velocity_upward",
+      "description": "Verify that apply_flap_impulse() sets velocity to -flap_strength.",
+      "component": "Physics",
+      "input": "initial velocity",
+      "expected_output": "velocity == -Physics.flap_strength"
+    }
+  ],
+  "component_coverage": {
+    "Bird": ["test_bird_flap_increases_upward_velocity", "test_bird_update_physics_applies_gravity"],
+    "PipeManager": ["test_generate_pipe_creates_pipe_within_bounds", "test_update_pipes_moves_pipes_left"],
+    "CollisionDetection": ["test_collision_detection_detects_collision_with_pipe", "test_collision_detection_no_collision_when_bird_far"],
+    "ScoreManager": ["test_score_increment_when_bird_passes_pipe"],
+    "GameController": ["test_game_state_transition_start_to_playing", "test_game_over_on_collision", "test_reset_game_resets_components"],
+    "Physics": ["test_apply_gravity_in_physics", "test_apply_flap_impulse_sets_velocity_upward"]
+  },
+  "pass_criteria": "All unit tests pass without errors, indicating each component functions as expected under test conditions.",
+  "test_environment": {
+    "language": "Python 3.x",
+    "testing_framework": "unittest or pytest",
+    "mocking": "Use mock objects for external dependencies like rendering or user input",
+    "setup": "Initialize components with default or controlled test data before each test",
+    "teardown": "Reset or clean up after each test to prevent state leakage"
+  },
+  "test_data": {
+    "bird": {
+      "initial_position": {"x": 50, "y": 250},
+      "initial_velocity": 0,
+      "size": {"width": 34, "height": 24}
+    },
+    "pipe": {
+      "x_position": 300,
+      "gap_y": 200,
+      "width": 52,
+      "height": 320,
+      "scored": false
+    },
+    "game_states": ["Start", "Playing", "GameOver"],
+    "physics_constants": {
+      "gravity": 9.8,
+      "flap_strength": 250
+    },
+    "delta_time": 0.016  # Approximate for 60 FPS
+  }
+}

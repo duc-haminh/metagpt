@@ -1,0 +1,166 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_PaddleMovement_Up",
+      "description": "Verify paddle moves upward correctly within game boundaries when 'up' command is issued.",
+      "component": "PaddleControllerLeft",
+      "input": {"key": "W", "action": "keydown"},
+      "expected": {
+        "paddle.movementDirection": "up",
+        "paddle.position.y": "initial_y - paddle.speed * deltaTime"
+      }
+    },
+    {
+      "id": "TC_PaddleMovement_Down",
+      "description": "Verify paddle moves downward correctly within game boundaries when 'down' command is issued.",
+      "component": "PaddleControllerLeft",
+      "input": {"key": "S", "action": "keydown"},
+      "expected": {
+        "paddle.movementDirection": "down",
+        "paddle.position.y": "initial_y + paddle.speed * deltaTime"
+      }
+    },
+    {
+      "id": "TC_PaddleStop_Movement",
+      "description": "Verify paddle stops moving when key is released.",
+      "component": "PaddleControllerLeft",
+      "input": {"key": "W", "action": "keyup"},
+      "expected": {
+        "paddle.movementDirection": "none"
+      }
+    },
+    {
+      "id": "TC_BallPhysics_UpdatePosition",
+      "description": "Verify ball position updates correctly based on velocity and deltaTime.",
+      "component": "BallPhysics",
+      "input": {
+        "position": {"x": 100, "y": 50},
+        "velocity": {"x": 10, "y": -5},
+        "deltaTime": 0.016
+      },
+      "expected": {
+        "newPosition": {
+          "x": 100 + 10 * 0.016,
+          "y": 50 + (-5) * 0.016
+        }
+      }
+    },
+    {
+      "id": "TC_Collision_Detection_Paddle",
+      "description": "Verify collision detection between ball and paddle results in reflection of ball's horizontal direction.",
+      "component": "CollisionDetection",
+      "input": {
+        "ball": {"position": {"x": 50, "y": 50}, "radius": 5},
+        "paddle": {"position": {"x": 45, "y": 40}, "size": {"width": 10, "height": 20}}
+      },
+      "expected": {
+        "collision": true,
+        "reflection": "horizontal"
+      }
+    },
+    {
+      "id": "TC_Collision_Detection_Wall",
+      "description": "Verify collision with top wall results in vertical direction reversal.",
+      "component": "CollisionDetection",
+      "input": {
+        "ball": {"position": {"x": 100, "y": 5}, "radius": 5},
+        "walls": {"top": 0, "bottom": 200}
+      },
+      "expected": {
+        "collision": true,
+        "reflection": "vertical"
+      }
+    },
+    {
+      "id": "TC_Score_Update_LeftPlayer",
+      "description": "Verify score increments for right player when ball passes beyond left boundary.",
+      "component": "ScoreManager",
+      "input": {
+        "ball": {"position": {"x": -10, "y": 100}},
+        "boundary": {"left": 0}
+      },
+      "expected": {
+        "leftScore": unchanged,
+        "rightScore": incremented by 1
+      }
+    },
+    {
+      "id": "TC_Score_Update_RightPlayer",
+      "description": "Verify score increments for left player when ball passes beyond right boundary.",
+      "component": "ScoreManager",
+      "input": {
+        "ball": {"position": {"x": 810, "y": 100}},
+        "boundary": {"right": 800}
+      },
+      "expected": {
+        "rightScore": incremented by 1,
+        "leftScore": unchanged
+      }
+    },
+    {
+      "id": "TC_GameState_StartTransition",
+      "description": "Verify game state transitions from Idle to Playing on start.",
+      "component": "GameStateController",
+      "input": {"action": "start"},
+      "expected": {
+        "currentState": "Playing",
+        "scores": reset to zero,
+        "hitCount": reset to zero
+      }
+    },
+    {
+      "id": "TC_GameState_PauseTransition",
+      "description": "Verify game state transitions to Paused when pause is triggered.",
+      "component": "GameStateController",
+      "input": {"action": "pause"},
+      "expected": {
+        "currentState": "Paused"
+      }
+    },
+    {
+      "id": "TC_GameState_RestartTransition",
+      "description": "Verify game resets to initial state on restart.",
+      "component": "GameStateController",
+      "input": {"action": "restart"},
+      "expected": {
+        "currentState": "Idle",
+        "scores": reset to zero,
+        "ball position": center,
+        "paddle positions": initial positions
+      }
+    }
+  ],
+  "component_coverage": {
+    "PaddleControllerLeft": ["TC_PaddleMovement_Up", "TC_PaddleMovement_Down", "TC_PaddleStop_Movement"],
+    "BallPhysics": ["TC_BallPhysics_UpdatePosition"],
+    "CollisionDetection": ["TC_Collision_Detection_Paddle", "TC_Collision_Detection_Wall"],
+    "ScoreManager": ["TC_Score_Update_LeftPlayer", "TC_Score_Update_RightPlayer"],
+    "GameStateController": ["TC_GameState_StartTransition", "TC_GameState_PauseTransition", "TC_GameState_RestartTransition"]
+  },
+  "pass_criteria": "All test cases pass with expected outputs within acceptable tolerances. No unexpected exceptions or errors occur during tests.",
+  "test_environment": {
+    "language": "JavaScript",
+    "testing_framework": "Jest or Mocha",
+    "mock_objects": "Paddle, Ball, Score, GameState, Canvas, Audio",
+    "browser": "Headless Chrome or similar environment for Canvas rendering",
+    "dependencies": ["PhysicsEngine", "CollisionDetection", "SoundManager"]
+  },
+  "test_data": {
+    "initial_positions": {
+      "paddleLeft": {"x": 10, "y": 100},
+      "paddleRight": {"x": 780, "y": 100},
+      "ball": {"x": 400, "y": 200, "velocity": {"x": 5, "y": 3}, "speed": 5, "radius": 10}
+    },
+    "boundary_values": {
+      "top": 0,
+      "bottom": 400,
+      "left": 0,
+      "right": 800
+    },
+    "score_initial": {
+      "playerLeft": 0,
+      "playerRight": 0
+    },
+    "deltaTime": 0.016
+  }
+}

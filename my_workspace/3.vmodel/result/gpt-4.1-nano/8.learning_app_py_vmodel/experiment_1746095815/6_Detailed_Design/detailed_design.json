@@ -1,0 +1,273 @@
+{
+  "component_specs": {
+    "UserManagementService": {
+      "description": "Handles user registration, authentication, profile management, and security.",
+      "functions": {
+        "registerUser": "Validates user data, hashes passwords, stores user info in database.",
+        "authenticateUser": "Verifies credentials, issues secure session tokens or JWTs.",
+        "manageUserProfile": "Allows profile updates, preferences, and security settings."
+      },
+      "security": "Implements OAuth 2.0 standards, encrypts sensitive data, enforces password policies, and uses HTTPS for all communications."
+    },
+    "ContentDeliveryEngine": {
+      "description": "Fetches, updates, and tags learning content based on user proficiency and content metadata.",
+      "functions": {
+        "fetchContent": "Retrieves content matching user level and preferences from database.",
+        "updateContent": "Allows content modification, versioning, and publishing workflows.",
+        "tagDifficulty": "Analyzes content complexity metrics and assigns difficulty levels."
+      }
+    },
+    "ExerciseGenerator": {
+      "description": "Creates exercises such as vocabulary flashcards, grammar tasks, and provides feedback.",
+      "functions": {
+        "generateVocabularyFlashcard": "Selects words based on spaced repetition data, creates question-answer pairs.",
+        "generateGrammarExercise": "Generates fill-in-the-blank or multiple-choice questions based on grammar rules.",
+        "provideFeedback": "Analyzes user responses, compares with correct answers, and provides detailed feedback."
+      }
+    },
+    "SpeechProcessingModule": {
+      "description": "Processes user audio input for speech recognition and pronunciation evaluation.",
+      "functions": {
+        "recognizeSpeech": "Uses external APIs (e.g., Google Cloud Speech API) to transcribe audio.",
+        "evaluatePronunciation": "Compares phonetic features of user speech against reference, scores accuracy."
+      },
+      "security": "Ensures secure transmission of audio data, handles user privacy and consent."
+    },
+    "ConversationAIEngine": {
+      "description": "Generates context-aware responses for conversation practice using GPT-based models.",
+      "functions": {
+        "generateResponse": "Inputs user prompt and dialogue history, outputs AI-generated reply.",
+        "manageDialogue": "Maintains context, manages turn-taking, and stores dialogue logs."
+      },
+      "integration": "Connects with external GPT APIs, handles rate limiting and error management."
+    },
+    "AnalyticsReporting": {
+      "description": "Tracks user progress, activity metrics, and generates visual reports.",
+      "functions": {
+        "trackProgress": "Aggregates exercise scores, pronunciation accuracy, conversation engagement.",
+        "generateReports": "Creates dashboards, progress summaries, and personalized insights."
+      }
+    },
+    "GamificationService": {
+      "description": "Manages badges, points, rewards, and achievement tracking.",
+      "functions": {
+        "awardBadge": "Assigns badges based on milestones or activity completion.",
+        "addPoints": "Updates user points for activities completed.",
+        "getRewards": "Provides reward details and redemption options."
+      },
+      "rules": "Defines thresholds for rewards, handles expiration, and maintains leaderboards."
+    },
+    "AdminConsole": {
+      "description": "Provides administrative tools for content management, system monitoring, and updates.",
+      "functions": {
+        "manageContent": "Uploads, edits, reviews, and publishes learning materials.",
+        "monitorSystem": "Tracks system health, logs, and performance metrics.",
+        "publishUpdates": "Deploys content and system patches securely."
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "SpacedRepetitionAlgorithm": {
+      "description": "Optimizes review intervals based on user recall performance.",
+      "steps": [
+        "Initialize each vocabulary word with an initial review interval (e.g., 1 day).",
+        "On each review, assess correctness and response time.",
+        "If correct, increase interval exponentially (e.g., multiply by 2).",
+        "If incorrect, reset interval to initial value.",
+        "Schedule next review based on updated interval."
+      ],
+      "data": {
+        "wordID": "Unique identifier for vocabulary word",
+        "reviewInterval": "Number of days until next review",
+        "performanceScore": "Binary or scaled measure of recall success"
+      }
+    },
+    "ContentDifficultyAdaptation": {
+      "description": "Adjusts content difficulty dynamically based on user proficiency.",
+      "steps": [
+        "Collect user performance data per content type.",
+        "Calculate proficiency score (e.g., average accuracy).",
+        "Set difficulty level: easy, medium, hard based on thresholds.",
+        "Select content matching the difficulty level for subsequent sessions."
+      ],
+      "data": {
+        "userID": "Unique user identifier",
+        "contentID": "Content piece identifier",
+        "proficiencyScore": "Numeric score representing mastery"
+      }
+    },
+    "PronunciationEvaluation": {
+      "description": "Scores pronunciation accuracy by comparing phonetic features.",
+      "steps": [
+        "Transcribe user audio via external speech API.",
+        "Extract phonetic features (e.g., formants, pitch, duration).",
+        "Compare features with reference pronunciation using DTW (Dynamic Time Warping).",
+        "Calculate similarity score (0-100).",
+        "Provide feedback based on score thresholds."
+      ],
+      "data": {
+        "referencePhonemes": "Array of phonemes for target word",
+        "userPhonemes": "Array of phonemes from user speech",
+        "score": "Numerical pronunciation score"
+      }
+    },
+    "AIConversationResponseGeneration": {
+      "description": "Generates contextually relevant responses using GPT models.",
+      "steps": [
+        "Receive user prompt and dialogue history.",
+        "Preprocess input (sanitize, tokenize).",
+        "Send prompt with context to GPT API with temperature and max tokens parameters.",
+        "Receive generated response.",
+        "Post-process response for appropriateness and coherence.",
+        "Update dialogue context."
+      ],
+      "parameters": {
+        "temperature": "Controls randomness (e.g., 0.7)",
+        "maxTokens": "Maximum tokens in response"
+      }
+    },
+    "ProgressAnalytics": {
+      "description": "Calculates progress metrics and generates reports.",
+      "steps": [
+        "Aggregate data: exercise scores, pronunciation scores, conversation logs.",
+        "Compute metrics: accuracy rate, improvement rate, engagement time.",
+        "Generate visualizations: line charts, bar graphs, heatmaps.",
+        "Summarize insights: strengths, weaknesses, recommended focus areas."
+      ],
+      "data": {
+        "userID": "User identifier",
+        "activityType": "Vocabulary, grammar, pronunciation, conversation",
+        "metrics": "Numerical values for progress indicators"
+      }
+    },
+    "GamificationRulesEngine": {
+      "description": "Defines rules for awarding badges, points, and rewards.",
+      "rules": [
+        "Award badge 'Vocabulary Master' after 100 words mastered.",
+        "Add 10 points for each completed exercise.",
+        "Grant 'Conversation Star' badge after 10 successful dialogues.",
+        "Implement daily login streak rewards.",
+        "Update user profile with earned badges and points."
+      ],
+      "evaluation": "Checks activity logs against rules after each activity."
+    }
+  },
+  "data_structures": {
+    "User": {
+      "userID": "UUID",
+      "username": "String",
+      "email": "String",
+      "passwordHash": "String",
+      "profile": {
+        "name": "String",
+        "preferences": {
+          "learningGoals": "String",
+          "preferredContent": "String",
+          "notificationSettings": "Boolean"
+        }
+      },
+      "progress": {
+        "vocabScores": "Map<wordID, performanceScore>",
+        "grammarScores": "Map<exerciseID, score>",
+        "pronunciationScores": "Map<wordID, score>",
+        "conversationLogs": "List<Dialogue>"
+      },
+      "badges": "List<Badge>",
+      "points": "Integer"
+    },
+    "Content": {
+      "contentID": "UUID",
+      "title": "String",
+      "type": "Vocabulary|Grammar|Pronunciation|Conversation",
+      "difficulty": "Enum (Easy, Medium, Hard)",
+      "contentData": "Blob or JSON structure",
+      "tags": "List<String>",
+      "version": "Integer",
+      "status": "Published|Draft"
+    },
+    "Exercise": {
+      "exerciseID": "UUID",
+      "type": "Vocabulary|Grammar",
+      "contentID": "Reference to Content",
+      "questions": "List<Question>",
+      "correctAnswers": "List<Answer>",
+      "difficulty": "Enum"
+    },
+    "Dialogue": {
+      "dialogueID": "UUID",
+      "userID": "UUID",
+      "history": "List<Exchange>",
+      "context": "String"
+    },
+    "Badge": {
+      "badgeID": "UUID",
+      "name": "String",
+      "description": "String",
+      "criteria": "String",
+      "dateEarned": "Timestamp"
+    }
+  },
+  "detailed_interfaces": {
+    "User Interface": {
+      "description": "Web frontend for user interactions.",
+      "methods": [
+        "POST /api/register",
+        "POST /api/login",
+        "GET /api/content/{contentID}",
+        "POST /api/exercise/submit",
+        "POST /api/speech/recognize",
+        "POST /api/conversation",
+        "GET /api/progress",
+        "GET /api/badges"
+      ],
+      "security": "Uses OAuth 2.0 tokens, HTTPS, input validation, and CSRF protection."
+    },
+    "RESTful API Endpoints": {
+      "Authentication": {
+        "POST /api/register": "Register new user with username, email, password.",
+        "POST /api/login": "Authenticate user, return JWT token."
+      },
+      "Content Management": {
+        "GET /api/content/{contentID}": "Retrieve specific content.",
+        "POST /api/content": "Admin creates or updates content.",
+        "PUT /api/content/{contentID}": "Update content details."
+      },
+      "Exercise Submission": {
+        "POST /api/exercise/submit": "Send user responses for evaluation.",
+        "GET /api/exercise/{exerciseID}": "Fetch exercise details."
+      },
+      "Speech Recognition": {
+        "POST /api/speech/recognize": "Send audio data, receive transcribed text."
+      },
+      "Conversation": {
+        "POST /api/conversation": "Send user prompt, receive AI response."
+      },
+      "Progress & Rewards": {
+        "GET /api/progress": "Retrieve user progress metrics.",
+        "GET /api/badges": "Get earned badges."
+      }
+    },
+    "External APIs": {
+      "Speech API": "Google Cloud Speech-to-Text API, secured via API keys, handles audio transcription.",
+      "GPT API": "OpenAI GPT models, secured via API keys, used for conversation response generation."
+    },
+    "Database Interface": {
+      "Description": "PostgreSQL database with tables for users, content, exercises, dialogues, badges, and logs.",
+      "Security": "Uses parameterized queries, encryption at rest, and access controls."
+    },
+    "Admin Interface": {
+      "Description": "Web dashboard for administrators.",
+      "Functions": [
+        "Content upload/edit",
+        "System monitoring",
+        "Publishing updates",
+        "User management"
+      ],
+      "Security": "Role-based access control, audit logs."
+    },
+    "Real-time Communication": {
+      "WebSocket": "Establishes persistent connections for speech feedback, live chat, notifications.",
+      "Implementation": "Secure WebSocket connections with token authentication."
+    }
+  }
+}

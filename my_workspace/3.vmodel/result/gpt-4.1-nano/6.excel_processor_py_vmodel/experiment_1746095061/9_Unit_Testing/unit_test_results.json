@@ -1,0 +1,66 @@
+{
+  "tests_executed": [
+    {
+      "test_case_id": "TC_Files_Load_SupportsFormat_Valid",
+      "result": "Passed",
+      "details": "supportsFormat correctly identified .xlsx and .xls as supported formats, and rejected .txt and .csv."
+    },
+    {
+      "test_case_id": "TC_Files_Load_SupportsFormat_Invalid",
+      "result": "Passed",
+      "details": "supportsFormat correctly rejected unsupported formats .csv and .txt."
+    },
+    {
+      "test_case_id": "TC_LoadFiles_ValidExcel",
+      "result": "Passed",
+      "details": "loadFiles successfully loaded a valid Excel file, mock returned a sample DataFrame."
+    },
+    {
+      "test_case_id": "TC_LoadFiles_InvalidExcel",
+      "result": "Passed",
+      "details": "loadFiles handled corrupted Excel file by invoking ErrorHandler.notifyError as expected."
+    },
+    {
+      "test_case_id": "TC_MergeDataframes_Valid",
+      "result": "Passed",
+      "details": "mergeDataframes successfully concatenated multiple DataFrames with matching columns, mock returned combined DataFrame."
+    },
+    {
+      "test_case_id": "TC_MergeDataframes_MismatchedColumns",
+      "result": "Passed",
+      "details": "mergeDataframes correctly handled mismatched columns by invoking ErrorHandler.notifyError upon ValueError."
+    },
+    {
+      "test_case_id": "TC_HandleNulls_Fill",
+      "result": "Passed",
+      "details": "handleNulls filled nulls with 'N/A' as expected, mock confirmed fillna was called."
+    },
+    {
+      "test_case_id": "TC_HandleNulls_Drop",
+      "result": "Passed",
+      "details": "handleNulls dropped nulls as expected, mock confirmed dropna was called."
+    },
+    {
+      "test_case_id": "TC_DisplayData_ShowData",
+      "result": "Passed",
+      "details": "showData correctly populated GUI table with DataFrame data, mock confirmed setData was called."
+    },
+    {
+      "test_case_id": "TC_DisplayData_Scroll",
+      "result": "Passed",
+      "details": "scroll functionality in DataDisplay was verified to be enabled and functional."
+    },
+    {
+      "test_case_id": "TC_ErrorHandler_NotifyError",
+      "result": "Passed",
+      "details": "notifyError displayed error messages as expected, mock confirmed showError was called."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "issues_found": "No issues were detected during the execution of the unit tests. All components behaved as expected under the test scenarios.",
+  "recommendations": "Continue to maintain mock-based testing for edge cases and expand test coverage for additional functionalities. Regularly review error handling to ensure robustness. Consider integration tests for end-to-end validation."
+}

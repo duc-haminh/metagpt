@@ -1,0 +1,123 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC-UI-01",
+      "description": "Verify UI Controller initializes main window correctly",
+      "result": "PASS",
+      "details": "Main window created with correct title, size, and visibility"
+    },
+    {
+      "id": "TC-UI-02",
+      "description": "Verify UI Controller handles user input retrieval",
+      "result": "PASS",
+      "details": "Correct input text returned from get_user_input()"
+    },
+    {
+      "id": "TC-INPUT-01",
+      "description": "Verify empty input validation",
+      "result": "PASS",
+      "details": "Empty input correctly rejected with validation message"
+    },
+    {
+      "id": "TC-INPUT-02",
+      "description": "Verify maximum length validation",
+      "result": "PASS",
+      "details": "3000 character input correctly rejected as too long"
+    },
+    {
+      "id": "TC-INPUT-03",
+      "description": "Verify URL validation",
+      "result": "FAIL",
+      "details": "URL validation incorrectly accepts 'http://invalid.url'"
+    },
+    {
+      "id": "TC-CUSTOM-01",
+      "description": "Verify color validation",
+      "result": "PASS",
+      "details": "Invalid color values correctly rejected with appropriate error"
+    },
+    {
+      "id": "TC-CUSTOM-02",
+      "description": "Verify size validation",
+      "result": "PASS",
+      "details": "Size constrained to valid range as expected"
+    },
+    {
+      "id": "TC-GEN-01",
+      "description": "Verify basic QR code generation",
+      "result": "PASS",
+      "details": "Valid PIL.Image object returned for simple text input"
+    },
+    {
+      "id": "TC-GEN-02",
+      "description": "Verify QR code generation with custom colors",
+      "result": "PASS",
+      "details": "QR code image generated with correct custom colors"
+    },
+    {
+      "id": "TC-PREVIEW-01",
+      "description": "Verify preview generation",
+      "result": "PASS",
+      "details": "Properly sized PhotoImage object returned"
+    },
+    {
+      "id": "TC-PREVIEW-02",
+      "description": "Verify preview caching",
+      "result": "PASS",
+      "details": "Second call correctly used cached image"
+    },
+    {
+      "id": "TC-EXPORT-01",
+      "description": "Verify PNG export",
+      "result": "PASS",
+      "details": "PNG file successfully created at specified path"
+    },
+    {
+      "id": "TC-EXPORT-02",
+      "description": "Verify path validation",
+      "result": "PASS",
+      "details": "Invalid path correctly rejected"
+    },
+    {
+      "id": "TC-BATCH-01",
+      "description": "Verify CSV batch processing",
+      "result": "PASS",
+      "details": "Batch processing completed with correct success count"
+    },
+    {
+      "id": "TC-BATCH-02",
+      "description": "Verify error handling in batch processing",
+      "result": "PASS",
+      "details": "Invalid input file errors properly reported"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 15,
+    "passed": 14,
+    "failed": 1,
+    "success_rate": "93.33%"
+  },
+  "issues_found": [
+    {
+      "test_id": "TC-INPUT-03",
+      "component": "User Input Processor",
+      "description": "URL validation incorrectly accepts invalid URL format 'http://invalid.url'",
+      "severity": "Medium",
+      "impact": "May allow generation of QR codes for malformed URLs"
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "User Input Processor",
+      "action": "Update URL validation to properly check URL format",
+      "details": "Implement proper URL validation using urllib.parse or similar library to verify URL structure",
+      "priority": "High"
+    },
+    {
+      "component": "All",
+      "action": "Review all test cases for additional edge cases",
+      "details": "Consider adding tests for additional boundary conditions and error scenarios",
+      "priority": "Medium"
+    }
+  ]
+}

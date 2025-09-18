@@ -1,0 +1,64 @@
+{
+  "architecture_description": "The system follows a component-based architecture with Pygame's event loop at its core. Key components include GameEngine (main loop controller), PhysicsSystem (gravity/collisions), RenderSystem (graphics pipeline), and StateManager (game state machine). All game entities follow an entity-component-system pattern with sprite-based rendering and rect-based collision detection. The architecture separates concerns between game logic (velocity calculations, score tracking) and presentation layer (animations, UI rendering) while maintaining frame-rate independence through delta time calculations.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        -clock: pygame.time.Clock\n        -screen: Surface\n        -running: bool\n        +run()\n        -handle_events()\n    }\n    class GameStateManager {\n        -current_state: Enum\n        +transition_state()\n    }\n    class Bird {\n        -velocity: float\n        -gravity: float\n        -flap_strength: float\n        -animation_frames: list\n        +flap()\n        +update(dt)\n    }\n    class PipeSystem {\n        -pipe_group: Group\n        -scroll_speed: float\n        -gap_size: int\n        +spawn_pipe()\n        +update(dt)\n    }\n    class PhysicsSystem {\n        -gravity: float\n        -ground_level: int\n        +apply_gravity(entity)\n        +check_collisions()\n    }\n    class UIManager {\n        -score_surface: Surface\n        -font: Font\n        +draw_start_screen()\n        +draw_game_over()\n    }\n    class ScoreManager {\n        -current_score: int\n        -high_score: int\n        +increment()\n        +reset()\n    }\n    GameEngine --> GameStateManager\n    GameEngine --> PhysicsSystem\n    GameEngine --> PipeSystem\n    GameEngine --> Bird\n    GameEngine --> UIManager\n    GameEngine --> ScoreManager\n    PhysicsSystem --> Bird\n    PhysicsSystem --> PipeSystem\n    UIManager --> ScoreManager",
+  "data_flow": "1. GameEngine initializes all systems and enters main loop\n2. Input events flow from Pygame to GameStateManager\n3. State changes trigger PipeSystem spawn patterns and Bird reset\n4. PhysicsSystem receives Bird position/velocity, applies gravity\n5. PipeSystem updates pipe positions and checks passage events\n6. ScoreManager receives pipe passage events via GameEngine\n7. Collision detection results feed back to GameStateManager\n8. UIManager receives state and score data for rendering\n9. RenderSystem composites all elements using dirty rect optimization",
+  "ui_design": {
+    "start_screen": {
+      "title_logo": "Centered 128x64 sprite with scale animation",
+      "prompt": "Blinking 'PRESS SPACE' text (1Hz) using FX_FONT",
+      "background": "Parallax layers: 3 cloud layers scrolling at different speeds",
+      "color_transition": "Sky color interpolates between dawn/daylight every 5s"
+    },
+    "game_screen": {
+      "score_display": "Top-center white text with black outline (size 32)",
+      "bird": "8-frame animation cycling every 100ms during flap",
+      "pipes": "Green bodies with yellow edge highlights, spawn every 1500px",
+      "ground": "Repeating tile with dust particles on bird contact"
+    },
+    "game_over": {
+      "overlay": "Dark gradient with 50% opacity",
+      "score_panel": "Slide-in animation from top with medal display logic:\n- Bronze < 5\n- Silver < 10\n- Gold >=10",
+      "retry_button": "Pulsing button with hover effect (keyboard/mouse)"
+    }
+  },
+  "state_management": {
+    "states": [
+      "START",
+      "PLAYING",
+      "GAME_OVER"
+    ],
+    "transitions": {
+      "START\u2192PLAYING": "Space bar press",
+      "PLAYING\u2192GAME_OVER": "Collision detected",
+      "GAME_OVER\u2192START": "2-second timeout or space press"
+    },
+    "persisted_data": {
+      "HIGH_SCORE": "Stored in local file using pickle",
+      "LAST_SCORE": "Displayed in game over screen"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Core loop": "GameEngine.run()",
+      "Flap controls": "Bird.flap() via KEYDOWN event",
+      "Pipe system": "PipeSystem.spawn_pipe() with timer",
+      "Collisions": "PhysicsSystem.check_collisions()",
+      "Score": "ScoreManager.increment() on pipe passage",
+      "UI text": "UIManager using pygame.freetype"
+    },
+    "P1": {
+      "States": "GameStateManager transitions",
+      "Bird animation": "Bird.update() cycles rects from sprite sheet",
+      "Screens": "UIManager draw methods per state",
+      "Difficulty": "PipeSystem.adjust_difficulty(score)",
+      "SFX": "SoundPool class with event triggers"
+    },
+    "P2": {
+      "Parallax": "BackgroundSystem with layer speeds",
+      "Pipe skins": "Pipe constructor accepts color params",
+      "Medals": "UIManager medal logic in game_over",
+      "Highscores": "ScoreManager.save_to_file()",
+      "Web export": "Not implemented (future pygbag integration)"
+    }
+  }
+}

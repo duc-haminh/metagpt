@@ -1,0 +1,170 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify left paddle movement using W/S keys",
+      "steps": [
+        "Press the 'W' key",
+        "Observe the left paddle movement upwards",
+        "Press the 'S' key",
+        "Observe the left paddle movement downwards"
+      ],
+      "expected_result": "Left paddle moves up when 'W' is pressed and down when 'S' is pressed"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify right paddle movement using arrow keys",
+      "steps": [
+        "Press the 'Up Arrow' key",
+        "Observe the right paddle movement upwards",
+        "Press the 'Down Arrow' key",
+        "Observe the right paddle movement downwards"
+      ],
+      "expected_result": "Right paddle moves up when 'Up Arrow' is pressed and down when 'Down Arrow' is pressed"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify ball collision with paddles",
+      "steps": [
+        "Start the game",
+        "Move the left paddle to intercept the ball",
+        "Observe ball behavior upon collision"
+      ],
+      "expected_result": "Ball bounces off the paddle at an appropriate angle"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify ball collision with top and bottom walls",
+      "steps": [
+        "Start the game",
+        "Allow the ball to hit the top wall",
+        "Observe ball behavior",
+        "Allow the ball to hit the bottom wall",
+        "Observe ball behavior"
+      ],
+      "expected_result": "Ball bounces off the top and bottom walls"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify scoring system when ball passes paddle",
+      "steps": [
+        "Start the game",
+        "Allow the ball to pass the left paddle",
+        "Observe right player's score increment",
+        "Allow the ball to pass the right paddle",
+        "Observe left player's score increment"
+      ],
+      "expected_result": "Opposing player's score increases by 1 when ball passes a paddle"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify game states (start, pause, game over)",
+      "steps": [
+        "Launch the game",
+        "Verify initial state is 'start'",
+        "Start the game",
+        "Pause the game",
+        "Verify game pauses",
+        "Resume the game",
+        "Play until one player reaches winning score",
+        "Verify 'game over' state is triggered"
+      ],
+      "expected_result": "Game properly transitions between all defined states"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify ball speed increase after set number of hits",
+      "steps": [
+        "Start the game",
+        "Count the number of paddle-ball collisions",
+        "Observe ball speed after 5 consecutive hits"
+      ],
+      "expected_result": "Ball speed increases after 5 consecutive paddle-ball collisions"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify sound effects on ball-paddle collision",
+      "steps": [
+        "Start the game with sound enabled",
+        "Hit the ball with a paddle",
+        "Listen for collision sound"
+      ],
+      "expected_result": "Appropriate sound effect plays when ball hits paddle"
+    },
+    {
+      "id": "TC9",
+      "description": "Verify sound effects on scoring",
+      "steps": [
+        "Start the game with sound enabled",
+        "Allow the ball to pass a paddle",
+        "Listen for scoring sound"
+      ],
+      "expected_result": "Appropriate sound effect plays when a point is scored"
+    },
+    {
+      "id": "TC10",
+      "description": "Verify visual feedback on ball-paddle collision",
+      "steps": [
+        "Start the game",
+        "Hit the ball with a paddle",
+        "Observe for visual effects"
+      ],
+      "expected_result": "Visual feedback (e.g., particles, glow) appears when ball hits paddle"
+    }
+  ],
+  "requirements_coverage": {
+    "P0": {
+      "Implement paddle controls (W/S and arrow keys)": [
+        "TC1",
+        "TC2"
+      ],
+      "Add ball movement and collision detection (paddles, walls)": [
+        "TC3",
+        "TC4"
+      ],
+      "Display real-time scores for both players": [
+        "TC5"
+      ],
+      "Set up game states (start, pause, game over)": [
+        "TC6"
+      ]
+    },
+    "P1": {
+      "Increase ball speed after a set number of hits": [
+        "TC7"
+      ],
+      "Add sound effects for ball-paddle collision and scoring": [
+        "TC8",
+        "TC9"
+      ],
+      "Include simple visual feedback on ball hit": [
+        "TC10"
+      ]
+    }
+  },
+  "pass_criteria": {
+    "minimum_pass": "All P0 test cases must pass",
+    "full_pass": "All P0 and P1 test cases must pass",
+    "acceptance_threshold": "System must achieve full pass to be accepted"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Edge latest"
+    ],
+    "screen_resolutions": [
+      "1920x1080",
+      "1366x768",
+      "1024x768"
+    ],
+    "audio_requirements": "Sound must be enabled for sound effect tests",
+    "input_devices": "Keyboard must be available for all tests"
+  },
+  "test_data": {
+    "initial_ball_position": "Center of the playing field",
+    "initial_paddle_positions": "Vertically centered on their respective sides",
+    "initial_scores": "0-0",
+    "speed_increase_threshold": "5 consecutive paddle-ball collisions"
+  }
+}

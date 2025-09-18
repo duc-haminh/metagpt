@@ -1,0 +1,59 @@
+**1. Component Diagram (Mermaid.js Syntax):**
+
+{
+  "component_diagram": "componentDiagram\n    component GameLoop {\n        component BirdController\n        component PipeGenerator\n        component CollisionDetector\n        component ScoreManager\n        component PhysicsEngine\n        component UIRenderer\n    }\n    GameLoop --> BirdController\n    GameLoop --> PipeGenerator\n    GameLoop --> CollisionDetector\n    GameLoop --> ScoreManager\n    GameLoop --> PhysicsEngine\n    GameLoop --> UIRenderer\n    BirdController --> PhysicsEngine\n    PipeGenerator --> CollisionDetector\n    CollisionDetector --> ScoreManager\n    ScoreManager --> UIRenderer\n    PhysicsEngine --> UIRenderer"
+}
+
+
+**2. Component Interaction:**
+
+{
+  "component_interaction": "The GameLoop orchestrates all components. The BirdController processes user input (space bar) and sends velocity updates to the PhysicsEngine. The PipeGenerator spawns and scrolls pipes, sending their positions to the CollisionDetector. The PhysicsEngine calculates the bird's position and velocity, which is checked against pipes/ground by the CollisionDetector. Collision events trigger ScoreManager updates (for successful passes) or game-over state. The UIRenderer aggregates data from all components (bird position, pipes, score) to render the game. All state transitions (start/playing/game-over) are managed by the GameLoop."
+}
+
+
+**3. Data Flow:**
+
+{
+  "data_flow": {
+    "input": "Space bar press (keyboard event) → GameLoop → BirdController",
+    "physics": "BirdController → PhysicsEngine (velocity/position) → CollisionDetector",
+    "pipes": "PipeGenerator → CollisionDetector (pipe positions) & UIRenderer (visuals)",
+    "collision": "CollisionDetector → GameLoop (state change) & ScoreManager (pass detection)",
+    "rendering": "PhysicsEngine (bird position), PipeGenerator (pipes), ScoreManager (score) → UIRenderer",
+    "output": "UIRenderer → Screen (400x600px frame with all game elements)"
+  }
+}
+
+
+**4. High-Level Algorithms:**
+
+{
+  "algorithms": {
+    "GameLoop": "1. Process input 2. Update physics 3. Generate pipes 4. Check collisions 5. Update score 6. Render frame 7. Repeat at 60Hz",
+    "BirdController": "On space press: set upward velocity = -8px/frame. Limit to max 10px/frame downward.",
+    "PipeGenerator": "Every 150 frames: spawn pipe pair at x=400px with random y-gap. Scroll all pipes left at (2 + 0.1*score) px/frame.",
+    "CollisionDetector": "Check bird's bounding box against: 1) Pipe hitboxes 2) Ground (y ≥ 500px). Return boolean.",
+    "ScoreManager": "If bird passes pipe center (x_bird > x_pipe + 60px) increment score. Reset to 0 on game-over."
+  }
+}
+
+
+**5. System Interfaces:**
+
+{
+  "interfaces": {
+    "GameLoop": {
+      "inputs": "Keyboard events (space bar), Collision status",
+      "outputs": "State transitions (start/playing/game-over), Frame render commands"
+    },
+    "PhysicsEngine": {
+      "inputs": "Bird velocity (from BirdController), Gravity constant (0.4px/frame²)",
+      "outputs": "Bird position (y-coordinate), Terminal velocity enforcement"
+    },
+    "UIRenderer": {
+      "inputs": "Bird sprite + position, Pipe positions + sprites, Score value, UI elements",
+      "outputs": "Composite 400x600px RGB buffer sent to display"
+    }
+  }
+}

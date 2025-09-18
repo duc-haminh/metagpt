@@ -1,0 +1,158 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-1",
+      "description": "Verify that adding an expense through the UI updates the ExpenseManager and persists in localStorage",
+      "steps": [
+        "1. Open the Expense Tracker application in a browser.",
+        "2. Fill in the Add Expense Form with valid data (amount: 100, category: Food, date: current date, description: Lunch).",
+        "3. Click the submit button.",
+        "4. Verify the expense appears in the Expense List.",
+        "5. Check the localStorage for the new expense entry.",
+        "6. Verify the summary statistics update to reflect the new expense."
+      ],
+      "expected_result": "Expense is added to the Expense List, stored in localStorage, and summary statistics are updated."
+    },
+    {
+      "id": "TC-2",
+      "description": "Verify that editing an expense through the UI updates the ExpenseManager and persists in localStorage",
+      "steps": [
+        "1. Open the Expense Tracker application with existing expenses.",
+        "2. Click the edit button on an existing expense.",
+        "3. Modify the expense details (e.g., change amount to 150).",
+        "4. Submit the changes.",
+        "5. Verify the expense is updated in the Expense List.",
+        "6. Check the localStorage for the updated expense entry.",
+        "7. Verify the summary statistics reflect the changes."
+      ],
+      "expected_result": "Expense is updated in the Expense List, localStorage, and summary statistics."
+    },
+    {
+      "id": "TC-3",
+      "description": "Verify that deleting an expense through the UI updates the ExpenseManager and persists in localStorage",
+      "steps": [
+        "1. Open the Expense Tracker application with existing expenses.",
+        "2. Click the delete button on an existing expense.",
+        "3. Confirm the deletion in the modal dialog.",
+        "4. Verify the expense is removed from the Expense List.",
+        "5. Check the localStorage to ensure the expense is deleted.",
+        "6. Verify the summary statistics update to reflect the deletion."
+      ],
+      "expected_result": "Expense is removed from the Expense List, localStorage, and summary statistics."
+    },
+    {
+      "id": "TC-4",
+      "description": "Verify that the summary statistics are correctly calculated and displayed based on expense categories",
+      "steps": [
+        "1. Open the Expense Tracker application with multiple expenses in different categories.",
+        "2. Verify the summary section displays a pie chart or bar graph.",
+        "3. Check that the statistics accurately represent the expenses by category.",
+        "4. Add a new expense in a different category.",
+        "5. Verify the summary statistics update to include the new category."
+      ],
+      "expected_result": "Summary statistics accurately reflect expenses by category and update dynamically."
+    },
+    {
+      "id": "TC-5",
+      "description": "Verify that the application state is preserved across sessions using localStorage",
+      "steps": [
+        "1. Open the Expense Tracker application and add several expenses.",
+        "2. Close the browser tab or window.",
+        "3. Reopen the Expense Tracker application in a new session.",
+        "4. Verify all previously added expenses are displayed in the Expense List.",
+        "5. Check that the summary statistics are correctly calculated from the persisted data."
+      ],
+      "expected_result": "Expenses and summary statistics are preserved and correctly displayed after a session restart."
+    },
+    {
+      "id": "TC-6",
+      "description": "Verify responsive design on mobile and desktop devices",
+      "steps": [
+        "1. Open the Expense Tracker application on a desktop browser.",
+        "2. Verify the layout of the form, table, and summary sections.",
+        "3. Resize the browser window to simulate a mobile device.",
+        "4. Verify the form and table stack vertically and the chart resizes.",
+        "5. Test interaction with form inputs and buttons on both desktop and mobile views."
+      ],
+      "expected_result": "Application layout and interactions adapt correctly to different screen sizes."
+    }
+  ],
+  "component_coverage": {
+    "UI": [
+      "TC-1",
+      "TC-2",
+      "TC-3",
+      "TC-4",
+      "TC-5",
+      "TC-6"
+    ],
+    "ExpenseManager": [
+      "TC-1",
+      "TC-2",
+      "TC-3",
+      "TC-4",
+      "TC-5"
+    ],
+    "Expense": [
+      "TC-1",
+      "TC-2",
+      "TC-3",
+      "TC-4",
+      "TC-5"
+    ],
+    "localStorage": [
+      "TC-1",
+      "TC-2",
+      "TC-3",
+      "TC-5"
+    ]
+  },
+  "pass_criteria": {
+    "all_test_cases_executed": "All test cases must be executed without errors.",
+    "functional_requirements_met": "All functional requirements (PRD-1 to PRD-6) must be verified as working correctly.",
+    "performance": "Application must respond to user interactions within 2 seconds.",
+    "data_integrity": "Data must be consistently accurate across UI, ExpenseManager, and localStorage."
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Safari latest"
+    ],
+    "devices": [
+      "Desktop",
+      "Mobile (emulated and physical)"
+    ],
+    "os": [
+      "Windows 10",
+      "macOS latest",
+      "iOS latest",
+      "Android latest"
+    ]
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "id": "1",
+        "amount": 100,
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Lunch"
+      },
+      {
+        "id": "2",
+        "amount": 200,
+        "category": "Transportation",
+        "date": "2023-10-02",
+        "description": "Taxi"
+      },
+      {
+        "id": "3",
+        "amount": 300,
+        "category": "Hotel",
+        "date": "2023-10-03",
+        "description": "Accommodation"
+      }
+    ]
+  }
+}

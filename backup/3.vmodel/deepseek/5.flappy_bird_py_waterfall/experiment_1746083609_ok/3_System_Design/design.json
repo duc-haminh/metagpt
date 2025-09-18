@@ -1,0 +1,195 @@
+{
+  "architecture_description": "The Flappy Bird game architecture is designed using a modular approach with Pygame for rendering and event handling. The system consists of several core components: a Game class managing the main loop and state transitions, a Bird class handling player-controlled movement and physics, a PipeManager class for generating and scrolling pipes, a CollisionSystem for detecting collisions, and a UIManager for rendering all UI elements. The architecture follows an object-oriented design with clear separation of concerns, ensuring maintainability and extensibility. The game runs at 60 FPS with physics updates synchronized to the frame rate. All game objects are positioned using a 2D coordinate system with the origin at the top-left corner of the 400x600 pixel game window.",
+  "class_diagram": "classDiagram\n    class Game {\n        +screen_width: int\n        +screen_height: int\n        +clock: pygame.time.Clock\n        +running: bool\n        +current_state: GameState\n        +bird: Bird\n        +pipe_manager: PipeManager\n        +ui_manager: UIManager\n        +collision_system: CollisionSystem\n        +score: int\n        +run()\n        +handle_events()\n        +update()\n        +render()\n        +change_state()\n    }\n    \n    class Bird {\n        +x: int\n        +y: int\n        +velocity: float\n        +gravity: float\n        +flap_strength: float\n        +animation_frames: list\n        +current_frame: int\n        +update()\n        +flap()\n        +animate()\n        +get_mask()\n    }\n    \n    class PipeManager {\n        +pipes: list\n        +pipe_gap: int\n        +scroll_speed: float\n        +last_pipe: int\n        +spawn_timer: int\n        +update()\n        +generate_pipe()\n        +increase_difficulty()\n        +reset()\n    }\n    \n    class Pipe {\n        +x: int\n        +top_height: int\n        +gap_y: int\n        +passed: bool\n    }\n    \n    class CollisionSystem {\n        +check_collision(bird, pipes, ground_y): bool\n        +pixel_perfect_collision(obj1, obj2): bool\n    }\n    \n    class UIManager {\n        +font: pygame.font.Font\n        +start_screen_img: pygame.Surface\n        +game_over_img: pygame.Surface\n        +render(screen, game_state, score)\n        +draw_score()\n        +draw_start_screen()\n        +draw_game_over()\n    }\n    \n    Game --> Bird\n    Game --> PipeManager\n    Game --> UIManager\n    Game --> CollisionSystem\n    PipeManager --> Pipe",
+  "data_flow": "1. Input Handling: Pygame events are captured in the Game class's handle_events method, which routes key presses to the Bird's flap method during PLAYING state or triggers state transitions from START to PLAYING or GAME_OVER to START.\n2. Game State Updates: The main game loop calls update methods on all active components. The Bird updates its position based on velocity and gravity. The PipeManager generates new pipes at intervals and scrolls existing pipes leftward, checking for score increments when pipes pass the bird.\n3. Collision Detection: After position updates, the CollisionSystem checks for collisions between the bird and pipes/ground, triggering GAME_OVER state if detected.\n4. Rendering Pipeline: The UIManager draws the appropriate screen based on game state (start, playing, or game over), including the bird, pipes, score display, and background elements.\n5. Difficulty Scaling: The PipeManager adjusts scroll speed and gap size based on the game's score value, which is incremented as the bird passes pipe pairs.",
+  "ui_design": {
+    "Start Screen": {
+      "elements": [
+        {
+          "type": "background",
+          "description": "Blue gradient sky with optional cloud decorations covering entire 400x600 window",
+          "behavior": "Static image displayed when game_state = START"
+        },
+        {
+          "type": "title_text",
+          "description": "\"Flappy Bird\" in large, colorful letters (RGB: 255,215,0) centered at (200, 150)",
+          "font": "pygame.font.SysFont('Arial', 48, bold=True)",
+          "behavior": "Static display"
+        },
+        {
+          "type": "instruction_text",
+          "description": "\"Press SPACE to start\" in white at (200, 300)",
+          "font": "pygame.font.SysFont('Arial', 24)",
+          "behavior": "Optional blinking animation (every 0.5s)"
+        },
+        {
+          "type": "bird_preview",
+          "description": "Animated bird sprite at (200, 400) showing idle flapping animation",
+          "behavior": "Cycles through 3 animation frames at 10fps"
+        }
+      ]
+    },
+    "Playing Screen": {
+      "elements": [
+        {
+          "type": "background",
+          "description": "Scrolling sky background with parallax clouds (slower scroll than pipes)",
+          "behavior": "Continuously scrolls left at 1/3 pipe speed"
+        },
+        {
+          "type": "bird",
+          "description": "Player-controlled bird sprite at current position with flapping animation",
+          "behavior": "Position updates based on physics; animation speeds up during flap"
+        },
+        {
+          "type": "pipes",
+          "description": "Green pipe pairs (top and bottom) with gap for bird to pass through",
+          "behavior": "Scroll left at current speed; new pipes spawn every 1500ms"
+        },
+        {
+          "type": "score_display",
+          "description": "White numeric score at top-center (x:200, y:50)",
+          "font": "pygame.font.SysFont('Arial', 36, bold=True)",
+          "behavior": "Updates immediately when passing pipe center"
+        },
+        {
+          "type": "ground",
+          "description": "Brown horizontal line at y=500 with texture pattern",
+          "behavior": "Static collision element"
+        }
+      ]
+    },
+    "Game Over Screen": {
+      "elements": [
+        {
+          "type": "overlay",
+          "description": "Semi-transparent black overlay (alpha=128) covering playing field",
+          "behavior": "Appears instantly on game over"
+        },
+        {
+          "type": "game_over_text",
+          "description": "\"GAME OVER\" in red (RGB: 255,0,0) at (200, 150)",
+          "font": "pygame.font.SysFont('Arial', 48, bold=True)",
+          "behavior": "Static display"
+        },
+        {
+          "type": "score_text",
+          "description": "\"Score: X\" in white at (200, 220) where X is final score",
+          "font": "pygame.font.SysFont('Arial', 36)",
+          "behavior": "Static display"
+        },
+        {
+          "type": "restart_text",
+          "description": "\"Press SPACE to play again\" in yellow (RGB: 255,255,0) at (200, 300)",
+          "font": "pygame.font.SysFont('Arial', 24)",
+          "behavior": "Optional blinking animation (every 0.5s)"
+        }
+      ]
+    }
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "START",
+        "transitions": [
+          {
+            "trigger": "any key press",
+            "action": "Initialize game objects (reset bird position, clear pipes, zero score), transition to PLAYING"
+          }
+        ],
+        "active_components": [
+          "UIManager (start screen)",
+          "Bird (idle animation)"
+        ]
+      },
+      {
+        "name": "PLAYING",
+        "transitions": [
+          {
+            "trigger": "collision detected",
+            "action": "Transition to GAME_OVER"
+          }
+        ],
+        "active_components": [
+          "Bird",
+          "PipeManager",
+          "CollisionSystem",
+          "UIManager (game elements)"
+        ]
+      },
+      {
+        "name": "GAME_OVER",
+        "transitions": [
+          {
+            "trigger": "space key press",
+            "action": "Transition to START"
+          }
+        ],
+        "active_components": [
+          "UIManager (game over screen)"
+        ]
+      }
+    ],
+    "implementation": "The Game class maintains current_state as an enum. Each frame's handle_events and update methods check the current state to determine which logic to execute. State transitions trigger one-time initialization/cleanup operations (e.g., resetting positions on PLAYING->START)."
+  },
+  "requirements_mapping": {
+    "P0": [
+      {
+        "requirement": "Implement bird control with space bar/key press",
+        "implementation": "Bird class with flap() method called from Game.handle_events() during PLAYING state"
+      },
+      {
+        "requirement": "Create scrolling pipes from right to left",
+        "implementation": "PipeManager class with update() method that moves pipes and generate_pipe() for spawning"
+      },
+      {
+        "requirement": "Detect collisions with pipes and ground",
+        "implementation": "CollisionSystem class with check_collision() called each frame during PLAYING state"
+      },
+      {
+        "requirement": "Track and display score",
+        "implementation": "Game.score incremented in PipeManager when pipes pass bird; rendered by UIManager"
+      },
+      {
+        "requirement": "Manage game states (start, playing, game over)",
+        "implementation": "Game class state machine with enum states and transition logic"
+      }
+    ],
+    "P1": [
+      {
+        "requirement": "Add gravity physics for bird movement",
+        "implementation": "Bird.update() applies gravity (velocity += gravity) each frame"
+      },
+      {
+        "requirement": "Animate bird flapping",
+        "implementation": "Bird class maintains animation_frames and current_frame, updated in animate()"
+      },
+      {
+        "requirement": "Increase difficulty as score rises",
+        "implementation": "PipeManager.increase_difficulty() called on score increment, adjusts scroll_speed and pipe_gap"
+      },
+      {
+        "requirement": "Design colorful UI elements",
+        "implementation": "UIManager contains all visual assets with colors specified in RGB values"
+      }
+    ],
+    "P2": [
+      {
+        "requirement": "Add sound effects for flapping and collisions",
+        "implementation": "[Not implemented in core architecture] Would require SoundManager class with pygame.mixer"
+      },
+      {
+        "requirement": "Implement a high score system",
+        "implementation": "[Not implemented] Would require persistent storage of highest score between games"
+      },
+      {
+        "requirement": "Add background music",
+        "implementation": "[Not implemented] Would require SoundManager with music track looping"
+      },
+      {
+        "requirement": "Include a pause feature",
+        "implementation": "[Not implemented] Would require additional PAUSED state and input handling"
+      }
+    ]
+  }
+}

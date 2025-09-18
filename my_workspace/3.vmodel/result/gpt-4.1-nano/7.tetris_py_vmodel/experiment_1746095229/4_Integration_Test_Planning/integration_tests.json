@@ -1,0 +1,178 @@
+{
+  "test_plan": {
+    "test_cases": [
+      {
+        "id": "TC001",
+        "description": "Verify that spawning a new Tetrimino correctly updates the game state and displays the piece in the UI.",
+        "preconditions": [
+          "Game initialized",
+          "Game in start state"
+        ],
+        "steps": [
+          "Start the game",
+          "Observe the spawning of the first Tetrimino",
+          "Check the game state for active piece presence",
+          "Verify the UI displays the new piece in the playfield"
+        ],
+        "expected_result": "A new Tetrimino appears at the spawn position, game state updates accordingly, and the UI reflects the change."
+      },
+      {
+        "id": "TC002",
+        "description": "Test movement of Tetrimino and collision detection integration.",
+        "preconditions": [
+          "Active Tetrimino present in playfield"
+        ],
+        "steps": [
+          "Send move left command",
+          "Verify collision detection checks for boundary or existing blocks",
+          "If no collision, move the piece left",
+          "Repeat for move right and move down commands"
+        ],
+        "expected_result": "The Tetrimino moves appropriately if no collision is detected; movement is blocked if collision is detected."
+      },
+      {
+        "id": "TC003",
+        "description": "Validate rotation of Tetrimino and collision detection.",
+        "preconditions": [
+          "Active Tetrimino in playfield"
+        ],
+        "steps": [
+          "Send rotate command",
+          "Collision detection checks for overlaps or boundary violations",
+          "If no collision, rotate the piece",
+          "If collision, rotation is prevented"
+        ],
+        "expected_result": "Rotation occurs only when collision detection confirms no overlap; otherwise, rotation is blocked."
+      },
+      {
+        "id": "TC004",
+        "description": "Test automatic piece falling and game loop interaction with UI rendering.",
+        "preconditions": [
+          "Game in playing state"
+        ],
+        "steps": [
+          "Start game timer for automatic fall",
+          "Observe the active Tetrimino moving down at set intervals",
+          "Verify the UI updates the playfield accordingly",
+          "Ensure no desynchronization between game logic and rendering"
+        ],
+        "expected_result": "The piece falls smoothly at correct intervals, and the UI accurately reflects the game state."
+      },
+      {
+        "id": "TC005",
+        "description": "Test line clearing and score updating integration.",
+        "preconditions": [
+          "Multiple lines completed with a single move"
+        ],
+        "steps": [
+          "Complete lines to trigger line clear",
+          "Verify line clearing animation and removal of completed lines",
+          "Check score manager updates score based on cleared lines",
+          "Ensure UI displays updated score and level"
+        ],
+        "expected_result": "Lines are cleared with animation, score increases appropriately, and UI reflects new score and level."
+      },
+      {
+        "id": "TC006",
+        "description": "Verify game over condition when new piece cannot spawn.",
+        "preconditions": [
+          "Blocked spawn position due to existing blocks"
+        ],
+        "steps": [
+          "Attempt to spawn a new Tetrimino",
+          "Check collision detection during spawn",
+          "If collision occurs at spawn, trigger game over state",
+          "Verify UI displays game over screen"
+        ],
+        "expected_result": "Game over is correctly triggered, and UI shows game over message with final score."
+      },
+      {
+        "id": "TC007",
+        "description": "Test hold piece functionality and its interaction with the game state.",
+        "preconditions": [
+          "Active Tetrimino in play"
+        ],
+        "steps": [
+          "Press hold button",
+          "Verify current piece is stored in hold area",
+          "Spawn next piece",
+          "Verify hold area updates with held piece",
+          "Test swapping hold and active piece"
+        ],
+        "expected_result": "Hold functionality works correctly, swapping and storing pieces as intended."
+      },
+      {
+        "id": "TC008",
+        "description": "Test pause and resume functionality and their effect on game loop and UI.",
+        "preconditions": [
+          "Game in playing state"
+        ],
+        "steps": [
+          "Press pause button",
+          "Verify game loop halts, animations pause, and UI shows pause overlay",
+          "Press resume button",
+          "Verify game resumes, game loop continues, and UI updates accordingly"
+        ],
+        "expected_result": "Game pauses and resumes correctly, with UI reflecting current state."
+      }
+    ],
+    "component_coverage": {
+      "Tetrimino generator": [
+        "TC001",
+        "TC007"
+      ],
+      "Movement controller": [
+        "TC002",
+        "TC003"
+      ],
+      "Collision detector": [
+        "TC002",
+        "TC006"
+      ],
+      "Line clearer": [
+        "TC005"
+      ],
+      "Score manager": [
+        "TC005"
+      ],
+      "Game loop": [
+        "TC004",
+        "TC006",
+        "TC007",
+        "TC008"
+      ],
+      "UI renderer": [
+        "TC001",
+        "TC004",
+        "TC005",
+        "TC006",
+        "TC008"
+      ],
+      "Level manager": [
+        "TC005"
+      ]
+    },
+    "pass_criteria": "All test cases execute successfully with expected results, indicating proper integration of components. No critical bugs or synchronization issues are present. The system maintains consistent game state and UI updates across interactions.",
+    "test_environment": {
+      "hardware": "Standard PC or laptop with minimum 8GB RAM, dedicated graphics card recommended",
+      "software": "Python environment with Pygame installed, latest stable release",
+      "operating_system": "Windows 10/11, macOS, or Linux",
+      "additional_tools": "Debugging tools, logging enabled, screen recording for UI verification"
+    },
+    "test_data": {
+      "initial_game_state": "New game with empty grid",
+      "test_pieces": [
+        "I",
+        "O",
+        "T",
+        "S",
+        "Z",
+        "J",
+        "L"
+      ],
+      "test_sequences": "Sequences designed to trigger line clears, hold swaps, and game over conditions",
+      "score_thresholds": "Various scores to verify scoring logic",
+      "timing_parameters": "Intervals for automatic fall set according to level"
+    }
+  }
+}

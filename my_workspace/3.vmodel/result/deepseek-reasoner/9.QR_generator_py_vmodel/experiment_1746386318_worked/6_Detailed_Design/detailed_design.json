@@ -1,0 +1,307 @@
+{
+  "component_specs": {
+    "UI_Controller": {
+      "purpose": "Orchestrates GUI components and user interactions",
+      "functions": [
+        "Event handling for user actions (clicks/input changes)",
+        "Coordinate validation feedback through Input_Validator",
+        "Manage preview refresh throttling",
+        "Handle export dialog triggering"
+      ],
+      "dependencies": [
+        "User_Input_Processor",
+        "Preview_Handler",
+        "File_Exporter"
+      ],
+      "tech_specs": {
+        "refresh_rate": "500ms debounce",
+        "error_handling": "Visual indicators for invalid fields"
+      }
+    },
+    "QR_Code_Generator_Core": {
+      "purpose": "Core QR generation engine",
+      "functions": [
+        "Matrix generation with optimal version selection",
+        "Error correction level management",
+        "Base image rendering"
+      ],
+      "dependencies": [
+        "qrcode>=7.4",
+        "Pillow>=9.0"
+      ],
+      "tech_specs": {
+        "default_size": "300x300 pixels",
+        "version_range": "1-40",
+        "error_levels": [
+          "L (7%)",
+          "M (15%)",
+          "Q (25%)",
+          "H (30%)"
+        ]
+      }
+    },
+    "Customization_Manager": {
+      "purpose": "Handle visual customization of QR codes",
+      "functions": [
+        "Color replacement (foreground/background)",
+        "Size adjustment with aspect ratio preservation",
+        "Anti-aliasing for resized images",
+        "SVG path generation"
+      ],
+      "dependencies": [
+        "Pillow>=9.0",
+        "svgwrite>=1.4"
+      ],
+      "tech_specs": {
+        "color_modes": [
+          "RGB",
+          "RGBA"
+        ],
+        "resize_method": "LANCZOS resampling",
+        "svg_precision": "3 decimal places"
+      }
+    },
+    "Batch_Processor": {
+      "purpose": "Handle bulk QR generation from CSV",
+      "functions": [
+        "CSV validation and parsing",
+        "Parallel task execution",
+        "Progress tracking",
+        "Error aggregation"
+      ],
+      "dependencies": [
+        "concurrent.futures",
+        "csv"
+      ],
+      "tech_specs": {
+        "max_threads": "CPU cores * 2",
+        "batch_size": "1000 rows",
+        "csv_requirements": [
+          "data_column",
+          "output_filename"
+        ]
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "qr_matrix_generation": {
+      "steps": [
+        "Calculate required data capacity using version table",
+        "Auto-scale version if input exceeds capacity",
+        "Instantiate qrcode.QRCode(version=ver, error_correction=level)",
+        "Add data using add_data() with optimal segmentation",
+        "Call make(fit=True) for automatic sizing",
+        "Convert to 0/1 matrix using modules attribute"
+      ],
+      "error_handling": "Fallback to next higher version on overflow"
+    },
+    "dynamic_resizing": {
+      "steps": [
+        "Calculate target dimensions maintaining 1:1 ratio",
+        "Create new Image object with target size",
+        "Paste resized QR using resize((w,h), LANCZOS)",
+        "Apply sharpening filter for edge clarity",
+        "For SVG: recalculate viewBox and path scales"
+      ],
+      "constraints": "Minimum 200px, maximum 1000px"
+    },
+    "batch_processing": {
+      "steps": [
+        "Validate CSV header: ['data', 'filename', 'size?', 'colors?']",
+        "Create ThreadPoolExecutor with max_workers",
+        "Submit tasks with context: (row_data, output_dir, format)",
+        "Collect results via Future objects",
+        "Atomic increment progress counter",
+        "Aggregate errors in thread-safe queue"
+      ],
+      "optimizations": "Re-use QR generator instances per thread"
+    }
+  },
+  "data_structures": {
+    "QRGenerationParams": {
+      "fields": {
+        "data": {
+          "type": "str",
+          "constraints": "1-500 ASCII chars"
+        },
+        "version": {
+          "type": "int",
+          "range": "1-40"
+        },
+        "error_correction": {
+          "type": "str",
+          "options": [
+            "L",
+            "M",
+            "Q",
+            "H"
+          ]
+        },
+        "fg_color": {
+          "type": "str",
+          "format": "#RRGGBB"
+        },
+        "bg_color": {
+          "type": "str",
+          "format": "#RRGGBB(AA)"
+        },
+        "output_size": {
+          "type": "int",
+          "range": "200-1000"
+        }
+      }
+    },
+    "BatchJobConfig": {
+      "fields": {
+        "input_path": {
+          "type": "str",
+          "constraints": "CSV file exists"
+        },
+        "output_dir": {
+          "type": "str",
+          "constraints": "Writable directory"
+        },
+        "format_settings": {
+          "type": "dict",
+          "keys": [
+            "format",
+            "dpi",
+            "quality"
+          ]
+        },
+        "concurrency": {
+          "type": "int",
+          "default": "cpu_count * 2"
+        }
+      }
+    },
+    "ErrorReport": {
+      "fields": {
+        "timestamp": {
+          "type": "datetime"
+        },
+        "error_type": {
+          "type": "str",
+          "categories": [
+            "validation",
+            "generation",
+            "io"
+          ]
+        },
+        "message": {
+          "type": "str"
+        },
+        "context": {
+          "type": "dict",
+          "keys": [
+            "input_data",
+            "stack_trace"
+          ]
+        }
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "QR_Generation_API": {
+      "generate_qr": {
+        "params": {
+          "data": {
+            "type": "str",
+            "required": true
+          },
+          "version": {
+            "type": "int",
+            "default": "auto"
+          },
+          "error_correction": {
+            "type": "str",
+            "default": "M"
+          }
+        },
+        "returns": {
+          "type": "PIL.Image.Image"
+        },
+        "errors": [
+          "DataOverflowError",
+          "InvalidVersionError"
+        ]
+      }
+    },
+    "File_Export_API": {
+      "export_image": {
+        "params": {
+          "image": {
+            "type": "PIL.Image/svgwrite.Drawing",
+            "required": true
+          },
+          "format": {
+            "type": "str",
+            "options": [
+              "PNG",
+              "JPG",
+              "SVG"
+            ]
+          },
+          "params": {
+            "dpi": {
+              "type": "int",
+              "default": 72
+            },
+            "quality": {
+              "type": "int",
+              "default": 85
+            },
+            "compress": {
+              "type": "bool",
+              "default": true
+            }
+          }
+        },
+        "returns": {
+          "type": "bytes"
+        },
+        "errors": [
+          "UnsupportedFormatError",
+          "PathPermissionError"
+        ]
+      }
+    },
+    "Batch_Processing_API": {
+      "start_batch": {
+        "params": {
+          "config": {
+            "type": "BatchJobConfig",
+            "required": true
+          }
+        },
+        "returns": {
+          "type": "str",
+          "description": "Job ID"
+        },
+        "errors": [
+          "InvalidCSVError",
+          "ResourceExhaustedError"
+        ]
+      }
+    },
+    "Preview_Handler": {
+      "update_preview": {
+        "params": {
+          "image_data": {
+            "type": "bytes",
+            "format": "base64 PNG"
+          },
+          "zoom_level": {
+            "type": "float",
+            "default": 1.0
+          }
+        },
+        "operations": [
+          "Scale image",
+          "Apply grid overlay",
+          "Color correction"
+        ]
+      }
+    }
+  }
+}

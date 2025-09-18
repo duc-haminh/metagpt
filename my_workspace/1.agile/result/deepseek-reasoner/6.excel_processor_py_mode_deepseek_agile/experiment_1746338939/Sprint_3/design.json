@@ -1,0 +1,92 @@
+{
+  "architecture_description": "The architecture follows a Model-View-Controller pattern with PySimpleGUI handling the UI (View), pandas managing Excel operations (Model), and MainApp coordinating interactions (Controller). For merging functionality: ExcelMerger class orchestrates DataFrame concatenation after ExcelReader loads files, with NullHandler preprocessing data. UI components trigger merge workflows while maintaining separation between data processing and presentation.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(path: str) -> DataFrame",
+        "get_sheet_names() -> List[str]",
+        "get_data(sheet_name: str) -> DataFrame"
+      ],
+      "role_in_merging": "Loads individual files into pandas DataFrames for merging"
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(dataframes: List[DataFrame], strategy: str) -> DataFrame",
+        "save_merged_file(output_path: str, merged_df: DataFrame)"
+      ],
+      "merge_implementation": "Uses pandas.concat() with axis=0 for vertical stacking",
+      "format_support": "Handles .xlsx via openpyxl engine, .xls via xlrd"
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(df: DataFrame) -> DataFrame",
+        "skip_nulls(df: DataFrame) -> DataFrame"
+      ],
+      "merging_integration": "Applied pre-merge via ExcelMerger's strategy parameter"
+    },
+    "MainApp": {
+      "merging_responsibilities": [
+        "Collects selected file paths from UI",
+        "Coordinates ExcelReader->NullHandler->ExcelMerger workflow",
+        "Updates UI with merge progress/results"
+      ]
+    }
+  },
+  "data_flow": {
+    "merging_workflow": [
+      "1. User selects files via UI buttons",
+      "2. MainApp triggers ExcelReader.read_file() for each path",
+      "3. NullHandler processes individual DataFrames based on UI selection",
+      "4. ExcelMerger.merge_files() combines preprocessed DataFrames",
+      "5. Merged DataFrame displayed in scrollable table",
+      "6. save_merged_file() invoked on user save action"
+    ],
+    "data_formats": "All internal operations use pandas DataFrames, converting from/to Excel formats only during I/O"
+  },
+  "library_dependencies": {
+    "PySimpleGUI": "Handles file dialogs, table display, and event loop",
+    "pandas": "Primary data structure (DataFrame) and Excel I/O (read_excel/to_excel)",
+    "openpyxl": ".xlsx read/write support",
+    "xlrd": ".xls read support"
+  },
+  "main_loop": {
+    "merging_events": {
+      "MergeButton": [
+        "Validate minimum 2 files selected",
+        "Show progress bar during merging",
+        "Update table display with merged data",
+        "Set status bar: 'Merged X files (Y rows total)'"
+      ],
+      "PreviewButton": "Display first 100 rows of selected file using ExcelReader",
+      "NullHandlingChange": "Re-process loaded DataFrames with new strategy"
+    },
+    "error_handling": [
+      "Catch pandas.errors.ParserError during read",
+      "Handle merge conflicts via suffix-added column names"
+    ]
+  },
+  "state_management": {
+    "merge_relevant_state": {
+      "selected_files": "List of (path, DataFrame) tuples",
+      "current_merge_strategy": "'concat' (only supported method)",
+      "null_handling_mode": "'replace' or 'skip'",
+      "merged_data": "Last successful merge result DataFrame"
+    },
+    "persistence": "No disk storage - all state kept in memory"
+  },
+  "requirements_mapping": {
+    "P1.MergeFunctionality": [
+      "ExcelMerger class implementation",
+      "MainApp merge workflow coordination",
+      "UI Merge button binding"
+    ],
+    "P2.SupportFormats": [
+      "ExcelReader uses engine='auto' with pandas",
+      "xlrd/openpyxl dependency management"
+    ],
+    "UI.merge_preview": [
+      "Scrollable table updates post-merge",
+      "Preview shows partial merged data"
+    ]
+  }
+}

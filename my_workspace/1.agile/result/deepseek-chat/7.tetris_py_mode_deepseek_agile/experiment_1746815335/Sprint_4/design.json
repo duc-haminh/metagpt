@@ -1,0 +1,276 @@
+{
+  "architecture_description": "The architecture follows a component-based design with clear separation of concerns. The GameManager orchestrates the game flow, managing states and coordinating between the GameBoard (which handles grid operations and Tetrimino placement) and the Tetrimino class (which manages individual piece states). Pygame handles rendering and input, with the game loop processing events and updating game state at 60 FPS. UI elements are managed by the GameManager with dedicated methods for rendering buttons, score displays, and previews.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing the piece's shape",
+        "color": "RGB tuple for rendering",
+        "position": "(x,y) grid coordinates",
+        "rotation": "Current rotation state (0-3)"
+      },
+      "methods": [
+        "rotate()",
+        "move(dx, dy)",
+        "draw(surface)"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing occupied cells",
+        "width": "Grid width in cells (default 10)",
+        "height": "Grid height in cells (default 20)",
+        "current_piece": "Active Tetrimino object"
+      },
+      "methods": [
+        "valid_position(piece)",
+        "merge_piece(piece)",
+        "clear_lines()",
+        "draw(surface)"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current player score",
+        "level": "Current game level",
+        "game_state": "Enum (MENU, PLAYING, PAUSED, GAME_OVER)",
+        "next_piece": "Next Tetrimino to spawn"
+      },
+      "methods": [
+        "handle_input(event)",
+        "update()",
+        "draw_ui(surface)",
+        "spawn_piece()"
+      ]
+    }
+  },
+  "data_flow": {
+    "input": "Pygame events \u2192 GameManager.handle_input() \u2192 Tetrimino movement/rotation",
+    "game_update": "GameManager.update() \u2192 GameBoard operations \u2192 Score/level updates",
+    "rendering": "GameManager coordinates GameBoard.draw() and Tetrimino.draw() with UI elements"
+  },
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "event_handling": {
+      "keyboard": {
+        "left": "K_LEFT",
+        "right": "K_RIGHT",
+        "rotate": "K_UP",
+        "drop": "K_SPACE",
+        "pause": "K_p"
+      },
+      "mouse": "Button click detection for UI buttons"
+    },
+    "initialization": [
+      "pygame.init()",
+      "screen = pygame.display.set_mode((800, 600))",
+      "clock = pygame.time.Clock()"
+    ]
+  },
+  "game_loop": {
+    "structure": [
+      "Process input events",
+      "Handle state transitions",
+      "Update game logic (movement, collisions)",
+      "Check for line clears",
+      "Update score/level",
+      "Render all components"
+    ],
+    "controls_handling": {
+      "movement": "Arrow keys trigger position checks via GameBoard.valid_position()",
+      "rotation": "Up arrow triggers rotation check with wall kick",
+      "soft_drop": "Down arrow accelerates falling",
+      "hard_drop": "Space bar instantly places piece"
+    },
+    "collision_detection": "GameBoard.valid_position() checks against grid boundaries and occupied cells",
+    "line_clearing": "GameBoard.clear_lines() scans rows, removes complete lines, and shifts above rows down"
+  },
+  "state_management": {
+    "states": {
+      "MENU": "Displays start button and title",
+      "PLAYING": "Active gameplay with pause button",
+      "PAUSED": "Freezes game with resume button",
+      "GAME_OVER": "Shows score and reset button"
+    },
+    "transitions": {
+      "MENU \u2192 PLAYING": "Start button click",
+      "PLAYING \u2192 PAUSED": "Pause button or 'P' key",
+      "PAUSED \u2192 PLAYING": "Resume button or 'P' key",
+      "PLAYING \u2192 GAME_OVER": "Piece spawn collision",
+      "GAME_OVER \u2192 MENU": "Reset button click"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Tetrimino movement": "Tetrimino class + GameBoard collision checks",
+      "Rotation": "Tetrimino.rotate() with wall kick logic",
+      "Line clearing": "GameBoard.clear_lines()",
+      "Scoring": "GameManager updates score during line clears"
+    },
+    "P1": {
+      "Game states": "GameManager.state with transition logic",
+      "Next piece preview": "GameManager.next_piece with dedicated UI rendering"
+    },
+    "P2": {
+      "UI polish": "GameManager.draw_ui() with styled buttons and animations",
+      "Visual feedback": "Piece ghosting, line clear effects"
+    }
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        255
+      ]
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        255,
+        0
+      ]
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        128,
+        0,
+        128
+      ]
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        165,
+        0
+      ]
+    },
+    "J": {
+      "shape": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        0,
+        255
+      ]
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        0
+      ]
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        0,
+        0
+      ]
+    }
+  },
+  "scoring_system": {
+    "Single": 100,
+    "Double": 300,
+    "Triple": 500,
+    "Tetris": 800,
+    "level_multiplier": "Score \u00d7 current level",
+    "soft_drop": 1,
+    "hard_drop": 2
+  },
+  "ui_polish": {
+    "visual_feedback": {
+      "piece_ghosting": "Semi-transparent preview of drop position",
+      "line_clear": "Brief highlight animation before removal",
+      "piece_lock": "Small delay with visual cue when piece lands"
+    },
+    "button_states": {
+      "normal": "Base color with subtle gradient",
+      "hover": "Lighter tint with glow effect",
+      "active": "Darker tint with pressed appearance"
+    },
+    "typography": {
+      "score_display": "Large, bold monospace font with outline",
+      "buttons": "Clean sans-serif with good contrast"
+    }
+  }
+}

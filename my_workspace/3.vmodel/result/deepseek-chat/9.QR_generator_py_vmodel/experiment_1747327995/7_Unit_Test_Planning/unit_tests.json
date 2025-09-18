@@ -1,0 +1,234 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-UI-01",
+      "description": "Verify UI Controller initializes main window correctly",
+      "component": "UI Controller",
+      "steps": [
+        "Initialize UI Controller",
+        "Check main window properties (title, size, visibility)"
+      ],
+      "expected_result": "Main window created with correct properties"
+    },
+    {
+      "id": "TC-UI-02",
+      "description": "Verify UI Controller handles user input retrieval",
+      "component": "UI Controller",
+      "steps": [
+        "Set test input in UI field",
+        "Call get_user_input()"
+      ],
+      "expected_result": "Correct input text returned"
+    },
+    {
+      "id": "TC-INPUT-01",
+      "description": "Verify empty input validation",
+      "component": "User Input Processor",
+      "steps": [
+        "Call validate_input() with empty string"
+      ],
+      "expected_result": "{'valid': false, 'message': 'Input cannot be empty'}"
+    },
+    {
+      "id": "TC-INPUT-02",
+      "description": "Verify maximum length validation",
+      "component": "User Input Processor",
+      "steps": [
+        "Call validate_input() with 3000 character string"
+      ],
+      "expected_result": "{'valid': false, 'message': 'Input too long for QR code'}"
+    },
+    {
+      "id": "TC-INPUT-03",
+      "description": "Verify URL validation",
+      "component": "User Input Processor",
+      "steps": [
+        "Call validate_input() with 'http://invalid.url'"
+      ],
+      "expected_result": "{'valid': false, 'message': 'Invalid URL format'}"
+    },
+    {
+      "id": "TC-CUSTOM-01",
+      "description": "Verify color validation",
+      "component": "Customization Manager",
+      "steps": [
+        "Call set_colors() with invalid color values"
+      ],
+      "expected_result": "Invalid colors rejected with appropriate error"
+    },
+    {
+      "id": "TC-CUSTOM-02",
+      "description": "Verify size validation",
+      "component": "Customization Manager",
+      "steps": [
+        "Call set_size() with values below minimum and above maximum"
+      ],
+      "expected_result": "Size constrained to valid range"
+    },
+    {
+      "id": "TC-GEN-01",
+      "description": "Verify basic QR code generation",
+      "component": "QR Code Generator Core",
+      "steps": [
+        "Call generate_qr() with simple text input"
+      ],
+      "expected_result": "Valid PIL.Image object returned"
+    },
+    {
+      "id": "TC-GEN-02",
+      "description": "Verify QR code generation with custom colors",
+      "component": "QR Code Generator Core",
+      "steps": [
+        "Call generate_qr() with custom fill and background colors"
+      ],
+      "expected_result": "QR code image with correct colors"
+    },
+    {
+      "id": "TC-PREVIEW-01",
+      "description": "Verify preview generation",
+      "component": "Preview Handler",
+      "steps": [
+        "Call generate_preview() with test image",
+        "Check output dimensions"
+      ],
+      "expected_result": "Properly sized PhotoImage object returned"
+    },
+    {
+      "id": "TC-PREVIEW-02",
+      "description": "Verify preview caching",
+      "component": "Preview Handler",
+      "steps": [
+        "Call generate_preview() twice with same parameters",
+        "Verify second call uses cache"
+      ],
+      "expected_result": "Second call returns cached image"
+    },
+    {
+      "id": "TC-EXPORT-01",
+      "description": "Verify PNG export",
+      "component": "File Exporter",
+      "steps": [
+        "Call export_image() with PNG format",
+        "Verify file creation"
+      ],
+      "expected_result": "{'success': true, 'file_path': '...'}"
+    },
+    {
+      "id": "TC-EXPORT-02",
+      "description": "Verify path validation",
+      "component": "File Exporter",
+      "steps": [
+        "Call validate_path() with invalid path"
+      ],
+      "expected_result": "Invalid path rejected"
+    },
+    {
+      "id": "TC-BATCH-01",
+      "description": "Verify CSV batch processing",
+      "component": "Batch Processor",
+      "steps": [
+        "Call process_batch() with test CSV file",
+        "Verify output files"
+      ],
+      "expected_result": "{'total': X, 'success': X, 'errors': []}"
+    },
+    {
+      "id": "TC-BATCH-02",
+      "description": "Verify error handling in batch processing",
+      "component": "Batch Processor",
+      "steps": [
+        "Call process_batch() with invalid input file",
+        "Verify error reporting"
+      ],
+      "expected_result": "Errors properly reported in result structure"
+    }
+  ],
+  "component_coverage": {
+    "UI Controller": [
+      "TC-UI-01",
+      "TC-UI-02"
+    ],
+    "User Input Processor": [
+      "TC-INPUT-01",
+      "TC-INPUT-02",
+      "TC-INPUT-03"
+    ],
+    "Customization Manager": [
+      "TC-CUSTOM-01",
+      "TC-CUSTOM-02"
+    ],
+    "QR Code Generator Core": [
+      "TC-GEN-01",
+      "TC-GEN-02"
+    ],
+    "Preview Handler": [
+      "TC-PREVIEW-01",
+      "TC-PREVIEW-02"
+    ],
+    "File Exporter": [
+      "TC-EXPORT-01",
+      "TC-EXPORT-02"
+    ],
+    "Batch Processor": [
+      "TC-BATCH-01",
+      "TC-BATCH-02"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_coverage": "All components must have at least 2 test cases",
+    "success_rate": "100% of test cases must pass",
+    "validation": "All input validation cases must be covered",
+    "error_handling": "All error conditions must be tested",
+    "performance": "QR generation tests must complete within 500ms per code"
+  },
+  "test_environment": {
+    "python_version": "3.8+",
+    "dependencies": [
+      "qrcode==7.3.1",
+      "Pillow==9.0.1",
+      "svgwrite==1.4.1",
+      "pytest==7.0.1"
+    ],
+    "hardware": {
+      "minimum": "2GHz CPU, 4GB RAM",
+      "recommended": "2.5GHz+ CPU, 8GB RAM"
+    },
+    "os": "Windows 10, macOS 10.15+, Linux (Ubuntu 20.04+)"
+  },
+  "test_data": {
+    "valid_inputs": [
+      "Simple text",
+      "https://valid.url",
+      "Alphanumeric with spaces",
+      "Special characters: !@#$%^&*()"
+    ],
+    "invalid_inputs": [
+      "",
+      "3000+ character string",
+      "http://invalid.url",
+      "Non-UTF8 characters"
+    ],
+    "color_values": {
+      "valid": [
+        "#000000",
+        "rgb(255,255,255)",
+        "red"
+      ],
+      "invalid": [
+        "#zzzzzz",
+        "rgb(300,300,300)",
+        "notacolor"
+      ]
+    },
+    "batch_files": {
+      "valid_csv": "test_data/valid.csv",
+      "valid_json": "test_data/valid.json",
+      "invalid_csv": "test_data/invalid.csv",
+      "invalid_json": "test_data/invalid.json"
+    },
+    "export_paths": {
+      "valid": "/tmp/qrcode_test_output",
+      "invalid": "/nonexistent/path"
+    }
+  }
+}

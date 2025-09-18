@@ -1,0 +1,52 @@
+{
+  "architecture_description": "The Space Invaders game is built using a modular architecture with HTML for structure, CSS for styling, and JavaScript for game logic. The game follows an object-oriented design with key classes representing the player, aliens, bullets, bunkers, and game states. The main game loop handles rendering, input processing, and collision detection. The architecture ensures separation of concerns, with distinct modules for game entities, UI, and state management. The game leverages the Canvas API for smooth rendering and performance optimization.",
+  "class_diagram": "classDiagram\n    class Game {\n        -canvas: HTMLCanvasElement\n        -ctx: CanvasRenderingContext2D\n        -player: Player\n        -aliens: Alien[]\n        -bullets: Bullet[]\n        -bunkers: Bunker[]\n        -ufo: UFO\n        -score: number\n        -lives: number\n        -level: number\n        -state: GameState\n        +start()\n        +pause()\n        +resume()\n        +gameOver()\n        +update()\n        +render()\n    }\n    class Player {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        +moveLeft()\n        +moveRight()\n        +shoot(): Bullet\n    }\n    class Alien {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        -points: number\n        +move()\n        +shoot(): Bullet\n    }\n    class Bullet {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        -isPlayerBullet: boolean\n        +update()\n    }\n    class Bunker {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -health: number\n    }\n    class UFO {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        -points: number\n        +move()\n    }\n    class GameState {\n        -currentState: string\n        +setState(state: string)\n        +getState(): string\n    }\n    Game --> Player\n    Game --> Alien\n    Game --> Bullet\n    Game --> Bunker\n    Game --> UFO\n    Game --> GameState",
+  "data_flow": "1. User input (keyboard or touch) is captured by the Game class and passed to the Player for movement or shooting.\n2. The Game class updates the positions of all entities (Player, Aliens, Bullets, UFO) in the update() method.\n3. Collision detection is performed between Bullets and Aliens, Bullets and Bunkers, Bullets and Player, and Player and Aliens.\n4. When a collision is detected, the Game class updates the score, lives, and entity states accordingly.\n5. The render() method draws all entities on the canvas based on their current states.\n6. Game state transitions (start, pause, game over) are managed by the GameState class and trigger corresponding UI updates.\n7. The UFO appears at random intervals, moves across the screen, and awards bonus points if hit by a player bullet.",
+  "ui_design": {
+    "Game Screen": {
+      "Background": "Black canvas representing space.",
+      "Player Ship": "Positioned at the bottom center, moves horizontally with arrow keys or touch controls.",
+      "Aliens": "Arranged in rows at the top, move side-to-side and descend over time.",
+      "Bunkers": "Positioned between player and aliens, provide cover but degrade when hit.",
+      "Score Display": "Top-left corner, updates in real-time as player earns points.",
+      "Lives Display": "Top-right corner, shows remaining lives as ship icons.",
+      "UFO": "Appears randomly at the top, moves quickly horizontally, awards bonus points."
+    },
+    "Controls": {
+      "Keyboard": "Left/Right arrows for movement, Spacebar for shooting.",
+      "Touch": "On-screen buttons for left/right movement and shooting on mobile devices."
+    },
+    "Game States": {
+      "Start Screen": "Displays game title, 'Play' button, and instructions.",
+      "Pause Screen": "Overlay with 'Resume' and 'Quit' buttons when game is paused.",
+      "Game Over Screen": "Displays final score and 'Play Again' button."
+    }
+  },
+  "state_management": {
+    "Start": "Initial state with start screen visible. Transitions to 'Playing' when 'Play' is clicked.",
+    "Playing": "Main game state where all entities are active and responsive to input. Can transition to 'Paused' or 'GameOver'.",
+    "Paused": "Game loop is halted, overlay menu is shown. Can resume to 'Playing' or quit to 'Start'.",
+    "GameOver": "Final state when player loses all lives. Shows final score and option to restart, transitioning back to 'Start'."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Player ship controlled by arrow keys or touch": "Implemented in Player class with moveLeft() and moveRight() methods.",
+      "Rows of alien invaders that move side-to-side and descend": "Alien class handles movement patterns, managed by Game class.",
+      "Player can shoot bullets to destroy aliens": "Player.shoot() creates Bullet instances, collision detection in Game class.",
+      "Aliens shoot back at random intervals": "Alien.shoot() method called randomly during game updates.",
+      "Score tracking": "Game class maintains score, updated on alien hits.",
+      "Lives system (typically 3 lives)": "Game class tracks lives, decrements on player hit.",
+      "Game states (start, pause, game over)": "GameState class manages transitions between all states."
+    },
+    "P1": {
+      "Bunkers that provide cover but can be destroyed": "Bunker class with health property, rendered and checked in Game class.",
+      "Increasing difficulty as levels progress": "Game.level increases speed and firing rate of aliens.",
+      "UFO that appears occasionally for bonus points": "UFO class with random appearance and movement, bonus points on hit."
+    },
+    "P2": {
+      "High score saving and display": "Local storage used to persist high scores (not shown in class diagram).",
+      "Sound effects for shooting, explosions, and other events": "Audio elements triggered during game events (not shown in class diagram).",
+      "Visual effects for explosions and other game events": "Particle effects or animations on collisions (not shown in class diagram)."
+    }
+  }
+}

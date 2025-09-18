@@ -1,0 +1,139 @@
+{
+  "architecture_description": "The architecture for the Flappy Bird Clone is designed around a central GameManager class that orchestrates game states, score tracking, and difficulty progression. The Bird and Pipe classes handle their respective game elements' physics and rendering. The system uses Pygame's event loop for input handling and frame updates, with collision detection and scoring managed during the game loop. Game states (menu, playing, game over) control what is rendered and how input is processed.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "velocity": "float",
+        "gravity": "float",
+        "flap_strength": "float"
+      },
+      "methods": [
+        "flap()",
+        "update_position()",
+        "check_collision()"
+      ]
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "gap_height": "int",
+        "pipe_width": "int",
+        "scroll_speed": "float"
+      },
+      "methods": [
+        "update_position()",
+        "is_off_screen()",
+        "render()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "game_state": "enum(MENU, PLAYING, GAME_OVER)",
+        "difficulty_level": "int",
+        "high_score": "int"
+      },
+      "methods": [
+        "update_score()",
+        "increase_difficulty()",
+        "reset_game()",
+        "change_state()"
+      ]
+    }
+  },
+  "data_flow": {
+    "input_handling": "Player input (space/mouse) triggers Bird.flap() during PLAYING state",
+    "collision_detection": "Bird.check_collision() checks against pipes and ground, triggers GameManager.change_state(GAME_OVER) if collision",
+    "scoring": "When Pipe.is_off_screen() and pipe hasn't been scored, GameManager.update_score() increments score",
+    "state_changes": "GameManager handles transitions between states based on player input and game events"
+  },
+  "pygame_setup": {
+    "window_size": {
+      "width": 400,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": {
+      "keydown": "Space bar triggers flap in PLAYING state or starts game in MENU/GAME_OVER",
+      "mouseclick": "Same functionality as space bar",
+      "quit": "Handles window close event"
+    }
+  },
+  "game_loop": {
+    "event_handling": "Process input based on current game state",
+    "state_processing": {
+      "MENU": "Show title and wait for input",
+      "PLAYING": [
+        "Update bird and pipe positions",
+        "Check collisions",
+        "Update score when pipes passed",
+        "Render all game objects"
+      ],
+      "GAME_OVER": [
+        "Show score and wait for restart input",
+        "Store high score if applicable"
+      ]
+    },
+    "difficulty_progression": "GameManager.increase_difficulty() called every N pipes to adjust pipe spacing/scroll speed"
+  },
+  "state_management": {
+    "states": [
+      "MENU",
+      "PLAYING",
+      "GAME_OVER"
+    ],
+    "transitions": {
+      "MENU \u2192 PLAYING": "On any player input",
+      "PLAYING \u2192 GAME_OVER": "On collision detection",
+      "GAME_OVER \u2192 MENU": "After delay or player input"
+    },
+    "state_effects": {
+      "MENU": "Renders title screen, accepts input to start",
+      "PLAYING": "Processes game logic and rendering",
+      "GAME_OVER": "Shows score, waits for restart"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Score system": "Implemented in GameManager with update_score()",
+      "Game states": "Handled by GameManager.state and transition methods"
+    },
+    "P1": {
+      "Game states (menu, game over)": "Full state machine implementation",
+      "Visual feedback": "Score display updates in real-time"
+    },
+    "P2": {
+      "Difficulty progression": "GameManager.difficulty_level increases over time"
+    }
+  },
+  "bird_details": {
+    "physics": {
+      "initial_position": {
+        "x": 100,
+        "y": 300
+      },
+      "gravity": 0.5,
+      "flap_strength": -8,
+      "max_velocity": 10
+    },
+    "controls": {
+      "primary": "Space bar",
+      "alternate": "Mouse click",
+      "response": "Immediate velocity change on input"
+    }
+  },
+  "scoring_system": {
+    "point_value": 1,
+    "trigger": "When bird's x position passes pipe's x position + width",
+    "scoring_pipe": "Only the next unpassed pipe is eligible for scoring",
+    "visual_feedback": "Score display updates immediately with animation",
+    "persistence": "High score persists between game sessions"
+  }
+}

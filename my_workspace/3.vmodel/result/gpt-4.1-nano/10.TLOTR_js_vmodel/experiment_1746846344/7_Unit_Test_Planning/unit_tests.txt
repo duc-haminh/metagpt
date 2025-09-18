@@ -1,0 +1,191 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_Character_Attributes_Update",
+      "description": "Verify that character attributes are correctly updated after game events such as item acquisition or damage.",
+      "component": "Character",
+      "preconditions": {
+        "initial_attributes": {
+          "health": 100,
+          "strength": 10,
+          "agility": 8,
+          "level": 1,
+          "experience": 0
+        }
+      },
+      "steps": [
+        "Apply damage event reducing health",
+        "Add item that increases strength",
+        "Level up character",
+        "Check updated attributes"
+      ],
+      "expected_result": "Attributes reflect correct values after each update"
+    },
+    {
+      "id": "TC_Combat_CalculateDamage",
+      "description": "Test damage calculation during combat between player and enemy.",
+      "component": "Combat",
+      "preconditions": {
+        "attacker": {
+          "strength": 12
+        },
+        "defender": {
+          "defense": 5,
+          "health": 50
+        },
+        "attack_multiplier": 1.5
+      },
+      "steps": [
+        "Calculate damage = attacker.strength * attack_multiplier - defender.defense",
+        "Apply damage to defender's health"
+      ],
+      "expected_result": {
+        "damage": 12 * 1.5 - 5,
+        "defender.health": 50 - damage
+      }
+    },
+    {
+      "id": "TC_Inventory_AddRemoveItem",
+      "description": "Verify adding and removing items from inventory updates correctly.",
+      "component": "Inventory",
+      "preconditions": {
+        "initial_inventory": []
+      },
+      "steps": [
+        "Add item with id 'sword'",
+        "Remove item with id 'sword'"
+      ],
+      "expected_result": [
+        "Inventory contains 'sword' after addition",
+        "Inventory is empty after removal"
+      ]
+    },
+    {
+      "id": "TC_Narrative_Progression",
+      "description": "Test narrative node transition based on player choice.",
+      "component": "Narrative",
+      "preconditions": {
+        "current_node": {
+          "id": "node1",
+          "text": "You are at the crossroads.",
+          "choices": [
+            { "text": "Go left", "nextNodeId": "node2" },
+            { "text": "Go right", "nextNodeId": "node3" }
+          ]
+        }
+      },
+      "steps": [
+        "Player selects 'Go left'",
+        "Pass choice to Narrative system",
+        "Narrative updates current node to 'node2'"
+      ],
+      "expected_result": "Current node is 'node2' with correct narrative text and choices"
+    },
+    {
+      "id": "TC_Location_Transition",
+      "description": "Verify map navigation updates current location and loads location details.",
+      "component": "Map",
+      "preconditions": {
+        "initial_location": "locationA"
+      },
+      "steps": [
+        "User requests navigation to 'locationB'",
+        "Map system updates current location",
+        "Load location details for 'locationB'"
+      ],
+      "expected_result": "Current location is 'locationB' with correct description and connected locations"
+    },
+    {
+      "id": "TC_SaveGame_Serialization",
+      "description": "Test saving and loading game state serialization/deserialization.",
+      "component": "Save",
+      "preconditions": {
+        "game_state": {
+          "currentNodeId": "node5",
+          "player": {
+            "attributes": { "health": 80, "strength": 15, "agility": 10, "level": 2, "experience": 150 },
+            "inventory": [{ "id": "potion", "name": "Health Potion" }],
+            "locationId": "locationX"
+          },
+          "enemyStates": [{ "enemyId": "orc1", "health": 0, "statusEffects": ["stunned"] }],
+          "location": {
+            "locationId": "locationX",
+            "description": "Dark Forest",
+            "connectedLocations": ["locationY"]
+          }
+        }
+      },
+      "steps": [
+        "Serialize game state to JSON string",
+        "Store in localStorage",
+        "Retrieve and deserialize from localStorage",
+        "Verify deserialized data matches original"
+      ],
+      "expected_result": "Game state is accurately saved and restored"
+    },
+    {
+      "id": "TC_UI_Rendering_Narrative",
+      "description": "Verify UI correctly displays narrative text and choices.",
+      "component": "UI",
+      "preconditions": {
+        "narrative_content": {
+          "text": "You stand before the ancient door.",
+          "choices": ["Open the door", "Turn back"]
+        }
+      },
+      "steps": [
+        "UI receives narrative content",
+        "Render narrative text in TextArea",
+        "Render choices as buttons"
+      ],
+      "expected_result": "Narrative text and options are correctly displayed"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": ["TC_Character_Attributes_Update", "TC_Combat_CalculateDamage", "TC_Narrative_Progression", "TC_Location_Transition", "TC_SaveGame_Serialization"],
+    "Narrative": ["TC_Narrative_Progression"],
+    "Character": ["TC_Character_Attributes_Update"],
+    "Combat": ["TC_Combat_CalculateDamage"],
+    "Inventory": ["TC_Inventory_AddRemoveItem"],
+    "Map": ["TC_Location_Transition"],
+    "Save": ["TC_SaveGame_Serialization"],
+    "UI": ["TC_UI_Rendering_Narrative"]
+  },
+  "pass_criteria": "All unit tests pass without errors, and system components behave as expected under test conditions.",
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": "Node.js with testing framework (e.g., Jest or Mocha), browser environment for UI tests",
+    "dependencies": "Mocked systems for Narrative, Character, Map, Combat, Inventory, Save, and UI components",
+    "tools": "Test runners, mocking libraries, assertion libraries"
+  },
+  "test_data": {
+    "character": {
+      "attributes": { "health": 100, "strength": 10, "agility": 8, "level": 1, "experience": 0 }
+    },
+    "storyNodes": {
+      "node1": {
+        "id": "node1",
+        "text": "You are at the crossroads.",
+        "choices": [
+          { "text": "Go left", "nextNodeId": "node2" },
+          { "text": "Go right", "nextNodeId": "node3" }
+        ]
+      },
+      "node2": {
+        "id": "node2",
+        "text": "You went left and found a river.",
+        "choices": [{ "text": "Cross the river", "nextNodeId": "node4" }]
+      }
+    },
+    "items": [
+      { "id": "sword", "name": "Sword", "type": "weapon", "properties": { "damage": 10 } },
+      { "id": "potion", "name": "Health Potion", "type": "potion", "properties": { "healing": 20 } }
+    ],
+    "enemies": [
+      { "id": "orc1", "name": "Orc", "attributes": { "health": 30, "attack": 5, "defense": 2 }, "behavior": "aggressive" }
+    ],
+    "locations": [
+      { "id": "locationX", "name": "Dark Forest", "description": "A spooky dark forest.", "connectedLocations": ["locationY"] }
+    ]
+  }
+}

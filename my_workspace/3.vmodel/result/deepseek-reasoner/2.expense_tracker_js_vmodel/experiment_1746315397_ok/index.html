@@ -1,0 +1,74 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        
+        <section class="expense-form">
+            <h2>Add New Expense</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" step="0.01" required>
+                    <div class="error-message" id="amountError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food 🍔</option>
+                        <option value="Transport">Transport 🚕</option>
+                        <option value="Housing">Housing 🏠</option>
+                    </select>
+                    <div class="error-message" id="categoryError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                    <div class="error-message" id="dateError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" maxlength="140"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Add Expense</button>
+                    <button type="button" id="cancelEdit" style="display: none;">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="stats">
+            <h2>Spending Overview</h2>
+            <div class="chart-container">
+                <canvas id="chart"></canvas>
+            </div>
+        </section>
+
+        <section class="expense-list">
+            <h2>Expense History</h2>
+            <div class="list-header">
+                <div>Date</div>
+                <div>Category</div>
+                <div>Amount</div>
+                <div>Actions</div>
+            </div>
+            <div id="expenseList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

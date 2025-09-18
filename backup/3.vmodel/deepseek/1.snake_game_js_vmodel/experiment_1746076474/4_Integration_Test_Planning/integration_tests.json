@@ -1,0 +1,141 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify game initialization and start sequence",
+      "steps": [
+        "Load the game in a browser",
+        "Verify all UI elements are in START state (start button visible, no snake/food rendered)",
+        "Click start button",
+        "Verify transition to PLAYING state (snake rendered, food appears, score shows 0)"
+      ],
+      "expected_result": "Game initializes correctly and enters PLAYING state with all components initialized"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify snake movement and direction change integration",
+      "steps": [
+        "Start game",
+        "Press arrow keys to change direction",
+        "Verify snake moves continuously in last specified direction",
+        "Verify snake cannot reverse direction (180\u00b0 turn)"
+      ],
+      "expected_result": "Snake responds to input changes and moves correctly according to game rules"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify food consumption and scoring integration",
+      "steps": [
+        "Start game",
+        "Manually position snake head adjacent to food (via test hooks)",
+        "Move snake to consume food",
+        "Verify snake grows by one segment",
+        "Verify score increases",
+        "Verify new food generates in valid position"
+      ],
+      "expected_result": "Food consumption triggers correct growth, scoring, and regeneration behavior"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify collision detection and game over sequence",
+      "steps": [
+        "Start game",
+        "Force snake into wall collision (via test hooks)",
+        "Verify game transitions to GAME_OVER state",
+        "Verify game over overlay appears with score",
+        "Verify restart button is functional"
+      ],
+      "expected_result": "Collisions are detected and game over sequence executes correctly"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify pause/resume functionality",
+      "steps": [
+        "Start game",
+        "Press pause button",
+        "Verify game enters PAUSED state (snake stops, pause button changes)",
+        "Press resume",
+        "Verify game returns to PLAYING state with previous positions"
+      ],
+      "expected_result": "Game correctly pauses and resumes without state corruption"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify difficulty progression",
+      "steps": [
+        "Start game",
+        "Force score to multiple thresholds (via test hooks)",
+        "Verify game speed increases at each threshold"
+      ],
+      "expected_result": "Game difficulty increases appropriately with score"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify full game lifecycle",
+      "steps": [
+        "Start game",
+        "Play until game over (natural collision)",
+        "Click restart button",
+        "Verify game returns to START state with fresh initialization"
+      ],
+      "expected_result": "Complete game cycle functions correctly from start to restart"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "Snake": [
+      "IT-002",
+      "IT-003",
+      "IT-004"
+    ],
+    "Food": [
+      "IT-001",
+      "IT-003"
+    ],
+    "Grid": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004"
+    ],
+    "UIController": [
+      "IT-001",
+      "IT-002",
+      "IT-004",
+      "IT-005",
+      "IT-007"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "performance": "Game maintains consistent frame rate (minimum 30fps) during normal operation",
+    "reliability": "No crashes or unhandled exceptions during test execution",
+    "usability": "All UI transitions are smooth and responsive to user input",
+    "state_management": "All state transitions occur correctly according to design specifications"
+  },
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Edge latest"
+    ],
+    "screen_resolution": "Minimum 1024x768",
+    "dependencies": "Modern browser with JavaScript enabled",
+    "test_tools": "Browser developer tools, manual test hooks in game code"
+  },
+  "test_data": {
+    "snake_positions": "Predefined snake positions for collision testing",
+    "food_positions": "Controlled food locations for consumption testing",
+    "score_values": "Predefined score thresholds for difficulty testing",
+    "input_sequences": "Recorded key press sequences for movement testing"
+  }
+}

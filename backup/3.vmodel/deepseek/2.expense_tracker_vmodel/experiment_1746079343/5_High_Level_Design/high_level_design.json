@@ -1,0 +1,163 @@
+{
+  "component_diagram": "componentDiagram\n    component ExpenseTracker {\n        component Model\n        component Controller\n    }\n    component Model {\n        component Expense\n        component Category\n        component Statistics\n        component Persistence\n    }\n    component View {\n        component Form\n        component ExpenseList\n        component Summary\n    }\n    component Controller {\n        component EventHandlers\n    }\n    Model --|> Persistence\n    Controller --|> Model\n    Controller --|> View\n    View --|> Controller",
+  "component_interactions": {
+    "Model": {
+      "Expense": "Manages expense data and operations (CRUD)",
+      "Category": "Manages expense categories",
+      "Statistics": "Calculates spending statistics",
+      "Persistence": "Handles data storage/retrieval from localStorage"
+    },
+    "View": {
+      "Form": "Renders and manages the expense input form",
+      "ExpenseList": "Displays and manages the list of expenses",
+      "Summary": "Renders statistics and summary information"
+    },
+    "Controller": {
+      "EventHandlers": "Handles user interactions and coordinates between Model and View"
+    },
+    "interactions": [
+      "Controller receives user input from View components",
+      "Controller calls appropriate Model methods to process data",
+      "Model updates data and persists changes",
+      "Controller updates View components with new data",
+      "View components re-render based on updated data"
+    ]
+  },
+  "data_flow": {
+    "initialization": [
+      "Persistence loads data from localStorage",
+      "Model initializes with loaded data",
+      "Controller requests initial data from Model",
+      "View components render with initial data"
+    ],
+    "add_expense": [
+      "User submits form data via View.Form",
+      "Controller validates and processes form data",
+      "Controller calls Model.Expense.addExpense()",
+      "Model updates expense list and triggers Persistence.save()",
+      "Controller requests updated data and statistics from Model",
+      "View components re-render with updated data"
+    ],
+    "edit_expense": [
+      "User triggers edit action via View.ExpenseList",
+      "Controller retrieves expense data from Model",
+      "Controller populates View.Form with existing data",
+      "User submits updated data via View.Form",
+      "Controller calls Model.Expense.editExpense()",
+      "Model updates expense and triggers Persistence.save()",
+      "Controller requests updated data and statistics",
+      "View components re-render with updated data"
+    ],
+    "delete_expense": [
+      "User triggers delete action via View.ExpenseList",
+      "Controller confirms deletion",
+      "Controller calls Model.Expense.deleteExpense()",
+      "Model removes expense and triggers Persistence.save()",
+      "Controller requests updated data and statistics",
+      "View components re-render with updated data"
+    ],
+    "statistics_update": [
+      "Any data modification triggers statistics recalculation",
+      "Controller requests updated statistics from Model.Statistics",
+      "View.Summary renders updated statistics"
+    ]
+  },
+  "algorithms": {
+    "add_expense": {
+      "steps": [
+        "Validate all required fields are present",
+        "Create new Expense object with unique ID",
+        "Add to expenses array",
+        "Save to localStorage",
+        "Return success/failure status"
+      ]
+    },
+    "edit_expense": {
+      "steps": [
+        "Find expense by ID in expenses array",
+        "Validate new data",
+        "Update expense properties",
+        "Save to localStorage",
+        "Return updated expense"
+      ]
+    },
+    "delete_expense": {
+      "steps": [
+        "Find expense by ID in expenses array",
+        "Remove from expenses array",
+        "Save to localStorage",
+        "Return success status"
+      ]
+    },
+    "calculate_statistics": {
+      "steps": [
+        "Group expenses by category",
+        "Calculate total for each category",
+        "Calculate percentage of total spending for each category",
+        "Calculate overall total spending",
+        "Return structured statistics object"
+      ]
+    },
+    "persist_data": {
+      "steps": [
+        "Stringify expenses array",
+        "Store in localStorage under predefined key",
+        "Handle storage quota exceeded errors"
+      ]
+    },
+    "load_data": {
+      "steps": [
+        "Retrieve data from localStorage",
+        "Parse JSON data",
+        "Validate data structure",
+        "Return expenses array or empty array if no/invalid data"
+      ]
+    }
+  },
+  "interfaces": {
+    "Model": {
+      "Expense": {
+        "addExpense(amount, category, date, description)": "Returns new Expense object",
+        "editExpense(id, newData)": "Returns updated Expense object",
+        "deleteExpense(id)": "Returns boolean success status",
+        "getExpenses()": "Returns array of Expense objects",
+        "getExpenseById(id)": "Returns single Expense object"
+      },
+      "Category": {
+        "getCategories()": "Returns array of category strings",
+        "addCategory(newCategory)": "Returns updated categories array"
+      },
+      "Statistics": {
+        "calculateStatistics()": "Returns object with category totals and percentages"
+      },
+      "Persistence": {
+        "saveToLocalStorage()": "Returns boolean success status",
+        "loadFromLocalStorage()": "Returns array of Expense objects"
+      }
+    },
+    "View": {
+      "Form": {
+        "render()": "Renders form component",
+        "clear()": "Resets form fields",
+        "populate(data)": "Fills form with existing expense data"
+      },
+      "ExpenseList": {
+        "render(expenses)": "Renders list of expenses",
+        "updateSingle(expense)": "Updates single expense in list",
+        "removeExpense(id)": "Removes expense from list"
+      },
+      "Summary": {
+        "render(statistics)": "Renders statistics visualization",
+        "update(statistics)": "Updates statistics display"
+      }
+    },
+    "Controller": {
+      "EventHandlers": {
+        "handleFormSubmit(event)": "Processes form submission",
+        "handleEditClick(id)": "Initiates edit flow",
+        "handleDeleteClick(id)": "Initiates delete flow",
+        "handleWindowResize()": "Adjusts UI for responsive design"
+      }
+    }
+  }
+}

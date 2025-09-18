@@ -1,0 +1,178 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Verify character creation with all available races (Hobbit, Elf, Dwarf, Human)",
+      "steps": [
+        "Launch the game",
+        "Select 'New Game'",
+        "Choose each available race one at a time",
+        "Complete character creation",
+        "Verify starting stats and attributes for each race"
+      ],
+      "expected_result": "Character is created successfully with race-specific attributes and starting stats"
+    },
+    {
+      "id": "TC-002",
+      "description": "Test inventory system functionality",
+      "steps": [
+        "Start a new game",
+        "Acquire different items (weapons, armor, consumables)",
+        "Open inventory screen",
+        "Attempt to use, equip, and drop items",
+        "Verify item quantities and equipped status"
+      ],
+      "expected_result": "Inventory correctly displays all items, allows proper management, and updates character stats when equipping"
+    },
+    {
+      "id": "TC-003",
+      "description": "Verify combat mechanics against different enemy types",
+      "steps": [
+        "Start a new game",
+        "Engage in combat with Orcs",
+        "Engage in combat with Nazg\u00fbl",
+        "Use different combat options (attack, defend, use items)",
+        "Verify health changes and combat outcomes"
+      ],
+      "expected_result": "Combat system works as expected with different enemies, health updates correctly, and combat outcomes are appropriate"
+    },
+    {
+      "id": "TC-004",
+      "description": "Test story branching based on player choices",
+      "steps": [
+        "Start a new game",
+        "Make different choices at key decision points",
+        "Verify narrative changes and story progression",
+        "Repeat with different choice combinations"
+      ],
+      "expected_result": "Story progresses differently based on player choices, with appropriate narrative changes"
+    },
+    {
+      "id": "TC-005",
+      "description": "Verify save and load functionality",
+      "steps": [
+        "Start a new game",
+        "Progress through some story content",
+        "Save the game",
+        "Load the saved game",
+        "Verify game state is restored correctly"
+      ],
+      "expected_result": "Game state is saved and loaded correctly, including character stats, inventory, and story progress"
+    },
+    {
+      "id": "TC-006",
+      "description": "Test map navigation between Middle-earth locations",
+      "steps": [
+        "Start a new game",
+        "Access the map",
+        "Navigate to different locations",
+        "Verify location descriptions and available actions change appropriately"
+      ],
+      "expected_result": "Player can navigate between locations correctly, with appropriate location-specific content"
+    },
+    {
+      "id": "TC-007",
+      "description": "Verify interactions with key LOTR characters",
+      "steps": [
+        "Start a new game",
+        "Encounter key characters (Gandalf, Aragorn, etc.)",
+        "Initiate dialogue and interactions",
+        "Verify character-specific responses and options"
+      ],
+      "expected_result": "Character interactions work as expected, with appropriate dialogue and consequences"
+    },
+    {
+      "id": "TC-008",
+      "description": "Test UI responsiveness and usability",
+      "steps": [
+        "Launch the game on different devices/browsers",
+        "Verify text readability and button functionality",
+        "Test all UI elements (inventory, map, save/load screens)",
+        "Verify layout adapts to different screen sizes"
+      ],
+      "expected_result": "UI is functional and responsive across different devices and screen sizes"
+    },
+    {
+      "id": "TC-009",
+      "description": "Verify One Ring mechanics (if acquired)",
+      "steps": [
+        "Start a new game",
+        "Acquire the One Ring through gameplay",
+        "Verify special effects and consequences",
+        "Attempt to use or equip the ring"
+      ],
+      "expected_result": "One Ring has special properties and consequences as described in the lore"
+    },
+    {
+      "id": "TC-010",
+      "description": "Test game over conditions and restart functionality",
+      "steps": [
+        "Start a new game",
+        "Trigger a game over condition (health depletion, bad choices)",
+        "Verify game over screen and options",
+        "Attempt to restart or return to main menu"
+      ],
+      "expected_result": "Game over conditions are handled properly with appropriate options to restart or exit"
+    }
+  ],
+  "requirements_coverage": {
+    "Text-based adventure set in Middle-earth": [
+      "TC-001",
+      "TC-004",
+      "TC-006",
+      "TC-007"
+    ],
+    "Multiple story paths based on player choices": [
+      "TC-004"
+    ],
+    "Character creation with races like Hobbit, Elf, Dwarf, and Human": [
+      "TC-001"
+    ],
+    "Inventory system for items such as weapons, armor, and the One Ring": [
+      "TC-002",
+      "TC-009"
+    ],
+    "Combat system against enemies like Orcs and Nazg\u00fbl": [
+      "TC-003"
+    ],
+    "Quests and interactions with key LOTR characters": [
+      "TC-007"
+    ],
+    "Map navigation through Middle-earth locations": [
+      "TC-006"
+    ],
+    "Save/load game functionality": [
+      "TC-005"
+    ],
+    "Rich narrative with Tolkien-inspired text": [
+      "TC-004",
+      "TC-007"
+    ]
+  },
+  "pass_criteria": {
+    "must_have": "All P0 requirements must be fully functional with no critical defects",
+    "should_have": "All P1 requirements should be functional with no more than minor defects",
+    "nice_to_have": "P2 requirements may have some non-critical defects but core functionality should work",
+    "defect_tolerance": "No more than 2 critical defects allowed in P0 requirements, no defects preventing game completion",
+    "success_rate": "At least 90% of test cases must pass to consider acceptance testing successful"
+  },
+  "test_environment": {
+    "platforms": [
+      "Windows 10/11 with latest Chrome",
+      "macOS with latest Safari",
+      "iOS and Android with latest browsers"
+    ],
+    "screen_resolutions": [
+      "Desktop: 1920x1080 and 1366x768",
+      "Mobile: Various standard resolutions"
+    ],
+    "network_conditions": "Both online and offline modes should be tested",
+    "test_accounts": "Not required as game is single-player with local save data"
+  },
+  "test_data": {
+    "character_data": "Predefined characters of each race for quick testing",
+    "save_files": "Pre-saved game states at various progression points",
+    "item_sets": "Predefined inventory configurations for testing",
+    "combat_scenarios": "Predefined combat encounters for consistent testing"
+  }
+}

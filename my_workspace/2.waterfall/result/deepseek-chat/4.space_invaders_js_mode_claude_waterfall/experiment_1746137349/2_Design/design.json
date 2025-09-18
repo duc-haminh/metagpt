@@ -1,0 +1,222 @@
+{
+  "architecture_description": "The Space Invaders Game is built using a modular architecture with clear separation of concerns. The system is divided into several core components: Game Engine, Entity Management, Collision System, Input Handler, Audio Manager, and UI Controller. The Game Engine orchestrates the game loop and manages game states. Entity Management handles all game entities (player, aliens, projectiles, barriers). The Collision System detects and resolves collisions between entities. The Input Handler processes user input for player movement and shooting. The Audio Manager handles sound effects. The UI Controller manages all visual elements and screens. The architecture leverages JavaScript's event-driven nature and uses requestAnimationFrame for smooth rendering.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameState: string\n        +score: number\n        +lives: number\n        +level: number\n        +startGame()\n        +endGame()\n        +nextLevel()\n        +update()\n        +render()\n    }\n    \n    class EntityManager {\n        +player: Player\n        +aliens: Alien[]\n        +projectiles: Projectile[]\n        +barriers: Barrier[]\n        +addEntity()\n        +removeEntity()\n        +updateAll()\n        +renderAll()\n    }\n    \n    class Player {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +speed: number\n        +moveLeft()\n        +moveRight()\n        +shoot()\n        +update()\n        +render()\n    }\n    \n    class Alien {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +type: string\n        +points: number\n        +move()\n        +shoot()\n        +update()\n        +render()\n    }\n    \n    class Projectile {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +speed: number\n        +isPlayerProjectile: boolean\n        +update()\n        +render()\n    }\n    \n    class Barrier {\n        +x: number\n        +y: number\n        +width: number\n        +height: number\n        +health: number\n        +update()\n        +render()\n    }\n    \n    class CollisionSystem {\n        +checkCollisions()\n        +playerAlienCollision()\n        +projectileAlienCollision()\n        +projectileBarrierCollision()\n        +projectilePlayerCollision()\n    }\n    \n    class InputHandler {\n        +keys: object\n        +setupEventListeners()\n        +handleKeyDown()\n        +handleKeyUp()\n    }\n    \n    class AudioManager {\n        +sounds: object\n        +playSound()\n        +stopSound()\n    }\n    \n    class UIController {\n        +showStartScreen()\n        +showGameScreen()\n        +showGameOverScreen()\n        +updateScoreDisplay()\n        +updateLivesDisplay()\n        +updateLevelDisplay()\n    }\n    \n    GameEngine --> EntityManager\n    GameEngine --> CollisionSystem\n    GameEngine --> InputHandler\n    GameEngine --> AudioManager\n    GameEngine --> UIController\n    EntityManager --> Player\n    EntityManager --> Alien\n    EntityManager --> Projectile\n    EntityManager --> Barrier",
+  "data_flow": "1. Initialization: The GameEngine initializes all systems and sets up the game state.\n2. Input Handling: The InputHandler captures keyboard inputs and updates the Player's position or triggers shooting.\n3. Game Loop: The GameEngine's update-render cycle runs continuously:\n   a. Update: All entities update their positions (Player, Aliens, Projectiles). Alien movement patterns are calculated.\n   b. Collision Detection: The CollisionSystem checks for collisions between all relevant entities and triggers appropriate responses (score updates, entity destruction, life deduction).\n   c. State Management: The GameEngine checks game conditions (aliens defeated, player lives exhausted) and transitions between game states.\n4. Rendering: The EntityManager renders all active entities to the canvas. The UIController updates UI elements (score, lives).\n5. Audio: The AudioManager plays sounds based on game events (shooting, explosions).\n6. State Transitions: When game state changes (start \u2192 play, play \u2192 game over), the UIController manages screen transitions.",
+  "ui_design": {
+    "game_canvas": {
+      "description": "The main game area where all entities are rendered. Uses a black background with pixel-art styled elements.",
+      "dimensions": "800px wide \u00d7 600px tall",
+      "position": "Centered on screen"
+    },
+    "start_screen": {
+      "elements": [
+        {
+          "type": "Title",
+          "text": "SPACE INVADERS",
+          "style": "Large pixel font, neon green"
+        },
+        {
+          "type": "Button",
+          "text": "PLAY",
+          "action": "Triggers game start",
+          "style": "Retro button design with hover effect"
+        },
+        {
+          "type": "Instructions",
+          "text": "Arrow Keys: Move | Space: Shoot",
+          "style": "Small text at bottom"
+        }
+      ]
+    },
+    "game_screen": {
+      "elements": [
+        {
+          "type": "ScoreDisplay",
+          "position": "Top left",
+          "style": "White pixel font, 24px"
+        },
+        {
+          "type": "LivesDisplay",
+          "position": "Top right",
+          "style": "White pixel font, 24px, ship icons"
+        },
+        {
+          "type": "LevelDisplay",
+          "position": "Top center",
+          "style": "White pixel font, 24px"
+        }
+      ]
+    },
+    "game_over_screen": {
+      "elements": [
+        {
+          "type": "Title",
+          "text": "GAME OVER",
+          "style": "Large pixel font, red"
+        },
+        {
+          "type": "ScoreDisplay",
+          "text": "Final Score: [score]",
+          "style": "White pixel font"
+        },
+        {
+          "type": "Button",
+          "text": "PLAY AGAIN",
+          "action": "Resets game",
+          "style": "Matches start screen button"
+        }
+      ]
+    },
+    "in_game_elements": {
+      "player_ship": {
+        "appearance": "Green pixel-art spaceship",
+        "size": "40px \u00d7 30px",
+        "position": "Bottom center, 20px from bottom"
+      },
+      "aliens": {
+        "appearance": "Varied by type (squid, crab, octopus)",
+        "size": "30px \u00d7 30px",
+        "initial_position": "Grid formation at top",
+        "movement": "Side-to-side with periodic downward advances"
+      },
+      "barriers": {
+        "appearance": "Pixel-art bunkers with damage states",
+        "size": "80px \u00d7 40px",
+        "position": "Evenly spaced above player"
+      },
+      "projectiles": {
+        "player": {
+          "appearance": "Vertical laser beam",
+          "color": "Green",
+          "speed": "10px/frame"
+        },
+        "alien": {
+          "appearance": "Dotted laser beam",
+          "color": "Red",
+          "speed": "7px/frame"
+        }
+      },
+      "explosions": {
+        "appearance": "Animated sprite",
+        "duration": "300ms"
+      }
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing title screen",
+        "transitions": [
+          {
+            "trigger": "Play button click",
+            "new_state": "PLAY"
+          }
+        ]
+      },
+      "PLAY": {
+        "description": "Main game state",
+        "substates": {
+          "LEVEL_START": {
+            "actions": [
+              "Position player",
+              "Create alien formation",
+              "Reset barriers",
+              "Brief pause before movement starts"
+            ]
+          },
+          "LEVEL_PLAY": {
+            "actions": [
+              "Process input",
+              "Update all entities",
+              "Check collisions",
+              "Render frame"
+            ]
+          },
+          "LEVEL_COMPLETE": {
+            "actions": [
+              "Increment level",
+              "Increase alien speed",
+              "Transition to next LEVEL_START"
+            ],
+            "conditions": [
+              "All aliens destroyed"
+            ]
+          }
+        },
+        "transitions": [
+          {
+            "trigger": "Player lives = 0",
+            "new_state": "GAME_OVER"
+          }
+        ]
+      },
+      "GAME_OVER": {
+        "description": "End game state showing final score",
+        "transitions": [
+          {
+            "trigger": "Play Again button click",
+            "new_state": "START"
+          }
+        ]
+      }
+    },
+    "persistent_data": {
+      "high_score": "Stored in localStorage",
+      "sound_preferences": "Stored in localStorage"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "player_movement": {
+        "implementation": "Player class with moveLeft/moveRight methods, controlled by InputHandler",
+        "keys": "Left/Right arrows or A/D"
+      },
+      "shooting_mechanism": {
+        "implementation": "Player class shoot method creates Projectile, spacebar trigger in InputHandler"
+      },
+      "alien_invaders": {
+        "implementation": "Alien class with movement patterns, managed in EntityManager"
+      },
+      "collision_detection": {
+        "implementation": "CollisionSystem with specific collision methods"
+      },
+      "score_tracking": {
+        "implementation": "GameEngine maintains score, updated on alien hits"
+      },
+      "lives_system": {
+        "implementation": "GameEngine tracks lives, decrements on player hit"
+      },
+      "game_states": {
+        "implementation": "GameEngine state machine with UI transitions"
+      }
+    },
+    "P1": {
+      "defensive_barriers": {
+        "implementation": "Barrier class with health system"
+      },
+      "increasing_difficulty": {
+        "implementation": "GameEngine level progression increases alien speed"
+      },
+      "sound_effects": {
+        "implementation": "AudioManager with playSound triggers"
+      },
+      "high_score": {
+        "implementation": "UIController displays and stores high score"
+      }
+    },
+    "P2": {
+      "power_ups": {
+        "implementation": "Not in initial design (future expansion)"
+      },
+      "particle_effects": {
+        "implementation": "Not in initial design (future expansion)"
+      },
+      "pause_feature": {
+        "implementation": "Not in initial design (future expansion)"
+      },
+      "tutorial": {
+        "implementation": "Basic instructions on start screen"
+      }
+    }
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central game loop manager and subsystem coordinator",
+      "subsystems": {
+        "GameLoop": {
+          "updateInterval": 100,
+          "maxFrameSkip": 5,
+          "phases": [
+            "input",
+            "update",
+            "render"
+          ]
+        },
+        "StateManager": {
+          "managedStates": [
+            "narrative",
+            "combat",
+            "inventory",
+            "map"
+          ],
+          "transitionRules": {
+            "narrative->combat": "requires encounter flag",
+            "combat->narrative": "requires victory/defeat"
+          }
+        }
+      }
+    },
+    "NarrativeSystem": {
+      "description": "Story graph manager with conditional branching",
+      "storyFormat": {
+        "nodeType": "JSON",
+        "requiredFields": [
+          "id",
+          "text",
+          "choices",
+          "flags"
+        ],
+        "choiceStructure": {
+          "text": "string",
+          "targetNode": "string",
+          "skillCheck": {
+            "skill": "enum",
+            "difficulty": "number"
+          },
+          "itemRequirement": "string|null",
+          "flagChanges": "object"
+        }
+      },
+      "branchingLogic": {
+        "preConditions": [
+          "flagChecks",
+          "inventoryChecks",
+          "skillChecks"
+        ],
+        "postConditions": [
+          "flagUpdates",
+          "itemChanges",
+          "xpAwards"
+        ]
+      }
+    },
+    "CharacterSystem": {
+      "description": "Player and NPC attribute manager",
+      "races": {
+        "Hobbit": {
+          "baseStats": {
+            "strength": 3,
+            "agility": 5,
+            "wisdom": 4,
+            "luck": 6
+          },
+          "skills": [
+            "stealth",
+            "persuasion"
+          ]
+        },
+        "Human": {
+          "baseStats": {
+            "strength": 5,
+            "agility": 4,
+            "wisdom": 4,
+            "luck": 4
+          },
+          "skills": [
+            "swordsmanship",
+            "leadership"
+          ]
+        }
+      },
+      "progression": {
+        "xpFormula": "baseXp * (1 + (luck / 10))",
+        "levelThresholds": [
+          100,
+          300,
+          600,
+          1000
+        ],
+        "statIncrements": {
+          "perLevel": 1,
+          "perSkillPoint": 0.5
+        }
+      }
+    },
+    "CombatSystem": {
+      "description": "Turn-based combat resolver",
+      "turnOrder": {
+        "calculation": "agility + (luck / 2) + weaponSpeedBonus",
+        "maxTurns": 20
+      },
+      "damageModel": {
+        "physical": "baseDamage * (strength / 10) * weaponModifier",
+        "magical": "basePower * (wisdom / 8) * ringBonus",
+        "criticalChance": "(luck / 20) + weaponCriticalBonus"
+      },
+      "statusEffects": {
+        "poison": {
+          "duration": 3,
+          "damagePerTurn": "maxHealth * 0.1"
+        },
+        "stun": {
+          "duration": 1,
+          "missChance": 0.75
+        }
+      }
+    },
+    "InventorySystem": {
+      "description": "Item and equipment manager",
+      "itemTypes": {
+        "weapon": {
+          "properties": [
+            "damage",
+            "speed",
+            "criticalChance"
+          ],
+          "slots": [
+            "mainHand",
+            "offHand"
+          ]
+        },
+        "armor": {
+          "properties": [
+            "defense",
+            "weight"
+          ],
+          "slots": [
+            "head",
+            "chest",
+            "legs"
+          ]
+        },
+        "ring": {
+          "properties": [
+            "power",
+            "corruption"
+          ],
+          "special": "corruption increases with use"
+        }
+      },
+      "capacity": {
+        "base": 10,
+        "perStrength": 2
+      }
+    },
+    "LocationSystem": {
+      "description": "World map and travel manager",
+      "mapStructure": {
+        "nodes": {
+          "Shire": {
+            "connections": [
+              "Bree",
+              "OldForest"
+            ],
+            "restrictions": {
+              "OldForest": "requires guidanceFlag"
+            }
+          },
+          "Mordor": {
+            "connections": [
+              "MinasTirith"
+            ],
+            "restrictions": {
+              "_all": "requires ringFlag"
+            }
+          }
+        },
+        "travelRules": {
+          "timeCalculation": "distance * (1 - agility/20)",
+          "randomEncounters": {
+            "chancePerNode": 0.3,
+            "modifiers": [
+              "ringVisibility",
+              "stealthSkill"
+            ]
+          }
+        }
+      }
+    },
+    "SaveSystem": {
+      "description": "Game state persistence handler",
+      "format": {
+        "version": 1,
+        "compression": "gzip",
+        "sections": {
+          "header": [
+            "version",
+            "timestamp",
+            "checksum"
+          ],
+          "state": [
+            "narrative",
+            "character",
+            "inventory",
+            "location"
+          ],
+          "metadata": [
+            "playtime",
+            "decisions"
+          ]
+        }
+      },
+      "validation": {
+        "checksum": "SHA-256",
+        "versionHandling": "auto-migration"
+      }
+    },
+    "UISystem": {
+      "description": "User interface renderer and input handler",
+      "displayModes": {
+        "narrative": {
+          "textSpeed": 50,
+          "maxChoices": 4,
+          "formatting": {
+            "keywords": {
+              "color": "#FFD700",
+              "bold": true
+            },
+            "locations": {
+              "color": "#ADD8E6",
+              "italic": true
+            }
+          }
+        },
+        "combat": {
+          "actionButtons": [
+            "attack",
+            "defend",
+            "item",
+            "flee"
+          ],
+          "statusDisplay": {
+            "health": "bar",
+            "effects": "icons"
+          }
+        }
+      },
+      "inputHandling": {
+        "keyBindings": {
+          "confirm": [
+            "Enter",
+            "Space"
+          ],
+          "menu": [
+            "Escape"
+          ],
+          "quickSave": [
+            "F5"
+          ]
+        },
+        "mouseSensitivity": 0.8
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "narrativeBranching": {
+      "description": "Determines valid story choices based on game state",
+      "steps": [
+        "1. Retrieve current node ID from GameState",
+        "2. Load node definition from narrative graph",
+        "3. For each choice in node.choices:",
+        "   a. Check required flags against GameState.flags",
+        "   b. Verify item requirements against InventorySystem",
+        "   c. If skillCheck exists, compare against CharacterSystem",
+        "4. Return filtered choices with metadata for UI display",
+        "5. On player selection:",
+        "   a. Apply all flagChanges to GameState",
+        "   b. Process item additions/removals",
+        "   c. Award XP if specified",
+        "   d. Transition to targetNode"
+      ],
+      "edgeCases": {
+        "noValidChoices": "fallback to default continuation",
+        "skillCheckFailure": "show alternate outcome text"
+      }
+    },
+    "characterProgression": {
+      "description": "Handles XP gain and level advancement",
+      "steps": [
+        "1. On XP award:",
+        "   a. Apply race-specific XP modifier",
+        "   b. Add to current XP total",
+        "   c. Check against levelThresholds",
+        "2. On level up:",
+        "   a. Increment level counter",
+        "   b. Add statIncrements to base stats",
+        "   c. Award 1 skill point",
+        "   d. Play level-up animation"
+      ],
+      "formulas": {
+        "hpGain": "baseHealth + (strength * 2)",
+        "nextLevel": "currentThresholds[level] - xp"
+      }
+    },
+    "combatResolution": {
+      "description": "Processes a single combat round",
+      "sequence": [
+        "1. Calculate turn order for all combatants",
+        "2. For each combatant in order:",
+        "   a. If player: await action selection via UISystem",
+        "   b. If NPC: determine AI action",
+        "3. Resolve actions:",
+        "   a. For attacks:",
+        "      i. Calculate hit chance (base 75% \u00b1 agilityDiff)",
+        "      ii. If hit: apply damage formula",
+        "      iii. Check for critical hit",
+        "   b. For defense:",
+        "      i. Reduce next damage by 50%",
+        "      ii. Clear one status effect",
+        "4. Apply status effect durations/damage",
+        "5. Check victory conditions (all enemies defeated)",
+        "6. If combat ends:",
+        "   a. Award XP based on enemy difficulty",
+        "   b. Restore 25% health",
+        "   c. Return to narrative flow"
+      ],
+      "aiBehavior": {
+        "weights": {
+          "attack": 0.7,
+          "defend": 0.2,
+          "special": 0.1
+        },
+        "targetSelection": "lowest health first"
+      }
+    },
+    "inventoryManagement": {
+      "description": "Handles item interactions",
+      "equipFlow": [
+        "1. Check item type against character race restrictions",
+        "2. Verify slot availability:",
+        "   a. For two-handed weapons: clear both hands",
+        "   b. For armor: check slot conflicts",
+        "3. Apply stat modifiers to CharacterSystem",
+        "4. Update UI display",
+        "5. Special cases:",
+        "   a. Ring equipping increases corruption over time",
+        "   b. Legendary items may trigger story flags"
+      ],
+      "capacityChecks": {
+        "baseCalculation": "baseCapacity + (strength * 2)",
+        "overencumberedPenalty": "-2 agility, +20% travel time"
+      }
+    },
+    "saveHandling": {
+      "description": "Manages game state persistence",
+      "saveProcess": [
+        "1. Collect current state from all subsystems",
+        "2. Validate data integrity",
+        "3. Compress using gzip",
+        "4. Generate SHA-256 checksum",
+        "5. Write to localStorage with versioned key",
+        "6. Update save slot metadata"
+      ],
+      "loadProcess": [
+        "1. Retrieve compressed data from localStorage",
+        "2. Verify checksum matches",
+        "3. Decompress data",
+        "4. Validate version compatibility",
+        "5. Distribute state to subsystems",
+        "6. Rebuild UI state"
+      ]
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "fields": {
+        "narrative": "CurrentNodeReference",
+        "character": "CharacterState",
+        "inventory": "InventoryState",
+        "location": "LocationState",
+        "flags": "Object<string, boolean>",
+        "timestamp": "number"
+      }
+    },
+    "CharacterState": {
+      "fields": {
+        "race": "string",
+        "stats": {
+          "strength": "number",
+          "agility": "number",
+          "wisdom": "number",
+          "luck": "number"
+        },
+        "skills": "Object<string, number>",
+        "health": {
+          "current": "number",
+          "max": "number"
+        },
+        "level": "number",
+        "xp": "number",
+        "statusEffects": "StatusEffect[]"
+      }
+    },
+    "InventoryState": {
+      "fields": {
+        "equipped": {
+          "weapons": "string[]",
+          "armor": "Object<string, string>",
+          "ring": "string|null"
+        },
+        "items": "InventoryItem[]",
+        "capacity": {
+          "current": "number",
+          "max": "number"
+        }
+      }
+    },
+    "LocationState": {
+      "fields": {
+        "current": "string",
+        "visited": "string[]",
+        "travelHistory": "LocationVisit[]"
+      }
+    },
+    "StoryNode": {
+      "fields": {
+        "id": "string",
+        "text": "string",
+        "choices": "Choice[]",
+        "background": "string|null",
+        "music": "string|null"
+      }
+    },
+    "CombatState": {
+      "fields": {
+        "participants": "Combatant[]",
+        "turnOrder": "string[]",
+        "currentTurn": "number",
+        "environment": "string"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngine": {
+      "methods": {
+        "handleInput": {
+          "params": {
+            "choiceId": "string",
+            "timestamp": "number"
+          },
+          "returns": "void",
+          "throws": [
+            "InvalidStateError",
+            "UnknownChoiceError"
+          ]
+        },
+        "getCurrentState": {
+          "params": {},
+          "returns": "GameState",
+          "notes": "Returns deep clone for safety"
+        },
+        "saveGame": {
+          "params": {
+            "slot": "number"
+          },
+          "returns": "boolean",
+          "errors": [
+            "StorageFullError",
+            "VersionMismatchError"
+          ]
+        },
+        "loadGame": {
+          "params": {
+            "slot": "number"
+          },
+          "returns": "boolean",
+          "sideEffects": "Resets all subsystems"
+        }
+      }
+    },
+    "NarrativeSystem": {
+      "methods": {
+        "getCurrentNode": {
+          "params": {
+            "context": {
+              "gameState": "GameState",
+              "uiState": "UIState"
+            }
+          },
+          "returns": "StoryNode",
+          "notes": "May return different nodes based on flags"
+        },
+        "getValidChoices": {
+          "params": {
+            "nodeId": "string",
+            "gameState": "GameState"
+          },
+          "returns": "FilteredChoice[]",
+          "filters": [
+            "flagChecks",
+            "itemChecks",
+            "skillChecks"
+          ]
+        },
+        "applyChoiceEffects": {
+          "params": {
+            "choiceId": "string",
+            "gameState": "MutableGameState"
+          },
+          "returns": "TransitionResult",
+          "sideEffects": "Modifies gameState directly"
+        }
+      }
+    },
+    "UISystem": {
+      "methods": {
+        "displayText": {
+          "params": {
+            "content": "string",
+            "speed": "number",
+            "styleOverrides": "Object|null"
+          },
+          "returns": "Promise<void>",
+          "animations": [
+            "typewriter",
+            "fadeIn"
+          ]
+        },
+        "showChoices": {
+          "params": {
+            "choices": "UILabel[]",
+            "layout": "grid|list"
+          },
+          "returns": "Promise<string>",
+          "events": "choiceSelected"
+        },
+        "updateCharacterDisplay": {
+          "params": {
+            "stats": "CharacterStats",
+            "equipment": "EquipmentState"
+          },
+          "returns": "void",
+          "visuals": [
+            "healthBar",
+            "statDiffs",
+            "statusIcons"
+          ]
+        }
+      },
+      "events": {
+        "choiceSelected": {
+          "detail": {
+            "choiceId": "string",
+            "timestamp": "number"
+          },
+          "bubbles": true
+        },
+        "combatAction": {
+          "detail": {
+            "actionType": "string",
+            "target": "string|null"
+          },
+          "cancelable": false
+        }
+      }
+    },
+    "CombatSystem": {
+      "methods": {
+        "startEncounter": {
+          "params": {
+            "enemies": "EnemyDefinition[]",
+            "environment": "string"
+          },
+          "returns": "CombatState",
+          "setup": [
+            "turnOrder",
+            "initialPositions"
+          ]
+        },
+        "processTurn": {
+          "params": {
+            "action": "CombatAction",
+            "state": "MutableCombatState"
+          },
+          "returns": "CombatResult",
+          "sideEffects": "Modifies combatState"
+        }
+      }
+    },
+    "SaveSystem": {
+      "methods": {
+        "serialize": {
+          "params": {
+            "gameState": "GameState"
+          },
+          "returns": "Uint8Array",
+          "compression": "gzip level 5"
+        },
+        "deserialize": {
+          "params": {
+            "data": "Uint8Array"
+          },
+          "returns": "GameState",
+          "validation": [
+            "checksum",
+            "version"
+          ]
+        }
+      }
+    }
+  }
+}

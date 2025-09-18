@@ -1,0 +1,54 @@
+{
+  "architecture_description": "Client-side MVC architecture with localStorage persistence. Three-layer structure: 1) UI Layer (Views/Components) 2) Data Layer (Models) 3) Utility Layer (Visualization/Notifications). Expense model serves as core entity with category/tag relationships. All data operations occur in browser memory with localStorage synchronization.",
+  "class_diagram": "classDiagram\n  class Expense {\n    +String id\n    +Number amount\n    +Date date\n    +String category\n    +String[] tags\n    +String notes\n    +constructor()\n  }\n  class ExpenseModel {\n    +Expense[] expenses\n    +addExpense(expense)\n    +updateExpense(id, newData)\n    +deleteExpense(id)\n    +getByDateRange(start, end)\n    +saveToLocalStorage()\n  }\n  class BudgetModel {\n    +Map categoryBudgets\n    +setBudget(category, amount)\n    +checkThresholds()\n    +getCategoryLimit(category)\n  }\n  class DashboardView {\n    -Chart currentChart\n    +renderPieChart(data)\n    +renderBarChart(data)\n    +updateSummary(period)\n  }\n  class ExpenseForm {\n    +showModal()\n    +resetForm()\n    +validateInputs()\n  }\n  ExpenseModel --> Expense : manages\n  BudgetModel --> ExpenseModel : monitors\n  DashboardView --> ExpenseModel : queries\n  DashboardView --> ChartRenderer : uses\n  ExpenseForm --> ExpenseModel : updates",
+  "data_flow": "1. User interactions trigger UI events (e.g., form submission)\n2. Controller handlers process events and update models\n3. ExpenseModel persists changes to localStorage\n4. BudgetModel checks for threshold breaches after updates\n5. DashboardView listens for model changes and re-renders visuals\n6. Notification system polls BudgetModel status hourly\n7. All data filtering/sorting happens in-memory for performance",
+  "ui_design": {
+    "core_components": [
+      {
+        "name": "ExpenseForm Modal",
+        "behavior": "Slide-in panel with form fields (amount, date picker, category dropdown, tags autocomplete). Validates inputs before enabling submit. Auto-completes frequent categories."
+      },
+      {
+        "name": "Dashboard Grid",
+        "behavior": "Responsive card layout with:\n- Summary card (total spent/remaining)\n- Chart card (toggle between pie/bar views)\n- Recent transactions list (sortable columns)\n- Budget progress bars (color-coded thresholds)"
+      },
+      {
+        "name": "Category Filter Panel",
+        "behavior": "Sticky left sidebar with:\n- Multi-select category filter\n- Tag cloud visualization\n- Dynamic count badges\n- Preset time periods (Week/Month/Year)"
+      }
+    ],
+    "interactions": [
+      "FAB button toggles ExpenseForm visibility",
+      "Chart tooltips show exact amounts/categories",
+      "Double-click transactions to edit",
+      "Drag-and-drop category sorting"
+    ]
+  },
+  "state_management": {
+    "data_persistence": {
+      "expenses": "LocalStorage with ExpenseModel managed JSON array",
+      "budgets": "LocalStorage key-value pairs in BudgetModel",
+      "ui_state": "Session-only storage for:\n- Active filters\n- Chart preferences\n- Form draft values"
+    },
+    "update_triggers": [
+      "LocalStorage change events for cross-tab sync",
+      "Model change observers for view updates",
+      "Scheduled daily/monthly rollovers"
+    ]
+  },
+  "requirements_mapping": {
+    "PRD_Features": {
+      "Expense CRUD": "Implemented via ExpenseModel methods and form UI",
+      "Category/Tags": "Expense class properties + filter panel implementation",
+      "Dashboard": "DashboardView component with ChartRenderer integration",
+      "Budget Alerts": "BudgetModel threshold checks + browser Notification API",
+      "LocalStorage": "Data layer synchronization in saveToLocalStorage()"
+    },
+    "P0_Coverage": {
+      "CRUD": "ExpenseModel class methods",
+      "Dashboard": "DashboardView render methods",
+      "LocalStorage": "Model save/load implementation",
+      "Categories": "Expense property + dropdown component"
+    }
+  }
+}

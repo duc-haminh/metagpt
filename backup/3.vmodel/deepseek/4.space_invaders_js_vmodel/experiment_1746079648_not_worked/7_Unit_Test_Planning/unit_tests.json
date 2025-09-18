@@ -1,0 +1,212 @@
+{
+  "test_case": [
+    {
+      "id": "TC001",
+      "name": "Player Ship Movement Left",
+      "description": "Test the player ship moves left when left arrow key is pressed",
+      "steps": [
+        "1. Press left arrow key",
+        "2. Verify ship moves left within bounds"
+      ],
+      "expected_result": "Ship moves left and does not go beyond left boundary"
+    },
+    {
+      "id": "TC002",
+      "name": "Player Ship Movement Right",
+      "description": "Test the player ship moves right when right arrow key is pressed",
+      "steps": [
+        "1. Press right arrow key",
+        "2. Verify ship moves right within bounds"
+      ],
+      "expected_result": "Ship moves right and does not go beyond right boundary"
+    },
+    {
+      "id": "TC003",
+      "name": "Player Ship Boundary Check",
+      "description": "Test the player ship does not move beyond screen boundaries",
+      "steps": [
+        "1. Move ship to left boundary",
+        "2. Attempt to move left",
+        "3. Move ship to right boundary",
+        "4. Attempt to move right"
+      ],
+      "expected_result": "Ship does not move beyond screen boundaries"
+    },
+    {
+      "id": "TC004",
+      "name": "Alien Formation Movement",
+      "description": "Test alien formation moves horizontally and changes direction at screen edges",
+      "steps": [
+        "1. Move formation to right edge",
+        "2. Verify direction changes to left",
+        "3. Move formation to left edge",
+        "4. Verify direction changes to right"
+      ],
+      "expected_result": "Alien formation changes direction when reaching screen edges"
+    },
+    {
+      "id": "TC005",
+      "name": "Alien Formation Vertical Movement",
+      "description": "Test alien formation moves down when reaching screen edge",
+      "steps": [
+        "1. Move formation to screen edge",
+        "2. Verify formation moves down"
+      ],
+      "expected_result": "Alien formation moves down when reaching screen edge"
+    },
+    {
+      "id": "TC006",
+      "name": "Player Bullet Creation",
+      "description": "Test player bullet is created when spacebar is pressed",
+      "steps": [
+        "1. Press spacebar",
+        "2. Verify bullet appears above player ship"
+      ],
+      "expected_result": "Bullet is created at correct position"
+    },
+    {
+      "id": "TC007",
+      "name": "Player Bullet Movement",
+      "description": "Test player bullet moves upward",
+      "steps": [
+        "1. Fire bullet",
+        "2. Verify bullet moves upward"
+      ],
+      "expected_result": "Bullet moves upward at correct speed"
+    },
+    {
+      "id": "TC008",
+      "name": "Alien Bullet Creation",
+      "description": "Test alien bullet is created randomly",
+      "steps": [
+        "1. Wait for random bullet creation",
+        "2. Verify bullet appears below alien"
+      ],
+      "expected_result": "Bullet is created at correct position"
+    },
+    {
+      "id": "TC009",
+      "name": "Collision Detection Player Bullet and Alien",
+      "description": "Test collision between player bullet and alien",
+      "steps": [
+        "1. Position bullet to collide with alien",
+        "2. Verify collision is detected",
+        "3. Verify both bullet and alien are removed"
+      ],
+      "expected_result": "Collision is detected and entities are removed"
+    },
+    {
+      "id": "TC010",
+      "name": "Collision Detection Alien Bullet and Player",
+      "description": "Test collision between alien bullet and player",
+      "steps": [
+        "1. Position bullet to collide with player",
+        "2. Verify collision is detected",
+        "3. Verify player loses life"
+      ],
+      "expected_result": "Collision is detected and player loses life"
+    },
+    {
+      "id": "TC011",
+      "name": "Score Increment",
+      "description": "Test score increases when alien is destroyed",
+      "steps": [
+        "1. Destroy alien",
+        "2. Verify score increases by correct amount"
+      ],
+      "expected_result": "Score increases by correct amount"
+    },
+    {
+      "id": "TC012",
+      "name": "Life Decrement",
+      "description": "Test player loses life when hit by alien bullet",
+      "steps": [
+        "1. Simulate player hit",
+        "2. Verify life count decreases"
+      ],
+      "expected_result": "Life count decreases by 1"
+    },
+    {
+      "id": "TC013",
+      "name": "Game Over",
+      "description": "Test game over when player loses all lives",
+      "steps": [
+        "1. Set lives to 1",
+        "2. Simulate player hit",
+        "3. Verify game state changes to GAME_OVER"
+      ],
+      "expected_result": "Game state changes to GAME_OVER"
+    },
+    {
+      "id": "TC014",
+      "name": "Level Progression",
+      "description": "Test level increases when all aliens are destroyed",
+      "steps": [
+        "1. Destroy all aliens",
+        "2. Verify level increases",
+        "3. Verify new alien formation appears"
+      ],
+      "expected_result": "Level increases and new formation appears"
+    },
+    {
+      "id": "TC015",
+      "name": "Game State Transition",
+      "description": "Test game state transitions between MENU, PLAYING, and GAME_OVER",
+      "steps": [
+        "1. Start game from MENU",
+        "2. Verify state changes to PLAYING",
+        "3. Trigger game over",
+        "4. Verify state changes to GAME_OVER"
+      ],
+      "expected_result": "Game state transitions correctly"
+    }
+  ],
+  "component_coverage": {
+    "PlayerController": [
+      "TC001",
+      "TC002",
+      "TC003"
+    ],
+    "AlienFleetManager": [
+      "TC004",
+      "TC005"
+    ],
+    "BulletManager": [
+      "TC006",
+      "TC007",
+      "TC008"
+    ],
+    "CollisionSystem": [
+      "TC009",
+      "TC010"
+    ],
+    "ScoreManager": [
+      "TC011",
+      "TC012"
+    ],
+    "LevelManager": [
+      "TC013",
+      "TC014"
+    ],
+    "GameStateController": [
+      "TC015"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results",
+    "performance": "Functions must execute within specified time limits",
+    "coverage": "All components must be covered by at least one test case"
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard and mouse",
+    "software": "JavaScript runtime environment",
+    "dependencies": "Game engine and test framework"
+  },
+  "test_data": {
+    "player_position": "Initial position at screen center",
+    "alien_formation": "Initial formation position",
+    "bullet_pool": "Pre-allocated bullet objects",
+    "score": "Initial score value",
+    "lives": "Initial lives count"
+  }
+}

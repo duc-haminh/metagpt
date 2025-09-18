@@ -1,0 +1,119 @@
+{
+  "Integration_Scenarios": [
+    {
+      "scenario": "Frontend and Backend API Communication",
+      "description": "Tested the interaction between the frontend UI and the backend API for expense management.",
+      "tests": [
+        {
+          "test": "Load Dashboard",
+          "result": "Passed"
+        },
+        {
+          "test": "Add Expense",
+          "result": "Passed"
+        },
+        {
+          "test": "Edit Expense",
+          "result": "Passed"
+        },
+        {
+          "test": "Delete Expense",
+          "result": "Passed"
+        },
+        {
+          "test": "Load Categories",
+          "result": "Passed"
+        },
+        {
+          "test": "Generate Report",
+          "result": "Passed"
+        }
+      ]
+    },
+    {
+      "scenario": "Database and Backend Services Integration",
+      "description": "Tested the interaction between the backend services and the SQLite database.",
+      "tests": [
+        {
+          "test": "Create Expense in Database",
+          "result": "Passed"
+        },
+        {
+          "test": "Read Expenses from Database",
+          "result": "Passed"
+        },
+        {
+          "test": "Update Expense in Database",
+          "result": "Passed"
+        },
+        {
+          "test": "Delete Expense from Database",
+          "result": "Passed"
+        },
+        {
+          "test": "Fetch Categories from Database",
+          "result": "Passed"
+        }
+      ]
+    },
+    {
+      "scenario": "UI Components and Data Display",
+      "description": "Tested the rendering of UI components with data fetched from the backend.",
+      "tests": [
+        {
+          "test": "Render Recent Expenses",
+          "result": "Passed"
+        },
+        {
+          "test": "Render Categories Dropdown",
+          "result": "Passed"
+        },
+        {
+          "test": "Render Reports",
+          "result": "Passed"
+        }
+      ]
+    }
+  ],
+  "Interface_Results": {
+    "API_Endpoints": [
+      {
+        "endpoint": "/api/auth/login",
+        "status": "200 OK"
+      },
+      {
+        "endpoint": "/api/expenses",
+        "status": "200 OK"
+      },
+      {
+        "endpoint": "/api/categories",
+        "status": "200 OK"
+      },
+      {
+        "endpoint": "/api/reports",
+        "status": "200 OK"
+      }
+    ],
+    "Data_Formats": {
+      "request": "JSON",
+      "response": "JSON"
+    }
+  },
+  "System_Behavior": {
+    "overall_status": "All components are functioning as expected.",
+    "performance": "Response times are within acceptable limits.",
+    "usability": "UI is responsive and user-friendly."
+  },
+  "Integration_Issues": [],
+  "Recommendations": [
+    {
+      "suggestion": "Implement error handling for API calls to improve user experience."
+    },
+    {
+      "suggestion": "Add unit tests for backend services to ensure data integrity."
+    },
+    {
+      "suggestion": "Consider using a more robust database solution for scalability."
+    }
+  ]
+}

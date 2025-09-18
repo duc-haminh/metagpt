@@ -1,0 +1,174 @@
+{
+  "component_specs": {
+    "ExpenseFormUI": {
+      "responsibilities": [
+        "Render input form with fields: amount, category, date, description",
+        "Validate user inputs before submission",
+        "Dispatch custom event on successful submission",
+        "Handle form reset after operations",
+        "Show validation error messages"
+      ],
+      "methods": {
+        "getFormData": "Returns normalized {amount: number, category: string, date: Date, description: string}",
+        "validateInputs": "Checks amount > 0, required fields, date <= today. Returns boolean",
+        "showErrors": "Highlights invalid fields with CSS classes",
+        "resetForm": "Clears all fields and validation states"
+      },
+      "events": {
+        "submit": "CustomEvent('expense-submit', {detail: formData})"
+      }
+    },
+    "ExpenseListUI": {
+      "responsibilities": [
+        "Render scrollable list of expenses",
+        "Handle edit/delete button clicks",
+        "Implement data-binding with expense array",
+        "Apply client-side filtering/sorting",
+        "Support responsive layout adjustments"
+      ],
+      "methods": {
+        "renderList": "Accepts filtered array, uses DocumentFragment for batch updates",
+        "createExpenseCard": "Generates HTML template for individual expense",
+        "bindItemEvents": "Attaches click handlers to edit/delete buttons"
+      },
+      "responsive_breakpoints": {
+        "mobile": "@media (max-width: 768px): Stacked card layout",
+        "desktop": "Grid layout with 4 columns (Date, Category, Amount, Actions)"
+      }
+    },
+    "StorageService": {
+      "persistence": {
+        "key": "expense-tracker-data-v1",
+        "serialize": "JSON.stringify with sorted keys",
+        "deserialize": "JSON.parse with date reviver"
+      },
+      "methods": {
+        "save": "Replace entire storage key with new array",
+        "load": "Returns parsed array or empty array on error",
+        "delete": "Implements array filter and save"
+      },
+      "error_handling": "Fallback to memory storage if localStorage fails"
+    },
+    "StatsManager": {
+      "calculations": {
+        "categoryTotals": "Map-reduce implementation for category sums",
+        "percentageCalculator": "(categoryTotal / grandTotal) * 100",
+        "trendAnalysis": "7-day rolling sum comparison"
+      },
+      "chart": {
+        "type": "Doughnut chart with legend",
+        "config": {
+          "responsive": true,
+          "maintainAspectRatio": false,
+          "animationDuration": 400
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Add_Expense": {
+      "steps": [
+        "Form validation using regex for amount (^\d+(\.\d{1,2})?$)",
+        "UUIDv4 generation for expense ID",
+        "Create Expense instance with validated data",
+        "Immutable array update: [...expenses, newExpense]",
+        "StorageService.save() with error fallback handling",
+        "Dispatch EXPENSE_ADDED event with detail: newExpense"
+      ]
+    },
+    "Calculate_Stats": {
+      "steps": [
+        "Reduce expenses to category map: {category: {sum: number, count: number}}",
+        "Convert map to sorted array: sort((a,b) => b.sum - a.sum)",
+        "Calculate grand total using Array.reduce()",
+        "Generate Chart.js data: {labels: [], datasets: [{data: [], backgroundColor: []}]}",
+        "Update chart with animation if data changes < 20%"
+      ]
+    },
+    "Render_List": {
+      "optimizations": [
+        "Debounce render calls during rapid updates",
+        "Virtual scrolling for >100 items",
+        "CSS transitions for enter/update/exit states",
+        "DOM recycling for existing elements"
+      ]
+    }
+  },
+  "data_structures": {
+    "Expense": {
+      "fields": {
+        "id": "string (UUIDv4)",
+        "amount": "number (positive, stored as cents integer)",
+        "category": "string (predefined set + custom)",
+        "date": "ISO 8601 string (timezone corrected)",
+        "description": "string (max 140 characters)"
+      },
+      "validation": {
+        "amount": "value > 0 && < 1000000",
+        "date": "<= current date",
+        "category": "exists in category list"
+      }
+    },
+    "Category": {
+      "predefined": [
+        {"name": "Food", "color": "#FF6384", "icon": "🍔"},
+        {"name": "Transport", "color": "#36A2EB", "icon": "🚕"},
+        {"name": "Housing", "color": "#FFCE56", "icon": "🏠"}
+      ],
+      "custom": {
+        "max": 10,
+        "validation": "unique name, max 15 chars"
+      }
+    },
+    "StorageFormat": {
+      "version": 1,
+      "schema": {
+        "expenses": "Array<Expense>",
+        "categories": "Array<Category>",
+        "meta": {"lastUpdated": "ISOString"}
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "ExpenseTracker": {
+      "methods": {
+        "addExpense": {
+          "params": "data: {amount: number, category: string, date: string, description: string}",
+          "returns": "boolean (success status)"
+        },
+        "updateExpense": {
+          "params": "id: string, patch: Partial<Expense>",
+          "validation": "Partial expense validation"
+        }
+      },
+      "events": {
+        "EXPENSE_ADDED": {
+          "payload": "{expense: Expense, newTotal: number}"
+        }
+      }
+    },
+    "ExpenseFormUI": {
+      "validation": {
+        "amount": {
+          "regex": "/^\\d+(\\.\\d{1,2})?$/",
+          "error": "Invalid currency format"
+        },
+        "date": {
+          "max": "new Date().toISOString().split('T')[0]"
+        }
+      }
+    },
+    "StorageService": {
+      "error_codes": {
+        "QUOTA_EXCEEDED": "Handle storage limit errors",
+        "PARSE_ERROR": "Fallback to empty array"
+      }
+    },
+    "StatsManager": {
+      "chart_update": {
+        "throttle": "200ms",
+        "data_diff": "Deep comparison before update"
+      }
+    }
+  }
+}

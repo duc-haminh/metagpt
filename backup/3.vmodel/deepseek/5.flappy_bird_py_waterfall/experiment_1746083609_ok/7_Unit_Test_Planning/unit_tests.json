@@ -1,0 +1,175 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test bird movement function - flap",
+      "steps": [
+        "Initialize the bird controller",
+        "Call the flap function",
+        "Verify the bird's velocity is set to flap_strength"
+      ],
+      "expected_result": "Bird's velocity equals flap_strength"
+    },
+    {
+      "id": "TC2",
+      "description": "Test bird movement function - gravity",
+      "steps": [
+        "Initialize the bird controller",
+        "Call the update function",
+        "Verify the bird's velocity is increased by gravity"
+      ],
+      "expected_result": "Bird's velocity is increased by gravity"
+    },
+    {
+      "id": "TC3",
+      "description": "Test pipe generation",
+      "steps": [
+        "Initialize the pipe generator",
+        "Call the generate_pipe function",
+        "Verify a new pipe is added to the pipes list"
+      ],
+      "expected_result": "New pipe is added to the pipes list"
+    },
+    {
+      "id": "TC4",
+      "description": "Test pipe movement",
+      "steps": [
+        "Initialize the pipe generator with a pipe",
+        "Call the update function",
+        "Verify the pipe's x position is decreased by scroll_speed"
+      ],
+      "expected_result": "Pipe's x position is decreased by scroll_speed"
+    },
+    {
+      "id": "TC5",
+      "description": "Test collision detection - bird and pipe",
+      "steps": [
+        "Initialize the bird controller and pipe generator",
+        "Position the bird to collide with a pipe",
+        "Call the check_collision function",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Collision is detected"
+    },
+    {
+      "id": "TC6",
+      "description": "Test collision detection - bird and ground",
+      "steps": [
+        "Initialize the bird controller",
+        "Position the bird to collide with the ground",
+        "Call the check_collision function",
+        "Verify collision is detected"
+      ],
+      "expected_result": "Collision is detected"
+    },
+    {
+      "id": "TC7",
+      "description": "Test score increment",
+      "steps": [
+        "Initialize the score manager",
+        "Call the increment_score function",
+        "Verify the score is incremented by 1"
+      ],
+      "expected_result": "Score is incremented by 1"
+    },
+    {
+      "id": "TC8",
+      "description": "Test high score update",
+      "steps": [
+        "Initialize the score manager with a score higher than the current high score",
+        "Call the update_high_score function",
+        "Verify the high score is updated to the current score"
+      ],
+      "expected_result": "High score is updated to the current score"
+    },
+    {
+      "id": "TC9",
+      "description": "Test game state transition - start to playing",
+      "steps": [
+        "Initialize the game loop with state 'start'",
+        "Simulate a key press",
+        "Verify the state transitions to 'playing'"
+      ],
+      "expected_result": "State transitions to 'playing'"
+    },
+    {
+      "id": "TC10",
+      "description": "Test game state transition - playing to game over",
+      "steps": [
+        "Initialize the game loop with state 'playing'",
+        "Simulate a collision",
+        "Verify the state transitions to 'game_over'"
+      ],
+      "expected_result": "State transitions to 'game_over'"
+    },
+    {
+      "id": "TC11",
+      "description": "Test physics - gravity application",
+      "steps": [
+        "Initialize the physics engine",
+        "Call the apply_gravity function",
+        "Verify the velocity is increased by gravity"
+      ],
+      "expected_result": "Velocity is increased by gravity"
+    },
+    {
+      "id": "TC12",
+      "description": "Test physics - position update",
+      "steps": [
+        "Initialize the physics engine",
+        "Call the update_position function",
+        "Verify the position is updated based on velocity"
+      ],
+      "expected_result": "Position is updated based on velocity"
+    }
+  ],
+  "component_coverage": {
+    "Bird Controller": [
+      "TC1",
+      "TC2"
+    ],
+    "Pipe Generator": [
+      "TC3",
+      "TC4"
+    ],
+    "Collision Detector": [
+      "TC5",
+      "TC6"
+    ],
+    "Score Manager": [
+      "TC7",
+      "TC8"
+    ],
+    "Game Loop": [
+      "TC9",
+      "TC10"
+    ],
+    "Physics Engine": [
+      "TC11",
+      "TC12"
+    ]
+  },
+  "pass_criteria": {
+    "all_tests_passed": "All test cases must pass with expected results",
+    "coverage": "All components must be covered by at least one test case",
+    "functionality": "All functions must be tested for correct behavior"
+  },
+  "test_environment": {
+    "os": "Windows/Linux/macOS",
+    "software": "Python 3.8+, Pygame 2.0+",
+    "hardware": "Standard PC with 4GB RAM"
+  },
+  "test_data": {
+    "bird_initial_position": {
+      "x": 100,
+      "y": 100
+    },
+    "pipe_initial_position": {
+      "x": 500,
+      "y": 300
+    },
+    "initial_score": 0,
+    "initial_high_score": 0,
+    "initial_state": "start"
+  }
+}

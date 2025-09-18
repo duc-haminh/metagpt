@@ -1,0 +1,181 @@
+{
+  "component_specs": {
+    "UIController": {
+      "description": "Handles all user interactions, captures events from UI elements such as forms, buttons, and expense list items. Responsible for updating the UI based on data received from ExpenseManager.",
+      "responsibilities": [
+        "Bind event listeners to UI elements (add, edit, delete buttons, form submissions)",
+        "Validate user input before passing data to ExpenseManager",
+        "Invoke ExpenseManager methods based on user actions",
+        "Receive updated expense data and summaries from ExpenseManager",
+        "Render expense list and summary statistics dynamically",
+        "Manage UI state (e.g., show/hide forms, highlight selected items)"
+      ],
+      "inputs": ["User events (clicks, form submissions)"],
+      "outputs": ["Calls to ExpenseManager methods", "UI updates"]
+    },
+    "ExpenseManager": {
+      "description": "Manages the core expense data, performs CRUD operations, calculates summaries, and handles data persistence.",
+      "responsibilities": [
+        "Maintain in-memory list of Expense objects",
+        "Perform create, read, update, delete operations on expenses",
+        "Calculate summary statistics (total expenses, category-wise totals)",
+        "Load data from localStorage on startup",
+        "Save data to localStorage after each modification"
+      ],
+      "inputs": ["Expense data from UIController"],
+      "outputs": ["Updated expense list and summaries to UIController"]
+    },
+    "Expense": {
+      "description": "Represents a single expense record with all relevant fields.",
+      "fields": {
+        "id": "Unique identifier (string or number)",
+        "amount": "Numeric value representing expense amount",
+        "category": "String indicating expense category",
+        "date": "Date object or ISO string representing expense date",
+        "description": "Optional string providing expense details"
+      }
+    },
+    "Storage": {
+      "description": "Persistent storage interface using localStorage API.",
+      "responsibilities": [
+        "saveToStorage": "Serialize expenses array to JSON and store under a specific key",
+        "loadFromStorage": "Retrieve JSON string from localStorage, parse into expense objects"
+      ],
+      "methods": [
+        {
+          "name": "saveToStorage",
+          "parameters": ["expenses (array of Expense objects)"],
+          "operation": "Serialize and store in localStorage"
+        },
+        {
+          "name": "loadFromStorage",
+          "parameters": [],
+          "operation": "Retrieve and parse expenses data from localStorage"
+        }
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "addExpense": {
+      "steps": [
+        "Validate input data (amount > 0, category selected, date valid)",
+        "Create a new Expense object with a unique ID (e.g., timestamp or UUID)",
+        "Append the new Expense to the expenses array in ExpenseManager",
+        "Call saveToStorage to persist data",
+        "Trigger UIController to refresh expense list and summary"
+      ]
+    },
+    "editExpense": {
+      "steps": [
+        "Locate the expense by ID in the expenses array",
+        "Update expense fields with new data (amount, category, date, description)",
+        "Call saveToStorage to persist changes",
+        "Update UI with the modified expense and refreshed summary"
+      ]
+    },
+    "deleteExpense": {
+      "steps": [
+        "Find the expense by ID in the expenses array",
+        "Remove the expense from the array",
+        "Call saveToStorage to update persistent data",
+        "Refresh UI to reflect deletion and update summary"
+      ]
+    },
+    "calculateSummary": {
+      "steps": [
+        "Initialize totals object with categories and overall total set to zero",
+        "Iterate over each expense in the expenses array",
+        "Add expense amount to corresponding category total",
+        "Add expense amount to overall total",
+        "Return the summary object containing category-wise totals and overall total"
+      ]
+    },
+    "loadFromStorage": {
+      "steps": [
+        "Retrieve JSON string from localStorage using predefined key",
+        "If data exists, parse JSON into array of Expense objects",
+        "Populate expenses array in ExpenseManager",
+        "Handle data validation and error cases (e.g., corrupted data)"
+      ]
+    },
+    "saveToStorage": {
+      "steps": [
+        "Serialize expenses array into JSON string",
+        "Store JSON string in localStorage under predefined key"
+      ]
+    }
+  },
+  "data_structures": {
+    "Expense": {
+      "type": "Object",
+      "fields": {
+        "id": "String (UUID or timestamp)",
+        "amount": "Number",
+        "category": "String",
+        "date": "ISO 8601 string or Date object",
+        "description": "String (optional)"
+      }
+    },
+    "ExpensesArray": {
+      "type": "Array of Expense objects",
+      "structure": "Ordered list maintaining all expense records"
+    },
+    "Summary": {
+      "type": "Object",
+      "fields": {
+        "totalExpenses": "Number",
+        "categoryTotals": "Object with category names as keys and totals as values"
+      }
+    },
+    "Categories": {
+      "type": "Set or Array",
+      "description": "Predefined or dynamically added expense categories"
+    }
+  },
+  "detailed_interfaces": {
+    "UI Elements": {
+      "Expense Form": {
+        "fields": ["amount (number input)", "category (dropdown/select)", "date (date picker)", "description (text input)"],
+        "actions": ["submit (add or edit expense)", "cancel"]
+      },
+      "Expense List": {
+        "items": "List of expense entries displaying amount, category, date, description",
+        "actions": ["edit button", "delete button"]
+      },
+      "Summary Section": {
+        "displays": ["Total expenses", "Category-wise totals"]
+      },
+      "Buttons": {
+        "addExpense": "Triggers form display for new expense",
+        "saveExpense": "Submits form data",
+        "cancel": "Hides form without saving"
+      }
+    },
+    "Event Handlers": {
+      "Add Expense": {
+        "binds": "Click event on 'Add' button",
+        "calls": "UIController method to show form"
+      },
+      "Submit Expense": {
+        "binds": "Form submit event",
+        "calls": "UIController method to validate and pass data to ExpenseManager"
+      },
+      "Edit Expense": {
+        "binds": "Click event on 'Edit' button in expense item",
+        "calls": "UIController method to populate form with existing data"
+      },
+      "Delete Expense": {
+        "binds": "Click event on 'Delete' button in expense item",
+        "calls": "ExpenseManager method to remove expense"
+      }
+    },
+    "LocalStorage Data Format": {
+      "key": "expensesData",
+      "value": "JSON string representing array of Expense objects"
+    },
+    "Responsive Layout": {
+      "Implementation": "Use CSS Flexbox or Grid for layout, media queries for responsiveness, ensuring usability on desktops, tablets, and smartphones",
+      "Components": ["Expense form", "Expense list", "Summary section", "Navigation controls"]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "component_specs": {
+    "MainSystem": {
+      "description": "Orchestrates initialization and overall control flow of the application.",
+      "methods": {
+        "initialize": "Sets up all components, loads configuration, initializes state variables.",
+        "run": "Starts the main event loop, handling user interactions and component communication."
+      }
+    },
+    "UIController": {
+      "description": "Manages all user interface interactions, updates, and user input handling.",
+      "methods": {
+        "initialize": "Creates GUI layout, binds event handlers.",
+        "updateFileList": "Refreshes the list of selected files displayed to the user.",
+        "displayPreview": "Shows a DataFrame in a scrollable table within the GUI.",
+        "getUserInput": "Retrieves user commands, selections, and options from GUI elements.",
+        "showError": "Displays error messages in dialog boxes or status bars.",
+        "promptNullHandling": "Displays options for null value handling and captures user choice.",
+        "triggerActions": "Responds to button clicks and menu selections to invoke processing functions."
+      }
+    },
+    "FileReader": {
+      "description": "Handles loading, saving, and format support for Excel files.",
+      "methods": {
+        "loadFiles": "Uses pandas.read_excel with appropriate engine to load files into DataFrames.",
+        "supportsFormat": "Checks file extension (.xlsx, .xls) for compatibility.",
+        "saveFile": "Exports DataFrame to Excel file using pandas.DataFrame.to_excel."
+      }
+    },
+    "DataMerger": {
+      "description": "Performs merging of multiple DataFrames and handles null value operations.",
+      "methods": {
+        "mergeDataframes": "Concatenates DataFrames vertically using pandas.concat.",
+        "handleNulls": "Applies null handling strategies: fillna('N/A') or dropna() based on user choice."
+      }
+    },
+    "DataDisplay": {
+      "description": "Displays DataFrames in the GUI with scrolling capabilities.",
+      "methods": {
+        "showData": "Populates the GUI table with DataFrame data.",
+        "scroll": "Enables scrolling through large datasets within the display component."
+      }
+    },
+    "ErrorHandler": {
+      "description": "Captures and reports errors to the user.",
+      "methods": {
+        "notifyError": "Shows error messages via dialog boxes or status messages."
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "File Loading Algorithm": [
+      "User selects files via UI file dialog.",
+      "For each selected file:",
+      "  - Check if file format is supported (.xlsx, .xls).",
+      "  - Use pandas.read_excel with engine='openpyxl' for .xlsx or 'xlrd' for .xls.",
+      "  - Wrap in try-except to catch read errors.",
+      "  - On success, store DataFrame in system state.",
+      "  - On failure, invoke ErrorHandler to notify user."
+    ],
+    "Data Preview Algorithm": [
+      "Retrieve the selected DataFrame from system state.",
+      "Pass DataFrame to DataDisplay.showData()",
+      "Update the GUI table component with DataFrame values.",
+      "Enable scrolling if data exceeds display area."
+    ],
+    "Merging DataFrames Algorithm": [
+      "Collect DataFrames to be merged from system state.",
+      "Use pandas.concat with axis=0 to concatenate vertically.",
+      "Wrap in try-except to handle errors (e.g., mismatched columns).",
+      "Store merged DataFrame in system state.",
+      "Update preview display with merged data."
+    ],
+    "Null Handling Algorithm": [
+      "Receive user choice: fill nulls or drop nulls.",
+      "If fill:",
+      "  - Apply DataFrame.fillna('N/A')",
+      "If drop:",
+      "  - Apply DataFrame.dropna()",
+      "Update DataFrame in system state.",
+      "Refresh data preview."
+    ],
+    "Saving Merged Data Algorithm": [
+      "Retrieve merged DataFrame from system state.",
+      "Use pandas.DataFrame.to_excel() to export to file.",
+      "Wrap in try-except for IO errors.",
+      "Use FileReader.saveFile() to save to user-specified location.",
+      "Notify user of success or failure."
+    ],
+    "Error Handling Algorithm": [
+      "Wrap critical operations in try-except blocks.",
+      "On exception:",
+      "  - Call ErrorHandler.notifyError() with message.",
+      "Log error details for debugging.",
+      "Allow user to retry or cancel operation."
+    ]
+  },
+  "data_structures": {
+    "SystemState": {
+      "files": "List of dictionaries with 'path' and 'DataFrame' entries.",
+      "mergedData": "Single DataFrame object representing merged data.",
+      "currentData": "Reference to DataFrame currently displayed.",
+      "nullHandlingOption": "String indicating 'fill' or 'drop'.",
+      "userPreferences": "Dictionary storing user options and settings."
+    },
+    "FileData": {
+      "filePath": "String",
+      "dataFrame": "pandas.DataFrame"
+    }
+  },
+  "detailed_interfaces": {
+    "User Interface": {
+      "components": {
+        "FileDialog": "File open dialog filtering for .xlsx and .xls files.",
+        "FileListBox": "Listbox showing selected file names.",
+        "PreviewTable": "Scrollable table widget displaying DataFrame data.",
+        "Buttons": {
+          "Preview": "Triggers data preview.",
+          "Merge": "Performs data merging.",
+          "NullHandling": "Opens null handling options dialog.",
+          "Save": "Exports current data to Excel."
+        },
+        "Dialogs": {
+          "NullHandlingOptions": "Radio buttons for 'Fill with N/A' or 'Drop nulls'."
+        },
+        "StatusBar": "Displays messages and errors."
+      },
+      "layout": "Arranged with PySimpleGUI elements: File selection at top, file list, data preview in center, control buttons at bottom, status bar."
+    },
+    "File Management Interface": {
+      "methods": {
+        "load_excel_file": "Uses pandas.read_excel with specified engine.",
+        "save_excel_file": "Uses pandas.DataFrame.to_excel.",
+        "supports_format": "Checks file extension for support."
+      }
+    },
+    "Data Processing Interface": {
+      "methods": {
+        "read_excel": "Reads file into DataFrame.",
+        "merge_dataframes": "Concatenates multiple DataFrames.",
+        "apply_null_handling": "Fills or drops nulls based on user choice."
+      }
+    },
+    "Error Notification Interface": {
+      "methods": {
+        "showErrorMessage": "Displays error message box with details.",
+        "logError": "Records error details in log file."
+      }
+    },
+    "Interaction Flow": "User selects files -> Files loaded and stored -> Data preview shown -> User merges or handles nulls -> Data updated in display -> User saves data -> Errors handled at each step with notifications."
+  }
+}

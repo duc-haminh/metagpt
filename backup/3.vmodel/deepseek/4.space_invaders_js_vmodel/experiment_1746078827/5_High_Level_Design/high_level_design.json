@@ -1,0 +1,163 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        [Game State Controller]\n        [Level Manager]\n        [Score and Lives Tracker]\n    }\n    component PlayerShipController {\n        [Movement Logic]\n        [Shooting Logic]\n    }\n    component AlienFleetManager {\n        [Formation Logic]\n        [Movement Pattern]\n        [Shooting Logic]\n    }\n    component BulletManager {\n        [Player Bullets]\n        [Alien Bullets]\n    }\n    component CollisionDetectionSystem {\n        [Object Detection]\n        [Collision Response]\n    }\n    component Renderer {\n        [Canvas Drawing]\n        [UI Updates]\n    }\n    component InputHandler {\n        [Keyboard Input]\n        [Touch Input]\n    }\n\n    GameEngine --> PlayerShipController\n    GameEngine --> AlienFleetManager\n    GameEngine --> BulletManager\n    GameEngine --> CollisionDetectionSystem\n    GameEngine --> Renderer\n    GameEngine --> InputHandler\n    PlayerShipController --> BulletManager\n    AlienFleetManager --> BulletManager\n    CollisionDetectionSystem --> GameEngine",
+  "component_interactions": {
+    "GameEngine": {
+      "description": "Central coordinator that manages game loop and state transitions",
+      "interactions": [
+        "Controls game state flow (START, RUNNING, PAUSED, etc.)",
+        "Delegates update calls to all game objects",
+        "Receives input events from InputHandler",
+        "Sends rendering commands to Renderer",
+        "Manages level progression and difficulty scaling"
+      ]
+    },
+    "PlayerShipController": {
+      "description": "Handles player movement and shooting",
+      "interactions": [
+        "Receives input commands from InputHandler via GameEngine",
+        "Creates player bullets in BulletManager",
+        "Updates position within screen bounds",
+        "Notifies GameEngine when hit by enemy bullet"
+      ]
+    },
+    "AlienFleetManager": {
+      "description": "Manages alien formation and behavior",
+      "interactions": [
+        "Maintains grid formation and movement pattern",
+        "Randomly triggers alien shooting (adds to BulletManager)",
+        "Notifies GameEngine when formation reaches bottom",
+        "Handles alien destruction events from CollisionDetectionSystem"
+      ]
+    },
+    "BulletManager": {
+      "description": "Tracks all active bullets in the game",
+      "interactions": [
+        "Stores and updates positions of all bullets",
+        "Removes bullets that go off-screen",
+        "Provides bullet data to CollisionDetectionSystem",
+        "Receives new bullets from PlayerShipController and AlienFleetManager"
+      ]
+    },
+    "CollisionDetectionSystem": {
+      "description": "Detects and handles collisions between game objects",
+      "interactions": [
+        "Checks bullet-alien, bullet-player, bullet-bunker collisions",
+        "Notifies GameEngine of score changes and object destruction",
+        "Triggers visual effects through Renderer",
+        "Handles special cases (UFO hits, bunker damage)"
+      ]
+    },
+    "Renderer": {
+      "description": "Handles all visual output to the canvas",
+      "interactions": [
+        "Receives game object states from GameEngine",
+        "Draws all active game objects each frame",
+        "Updates UI elements (score, lives, level)",
+        "Handles screen transitions and effects"
+      ]
+    },
+    "InputHandler": {
+      "description": "Processes player input from various sources",
+      "interactions": [
+        "Captures keyboard and touch events",
+        "Normalizes input for game controls",
+        "Sends movement commands to PlayerShipController",
+        "Handles pause/start UI button events"
+      ]
+    }
+  },
+  "data_flow": {
+    "input_processing": {
+      "path": "InputHandler -> GameEngine -> PlayerShipController",
+      "description": "Raw input events are translated into game commands and routed to the appropriate systems"
+    },
+    "player_actions": {
+      "path": "PlayerShipController -> BulletManager",
+      "description": "Shooting commands create new player bullet entities in the BulletManager"
+    },
+    "alien_behavior": {
+      "path": "AlienFleetManager -> BulletManager",
+      "description": "Alien movement patterns are calculated and random shooting adds enemy bullets"
+    },
+    "collision_checks": {
+      "path": "BulletManager -> CollisionDetectionSystem -> GameEngine",
+      "description": "All active bullets are checked against other game objects, with results sent to GameEngine"
+    },
+    "state_updates": {
+      "path": "GameEngine -> Renderer",
+      "description": "Updated game state (positions, scores, lives) is sent to Renderer for display"
+    },
+    "level_transitions": {
+      "path": "GameEngine -> AlienFleetManager",
+      "description": "Level changes trigger AlienFleetManager to reset formations with increased difficulty"
+    }
+  },
+  "algorithms": {
+    "game_loop": {
+      "description": "Primary game loop using requestAnimationFrame",
+      "steps": [
+        "Process input events",
+        "Update all game object positions",
+        "Check for collisions",
+        "Handle game state transitions",
+        "Render current frame",
+        "Schedule next frame if game is active"
+      ]
+    },
+    "alien_movement": {
+      "description": "Grid-based movement pattern for alien fleet",
+      "steps": [
+        "Move entire formation horizontally",
+        "When edge reached, move down and reverse direction",
+        "Increase speed based on remaining aliens and level",
+        "Trigger special behavior when reaching bottom"
+      ]
+    },
+    "collision_detection": {
+      "description": "AABB (Axis-Aligned Bounding Box) collision checking",
+      "steps": [
+        "For each active bullet, check against relevant objects",
+        "Compare object bounding boxes for overlap",
+        "On collision, trigger destruction/scoring events",
+        "Optimize by only checking relevant object pairs"
+      ]
+    },
+    "level_progression": {
+      "description": "Difficulty scaling algorithm",
+      "steps": [
+        "Track number of aliens destroyed",
+        "When all aliens destroyed, increment level",
+        "Increase alien movement speed by fixed percentage",
+        "Decrease alien shooting delay",
+        "Spawn UFO more frequently at higher levels"
+      ]
+    }
+  },
+  "interfaces": {
+    "game_engine_api": {
+      "startGame()": "Initializes all systems and begins game loop",
+      "pauseGame()": "Toggles pause state",
+      "endGame()": "Handles game over sequence",
+      "nextLevel()": "Transitions to next level state",
+      "update()": "Main update tick for game logic",
+      "getState()": "Returns current game state object"
+    },
+    "rendering_api": {
+      "drawPlayer(x, y)": "Renders player ship at specified position",
+      "drawAlien(type, x, y)": "Renders specific alien type at position",
+      "drawBullet(type, x, y)": "Renders bullet of given type",
+      "drawUI(score, lives, level)": "Updates all UI elements",
+      "clearCanvas()": "Clears the drawing area"
+    },
+    "input_api": {
+      "registerKeyHandler(key, callback)": "Binds key to game action",
+      "getInputState()": "Returns current input state object",
+      "setupTouchControls(element)": "Configures touch input for mobile"
+    },
+    "collision_api": {
+      "checkCollisions()": "Performs all collision checks for current frame",
+      "registerCollidable(object)": "Adds object to collision system",
+      "unregisterCollidable(object)": "Removes object from collision system"
+    }
+  }
+}

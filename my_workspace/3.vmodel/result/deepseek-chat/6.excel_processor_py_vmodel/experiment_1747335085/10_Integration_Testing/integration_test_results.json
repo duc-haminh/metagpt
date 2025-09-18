@@ -1,0 +1,75 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC-001",
+      "description": "Verify successful loading and preview of .xlsx and .xls files",
+      "result": "Pass",
+      "details": "Both .xlsx and .xls files were loaded successfully and displayed correctly in preview_table with headers and data"
+    },
+    {
+      "id": "TC-002",
+      "description": "Test null value handling integration",
+      "result": "Pass",
+      "details": "Null values were processed according to selected strategy ('Replace with N/A' and 'Skip nulls') and displayed correctly in preview_table"
+    },
+    {
+      "id": "TC-003",
+      "description": "Verify file merging functionality",
+      "result": "Pass",
+      "details": "Merged data contained all rows from source files and was displayed correctly in preview_table. Status bar showed merge success message"
+    },
+    {
+      "id": "TC-004",
+      "description": "Test error handling for invalid files",
+      "result": "Partial Fail",
+      "details": "Corrupted Excel files were handled gracefully with appropriate error messages, but non-Excel files caused the application to crash"
+    },
+    {
+      "id": "TC-005",
+      "description": "Verify UI state management during operations",
+      "result": "Pass",
+      "details": "UI components reflected correct states throughout all operations (loading, previewing, null handling, merging)"
+    },
+    {
+      "id": "TC-006",
+      "description": "Test end-to-end save operation",
+      "result": "Pass",
+      "details": "Saved file matched preview data in correct Excel format and was verified with Excel 2016"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 6,
+    "passed": 5,
+    "failed": 1,
+    "pass_percentage": 83.33
+  },
+  "issues_found": [
+    {
+      "test_case": "TC-004",
+      "component": "ErrorHandler",
+      "description": "Application crashes when attempting to load non-Excel files (e.g., PDF or CSV files with Excel-like extensions)",
+      "severity": "High",
+      "repro_steps": "1. Attempt to load a non-Excel file (e.g., PDF renamed with .xlsx extension)\n2. Observe application crash"
+    }
+  ],
+  "recommendations": [
+    {
+      "component": "ErrorHandler",
+      "action": "Implement proper file type validation before processing",
+      "priority": "High",
+      "details": "Add file signature verification in addition to extension checking to properly identify non-Excel files"
+    },
+    {
+      "component": "ErrorHandler",
+      "action": "Improve exception handling for invalid file types",
+      "priority": "High",
+      "details": "Ensure all file loading exceptions are caught and handled gracefully with appropriate user feedback"
+    },
+    {
+      "component": "UI",
+      "action": "Add loading indicators for long operations",
+      "priority": "Medium",
+      "details": "While UI remained responsive, adding visual feedback for large file operations would improve user experience"
+    }
+  ]
+}

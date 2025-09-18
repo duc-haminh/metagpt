@@ -1,0 +1,598 @@
+{
+  "component_specs": {
+    "WordSelectionModule": {
+      "description": "Responsible for selecting appropriate words based on difficulty level and configured word source",
+      "functions": {
+        "getRandomWord": {
+          "params": "difficulty: string (EASY|MEDIUM|HARD)",
+          "behavior": "Selects random word from appropriate difficulty pool"
+        },
+        "setWordSource": {
+          "params": "source: string (LOCAL|API)",
+          "behavior": "Switches between local word list and external API source"
+        },
+        "initializeWordLists": {
+          "params": "none",
+          "behavior": "Loads word lists from configured source during initialization"
+        }
+      },
+      "config": {
+        "localWordLists": {
+          "EASY": ["cat", "dog", "sun", ...],
+          "MEDIUM": ["banana", "guitar", "window", ...],
+          "HARD": ["kaleidoscope", "quintessential", "extravaganza", ...]
+        },
+        "apiEndpoint": "https://random-word-api.example.com"
+      }
+    },
+    "GameLogicController": {
+      "description": "Core game logic processor that manages game state and coordinates between components",
+      "functions": {
+        "initializeGame": {
+          "params": "none",
+          "behavior": "Sets up initial game state with new word"
+        },
+        "processGuess": {
+          "params": "letter: string (a-z)",
+          "behavior": "Validates and processes player's letter guess"
+        },
+        "checkGameStatus": {
+          "params": "none",
+          "behavior": "Determines if game is active, won, or lost"
+        },
+        "resetGame": {
+          "params": "none",
+          "behavior": "Prepares for new game while maintaining difficulty"
+        }
+      },
+      "config": {
+        "maxAttempts": 6,
+        "stateTransitions": "See detailed state machine specification"
+      }
+    },
+    "UserInputHandler": {
+      "description": "Handles all user interactions and input validation",
+      "functions": {
+        "handleLetterInput": {
+          "params": "input: string",
+          "behavior": "Validates single alphabetic character input"
+        },
+        "handleDifficultyChange": {
+          "params": "level: string",
+          "behavior": "Validates and processes difficulty level changes"
+        },
+        "handleReset": {
+          "params": "none",
+          "behavior": "Processes game reset requests"
+        }
+      },
+      "config": {
+        "validDifficulties": ["EASY", "MEDIUM", "HARD"],
+        "inputValidationRegex": "/^[a-zA-Z]$/"
+      }
+    },
+    "VisualRenderingSystem": {
+      "description": "Manages all visual output and UI rendering",
+      "functions": {
+        "renderGameState": {
+          "params": "state: GameState",
+          "behavior": "Updates all visual elements based on current state"
+        },
+        "drawHangman": {
+          "params": "stage: number (0-6)",
+          "behavior": "Renders appropriate hangman drawing stage"
+        },
+        "displayWord": {
+          "params": "word: string, guessedLetters: array",
+          "behavior": "Shows word with guessed letters revealed"
+        },
+        "showMessage": {
+          "params": "type: string, content: string",
+          "behavior": "Displays system/status messages to player"
+        }
+      },
+      "config": {
+        "hangmanStages": "See detailed drawing stages specification",
+        "uiElements": {
+          "hangmanCanvas": "#hangman-canvas",
+          "wordDisplay": "#word-display",
+          "keyboard": "#keyboard",
+          "messages": "#message-area"
+        }
+      }
+    },
+    "ScoreManager": {
+      "description": "Tracks and persists game statistics and scores",
+      "functions": {
+        "updateScores": {
+          "params": "result: string (WIN|LOSE)",
+          "behavior": "Updates score records based on game outcome"
+        },
+        "getScores": {
+          "params": "none",
+          "behavior": "Returns current score statistics"
+        },
+        "resetScores": {
+          "params": "none",
+          "behavior": "Clears all score data"
+        }
+      },
+      "config": {
+        "storageKey": "hangman_scores",
+        "scoreWeights": {
+          "EASY_WIN": 1,
+          "MEDIUM_WIN": 2,
+          "HARD_WIN": 3
+        }
+      }
+    },
+    "DifficultyManager": {
+      "description": "Manages game difficulty settings and persistence",
+      "functions": {
+        "setDifficulty": {
+          "params": "level: string",
+          "behavior": "Validates and stores new difficulty level"
+        },
+        "getDifficulty": {
+          "params": "none",
+          "behavior": "Returns current difficulty setting"
+        }
+      },
+      "config": {
+        "defaultDifficulty": "MEDIUM",
+        "storageKey": "hangman_difficulty"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "word_selection": {
+      "description": "Selects appropriate word based on difficulty level",
+      "steps": [
+        "Receive difficulty level input (EASY, MEDIUM, HARD)",
+        "Filter available words by length:",
+        "  - EASY: 3-5 characters",
+        "  - MEDIUM: 6-8 characters",
+        "  - HARD: 9+ characters",
+        "If using API source:",
+        "  - Make request to API with length parameters",
+        "  - Validate response contains valid word",
+        "  - Fallback to local list if API fails",
+        "Select random word from filtered list",
+        "Convert word to uppercase",
+        "Return selected word"
+      ],
+      "edge_cases": {
+        "empty_word_list": "Fallback to default word list",
+        "api_failure": "Use local word list with warning message"
+      }
+    },
+    "letter_validation": {
+      "description": "Validates and processes letter guesses",
+      "steps": [
+        "Convert input to uppercase",
+        "Check input length is exactly 1 character",
+        "Verify character is A-Z (no numbers/symbols)",
+        "Check if letter was previously guessed:",
+        "  - If yes, return error state",
+        "  - If no, add to guessed letters list",
+        "Check if letter exists in current word:",
+        "  - If yes, reveal all instances in word display",
+        "  - If no, increment incorrect guess count",
+        "Update game state accordingly",
+        "Check win/lose conditions"
+      ],
+      "validation_rules": {
+        "valid_characters": "A-Z (case insensitive)",
+        "max_length": 1,
+        "duplicate_check": "Case insensitive comparison"
+      }
+    },
+    "hangman_drawing": {
+      "description": "Renders hangman drawing based on incorrect guesses",
+      "stages": [
+        {
+          "stage": 0,
+          "description": "Empty gallows",
+          "elements": ["base", "post", "beam", "noose"]
+        },
+        {
+          "stage": 1,
+          "description": "Head",
+          "elements": ["head"]
+        },
+        {
+          "stage": 2,
+          "description": "Body",
+          "elements": ["torso"]
+        },
+        {
+          "stage": 3,
+          "description": "Left arm",
+          "elements": ["left_arm"]
+        },
+        {
+          "stage": 4,
+          "description": "Right arm",
+          "elements": ["right_arm"]
+        },
+        {
+          "stage": 5,
+          "description": "Left leg",
+          "elements": ["left_leg"]
+        },
+        {
+          "stage": 6,
+          "description": "Right leg",
+          "elements": ["right_leg"],
+          "game_state": "LOST"
+        }
+      ]
+    },
+    "game_state_transitions": {
+      "description": "Manages transitions between game states",
+      "states": {
+        "INITIAL": {
+          "transitions": {
+            "word_selected": "ACTIVE"
+          }
+        },
+        "ACTIVE": {
+          "transitions": {
+            "correct_guess": "ACTIVE (check win condition)",
+            "incorrect_guess": "ACTIVE (check lose condition)",
+            "all_letters_guessed": "WON",
+            "max_attempts_reached": "LOST"
+          }
+        },
+        "WON": {
+          "transitions": {
+            "reset": "INITIAL"
+          },
+          "actions": [
+            "update scores",
+            "show win message"
+          ]
+        },
+        "LOST": {
+          "transitions": {
+            "reset": "INITIAL"
+          },
+          "actions": [
+            "update scores",
+            "show lose message",
+            "reveal word"
+          ]
+        }
+      }
+    },
+    "score_calculation": {
+      "description": "Calculates and updates player scores",
+      "steps": [
+        "Load current scores from persistent storage",
+        "If WIN:",
+        "  - Increment wins counter",
+        "  - Increment current streak",
+        "  - Update highest streak if current > highest",
+        "  - Add difficulty-based points to total score",
+        "If LOSE:",
+        "  - Increment losses counter",
+        "  - Reset current streak to 0",
+        "Persist updated scores to storage",
+        "Return updated score object"
+      ],
+      "scoring_rules": {
+        "base_win_points": {
+          "EASY": 10,
+          "MEDIUM": 20,
+          "HARD": 30
+        },
+        "streak_bonus": "2x multiplier for 3+ win streak"
+      }
+    },
+    "difficulty_adjustment": {
+      "description": "Handles difficulty level changes",
+      "steps": [
+        "Validate input difficulty level",
+        "Update persistent difficulty setting",
+        "Notify WordSelectionModule of change",
+        "Update GameLogicController parameters:",
+        "  - EASY: 8 max attempts",
+        "  - MEDIUM: 6 max attempts",
+        "  - HARD: 4 max attempts",
+        "Update visual indicators of current difficulty"
+      ],
+      "parameters": {
+        "EASY": {
+          "word_length": "3-5",
+          "max_attempts": 8
+        },
+        "MEDIUM": {
+          "word_length": "6-8",
+          "max_attempts": 6
+        },
+        "HARD": {
+          "word_length": "9+",
+          "max_attempts": 4
+        }
+      }
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "description": "Complete representation of current game state",
+      "properties": {
+        "currentWord": {
+          "type": "string",
+          "description": "The word being guessed (uppercase)"
+        },
+        "guessedLetters": {
+          "type": "array[string]",
+          "description": "Letters already guessed by player"
+        },
+        "incorrectGuesses": {
+          "type": "number",
+          "description": "Count of incorrect guesses made"
+        },
+        "maxAttempts": {
+          "type": "number",
+          "description": "Maximum allowed incorrect guesses"
+        },
+        "gameStatus": {
+          "type": "string",
+          "enum": ["INITIAL", "ACTIVE", "WON", "LOST"],
+          "description": "Current game phase"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD"],
+          "description": "Current difficulty level"
+        }
+      }
+    },
+    "ScoreData": {
+      "description": "Player statistics and scoring information",
+      "properties": {
+        "wins": {
+          "type": "number",
+          "description": "Total games won"
+        },
+        "losses": {
+          "type": "number",
+          "description": "Total games lost"
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Consecutive wins"
+        },
+        "highestStreak": {
+          "type": "number",
+          "description": "All-time highest win streak"
+        },
+        "totalScore": {
+          "type": "number",
+          "description": "Cumulative points earned"
+        },
+        "lastPlayed": {
+          "type": "string",
+          "format": "ISO8601",
+          "description": "Timestamp of last game"
+        }
+      }
+    },
+    "WordSourceConfig": {
+      "description": "Configuration for word selection sources",
+      "properties": {
+        "sourceType": {
+          "type": "string",
+          "enum": ["LOCAL", "API"],
+          "description": "Current word source"
+        },
+        "localLists": {
+          "type": "object",
+          "properties": {
+            "EASY": {"type": "array[string]"},
+            "MEDIUM": {"type": "array[string]"},
+            "HARD": {"type": "array[string]"}
+          }
+        },
+        "apiConfig": {
+          "type": "object",
+          "properties": {
+            "endpoint": {"type": "string"},
+            "timeout": {"type": "number"},
+            "fallbackEnabled": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "UIState": {
+      "description": "Current visual rendering state",
+      "properties": {
+        "hangmanStage": {
+          "type": "number",
+          "range": "0-6",
+          "description": "Current hangman drawing progress"
+        },
+        "revealedLetters": {
+          "type": "array[object]",
+          "items": {
+            "letter": {"type": "string"},
+            "position": {"type": "number"},
+            "isVisible": {"type": "boolean"}
+          }
+        },
+        "message": {
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "type": {"type": "string", "enum": ["INFO", "WARNING", "ERROR", "SUCCESS"]}
+          }
+        },
+        "keyboardState": {
+          "type": "object",
+          "properties": {
+            "available": {"type": "array[string]"},
+            "correct": {"type": "array[string]"},
+            "incorrect": {"type": "array[string]"}
+          }
+        }
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "WordSelectionModule": {
+      "getRandomWord": {
+        "params": [
+          {
+            "name": "difficulty",
+            "type": "string",
+            "enum": ["EASY", "MEDIUM", "HARD"],
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "string",
+          "description": "Uppercase word matching difficulty level"
+        },
+        "errors": [
+          {
+            "code": "NO_WORDS_AVAILABLE",
+            "message": "No words available for selected difficulty"
+          }
+        ]
+      },
+      "setWordSource": {
+        "params": [
+          {
+            "name": "source",
+            "type": "string",
+            "enum": ["LOCAL", "API"],
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "boolean",
+          "description": "True if source was successfully changed"
+        }
+      }
+    },
+    "GameLogicController": {
+      "processGuess": {
+        "params": [
+          {
+            "name": "letter",
+            "type": "string",
+            "length": 1,
+            "regex": "/^[a-zA-Z]$/",
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "object",
+          "properties": {
+            "valid": {"type": "boolean"},
+            "message": {"type": "string"},
+            "gameState": {"$ref": "#/data_structures/GameState"}
+          }
+        },
+        "errors": [
+          {
+            "code": "INVALID_INPUT",
+            "message": "Input must be a single letter"
+          },
+          {
+            "code": "DUPLICATE_GUESS",
+            "message": "Letter already guessed"
+          }
+        ]
+      },
+      "checkGameStatus": {
+        "params": [],
+        "returns": {
+          "type": "string",
+          "enum": ["ACTIVE", "WON", "LOST"],
+          "description": "Current game status"
+        }
+      }
+    },
+    "UserInputHandler": {
+      "handleLetterInput": {
+        "params": [
+          {
+            "name": "input",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "object",
+          "properties": {
+            "valid": {"type": "boolean"},
+            "normalized": {"type": "string"},
+            "error": {"type": "string"}
+          }
+        }
+      },
+      "handleDifficultyChange": {
+        "params": [
+          {
+            "name": "level",
+            "type": "string",
+            "enum": ["EASY", "MEDIUM", "HARD"],
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "boolean",
+          "description": "True if difficulty was changed"
+        }
+      }
+    },
+    "VisualRenderingSystem": {
+      "updateGameState": {
+        "params": [
+          {
+            "name": "state",
+            "type": "object",
+            "$ref": "#/data_structures/GameState",
+            "required": true
+          }
+        ],
+        "returns": "void"
+      },
+      "drawHangman": {
+        "params": [
+          {
+            "name": "stage",
+            "type": "number",
+            "min": 0,
+            "max": 6,
+            "required": true
+          }
+        ],
+        "returns": "void"
+      }
+    },
+    "ScoreManager": {
+      "updateScores": {
+        "params": [
+          {
+            "name": "result",
+            "type": "string",
+            "enum": ["WIN", "LOSE"],
+            "required": true
+          },
+          {
+            "name": "difficulty",
+            "type": "string",
+            "enum": ["EASY", "MEDIUM", "HARD"],
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "object",
+          "$ref": "#/data_structures/ScoreData"
+        }
+      }
+    },
+    "DifficultyManager": {

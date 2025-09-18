@@ -1,0 +1,210 @@
+/* style.css */
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background-color: #f0e6d2;
+  color: #333;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1200px;
+  margin: auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #8b5a2b;
+  color: #fff;
+  border-radius: 8px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.view {
+  flex: 1;
+  position: relative;
+  background-color: #d2b48c;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#exploration-view {
+  background-image: url('assets/middle-earth-landscape.jpg');
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hotspot {
+  position: absolute;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0.3);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.hotspot:hover {
+  background-color: rgba(255,255,255,0.6);
+  transform: scale(1.2);
+}
+
+#dialogue-box {
+  background-color: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 90%;
+  margin: auto;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+#dialogue-box.hidden {
+  display: none;
+}
+
+#dialogue-text {
+  font-size: 1.2em;
+}
+
+#dialogue-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#dialogue-options button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #8b5a2b;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#dialogue-options button:hover {
+  background-color: #a0522d;
+}
+
+#inventory-bar {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(139, 90, 43, 0.9);
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 300px;
+  margin: auto;
+}
+
+#inventory-bar h3 {
+  margin-top: 0;
+  color: #fff;
+}
+
+#inventory-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.inventory-item {
+  background-color: #fff;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  border: 1px solid #ccc;
+  transition: background-color 0.2s;
+}
+
+.inventory-item:hover {
+  background-color: #f0f0f0;
+}
+
+#combat-interface {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(0,0,0,0.8);
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 400px;
+  margin: auto;
+  align-items: center;
+}
+
+#enemy-visual {
+  width: 100px;
+  height: 100px;
+  background-image: url('assets/enemy.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-bottom: 10px;
+}
+
+#combat-stats {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+#combat-actions {
+  display: flex;
+  gap: 10px;
+}
+
+#combat-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #8b5a2b;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#combat-actions button:hover {
+  background-color: #a0522d;
+}
+
+/* Responsive adjustments */
+@media(max-width: 768px) {
+  #inventory-bar {
+    max-width: 100%;
+  }
+  #combat-interface {
+    max-width: 90%;
+  }
+}

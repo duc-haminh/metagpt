@@ -1,0 +1,238 @@
+{
+  "test_cases": [
+    {
+      "test_case_id": "TC_GameEngine_initialize",
+      "description": "Verify that GameEngine initializes with default attributes correctly.",
+      "component": "GameEngine",
+      "input": {},
+      "expected_output": {
+        "snake": "Instance of Snake with empty body or default position",
+        "food": "Instance of Food with position within grid bounds",
+        "score": 0,
+        "gameState": "START",
+        "speed": "Default initial speed value"
+      }
+    },
+    {
+      "test_case_id": "TC_GameEngine_startGame",
+      "description": "Verify that startGame transitions state to PLAYING and starts game loop.",
+      "component": "GameEngine",
+      "input": {},
+      "expected_output": {
+        "gameState": "PLAYING",
+        "gameLoop": "Active timer or loop running"
+      }
+    },
+    {
+      "test_case_id": "TC_GameEngine_pauseGame",
+      "description": "Verify that pauseGame transitions state to PAUSED and pauses game loop.",
+      "component": "GameEngine",
+      "input": {},
+      "expected_output": {
+        "gameState": "PAUSED",
+        "gameLoop": "Paused or stopped"
+      }
+    },
+    {
+      "test_case_id": "TC_GameEngine_resumeGame",
+      "description": "Verify that resumeGame transitions state to PLAYING and resumes game loop.",
+      "component": "GameEngine",
+      "input": {},
+      "expected_output": {
+        "gameState": "PLAYING",
+        "gameLoop": "Resumed and active"
+      }
+    },
+    {
+      "test_case_id": "TC_GameEngine_stopGame",
+      "description": "Verify that stopGame transitions state to GAME_OVER and resets game attributes.",
+      "component": "GameEngine",
+      "input": {},
+      "expected_output": {
+        "gameState": "GAME_OVER",
+        "score": 0,
+        "snake": "Reset to initial state",
+        "food": "Regenerated at new position"
+      }
+    },
+    {
+      "test_case_id": "TC_GameEngine_update",
+      "description": "Verify that update performs game logic: move snake, check collisions, generate food, update UI.",
+      "component": "GameEngine",
+      "input": {},
+      "expected_output": {
+        "snake": "Moved in current direction",
+        "collision": "No collision detected or handled",
+        "food": "Updated if eaten",
+        "score": "Updated if food consumed"
+      }
+    },
+    {
+      "test_case_id": "TC_Snake_move",
+      "description": "Verify snake moves correctly in specified direction.",
+      "component": "Snake",
+      "input": {
+        "direction": "UP"
+      },
+      "expected_output": "Snake's head position updated correctly, body shifted"
+    },
+    {
+      "test_case_id": "TC_Snake_checkSelfCollision",
+      "description": "Verify detection of self-collision when snake overlaps with its body.",
+      "component": "Snake",
+      "input": {
+        "body": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "head": {
+          "x": 1,
+          "y": 2
+        }
+      },
+      "expected_output": true
+    },
+    {
+      "test_case_id": "TC_Food_generatePosition",
+      "description": "Verify food generates at a position not occupied by snake.",
+      "component": "Food",
+      "input": {
+        "occupiedPositions": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      "expected_output": {
+        "position": "Coordinates within grid bounds and not in occupiedPositions"
+      }
+    },
+    {
+      "test_case_id": "TC_Difficulty_increase",
+      "description": "Verify game difficulty increases at score thresholds.",
+      "component": "DifficultyScaling",
+      "input": {
+        "score": 10
+      },
+      "expected_output": {
+        "speed": "Increased speed value",
+        "obstacles": "Added if applicable"
+      }
+    },
+    {
+      "test_case_id": "TC_StateTransition_changeState",
+      "description": "Verify game state transitions correctly based on input.",
+      "component": "StateController",
+      "input": {
+        "newState": "PAUSED"
+      },
+      "expected_output": {
+        "currentState": "PAUSED"
+      }
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC_GameEngine_initialize",
+      "TC_GameEngine_startGame",
+      "TC_GameEngine_pauseGame",
+      "TC_GameEngine_resumeGame",
+      "TC_GameEngine_stopGame",
+      "TC_GameEngine_update"
+    ],
+    "UI": [
+      "TC_UI_renderGrid",
+      "TC_UI_updateScore",
+      "TC_UI_showStartScreen",
+      "TC_UI_showGameOverScreen",
+      "TC_UI_showPauseScreen",
+      "TC_UI_updateSnakePosition",
+      "TC_UI_updateFoodPosition",
+      "TC_UI_update"
+    ],
+    "InputHandler": [
+      "TC_InputHandler_initialize",
+      "TC_InputHandler_onKeyDown",
+      "TC_InputHandler_getDirection"
+    ],
+    "Snake": [
+      "TC_Snake_move",
+      "TC_Snake_checkSelfCollision"
+    ],
+    "Food": [
+      "TC_Food_generatePosition"
+    ],
+    "DifficultyScaling": [
+      "TC_Difficulty_increase"
+    ],
+    "StateController": [
+      "TC_StateTransition_changeState"
+    ]
+  },
+  "pass_criteria": "All unit tests pass without errors, with outputs matching expected results, indicating correct component behavior.",
+  "test_environment": "JavaScript testing framework (e.g., Jest or Mocha), DOM environment for UI components, mock objects for timers and event listeners.",
+  "test_data": {
+    "initialSnake": [
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 7
+      }
+    ],
+    "occupiedPositions": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "gridSize": {
+      "width": 20,
+      "height": 20
+    },
+    "initialFoodPosition": {
+      "x": 10,
+      "y": 10
+    },
+    "scoreThresholds": [
+      5,
+      10,
+      15
+    ],
+    "directions": [
+      "UP",
+      "DOWN",
+      "LEFT",
+      "RIGHT"
+    ]
+  }
+}

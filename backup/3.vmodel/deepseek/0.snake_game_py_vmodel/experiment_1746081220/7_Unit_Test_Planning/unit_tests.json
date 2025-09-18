@@ -1,0 +1,226 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Test SnakeController.change_direction with valid input",
+      "steps": [
+        "Initialize SnakeController with initial direction (1, 0)",
+        "Call change_direction with (0, 1)",
+        "Verify direction is updated to (0, 1)"
+      ],
+      "expected": "Direction should change to (0, 1)"
+    },
+    {
+      "id": "TC002",
+      "description": "Test SnakeController.change_direction with opposite direction",
+      "steps": [
+        "Initialize SnakeController with initial direction (1, 0)",
+        "Call change_direction with (-1, 0)",
+        "Verify direction remains (1, 0)"
+      ],
+      "expected": "Direction should not change to opposite direction"
+    },
+    {
+      "id": "TC003",
+      "description": "Test SnakeController.move without growth",
+      "steps": [
+        "Initialize SnakeController with body [(5,5), (4,5), (3,5)] and direction (1,0)",
+        "Call move()",
+        "Verify new head is at (6,5)",
+        "Verify tail segment is removed"
+      ],
+      "expected": "Body should be [(6,5), (5,5), (4,5)]"
+    },
+    {
+      "id": "TC004",
+      "description": "Test SnakeController.move with growth",
+      "steps": [
+        "Initialize SnakeController with growth_pending=True",
+        "Set body [(5,5), (4,5), (3,5)] and direction (1,0)",
+        "Call move()",
+        "Verify new head is at (6,5)",
+        "Verify tail segment is not removed"
+      ],
+      "expected": "Body should be [(6,5), (5,5), (4,5), (3,5)]"
+    },
+    {
+      "id": "TC005",
+      "description": "Test FoodGenerator.generate with empty snake",
+      "steps": [
+        "Initialize FoodGenerator with grid_size (10,10)",
+        "Call generate() with empty snake body",
+        "Verify food position is within grid bounds"
+      ],
+      "expected": "Food position should be within (0,0) to (9,9)"
+    },
+    {
+      "id": "TC006",
+      "description": "Test FoodGenerator.generate with occupied positions",
+      "steps": [
+        "Initialize FoodGenerator with grid_size (2,2)",
+        "Set snake body to [(0,0), (0,1), (1,0)]",
+        "Call generate()",
+        "Verify food position is (1,1)"
+      ],
+      "expected": "Food should be placed at the only available position (1,1)"
+    },
+    {
+      "id": "TC007",
+      "description": "Test CollisionDetector.check_food with collision",
+      "steps": [
+        "Set snake head position to (5,5)",
+        "Set food position to (5,5)",
+        "Call check_food()",
+        "Verify True is returned"
+      ],
+      "expected": "Should detect food collision"
+    },
+    {
+      "id": "TC008",
+      "description": "Test CollisionDetector.check_wall with out of bounds",
+      "steps": [
+        "Set snake head position to (-1,5)",
+        "Set grid_size to (10,10)",
+        "Call check_wall()",
+        "Verify True is returned"
+      ],
+      "expected": "Should detect wall collision"
+    },
+    {
+      "id": "TC009",
+      "description": "Test CollisionDetector.check_self with collision",
+      "steps": [
+        "Set snake body to [(5,5), (5,6), (5,5)]",
+        "Call check_self()",
+        "Verify True is returned"
+      ],
+      "expected": "Should detect self collision"
+    },
+    {
+      "id": "TC010",
+      "description": "Test ScoreManager.increment with normal case",
+      "steps": [
+        "Initialize ScoreManager with current_score=0, high_score=10",
+        "Call increment(5)",
+        "Verify current_score=5",
+        "Verify high_score remains 10"
+      ],
+      "expected": "Current score should increase by 5, high score unchanged"
+    },
+    {
+      "id": "TC011",
+      "description": "Test ScoreManager.increment with new high score",
+      "steps": [
+        "Initialize ScoreManager with current_score=15, high_score=10",
+        "Call increment(5)",
+        "Verify current_score=20",
+        "Verify high_score=20"
+      ],
+      "expected": "Both current and high scores should update"
+    },
+    {
+      "id": "TC012",
+      "description": "Test GameLoop state transition from START to RUNNING",
+      "steps": [
+        "Initialize GameLoop with state=START",
+        "Simulate ENTER key press",
+        "Verify state transitions to RUNNING"
+      ],
+      "expected": "Game should start running"
+    },
+    {
+      "id": "TC013",
+      "description": "Test GameLoop state transition from RUNNING to PAUSED",
+      "steps": [
+        "Initialize GameLoop with state=RUNNING",
+        "Simulate SPACE key press",
+        "Verify state transitions to PAUSED"
+      ],
+      "expected": "Game should pause"
+    },
+    {
+      "id": "TC014",
+      "description": "Test GameLoop state transition from RUNNING to GAME_OVER",
+      "steps": [
+        "Initialize GameLoop with state=RUNNING",
+        "Simulate wall collision",
+        "Verify state transitions to GAME_OVER"
+      ],
+      "expected": "Game should end on collision"
+    }
+  ],
+  "component_coverage": {
+    "GameLoop": [
+      "TC012",
+      "TC013",
+      "TC014"
+    ],
+    "SnakeController": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004"
+    ],
+    "FoodGenerator": [
+      "TC005",
+      "TC006"
+    ],
+    "CollisionDetector": [
+      "TC007",
+      "TC008",
+      "TC009"
+    ],
+    "ScoreManager": [
+      "TC010",
+      "TC011"
+    ],
+    "GameStateAPI": [
+      "TC012",
+      "TC013",
+      "TC014"
+    ]
+  },
+  "pass_criteria": {
+    "requirements_coverage": "All specified test cases must pass",
+    "component_validation": "Each component must pass all its assigned test cases",
+    "edge_cases": "All edge cases in test cases must be handled correctly",
+    "error_handling": "Components should handle invalid inputs gracefully"
+  },
+  "test_environment": {
+    "hardware": "Standard PC",
+    "software": [
+      "Python 3.x",
+      "Pygame 2.x",
+      "pytest framework"
+    ],
+    "dependencies": [
+      "Mock objects for pygame display",
+      "Test doubles for time-dependent functions"
+    ]
+  },
+  "test_data": {
+    "snake_positions": [
+      "Empty body []",
+      "Single segment [(5,5)]",
+      "Multiple segments [(5,5), (4,5), (3,5)]",
+      "Colliding body [(5,5), (5,6), (5,5)]"
+    ],
+    "food_positions": [
+      "Valid position within grid",
+      "Position overlapping snake",
+      "Edge case (0,0)",
+      "Edge case (grid_width-1, grid_height-1)"
+    ],
+    "score_values": [
+      "Current < High",
+      "Current = High",
+      "Current > High"
+    ],
+    "game_states": [
+      "START",
+      "RUNNING",
+      "PAUSED",
+      "GAME_OVER"
+    ]
+  }
+}

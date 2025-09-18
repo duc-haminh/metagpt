@@ -1,0 +1,146 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_UIController_01",
+      "description": "Verify that UIController binds event listeners correctly to UI elements",
+      "input": "Simulate DOM elements for add, edit, delete buttons, and form submissions",
+      "expected_output": "Event listeners are attached and trigger corresponding UIController methods"
+    },
+    {
+      "id": "TC_UIController_02",
+      "description": "Validate input data before passing to ExpenseManager",
+      "input": "Form data with valid and invalid entries (e.g., negative amount, missing category)",
+      "expected_output": "Invalid inputs are rejected with appropriate validation messages; valid inputs proceed"
+    },
+    {
+      "id": "TC_ExpenseManager_01",
+      "description": "Test adding a new expense updates the expense list and persists data",
+      "input": "Expense object with valid fields",
+      "expected_output": "Expense added to in-memory list, localStorage updated, UI refreshed"
+    },
+    {
+      "id": "TC_ExpenseManager_02",
+      "description": "Test editing an existing expense updates data correctly",
+      "input": "Expense ID and new expense data",
+      "expected_output": "Expense data updated in list, localStorage updated, UI reflects changes"
+    },
+    {
+      "id": "TC_ExpenseManager_03",
+      "description": "Test deleting an expense removes it from list and updates storage",
+      "input": "Expense ID to delete",
+      "expected_output": "Expense removed from list, localStorage updated, UI refreshed"
+    },
+    {
+      "id": "TC_ExpenseManager_04",
+      "description": "Calculate summary returns correct totals for categories and overall",
+      "input": "Array of expenses with various categories and amounts",
+      "expected_output": "Correct total expenses and category-wise totals computed"
+    },
+    {
+      "id": "TC_Storage_01",
+      "description": "saveToStorage serializes and stores expenses correctly",
+      "input": "Array of Expense objects",
+      "expected_output": "JSON string stored in localStorage under key 'expensesData'"
+    },
+    {
+      "id": "TC_Storage_02",
+      "description": "loadFromStorage retrieves and parses data correctly",
+      "input": "Data present in localStorage under key 'expensesData'",
+      "expected_output": "Parsed array of Expense objects matching stored data"
+    },
+    {
+      "id": "TC_ExpenseModel_01",
+      "description": "Validate Expense object creation with valid data",
+      "input": "Sample expense data with all fields",
+      "expected_output": "Expense object instantiated with correct field values"
+    },
+    {
+      "id": "TC_ExpenseModel_02",
+      "description": "Validate Expense object with invalid data (e.g., negative amount)",
+      "input": "Invalid expense data",
+      "expected_output": "Validation fails or error thrown"
+    },
+    {
+      "id": "TC_CategoryManagement_01",
+      "description": "Add new category dynamically and verify it's available in dropdown",
+      "input": "New category string",
+      "expected_output": "Category added to categories list and appears in UI dropdown"
+    },
+    {
+      "id": "TC_UIComponent_ExpenseForm_01",
+      "description": "Render expense form with empty fields for new expense",
+      "input": "Trigger form display for new expense",
+      "expected_output": "Form fields are empty and ready for input"
+    },
+    {
+      "id": "TC_UIComponent_ExpenseList_01",
+      "description": "Render expense list with multiple expenses",
+      "input": "Array of Expense objects",
+      "expected_output": "UI displays list items with correct expense details and action buttons"
+    },
+    {
+      "id": "TC_StatisticsCalculation_01",
+      "description": "Calculate summary with multiple expenses and verify totals",
+      "input": "Expenses array with various categories and amounts",
+      "expected_output": "Accurate total expenses and category totals returned"
+    }
+  ],
+  "component_coverage": {
+    "UIController": ["TC_UIController_01", "TC_UIController_02", "TC_UIComponent_ExpenseForm_01", "TC_UIComponent_ExpenseList_01"],
+    "ExpenseManager": ["TC_ExpenseManager_01", "TC_ExpenseManager_02", "TC_ExpenseManager_03", "TC_StatisticsCalculation_01"],
+    "Storage": ["TC_Storage_01", "TC_Storage_02"],
+    "Expense": ["TC_ExpenseModel_01", "TC_ExpenseModel_02"],
+    "Categories": ["TC_CategoryManagement_01"],
+    "Statistics": ["TC_StatisticsCalculation_01"]
+  },
+  "pass_criteria": {
+    "All test cases pass without errors",
+    "UI interactions trigger correct methods and updates",
+    "Data persistence functions correctly save and load data",
+    "Expense data models validate correctly",
+    "Summary calculations are accurate",
+    "Categories are managed dynamically and reflected in UI"
+  },
+  "test_environment": {
+    "Browser": "Latest Chrome, Firefox, Edge",
+    "Testing Framework": "Jest with jsdom or equivalent for DOM simulation",
+    "Mocked localStorage": "In-memory mock of localStorage",
+    "Dependencies": "All components imported and isolated for unit testing",
+    "Tools": "Code coverage tools to ensure all components are tested"
+  },
+  "test_data": {
+    "Valid Expenses": [
+      {
+        "id": "1",
+        "amount": 50,
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Lunch"
+      },
+      {
+        "id": "2",
+        "amount": 100,
+        "category": "Transport",
+        "date": "2023-10-02",
+        "description": "Taxi fare"
+      }
+    ],
+    "Invalid Expenses": [
+      {
+        "id": "invalid1",
+        "amount": -20,
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Invalid negative amount"
+      },
+      {
+        "id": "invalid2",
+        "amount": 30,
+        "category": "",
+        "date": "2023-10-01",
+        "description": "Missing category"
+      }
+    ],
+    "Categories": ["Food", "Transport", "Utilities", "Entertainment"]
+  }
+}

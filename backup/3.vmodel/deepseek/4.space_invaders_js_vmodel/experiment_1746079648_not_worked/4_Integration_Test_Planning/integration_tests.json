@@ -1,0 +1,249 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Player movement and bullet firing integration",
+      "steps": [
+        "Initialize game in PLAY state",
+        "Simulate LEFT_ARROW key press for 1 second",
+        "Verify player ship moves left within canvas bounds",
+        "Simulate RIGHT_ARROW key press for 1 second",
+        "Verify player ship moves right within canvas bounds",
+        "Simulate SPACEBAR press",
+        "Verify bullet is created at player position",
+        "Verify bullet moves upward at defined speed"
+      ],
+      "expected_result": "Player moves correctly and bullets are fired as expected"
+    },
+    {
+      "id": "TC2",
+      "description": "Alien fleet movement and bullet firing integration",
+      "steps": [
+        "Initialize game in PLAY state",
+        "Run game loop for 5 seconds",
+        "Verify alien fleet moves as a group with proper grid pattern",
+        "Verify aliens descend when reaching screen edges",
+        "Verify at least one alien bullet is fired during test period",
+        "Verify alien bullets move downward at defined speed"
+      ],
+      "expected_result": "Alien fleet moves correctly and fires bullets at random intervals"
+    },
+    {
+      "id": "TC3",
+      "description": "Player bullet collision with aliens",
+      "steps": [
+        "Initialize game in PLAY state",
+        "Position player directly below center alien",
+        "Fire bullet and track its position",
+        "When bullet reaches alien row, verify collision detection",
+        "Verify hit alien is removed from game",
+        "Verify score increases by correct amount for alien type"
+      ],
+      "expected_result": "Bullet-alien collisions are detected and scoring works properly"
+    },
+    {
+      "id": "TC4",
+      "description": "Alien bullet collision with player",
+      "steps": [
+        "Initialize game in PLAY state with 3 lives",
+        "Position player at known location",
+        "Spawn alien bullet directly above player",
+        "Run game loop until collision occurs",
+        "Verify player life count decrements",
+        "Verify game continues if lives remain",
+        "Verify game transitions to GAME_OVER when lives reach 0"
+      ],
+      "expected_result": "Player hit detection works and life system updates correctly"
+    },
+    {
+      "id": "TC5",
+      "description": "Bullet collision with bunkers",
+      "steps": [
+        "Initialize game in PLAY state",
+        "Position player near bunker",
+        "Fire bullet toward bunker",
+        "Verify bullet-bunker collision detection",
+        "Verify bunker health decreases",
+        "Verify bunker is destroyed when health reaches 0"
+      ],
+      "expected_result": "Bunker damage system works as expected"
+    },
+    {
+      "id": "TC6",
+      "description": "Game state transitions",
+      "steps": [
+        "Initialize game in START state",
+        "Simulate ENTER key press",
+        "Verify transition to PLAY state",
+        "Simulate P key press",
+        "Verify transition to PAUSE state",
+        "Simulate P key press again",
+        "Verify return to PLAY state",
+        "Force game over condition",
+        "Verify transition to GAME_OVER state",
+        "Simulate ENTER key press",
+        "Verify return to START state"
+      ],
+      "expected_result": "All state transitions work as specified"
+    },
+    {
+      "id": "TC7",
+      "description": "Level progression system",
+      "steps": [
+        "Initialize game in PLAY state",
+        "Destroy all aliens",
+        "Verify transition to LEVEL_TRANSITION state",
+        "Wait 2 seconds",
+        "Verify transition back to PLAY state with new level",
+        "Verify alien speed has increased",
+        "Verify level counter has incremented"
+      ],
+      "expected_result": "Level progression and difficulty scaling work correctly"
+    },
+    {
+      "id": "TC8",
+      "description": "UFO spawning and scoring",
+      "steps": [
+        "Initialize game in PLAY state",
+        "Run game loop until UFO appears",
+        "Verify UFO moves horizontally across top of screen",
+        "Shoot UFO with player bullet",
+        "Verify UFO is destroyed",
+        "Verify score increases by random UFO point value"
+      ],
+      "expected_result": "UFO system integrates properly with game"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "Player": [
+      "TC1",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC8"
+    ],
+    "Alien": [
+      "TC2",
+      "TC3",
+      "TC7"
+    ],
+    "Bullet": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC8"
+    ],
+    "Bunker": [
+      "TC5"
+    ],
+    "UFO": [
+      "TC8"
+    ],
+    "CollisionSystem": [
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC8"
+    ],
+    "ScoringSystem": [
+      "TC3",
+      "TC8"
+    ],
+    "StateManager": [
+      "TC6",
+      "TC7"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without errors",
+      "Component interactions produce expected results",
+      "Game state transitions occur as specified",
+      "Collision detection is accurate for all entity types",
+      "Scoring system updates correctly for all events"
+    ],
+    "performance": [
+      "Game maintains consistent 60fps during all test cases",
+      "No visible lag during intensive operations (multiple bullets, explosions)",
+      "State transitions occur within 100ms"
+    ],
+    "stability": [
+      "No memory leaks detected after multiple state transitions",
+      "No crashes during prolonged test execution",
+      "All resources properly released on game over"
+    ]
+  },
+  "test_environment": {
+    "hardware": [
+      "Desktop: Minimum 2GHz processor, 4GB RAM",
+      "Mobile: Modern smartphone with touchscreen"
+    ],
+    "software": [
+      "Browser: Chrome (latest), Firefox (latest), Safari (latest)",
+      "OS: Windows 10+, macOS 10.15+, iOS 13+, Android 10+"
+    ],
+    "tools": [
+      "Browser developer tools",
+      "Performance profiler",
+      "Automated testing framework (e.g., Selenium)"
+    ]
+  },
+  "test_data": {
+    "player": {
+      "initial_position": [
+        400,
+        550
+      ],
+      "speed": 5,
+      "bullet_speed": 7
+    },
+    "aliens": {
+      "grid_configuration": {
+        "rows": 5,
+        "columns": 11,
+        "spacing": 10
+      },
+      "movement_pattern": "Right-Down-Left-Down",
+      "bullet_frequency": 0.01
+    },
+    "bunkers": {
+      "positions": [
+        150,
+        300,
+        500,
+        650
+      ],
+      "initial_health": 3
+    },
+    "ufo": {
+      "spawn_frequency": 0.001,
+      "point_values": [
+        50,
+        100,
+        150,
+        200,
+        300
+      ]
+    },
+    "scoring": {
+      "alien_points": [
+        30,
+        20,
+        10
+      ],
+      "ufo_points": "random from predefined values"
+    }
+  }
+}

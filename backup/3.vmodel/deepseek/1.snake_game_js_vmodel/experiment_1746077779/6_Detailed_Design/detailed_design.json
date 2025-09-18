@@ -1,0 +1,343 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central controller that manages the game loop and coordinates all other components.",
+      "responsibilities": [
+        "Initialize and maintain all game components",
+        "Run the main game loop at 60fps",
+        "Process input from InputHandler",
+        "Update game state based on collisions",
+        "Coordinate rendering through Renderer",
+        "Manage game difficulty settings"
+      ],
+      "dependencies": [
+        "Renderer",
+        "InputHandler",
+        "CollisionSystem",
+        "StateManager",
+        "Snake",
+        "Food",
+        "ScoreManager"
+      ]
+    },
+    "Renderer": {
+      "description": "Handles all visual output to the display.",
+      "responsibilities": [
+        "Render the game grid",
+        "Draw Snake segments with proper coloring",
+        "Draw Food at its current position",
+        "Display score and game state overlays",
+        "Handle screen resizing events"
+      ],
+      "dependencies": [
+        "GameEngine"
+      ]
+    },
+    "InputHandler": {
+      "description": "Processes and normalizes user input from various sources.",
+      "responsibilities": [
+        "Capture keyboard/mouse/touch input",
+        "Convert input to directional commands",
+        "Prevent 180-degree turns (illegal in Snake)",
+        "Handle pause/resume commands"
+      ],
+      "dependencies": [
+        "GameEngine"
+      ]
+    },
+    "CollisionSystem": {
+      "description": "Detects and reports collisions between game objects.",
+      "responsibilities": [
+        "Check Snake collisions with walls",
+        "Check Snake self-collisions",
+        "Detect Food consumption",
+        "Report collision types to GameEngine"
+      ],
+      "dependencies": [
+        "GameEngine",
+        "Snake",
+        "Food"
+      ]
+    },
+    "StateManager": {
+      "description": "Manages the finite state machine for game states.",
+      "responsibilities": [
+        "Maintain current game state",
+        "Validate state transitions",
+        "Enforce state-specific rules",
+        "Notify other systems of state changes"
+      ],
+      "dependencies": [
+        "GameEngine"
+      ]
+    },
+    "Snake": {
+      "description": "Manages the Snake entity and its behavior.",
+      "responsibilities": [
+        "Maintain Snake segment positions",
+        "Handle movement based on direction",
+        "Implement growth when eating Food",
+        "Provide collision geometry"
+      ],
+      "dependencies": [
+        "GameEngine"
+      ]
+    },
+    "Food": {
+      "description": "Manages Food placement and behavior.",
+      "responsibilities": [
+        "Generate random valid positions",
+        "Avoid spawning on Snake segments",
+        "Provide collision geometry",
+        "Handle special food types (future enhancement)"
+      ],
+      "dependencies": [
+        "GameEngine",
+        "Snake"
+      ]
+    },
+    "ScoreManager": {
+      "description": "Tracks and manages scoring.",
+      "responsibilities": [
+        "Calculate current score",
+        "Maintain high scores",
+        "Handle score persistence",
+        "Provide score display data"
+      ],
+      "dependencies": [
+        "GameEngine"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "GameLoop": {
+      "steps": [
+        "1. Call InputHandler.processInput()",
+        "2. If not PAUSED or GAME_OVER:",
+        "   a. Update Snake position based on current direction",
+        "   b. Call CollisionSystem.checkCollisions()",
+        "   c. Handle collision results:",
+        "      i. If food collision: call Snake.grow() and ScoreManager.increaseScore()",
+        "      ii. If wall/self collision: call StateManager.setState(GAME_OVER)",
+        "   d. Call Food.checkIfConsumed() and reposition if needed",
+        "3. Call Renderer.renderFrame() with current game state",
+        "4. Sleep to maintain 16.67ms frame time (60fps)"
+      ],
+      "edge_cases": [
+        "Handle rapid direction changes between frames",
+        "Prevent multiple state transitions in single frame",
+        "Skip rendering if previous frame not completed"
+      ]
+    },
+    "CollisionDetection": {
+      "wall_collision": {
+        "steps": [
+          "1. Get Snake head position (x,y)",
+          "2. Compare with grid boundaries (0 to GRID_WIDTH-1, 0 to GRID_HEIGHT-1)",
+          "3. Return true if outside boundaries"
+        ]
+      },
+      "self_collision": {
+        "steps": [
+          "1. Get Snake head position",
+          "2. Compare with all body segment positions",
+          "3. Return true if any segment matches head position"
+        ]
+      },
+      "food_collision": {
+        "steps": [
+          "1. Get Snake head position",
+          "2. Compare with Food position",
+          "3. Return true if positions match"
+        ]
+      }
+    },
+    "StateTransition": {
+      "valid_transitions": {
+        "START": [
+          "PLAY",
+          "GAME_OVER"
+        ],
+        "PLAY": [
+          "PAUSE",
+          "GAME_OVER"
+        ],
+        "PAUSE": [
+          "PLAY",
+          "GAME_OVER"
+        ],
+        "GAME_OVER": [
+          "START"
+        ]
+      },
+      "steps": [
+        "1. Verify requested transition exists in valid_transitions for current state",
+        "2. If valid:",
+        "   a. Update current state",
+        "   b. Notify GameEngine of state change",
+        "   c. Return SUCCESS",
+        "3. If invalid, return FAILURE without changing state"
+      ]
+    },
+    "Rendering": {
+      "frame_rendering": {
+        "steps": [
+          "1. Clear canvas with background color",
+          "2. Draw grid lines (optional based on settings)",
+          "3. For each Snake segment:",
+          "   a. Calculate screen coordinates",
+          "   b. Draw rectangle with appropriate color (head different from body)",
+          "4. Draw Food at current position with food color",
+          "5. Draw score display at top of screen",
+          "6. If PAUSED or GAME_OVER, draw translucent overlay with state text"
+        ]
+      }
+    }
+  },
+  "data_structures": {
+    "Position": {
+      "type": "struct",
+      "fields": {
+        "x": "integer (grid coordinate)",
+        "y": "integer (grid coordinate)"
+      }
+    },
+    "SnakeData": {
+      "type": "class",
+      "properties": {
+        "head": "Position",
+        "body": "Array<Position>",
+        "direction": "enum(UP, DOWN, LEFT, RIGHT)",
+        "growth_pending": "integer (segments to add)"
+      },
+      "methods": [
+        "move() - updates all segment positions",
+        "grow() - increments growth_pending",
+        "changeDirection(newDirection)"
+      ]
+    },
+    "FoodData": {
+      "type": "class",
+      "properties": {
+        "position": "Position",
+        "type": "enum(NORMAL, SPECIAL) (future use)"
+      },
+      "methods": [
+        "reposition(snakeBody) - finds random valid position"
+      ]
+    },
+    "GameState": {
+      "type": "enum",
+      "values": [
+        "START",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER"
+      ]
+    },
+    "ScoreData": {
+      "type": "class",
+      "properties": {
+        "current_score": "integer",
+        "high_score": "integer"
+      },
+      "methods": [
+        "increase(amount)",
+        "reset()",
+        "saveHighScore()"
+      ]
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngine": {
+      "startGame": {
+        "parameters": "none",
+        "returns": "void",
+        "description": "Initializes all components and begins game loop"
+      },
+      "pauseGame": {
+        "parameters": "none",
+        "returns": "void",
+        "description": "Pauses the game if in PLAY state"
+      },
+      "endGame": {
+        "parameters": "none",
+        "returns": "void",
+        "description": "Ends current game session and transitions to GAME_OVER"
+      },
+      "updateDifficulty": {
+        "parameters": "level: integer (1-5)",
+        "returns": "void",
+        "description": "Adjusts game speed based on difficulty level"
+      }
+    },
+    "Renderer": {
+      "drawSnake": {
+        "parameters": "snakeData: SnakeData",
+        "returns": "void",
+        "description": "Renders all Snake segments"
+      },
+      "drawFood": {
+        "parameters": "foodData: FoodData",
+        "returns": "void",
+        "description": "Renders food at current position"
+      },
+      "drawGrid": {
+        "parameters": "showGrid: boolean",
+        "returns": "void",
+        "description": "Optionally draws grid lines"
+      },
+      "drawScore": {
+        "parameters": "scoreData: ScoreData",
+        "returns": "void",
+        "description": "Renders current and high score"
+      },
+      "drawGameOver": {
+        "parameters": "scoreData: ScoreData",
+        "returns": "void",
+        "description": "Shows game over overlay with final score"
+      }
+    },
+    "InputHandler": {
+      "handleKeyPress": {
+        "parameters": "keyCode: integer",
+        "returns": "void",
+        "description": "Processes keyboard input and updates direction"
+      },
+      "getCurrentDirection": {
+        "parameters": "none",
+        "returns": "Direction (enum)",
+        "description": "Returns Snake's current movement direction"
+      }
+    },
+    "CollisionSystem": {
+      "checkWallCollision": {
+        "parameters": "head: Position",
+        "returns": "boolean",
+        "description": "Returns true if Snake head hits wall"
+      },
+      "checkSelfCollision": {
+        "parameters": "head: Position, body: Array<Position>",
+        "returns": "boolean",
+        "description": "Returns true if Snake head hits body"
+      },
+      "checkFoodCollision": {
+        "parameters": "head: Position, food: Position",
+        "returns": "boolean",
+        "description": "Returns true if Snake head hits food"
+      }
+    },
+    "StateManager": {
+      "setState": {
+        "parameters": "newState: GameState",
+        "returns": "boolean",
+        "description": "Attempts state transition, returns success"
+      },
+      "getState": {
+        "parameters": "none",
+        "returns": "GameState",
+        "description": "Returns current game state"
+      }
+    }
+  }
+}

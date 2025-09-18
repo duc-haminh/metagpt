@@ -1,0 +1,102 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify two-player paddle controls using keyboard inputs",
+      "expected_result": "Player 1 paddle moves up/down with W/S keys. Player 2 paddle moves up/down with ArrowUp/ArrowDown keys. Paddles remain within game boundaries."
+    },
+    {
+      "id": "TC002",
+      "description": "Validate ball collision with walls and paddles",
+      "expected_result": "Ball reverses X direction on paddle hits and Y direction on wall collisions. Collision angle changes based on paddle impact position."
+    },
+    {
+      "id": "TC003",
+      "description": "Test score tracking system",
+      "expected_result": "Score increments for opposing player when ball passes paddle. Score display updates immediately. Game resets ball position after scoring."
+    },
+    {
+      "id": "TC004",
+      "description": "Verify game state transitions (Start/Pause/Game Over)",
+      "expected_result": "Game starts with Start button, pauses with P key/button, resumes with Resume button. Game Over screen appears when player reaches 11 points."
+    },
+    {
+      "id": "TC005",
+      "description": "Check ball speed acceleration mechanism",
+      "expected_result": "Ball speed increases by 10% after 5 consecutive paddle hits. Speed resets to default after scoring."
+    },
+    {
+      "id": "TC006",
+      "description": "Validate collision sound effects",
+      "expected_result": "Distinct sounds play on paddle hit, wall collision, and scoring events. Volume remains consistent across events."
+    },
+    {
+      "id": "TC007",
+      "description": "Test visual feedback system",
+      "expected_result": "Paddle glow appears on hit contact. Screen flashes when scoring. Game Over screen shows winner announcement."
+    },
+    {
+      "id": "TC008",
+      "description": "Verify UI responsiveness and layout",
+      "expected_result": "Scoreboards remain visible during gameplay. Control instructions stay fixed below canvas. All elements scale properly on 1920x1080 and 1366x768 resolutions."
+    },
+    {
+      "id": "TC009",
+      "description": "Check cross-browser compatibility",
+      "expected_result": "Consistent gameplay experience in Chrome v120+, Firefox v115+, and Edge v119+ with stable 60 FPS performance."
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC008"
+    ],
+    "P1": [
+      "TC005",
+      "TC006",
+      "TC007"
+    ],
+    "P2": [
+      "TC007",
+      "TC009"
+    ]
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass",
+    "optional": "90% of P1 and 80% of P2 test cases must pass",
+    "performance": "Consistent 60 FPS gameplay with input latency <100ms across supported browsers"
+  },
+  "test_environment": {
+    "platforms": [
+      "Windows 10",
+      "macOS Ventura",
+      "Ubuntu 22.04 LTS"
+    ],
+    "browsers": [
+      "Chrome 120+",
+      "Firefox 115+",
+      "Edge 119+"
+    ],
+    "hardware": [
+      "1920x1080 display",
+      "Standard keyboard input",
+      "Sound-enabled system"
+    ],
+    "network": "Local offline environment"
+  },
+  "test_data": {
+    "preconfigured_scores": [
+      "10-10 tie scenario",
+      "0-0 initial state"
+    ],
+    "ball_positions": [
+      "Edge collision position",
+      "Paddle center hit",
+      "Paddle edge hit"
+    ],
+    "speed_profile": "Baseline speed: 5px/frame, 10% increment after 5 hits"
+  }
+}

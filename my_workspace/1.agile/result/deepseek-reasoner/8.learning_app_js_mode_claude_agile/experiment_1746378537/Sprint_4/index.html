@@ -1,0 +1,55 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Learn English</h1>
+            <nav class="main-nav">
+                <button class="nav-btn" data-module="vocabulary">Vocabulary</button>
+                <button class="nav-btn" data-module="grammar">Grammar</button>
+            </nav>
+        </header>
+
+        <!-- Vocabulary Module -->
+        <section id="vocabulary-module" class="module active">
+            <div class="progress-indicator">
+                <div class="circular-progress"></div>
+                <span class="progress-text">0% Complete</span>
+            </div>
+            
+            <div class="flashcard-container">
+                <div class="flashcard">
+                    <div class="card-front">
+                        <h2 class="word">Word</h2>
+                        <div class="word-image"></div>
+                    </div>
+                    <div class="card-back">
+                        <p class="definition">Definition</p>
+                        <p class="example">Example sentence</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container hidden">
+                <div class="question-container"></div>
+                <div class="options-container"></div>
+                <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="know-btn">Know It!</button>
+                <button class="control-btn" id="unsure-btn">Unsure</button>
+                <button class="control-btn" id="next-btn">Next Card</button>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

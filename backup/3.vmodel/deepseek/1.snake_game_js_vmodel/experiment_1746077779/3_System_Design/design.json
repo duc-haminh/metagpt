@@ -1,0 +1,114 @@
+{
+  "architecture_description": "The Snake Game is built using a modular architecture with clear separation of concerns. The system consists of a Game Engine that manages the core game loop, a Renderer that handles all visual output, an Input Handler for user controls, a Collision System for detecting interactions, and a State Manager for handling game states. The architecture follows the Model-View-Controller (MVC) pattern where the Game Engine acts as the controller, the Renderer as the view, and the game objects (snake, food, grid) as the model. All components communicate through well-defined interfaces to ensure loose coupling and maintainability.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameLoop()\n        +startGame()\n        +pauseGame()\n        +endGame()\n        +updateDifficulty()\n    }\n    class Renderer {\n        +drawSnake()\n        +drawFood()\n        +drawGrid()\n        +drawScore()\n        +drawGameOver()\n    }\n    class InputHandler {\n        +handleKeyPress()\n        +getCurrentDirection()\n    }\n    class CollisionSystem {\n        +checkWallCollision()\n        +checkSelfCollision()\n        +checkFoodCollision()\n    }\n    class StateManager {\n        +currentState\n        +setState()\n        +getState()\n    }\n    class Snake {\n        +segments[]\n        +direction\n        +move()\n        +grow()\n    }\n    class Food {\n        +position\n        +generateNewPosition()\n    }\n    class ScoreManager {\n        +currentScore\n        +highScore\n        +incrementScore()\n        +resetScore()\n    }\n    GameEngine --> Renderer\n    GameEngine --> InputHandler\n    GameEngine --> CollisionSystem\n    GameEngine --> StateManager\n    GameEngine --> Snake\n    GameEngine --> Food\n    GameEngine --> ScoreManager",
+  "data_flow": "1. The Game Engine initializes all components and starts the game loop.\n2. Input Handler captures user input and updates the snake's direction.\n3. Game Engine updates snake position based on current direction.\n4. Collision System checks for collisions with walls, self, and food.\n5. If food collision detected, Score Manager increments score and Snake grows.\n6. Food generates new position when eaten.\n7. Renderer draws all game objects based on current state.\n8. State Manager handles transitions between game states (start, play, pause, game over).\n9. Game Engine adjusts difficulty based on score through Score Manager.\n10. All visual feedback is rendered by the Renderer based on game state and data.",
+  "ui_design": {
+    "GameCanvas": {
+      "description": "Central 20x20 grid where the game is rendered",
+      "dimensions": "400x400 pixels",
+      "behavior": "Continuously redrawn at 60fps during gameplay"
+    },
+    "ScoreDisplay": {
+      "description": "Shows current score and high score",
+      "position": "Top center above game canvas",
+      "elements": [
+        "Current Score: numeric display",
+        "High Score: numeric display"
+      ]
+    },
+    "StartScreen": {
+      "description": "Initial overlay with game title and start button",
+      "elements": [
+        "Game Title: 'Snake Game' in retro font",
+        "Start Button: centered, calls startGame()"
+      ],
+      "behavior": "Disappears when game starts"
+    },
+    "PauseScreen": {
+      "description": "Semi-transparent overlay shown when game is paused",
+      "elements": [
+        "'PAUSED' text",
+        "Resume Button",
+        "Restart Button"
+      ],
+      "behavior": "Appears on ESC key press or button click"
+    },
+    "GameOverScreen": {
+      "description": "Overlay shown when game ends",
+      "elements": [
+        "'GAME OVER' text",
+        "Final Score display",
+        "Restart Button"
+      ],
+      "behavior": "Appears on collision, shows score, allows restart"
+    },
+    "MobileControls": {
+      "description": "On-screen directional buttons (P2 feature)",
+      "position": "Bottom of screen",
+      "elements": [
+        "Up, Down, Left, Right buttons"
+      ],
+      "behavior": "Only visible on mobile devices, emulate keyboard input"
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing title screen",
+        "transitions": [
+          "START -> PLAY (on start button click)"
+        ]
+      },
+      "PLAY": {
+        "description": "Active game state",
+        "transitions": [
+          "PLAY -> PAUSE (on ESC key)",
+          "PLAY -> GAME_OVER (on collision)"
+        ]
+      },
+      "PAUSE": {
+        "description": "Paused game state",
+        "transitions": [
+          "PAUSE -> PLAY (on resume)",
+          "PAUSE -> START (on restart)"
+        ]
+      },
+      "GAME_OVER": {
+        "description": "End game state",
+        "transitions": [
+          "GAME_OVER -> START (on restart)"
+        ]
+      }
+    },
+    "implementation": "The State Manager maintains current state and enforces valid transitions. Each state controls which systems are active (e.g., input handling disabled in PAUSE state) and what is rendered (e.g., game over overlay only in GAME_OVER state)."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Snake movement controls": "Implemented in InputHandler class with key event listeners",
+      "Random food generation": "Food class with generateNewPosition() method",
+      "Snake growth": "Snake.grow() method called on food collision",
+      "Collision detection": "CollisionSystem class with three check methods",
+      "Score tracking": "ScoreManager class with increment and display methods",
+      "Game states": "StateManager with four states and transition logic"
+    },
+    "P1": {
+      "Increasing difficulty": "GameEngine.updateDifficulty() based on ScoreManager.currentScore",
+      "Visual feedback": "Renderer.drawFood() with animation effect on consumption",
+      "High score tracking": "ScoreManager maintains and persists highScore"
+    },
+    "P2": {
+      "Multiple food types": "Food class would be extended with type property (not implemented)",
+      "Sound effects": "Would require AudioSystem component (not implemented)",
+      "Mobile controls": "UI Design includes MobileControls section (not implemented)"
+    },
+    "User Stories": {
+      "Control snake": "InputHandler class",
+      "See food items": "Food class and Renderer.drawFood()",
+      "Snake growth": "Snake.grow() and collision system",
+      "Game over notification": "StateManager and GameOverScreen",
+      "Score display": "ScoreManager and Renderer.drawScore()",
+      "Pause/resume": "StateManager PAUSE state",
+      "Increasing difficulty": "GameEngine.updateDifficulty()"
+    }
+  }
+}

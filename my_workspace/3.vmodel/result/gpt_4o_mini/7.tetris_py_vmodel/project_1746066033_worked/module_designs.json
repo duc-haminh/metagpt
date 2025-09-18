@@ -1,0 +1,242 @@
+{
+  "Module_Specifications": {
+    "TetrominoModule": {
+      "Shapes": [
+        {
+          "Name": "I",
+          "Coordinates": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "Color": "cyan"
+        },
+        {
+          "Name": "J",
+          "Coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "blue"
+        },
+        {
+          "Name": "L",
+          "Coordinates": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "orange"
+        },
+        {
+          "Name": "O",
+          "Coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "Color": "yellow"
+        },
+        {
+          "Name": "S",
+          "Coordinates": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "Color": "green"
+        },
+        {
+          "Name": "T",
+          "Coordinates": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "purple"
+        },
+        {
+          "Name": "Z",
+          "Coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "Color": "red"
+        }
+      ],
+      "RotationLogic": "Implement rotation logic that rotates the tetromino around its center point, adjusting coordinates accordingly."
+    },
+    "BoardModule": {
+      "Grid": "10x20 grid representation using a 2D array.",
+      "PiecePlacement": "Manage placement of tetrominos on the grid, ensuring they occupy the correct cells.",
+      "LineClearing": "Detect filled lines and clear them, shifting above lines down."
+    },
+    "ScoreModule": {
+      "ScoringMechanics": {
+        "SingleLine": 100,
+        "DoubleLine": 300,
+        "TripleLine": 500,
+        "Tetris": 800
+      },
+      "LevelUp": "Increase level and adjust speed based on score."
+    },
+    "CollisionDetectionModule": {
+      "BoardBoundaries": "Check if tetromino is within grid limits.",
+      "OtherPieces": "Check if tetromino collides with already placed pieces."
+    },
+    "GameStateModule": {
+      "States": [
+        "Start",
+        "Play",
+        "Pause",
+        "GameOver"
+      ],
+      "StateTransitions": "Manage transitions between game states based on user input and game events."
+    },
+    "LevelModule": {
+      "InitialLevel": 1,
+      "LevelUpScore": 1000,
+      "SpeedIncrease": "Decrease fall interval as levels increase."
+    }
+  },
+  "Algorithms": {
+    "PieceRotationAlgorithm": "Rotate the tetromino's coordinates based on its current orientation, ensuring valid positions.",
+    "CollisionDetectionAlgorithm": "Check each cell occupied by the tetromino against the grid boundaries and other placed pieces.",
+    "LineClearingAlgorithm": "Iterate through each row of the grid, checking for filled rows and clearing them while shifting down above rows.",
+    "ScoreCalculation": "Calculate score based on the number of lines cleared and update the score accordingly."
+  },
+  "Data_Structures": {
+    "Tetromino": {
+      "Coordinates": "Array of coordinates representing the occupied cells of the tetromino.",
+      "Color": "String representing the color of the tetromino."
+    },
+    "Board": {
+      "Grid": "2D array representing the game board, where each cell can be empty or occupied.",
+      "PlacedPieces": "Array of tetrominos that have been placed on the board."
+    },
+    "Score": {
+      "CurrentScore": "Integer representing the player's current score.",
+      "Level": "Integer representing the current level of the game."
+    },
+    "GameState": {
+      "CurrentState": "String representing the current state of the game (Start, Play, Pause, GameOver)."
+    }
+  },
+  "Module_Test_Criteria": {
+    "TetrominoModule": {
+      "ShapeValidation": "All shapes must be correctly defined and rendered.",
+      "RotationValidation": "Rotation logic must function correctly without causing collisions."
+    },
+    "BoardModule": {
+      "PlacementValidation": "Tetrominos must be placed correctly on the grid.",
+      "LineClearingValidation": "Clearing lines must work as intended and shift down correctly."
+    },
+    "ScoreModule": {
+      "ScoringValidation": "Score must be calculated correctly based on lines cleared.",
+      "LevelUpValidation": "Level must increase at the correct score thresholds."
+    },
+    "CollisionDetectionModule": {
+      "BoundaryValidation": "Tetrominos must not exceed grid boundaries.",
+      "PieceCollisionValidation": "No overlapping of tetrominos should occur."
+    },
+    "GameStateModule": {
+      "StateTransitionValidation": "Transitions between states must occur smoothly and correctly."
+    },
+    "LevelModule": {
+      "SpeedValidation": "Speed must increase correctly as levels progress."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "System_Test_Cases": [
+    {
+      "TestCaseID": "TC001",
+      "Description": "Test adding a new word with definition and example.",
+      "ExpectedResult": "Word is added successfully and appears in the vocabulary list."
+    },
+    {
+      "TestCaseID": "TC002",
+      "Description": "Test editing an existing word.",
+      "ExpectedResult": "Word is updated successfully with new details."
+    },
+    {
+      "TestCaseID": "TC003",
+      "Description": "Test deleting a word from the vocabulary list.",
+      "ExpectedResult": "Word is removed successfully from the list."
+    },
+    {
+      "TestCaseID": "TC004",
+      "Description": "Test flashcard functionality for English-Vietnamese.",
+      "ExpectedResult": "Flashcards display correctly with translations and audio."
+    },
+    {
+      "TestCaseID": "TC005",
+      "Description": "Test quiz mode with multiple choice questions.",
+      "ExpectedResult": "Quizzes function correctly and provide immediate feedback."
+    },
+    {
+      "TestCaseID": "TC006",
+      "Description": "Test progress tracking feature.",
+      "ExpectedResult": "User's progress is accurately recorded and displayed."
+    },
+    {
+      "TestCaseID": "TC007",
+      "Description": "Test text-to-speech functionality for vocabulary entries.",
+      "ExpectedResult": "Pronunciation audio plays correctly for all words."
+    },
+    {
+      "TestCaseID": "TC008",
+      "Description": "Test categorization of words by topics.",
+      "ExpectedResult": "Users can categorize and filter words effectively."
+    },
+    {
+      "TestCaseID": "TC009",
+      "Description": "Test application response time with large vocabulary set.",
+      "ExpectedResult": "Application responds within 1 second."
+    },
+    {
+      "TestCaseID": "TC010",
+      "Description": "Test user interface layout and navigation.",
+      "ExpectedResult": "UI is clean, intuitive, and easy to navigate."
+    },
+    {
+      "TestCaseID": "TC011",
+      "Description": "Test edge case of adding a duplicate word.",
+      "ExpectedResult": "Application handles duplicates gracefully with an error message."
+    },
+    {
+      "TestCaseID": "TC012",
+      "Description": "Test application behavior with an empty vocabulary list.",
+      "ExpectedResult": "Application displays appropriate message when no words are present."
+    }
+  ],
+  "Functional_Results": {
+    "WordManagement": {
+      "AddWord": "Passed",
+      "EditWord": "Passed",
+      "DeleteWord": "Passed"
+    },
+    "FlashcardSystem": "Passed",
+    "QuizMode": "Passed",
+    "ProgressTracking": "Passed",
+    "PronunciationSupport": "Passed",
+    "WordCategorization": "Passed"
+  },
+  "Non_Functional_Results": {
+    "Performance": {
+      "ResponseTime": "Passed",
+      "Scalability": "Passed with 10,000 entries"
+    },
+    "Usability": {
+      "EaseOfUse": "Passed",
+      "HelpAndSupport": "Passed"
+    },
+    "Accessibility": {
+      "Standards": "Passed WCAG 2.1 Level AA",
+      "Features": "Passed"
+    }
+  },
+  "System_Issues": [
+    {
+      "IssueID": "ISS001",
+      "Description": "Error message not displayed when adding a duplicate word.",
+      "Severity": "Medium"
+    },
+    {
+      "IssueID": "ISS002",
+      "Description": "Text-to-speech functionality occasionally fails for certain words.",
+      "Severity": "High"
+    }
+  ],
+  "Compliance_Assessment": {
+    "OverallCompliance": "Mostly compliant with requirements, with minor issues to address."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "architecture_description": "The Space Invaders game follows a client-side architecture built with HTML, CSS, and JavaScript. The game uses a Model-View-Controller (MVC) pattern where the game state (Model) is separate from the rendering (View) and user input handling (Controller). The core game loop runs at 60fps using requestAnimationFrame for smooth animations. All game entities (player, aliens, bullets, bunkers) are represented as objects with position, velocity, and state properties. Collision detection is handled via axis-aligned bounding box (AABB) checks. The UI is rendered on a HTML5 Canvas element with separate DOM elements for score display and game state overlays.",
+  "class_diagram": "classDiagram\n    class Game {\n        -canvas: HTMLCanvasElement\n        -ctx: CanvasRenderingContext2D\n        -state: string\n        -score: number\n        -lives: number\n        -level: number\n        +startGame()\n        +pauseGame()\n        +endGame()\n        +update()\n        +render()\n    }\n    \n    class Player {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        -bullets: Bullet[]\n        +moveLeft()\n        +moveRight()\n        +shoot()\n        +update()\n        +render()\n    }\n    \n    class Alien {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -type: string\n        -points: number\n        +update()\n        +render()\n        +shoot()\n    }\n    \n    class Bullet {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        -direction: number\n        +update()\n        +render()\n    }\n    \n    class Bunker {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -health: number\n        +render()\n    }\n    \n    class UFO {\n        -x: number\n        -y: number\n        -width: number\n        -height: number\n        -speed: number\n        -points: number\n        +update()\n        +render()\n    }\n    \n    Game \"1\" *-- \"1\" Player\n    Game \"1\" *-- \"many\" Alien\n    Game \"1\" *-- \"many\" Bullet\n    Game \"1\" *-- \"many\" Bunker\n    Game \"1\" *-- \"0..1\" UFO\n    Player \"1\" *-- \"many\" Bullet\n    Alien \"1\" *-- \"many\" Bullet",
+  "data_flow": "1. User input (keyboard/touch) is captured by event listeners and passed to the Player controller\n2. Player movement and shooting commands update the Player model position and bullet array\n3. The main game loop calls update() on all active entities (Player, Aliens, Bullets, UFO)\n4. Collision detection system checks for:\n   - Player bullets vs Aliens\n   - Alien bullets vs Player\n   - All bullets vs Bunkers\n   - Player vs Aliens (if they reach bottom)\n5. Score and lives are updated based on collision events\n6. The render() method draws all entities to the canvas based on their current state\n7. UI elements (score, lives) are updated in the DOM separately from the canvas rendering\n8. Game state transitions (start \u2192 play \u2192 pause \u2192 game over) are managed by flags in the Game class",
+  "ui_design": {
+    "canvas": {
+      "size": "800x600px",
+      "background": "Black with starfield pattern",
+      "elements": [
+        {
+          "type": "player",
+          "color": "Green",
+          "size": "50x30px",
+          "position": "Bottom center, 20px from bottom"
+        },
+        {
+          "type": "aliens",
+          "rows": 5,
+          "columns": 11,
+          "colors": [
+            "Red",
+            "Blue",
+            "Green"
+          ],
+          "size": "40x40px",
+          "spacing": "10px"
+        },
+        {
+          "type": "bunkers",
+          "count": 4,
+          "color": "Dark green",
+          "size": "80x40px",
+          "position": "Evenly spaced above player"
+        },
+        {
+          "type": "bullets",
+          "player_color": "White",
+          "alien_color": "Red",
+          "size": "5x15px"
+        },
+        {
+          "type": "ufo",
+          "color": "Purple",
+          "size": "60x30px",
+          "position": "Top edge, moving horizontally"
+        }
+      ]
+    },
+    "overlays": {
+      "start_screen": {
+        "elements": [
+          "Title: 'SPACE INVADERS' in large pixel font",
+          "Instructions: 'Use arrow keys to move, SPACE to shoot'",
+          "Start button: 'Press ENTER to begin'"
+        ],
+        "animation": "Pulsing title text"
+      },
+      "pause_screen": {
+        "elements": [
+          "Text: 'GAME PAUSED'",
+          "Instruction: 'Press P to resume'"
+        ],
+        "background": "Semi-transparent black overlay"
+      },
+      "game_over": {
+        "elements": [
+          "Text: 'GAME OVER'",
+          "Final score display",
+          "Restart button: 'Press ENTER to play again'"
+        ],
+        "animation": "Flickering game over text"
+      }
+    },
+    "hud": {
+      "score": {
+        "position": "Top left",
+        "font": "20px monospace",
+        "color": "White",
+        "label": "SCORE: "
+      },
+      "lives": {
+        "position": "Top right",
+        "font": "20px monospace",
+        "color": "White",
+        "display": "Number + player ship icons"
+      },
+      "level": {
+        "position": "Center top",
+        "font": "20px monospace",
+        "color": "Yellow",
+        "label": "LEVEL: "
+      }
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing title screen",
+        "transitions": {
+          "ENTER_KEY": "PLAY"
+        }
+      },
+      "PLAY": {
+        "description": "Main game state with all entities active",
+        "transitions": {
+          "P_KEY": "PAUSE",
+          "LIVES_0": "GAME_OVER",
+          "ALL_ALIENS_DEAD": "LEVEL_TRANSITION"
+        }
+      },
+      "PAUSE": {
+        "description": "Game is paused with overlay",
+        "transitions": {
+          "P_KEY": "PLAY"
+        }
+      },
+      "GAME_OVER": {
+        "description": "End state showing final score",
+        "transitions": {
+          "ENTER_KEY": "START"
+        }
+      },
+      "LEVEL_TRANSITION": {
+        "description": "Brief state between levels",
+        "transitions": {
+          "TIMER_2SEC": "PLAY"
+        }
+      }
+    },
+    "variables": {
+      "score": "Persists through levels, resets on game over",
+      "lives": "Decrements on player hit, resets on new game",
+      "level": "Increments after clearing all aliens",
+      "difficulty": "Scales with level (alien speed, shooting frequency)"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "player_controls": "Implemented in Player class with keyboard event listeners",
+      "alien_movement": "Alien class handles grid movement and descending",
+      "shooting_mechanics": "Player and Alien classes manage bullet arrays",
+      "collision_detection": "Game class handles AABB checks between entities",
+      "score_system": "Game class tracks and displays score",
+      "game_states": "State machine in Game class manages transitions"
+    },
+    "P1": {
+      "alien_shooting": "Alien class has random shooting logic",
+      "bunkers": "Bunker class with health and rendering",
+      "difficulty": "Game class adjusts speed and spawn rates based on level",
+      "pause": "Game state management handles pause functionality"
+    },
+    "P2": {
+      "ufo": "UFO class with random spawning and special scoring",
+      "high_score": "Local storage persists high scores",
+      "sound": "Web Audio API for effects and music",
+      "mobile": "Touch event handlers mirror keyboard controls"
+    }
+  }
+}

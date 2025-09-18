@@ -1,0 +1,35 @@
+{
+  "architecture_description": "The Expense Tracker Pro is a client-side web application built with HTML, CSS, and JavaScript. It follows a modular architecture with clear separation of concerns between data management, UI rendering, and user interaction. The core expense model is managed via localStorage for persistence, with a focus on CRUD operations, categorization, and budget tracking. The architecture is designed to be lightweight yet scalable for future enhancements.",
+  "class_diagram": "classDiagram\n    class Expense {\n        +string id\n        +string description\n        +number amount\n        +string category\n        +date date\n        +array tags\n        +save()\n        +delete()\n        +update()\n    }\n    class ExpenseManager {\n        +array expenses\n        +addExpense(expense)\n        +getExpenses()\n        +getExpensesByCategory(category)\n        +getExpensesByDateRange(startDate, endDate)\n        +deleteExpense(id)\n        +updateExpense(id, newData)\n    }\n    class CategoryManager {\n        +array categories\n        +addCategory(category)\n        +getCategories()\n        +deleteCategory(category)\n    }\n    class BudgetManager {\n        +object budgets\n        +setBudget(category, amount)\n        +getBudget(category)\n        +checkBudgetAlerts()\n    }\n    class LocalStorageAdapter {\n        +saveData(key, data)\n        +loadData(key)\n        +deleteData(key)\n    }\n    class DashboardUI {\n        +renderExpenseList()\n        +renderCharts()\n        +renderSummaryCards()\n    }\n    ExpenseManager --> LocalStorageAdapter\n    CategoryManager --> LocalStorageAdapter\n    BudgetManager --> LocalStorageAdapter\n    DashboardUI --> ExpenseManager\n    DashboardUI --> CategoryManager\n    DashboardUI --> BudgetManager",
+  "data_flow": "1. User interactions in the UI trigger events (e.g., adding an expense).\n2. Event handlers call appropriate methods in the ExpenseManager, CategoryManager, or BudgetManager.\n3. Managers process the request and use LocalStorageAdapter to persist or retrieve data.\n4. Updated data is returned to the UI components for rendering.\n5. For dashboard visualizations, ExpenseManager provides aggregated data to DashboardUI which uses charting libraries to render graphs.\n6. Budget alerts are checked periodically by BudgetManager and notifications are displayed via UI components.",
+  "ui_design": {
+    "ExpenseForm": {
+      "description": "Form for adding/editing expenses with fields for amount, description, category dropdown, date picker, and optional tags.",
+      "behavior": "Validates inputs, submits to ExpenseManager, and refreshes the expense list on success."
+    },
+    "ExpenseList": {
+      "description": "Table or card list displaying expenses with sort/filter capabilities.",
+      "behavior": "Fetches data from ExpenseManager, allows row/card clicks for editing, and provides delete buttons."
+    },
+    "CategorySelector": {
+      "description": "Dropdown or tag-based interface for selecting categories.",
+      "behavior": "Populates from CategoryManager, allows new category creation, and supports color-coding."
+    },
+    "DashboardSummary": {
+      "description": "Cards displaying key metrics like total spending, budget status.",
+      "behavior": "Aggregates data from ExpenseManager and BudgetManager, updates on data changes."
+    },
+    "ExpenseCharts": {
+      "description": "Visualizations (pie/bar charts) of spending by category/time.",
+      "behavior": "Receives processed data from ExpenseManager, renders using Chart.js, responsive to window size."
+    }
+  },
+  "state_management": "Application state is managed through:\n1. localStorage for persistent data (expenses, categories, budgets)\n2. In-memory objects in Manager classes for current session data\n3. UI state (form inputs, filters) managed by individual components\n4. Event-driven updates - UI components subscribe to data changes and re-render when underlying data changes\n5. No global state manager - components communicate through method calls and events",
+  "requirements_mapping": {
+    "Expense CRUD Operations": "Implemented via Expense class and ExpenseManager with LocalStorageAdapter for persistence",
+    "Expense Categories": "Handled by CategoryManager with color-coding in UI, integrated with Expense model",
+    "Dashboard": "DashboardUI class with visualization components fed by ExpenseManager data aggregation",
+    "Reports": "ExpenseManager provides date-filtered data that DashboardUI renders as charts",
+    "Budget Tracking": "BudgetManager class handles budget settings and alerts, integrated with expense data"
+  }
+}

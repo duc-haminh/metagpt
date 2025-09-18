@@ -1,0 +1,69 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify that selecting multiple Excel files loads them correctly into the system and updates the file list in UI.",
+      "result": "Passed",
+      "details": "Multiple valid files loaded successfully; UI updated the file list accurately."
+    },
+    {
+      "id": "TC2",
+      "description": "Test preview functionality for a selected Excel file.",
+      "result": "Passed",
+      "details": "DataProcessor successfully read the file; UI displayed correct data with proper scrolling."
+    },
+    {
+      "id": "TC3",
+      "description": "Test merging multiple loaded Excel files.",
+      "result": "Passed",
+      "details": "DataFrames merged correctly; UI preview showed accurate merged data."
+    },
+    {
+      "id": "TC4",
+      "description": "Test null value handling with 'Replace with N/A' option.",
+      "result": "Passed",
+      "details": "Nulls replaced with 'N/A'; preview reflected updated data."
+    },
+    {
+      "id": "TC5",
+      "description": "Test null value handling with 'Skip Nulls' option.",
+      "result": "Passed",
+      "details": "Rows with nulls removed; preview displayed data with nulls skipped."
+    },
+    {
+      "id": "TC6",
+      "description": "Test exporting merged data to an Excel file.",
+      "result": "Passed",
+      "details": "Merged data saved correctly; confirmation message received."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify error handling when loading an unsupported or corrupted file.",
+      "result": "Passed",
+      "details": "Error caught gracefully; user notified with appropriate message."
+    },
+    {
+      "id": "TC8",
+      "description": "Test interaction between DataProcessor and FileManager during save operation.",
+      "result": "Passed",
+      "details": "Data saved correctly without loss or corruption; system confirmed success."
+    },
+    {
+      "id": "TC9",
+      "description": "Test the complete data flow from file selection to data display and export.",
+      "result": "Passed",
+      "details": "All steps executed successfully; UI reflected each operation; final exported data matched expectations."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "issues_found": [],
+  "recommendations": [
+    "Continue to monitor error handling for edge cases such as large files or intermittent read errors.",
+    "Ensure UI updates are optimized for performance with large datasets.",
+    "Regularly validate export files for data integrity and formatting consistency."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description)",
+      "result": "Pass",
+      "details": "Expense was successfully added with all fields correctly displayed in history list"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that an expense can be edited",
+      "result": "Pass",
+      "details": "Expense details were successfully updated and changes reflected in history list"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an expense can be deleted",
+      "result": "Pass",
+      "details": "Expense was successfully removed from history list"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the expense history is displayed correctly",
+      "result": "Pass",
+      "details": "All expenses displayed correctly in history list, sorted by date (newest first)"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are accurate",
+      "result": "Fail",
+      "details": "Category totals calculated correctly but percentage calculations were incorrect"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the application is responsive on different devices",
+      "result": "Pass",
+      "details": "UI adapted correctly to mobile dimensions with all functionality intact"
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that data persists between sessions",
+      "result": "Fail",
+      "details": "Expenses were not preserved after browser restart"
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the interactive UI elements work as expected",
+      "result": "Pass",
+      "details": "All interactive elements responded correctly to user actions"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 8,
+    "passed": 6,
+    "failed": 2,
+    "pass_rate": "75%",
+    "p0_pass_rate": "100%",
+    "p1_pass_rate": "50%",
+    "critical_defects": 1
+  },
+  "requirements_verified": {
+    "P0": {
+      "Add new expenses with amount, category, date, and description": "Verified",
+      "View expense history": "Verified",
+      "Edit and delete expenses": "Verified",
+      "Responsive design": "Verified"
+    },
+    "P1": {
+      "Summary statistics by category": "Not verified",
+      "Interactive UI with clickable elements": "Verified"
+    },
+    "P2": {
+      "Advanced filtering and sorting of expenses": "Not tested",
+      "Export data to CSV": "Not tested"
+    }
+  },
+  "issues_found": [
+    {
+      "test_case": "TC5",
+      "severity": "Medium",
+      "description": "Percentage calculations in summary statistics are incorrect",
+      "steps_to_reproduce": "1. Add multiple expenses in different categories 2. Check summary statistics percentages"
+    },
+    {
+      "test_case": "TC7",
+      "severity": "High",
+      "description": "Data persistence not working between sessions",
+      "steps_to_reproduce": "1. Add an expense 2. Close and reopen browser 3. Check if expense remains"
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "TC5 - Percentage calculations",
+      "recommendation": "Review the summary statistics calculation logic, particularly the percentage formula implementation"
+    },
+    {
+      "issue": "TC7 - Data persistence",
+      "recommendation": "Implement proper local storage handling to persist expense data between sessions"
+    },
+    {
+      "issue": "Overall",
+      "recommendation": "Address the high severity data persistence issue before release as it's a critical functionality"
+    }
+  ]
+}

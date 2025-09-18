@@ -1,0 +1,165 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify user registration and login functionality with valid credentials",
+      "steps": [
+        "Navigate to registration page",
+        "Enter valid user details and submit",
+        "Receive confirmation of successful registration",
+        "Login with registered credentials"
+      ],
+      "expected_result": "User is registered successfully and can log in to access personalized features"
+    },
+    {
+      "id": "TC002",
+      "description": "Verify user authentication with invalid credentials",
+      "steps": [
+        "Navigate to login page",
+        "Enter invalid username/password",
+        "Attempt to log in"
+      ],
+      "expected_result": "Login fails with appropriate error message, access is denied"
+    },
+    {
+      "id": "TC003",
+      "description": "Test vocabulary flashcards for beginner level practice",
+      "steps": [
+        "Login as a beginner user",
+        "Navigate to Vocabulary section",
+        "Select flashcards mode",
+        "Swipe through vocabulary words"
+      ],
+      "expected_result": "Vocabulary words are displayed correctly, and swipe interactions work smoothly"
+    },
+    {
+      "id": "TC004",
+      "description": "Verify grammar exercises with instant feedback",
+      "steps": [
+        "Navigate to Grammar exercises",
+        "Complete a quiz question",
+        "Submit answer"
+      ],
+      "expected_result": "Immediate feedback is provided indicating correctness or errors"
+    },
+    {
+      "id": "TC005",
+      "description": "Test pronunciation practice with speech recognition",
+      "steps": [
+        "Navigate to Pronunciation practice",
+        "Speak into microphone when prompted",
+        "Receive visual cues and feedback"
+      ],
+      "expected_result": "Speech is recognized accurately, and feedback indicates pronunciation quality"
+    },
+    {
+      "id": "TC006",
+      "description": "Test AI-powered conversation practice",
+      "steps": [
+        "Navigate to Conversation practice",
+        "Select a scenario or topic",
+        "Engage in chat with AI"
+      ],
+      "expected_result": "AI responds contextually, and conversation flows naturally"
+    },
+    {
+      "id": "TC007",
+      "description": "Verify progress tracking and analytics display",
+      "steps": [
+        "Complete various activities (vocabulary, grammar, pronunciation, conversation)",
+        "Navigate to Profile/Analytics section"
+      ],
+      "expected_result": "Progress data reflects recent activities, with correct analytics and visualizations"
+    },
+    {
+      "id": "TC008",
+      "description": "Test personalized learning path adaptation",
+      "steps": [
+        "Complete initial assessments or activities",
+        "Review recommended learning path"
+      ],
+      "expected_result": "Learning path adapts based on user performance and proficiency"
+    },
+    {
+      "id": "TC009",
+      "description": "Verify gamification elements (badges and points) awarding",
+      "steps": [
+        "Complete activities that earn badges or points",
+        "Check badges and points in Profile section"
+      ],
+      "expected_result": "Correct badges are awarded, and points tally updates accordingly"
+    },
+    {
+      "id": "TC010",
+      "description": "Test multi-level difficulty content accessibility",
+      "steps": [
+        "Login as a user at different proficiency levels",
+        "Access vocabulary, grammar, and conversation modules"
+      ],
+      "expected_result": "Content difficulty adjusts appropriately to user level"
+    },
+    {
+      "id": "TC011",
+      "description": "Verify cultural notes and real-world examples display correctly",
+      "steps": [
+        "Navigate to Cultural Notes section",
+        "Select a note or example"
+      ],
+      "expected_result": "Cultural notes and examples are displayed clearly and are relevant"
+    },
+    {
+      "id": "TC012",
+      "description": "Test responsiveness and accessibility across devices",
+      "steps": [
+        "Access the platform on various devices (desktop, tablet, mobile)",
+        "Navigate through main sections"
+      ],
+      "expected_result": "UI adapts seamlessly, and all features are accessible and functional"
+    },
+    {
+      "id": "TC013",
+      "description": "Assess system performance under load",
+      "steps": [
+        "Simulate multiple concurrent users performing activities",
+        "Monitor system response times and stability"
+      ],
+      "expected_result": "System maintains acceptable response times and stability under load"
+    }
+  ],
+  "requirements_coverage": {
+    "User authentication system": [
+      "TC001",
+      "TC002"
+    ],
+    "Interactive vocabulary builder with flashcards": [
+      "TC003"
+    ],
+    "Grammar exercises with instant feedback": [
+      "TC004"
+    ],
+    "Pronunciation practice with speech recognition": [
+      "TC005"
+    ],
+    "Conversation practice with AI": [
+      "TC006"
+    ],
+    "Progress tracking and analytics": [
+      "TC007"
+    ],
+    "Personalized learning paths": [
+      "TC008"
+    ],
+    "Gamification elements (badges, points)": [
+      "TC009"
+    ],
+    "Multi-level difficulty system": [
+      "TC010"
+    ],
+    "Cultural notes and real-world usage examples": [
+      "TC011"
+    ]
+  },
+  "pass_criteria": "All test cases pass with expected results, no critical bugs remain, and system performance meets defined benchmarks under load conditions. User experience is intuitive, and all core functionalities are verified to work correctly across supported devices.",
+  "test_environment": "The testing environment should include a secure server hosting the Flask application, with access to speech recognition APIs, AI conversation models, and analytics tools. Devices for testing should include desktops, tablets, and smartphones with various browsers and screen sizes. Network conditions should simulate typical user environments, including varying bandwidths.",
+  "test_data": "Test user accounts with different proficiency levels, vocabulary sets, grammar questions, conversation scenarios, and cultural notes. Sample speech recordings for pronunciation testing. Activity logs and analytics data to verify progress tracking. Predefined badges and points for gamification testing."
+}

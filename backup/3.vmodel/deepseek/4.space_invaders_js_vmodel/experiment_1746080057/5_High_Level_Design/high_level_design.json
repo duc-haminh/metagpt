@@ -1,0 +1,67 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        component PlayerController\n        component AlienManager\n        component BulletManager\n        component CollisionSystem\n        component ScoreTracker\n        component LevelManager\n        component GameStateController\n    }\n    component UI {\n        component GameCanvas\n        component StartScreen\n        component PauseScreen\n        component GameOverScreen\n    }\n    component InputHandler {\n        component KeyboardInput\n        component TouchInput\n    }\n    GameEngine --> UI: Renders game state\n    GameEngine --> InputHandler: Receives user input\n    InputHandler --> GameEngine: Sends control signals\n    UI --> GameEngine: Sends UI events (start/pause/resume)",
+  "component_interactions": {
+    "GameEngine": "Orchestrates all game components and manages the main game loop. Coordinates updates between all subsystems.",
+    "PlayerController": "Handles player movement and shooting. Receives input from InputHandler, updates position, and creates bullets via BulletManager.",
+    "AlienManager": "Manages the alien fleet - positions, movement patterns, and shooting logic. Notifies LevelManager when all aliens are destroyed.",
+    "BulletManager": "Maintains lists of active bullets (player and alien). Handles bullet creation, movement, and cleanup.",
+    "CollisionSystem": "Checks collisions between bullets/aliens, bullets/player, bullets/bunkers, and player/aliens. Notifies ScoreTracker and GameStateController of relevant events.",
+    "ScoreTracker": "Tracks score and lives. Updates UI when values change. Notifies GameStateController when lives reach zero.",
+    "LevelManager": "Manages level progression - increases difficulty, resets alien positions, and triggers UFO appearances.",
+    "GameStateController": "Manages game state transitions (start/playing/paused/game over). Controls which systems are active in each state.",
+    "UI": "Handles all rendering via Canvas API and manages screen transitions between game states.",
+    "InputHandler": "Processes raw input events and translates them into game actions (movement, shooting, pause)."
+  },
+  "data_flow": {
+    "Input Processing": "1. InputHandler receives raw keyboard/touch events\n2. Translates to game actions (left/right/shoot/pause)\n3. Sends actions to PlayerController or GameStateController",
+    "Game Updates": "1. GameEngine triggers update cycle\n2. PlayerController updates player position\n3. AlienManager updates alien positions and may create bullets\n4. BulletManager updates all bullet positions\n5. CollisionSystem checks all possible collisions\n6. ScoreTracker processes collision results (score/lives)\n7. LevelManager checks level completion",
+    "Rendering": "1. GameEngine triggers render cycle\n2. UI components query current state from all managers\n3. GameCanvas draws all entities at their current positions\n4. UI overlays are rendered based on GameStateController state",
+    "State Transitions": "1. GameStateController receives transition requests\n2. Notifies all components to reset/initialize/pause\n3. Updates UI to show appropriate screens"
+  },
+  "algorithms": {
+    "Main Game Loop": "1. Process input\n2. Update game state (positions, collisions)\n3. Render frame\n4. Repeat at 60fps while in Playing state",
+    "Alien Movement": "1. Move entire fleet horizontally\n2. If any alien reaches screen edge:\n   a. Move fleet down\n   b. Reverse horizontal direction\n3. If any alien reaches bottom, trigger game over",
+    "Collision Detection": "1. For each bullet:\n   a. Check if bounding box intersects with any alien/player/bunker\n   b. If collision:\n      i. Remove bullet\n      ii. Damage/remove collided entity\n      iii. Update score if applicable\n2. Check player-alien collisions for game over",
+    "Level Progression": "1. When all aliens destroyed:\n   a. Increment level\n   b. Increase alien speed\n   c. Increase alien firing rate\n   d. Reset alien positions\n2. Randomly spawn UFO based on level difficulty"
+  },
+  "interfaces": {
+    "GameEngine": {
+      "Public Methods": {
+        "startGame()": "Initializes all components and begins game loop",
+        "pauseGame()": "Suspends game loop execution",
+        "resumeGame()": "Resumes game loop from pause",
+        "resetGame()": "Returns all components to initial state"
+      },
+      "Events": {
+        "gameStateChanged": "Emitted when game state changes (playing/paused/game over)"
+      }
+    },
+    "UI": {
+      "Public Methods": {
+        "renderFrame()": "Draws current game state to canvas",
+        "showScreen(screenName)": "Displays specified screen (start/pause/game over)"
+      },
+      "Events": {
+        "uiEvent": "Emitted for button clicks (play/pause/resume/quit)"
+      }
+    },
+    "InputHandler": {
+      "Public Methods": {
+        "bindControls()": "Sets up event listeners for input devices",
+        "unbindControls()": "Removes input event listeners"
+      },
+      "Events": {
+        "playerAction": "Emitted for movement and shooting commands"
+      }
+    },
+    "GameStateController": {
+      "Public Methods": {
+        "setState(newState)": "Transitions to specified game state",
+        "getState()": "Returns current game state"
+      },
+      "Events": {
+        "stateChanged": "Emitted when game state changes"
+      }
+    }
+  }
+}

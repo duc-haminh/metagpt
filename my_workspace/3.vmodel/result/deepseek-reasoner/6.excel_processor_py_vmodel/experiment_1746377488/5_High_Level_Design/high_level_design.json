@@ -1,0 +1,109 @@
+{
+  "component_diagram": "componentDiagram\n  components\n    UI_Controller[ExcelProcessorApp UI Controller]\n    File_Reader[File Handler]\n    Data_Merger[Data Merger]\n    Null_Handler[Null Processor]\n    Data_Display[Preview Table]\n    Error_Handler[Error Handler]\n\n  UI_Controller --> File_Reader: Reads/Writes files\n  UI_Controller --> Data_Merger: Merges datasets\n  UI_Controller --> Null_Handler: Processes null values\n  UI_Controller --> Data_Display: Shows preview data\n  UI_Controller --> Error_Handler: Error reporting\n  File_Reader --> Error_Handler: File validation errors\n  Data_Merger --> Error_Handler: Merge conflicts\n  Null_Handler --> Error_Handler: Processing exceptions",
+  "component_interactions": {
+    "UI_Controller": {
+      "coordinates": "All user interactions, manages component workflows",
+      "interacts_with": [
+        "File_Reader: Triggers file loading/saving operations",
+        "Data_Merger: Initiates DataFrame concatenation",
+        "Null_Handler: Applies null value strategies",
+        "Data_Display: Updates preview content",
+        "Error_Handler: Reports issues to user"
+      ]
+    },
+    "File_Reader": {
+      "validates": "Excel file formats (xls/xlsx)",
+      "exchanges": "Raw DataFrame with UI_Controller"
+    },
+    "Data_Merger": {
+      "processes": "List of DataFrames from File_Reader",
+      "outputs": "Merged DataFrame to UI_Controller"
+    }
+  },
+  "data_flow": {
+    "stages": [
+      {
+        "name": "Input Acquisition",
+        "flow": "User -> UI_Controller -> File_Reader -> pandas DataFrame"
+      },
+      {
+        "name": "Processing Pipeline",
+        "flow": "Raw Data -> Data_Merger -> Null_Handler -> Cleaned Data"
+      },
+      {
+        "name": "Output Delivery",
+        "flow": "UI_Controller -> Data_Display (preview) -> File_Reader (export)"
+      },
+      {
+        "name": "Error Propagation",
+        "flow": "Any component -> Error_Handler -> UI_Controller (alert)"
+      }
+    ]
+  },
+  "algorithms": {
+    "File_Reader": {
+      "read_excel": [
+        "1. Validate file extension using validate_extension()",
+        "2. Select engine (xlrd for .xls, openpyxl for .xlsx)",
+        "3. Read sheets into DataFrame with pandas.read_excel()",
+        "4. Return standardized DataFrame structure"
+      ]
+    },
+    "Data_Merger": {
+      "merge_files": [
+        "1. Verify consistent columns across all DataFrames",
+        "2. Concatenate using pandas.concat(axis=0, ignore_index=True)",
+        "3. Preserve original row order from source files",
+        "4. Return single merged DataFrame"
+      ]
+    },
+    "Null_Handler": {
+      "process": [
+        "Case 1: 'Replace with N/A' -> df.fillna(replacement, inplace=True)",
+        "Case 2: 'Skip Rows' -> df.dropna(axis=0, how='any', inplace=True)",
+        "Case 3: 'No Action' -> Return original DataFrame"
+      ]
+    }
+  },
+  "interfaces": {
+    "File_Reader": {
+      "public_methods": [
+        {
+          "name": "read_excel",
+          "params": "path: str",
+          "returns": "pandas.DataFrame"
+        },
+        {
+          "name": "write_excel",
+          "params": "data: DataFrame, path: str"
+        }
+      ]
+    },
+    "UI_Controller": {
+      "ui_elements": [
+        "FileBrowser: Collects user file selections",
+        "ProcessingControls: Merge/Clean/Export buttons",
+        "PreviewPane: Displays DataFrame.head(100)"
+      ],
+      "event_handlers": [
+        "on_file_select: Updates selected_files state",
+        "on_merge: Triggers DataMerger workflow",
+        "on_preview: Renders current_data to DataDisplay"
+      ]
+    },
+    "Error_Handler": {
+      "methods": [
+        {
+          "name": "display_user_error",
+          "params": "message: str, context: str",
+          "action": "Shows modal dialog with error details"
+        },
+        {
+          "name": "log_error",
+          "params": "exception: Exception",
+          "action": "Writes timestamped error to log file"
+        }
+      ]
+    }
+  }
+}

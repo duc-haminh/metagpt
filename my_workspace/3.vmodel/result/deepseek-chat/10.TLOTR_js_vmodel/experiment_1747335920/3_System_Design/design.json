@@ -1,0 +1,167 @@
+{
+  "architecture_description": "The Lord of the Rings Text Adventure follows a modular client-side architecture built with HTML, CSS, and JavaScript. The system is divided into core components: Game Engine (handles game loop and state), Narrative System (manages story branches and text), Character System (handles creation and stats), Combat System (manages battles), Inventory System (tracks items), Location System (manages map navigation), and UI Controller (handles user interactions). All components interact through a central Game State object that maintains the current game status. The architecture is event-driven, with user choices triggering state updates and narrative progression.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +currentState: GameState\n        +startGame()\n        +saveGame()\n        +loadGame()\n        +handleInput()\n    }\n    class GameState {\n        +character: Character\n        +inventory: Inventory\n        +location: Location\n        +storyProgress: StoryProgress\n        +combatStatus: CombatStatus\n    }\n    class Character {\n        +name: String\n        +race: Race\n        +stats: Stats\n        +skills: Skill[]\n    }\n    class Inventory {\n        +items: Item[]\n        +equipped: Item[]\n        +addItem()\n        +removeItem()\n        +equipItem()\n    }\n    class Location {\n        +current: Place\n        +visited: Place[]\n        +availablePaths: Path[]\n        +moveTo()\n    }\n    class NarrativeSystem {\n        +storyNodes: StoryNode[]\n        +currentNode: StoryNode\n        +getNextNode()\n        +getChoices()\n    }\n    class CombatSystem {\n        +enemy: Enemy\n        +calculateDamage()\n        +resolveCombat()\n        +flee()\n    }\n    class UIController {\n        +displayText()\n        +showChoices()\n        +updateStats()\n        +showInventory()\n        +showMap()\n    }\n    GameEngine --> GameState\n    GameEngine --> NarrativeSystem\n    GameEngine --> CombatSystem\n    GameEngine --> UIController\n    GameState --> Character\n    GameState --> Inventory\n    GameState --> Location\n    NarrativeSystem --> StoryNode\n    CombatSystem --> Enemy",
+  "data_flow": "1. Initialization Flow:\n   - UI loads HTML/CSS framework\n   - GameEngine initializes with default GameState\n   - NarrativeSystem loads story data\n   - Player begins character creation (data flows: UI -> GameEngine -> Character)\n\n2. Gameplay Flow:\n   - Player makes choice (UI -> GameEngine)\n   - GameEngine updates GameState\n   - NarrativeSystem provides next story segment (NarrativeSystem -> GameEngine -> UI)\n   - For combat: CombatSystem receives player action, calculates outcome, updates GameState\n   - For inventory: Inventory methods modify item lists in GameState\n   - For navigation: Location system updates current place and available paths\n\n3. Persistence Flow:\n   - Save: GameEngine serializes GameState to JSON, stores in localStorage\n   - Load: GameEngine retrieves JSON from localStorage, reconstructs GameState\n\n4. UI Update Flow:\n   - GameEngine triggers UI updates after each state change\n   - UIController queries GameState for current stats/inventory/location\n   - UIController formats and displays narrative text and choices",
+  "ui_design": {
+    "main_screen": {
+      "description": "Primary game display area with scrollable narrative text",
+      "elements": [
+        {
+          "name": "narrative_display",
+          "type": "div",
+          "behavior": "Displays formatted story text, auto-scrolls to bottom on new content"
+        },
+        {
+          "name": "choice_buttons",
+          "type": "button group",
+          "behavior": "Dynamic set of buttons (1-4) representing player choices, triggers GameEngine.handleInput()"
+        }
+      ]
+    },
+    "sidebar": {
+      "description": "Persistent player information panel",
+      "elements": [
+        {
+          "name": "character_stats",
+          "type": "panel",
+          "behavior": "Displays name, race, health, skills; updates on state changes"
+        },
+        {
+          "name": "inventory_summary",
+          "type": "collapsible panel",
+          "behavior": "Shows equipped items and key inventory items; expands to full inventory view"
+        }
+      ]
+    },
+    "top_nav": {
+      "description": "Game control navigation bar",
+      "elements": [
+        {
+          "name": "save_button",
+          "type": "button",
+          "behavior": "Opens save game dialog, calls GameEngine.saveGame()"
+        },
+        {
+          "name": "load_button",
+          "type": "button",
+          "behavior": "Opens load game dialog, calls GameEngine.loadGame()"
+        },
+        {
+          "name": "map_button",
+          "type": "button",
+          "behavior": "Displays interactive Middle-earth map with current location"
+        },
+        {
+          "name": "menu_button",
+          "type": "button",
+          "behavior": "Opens settings/help menu"
+        }
+      ]
+    },
+    "modals": {
+      "description": "Temporary overlay interfaces",
+      "elements": [
+        {
+          "name": "character_creation",
+          "type": "modal",
+          "behavior": "Multi-step form for race selection, name entry, stat allocation"
+        },
+        {
+          "name": "inventory_full",
+          "type": "modal",
+          "behavior": "Detailed grid view of all items with equip/use options"
+        },
+        {
+          "name": "combat_screen",
+          "type": "modal",
+          "behavior": "Specialized interface showing enemy, health bars, combat options"
+        }
+      ]
+    }
+  },
+  "state_management": {
+    "game_state": {
+      "description": "Central state object containing all game data",
+      "properties": {
+        "character": {
+          "type": "Character",
+          "fields": [
+            "name",
+            "race",
+            "health",
+            "skills",
+            "level"
+          ]
+        },
+        "inventory": {
+          "type": "Inventory",
+          "fields": [
+            "items",
+            "equipped",
+            "capacity"
+          ]
+        },
+        "location": {
+          "type": "Location",
+          "fields": [
+            "current",
+            "visited",
+            "availablePaths"
+          ]
+        },
+        "story_progress": {
+          "type": "StoryProgress",
+          "fields": [
+            "currentNode",
+            "completedQuests",
+            "flags"
+          ]
+        },
+        "combat_status": {
+          "type": "CombatStatus",
+          "fields": [
+            "inCombat",
+            "enemy",
+            "round"
+          ]
+        }
+      },
+      "persistence": {
+        "save": "JSON.stringify() to localStorage",
+        "load": "JSON.parse() from localStorage",
+        "versioning": "Includes save version for compatibility"
+      }
+    },
+    "ui_state": {
+      "description": "Tracks UI-specific display states",
+      "properties": {
+        "active_modal": "Currently open modal or null",
+        "text_speed": "Scroll speed setting",
+        "font_size": "Display preference"
+      }
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "core_text_engine": "GameEngine + NarrativeSystem classes",
+      "character_creation": "Character class + creation modal",
+      "combat_mechanics": "CombatSystem class + combat screen",
+      "story_paths": "NarrativeSystem + StoryNode structure",
+      "save_load": "GameEngine persistence methods"
+    },
+    "P1": {
+      "inventory_system": "Inventory class + inventory UI",
+      "enemies": "Enemy class + combat expansions",
+      "character_interactions": "StoryNode dialogue branches",
+      "map_navigation": "Location system + map UI",
+      "narrative_text": "NarrativeSystem content loading"
+    },
+    "P2": {
+      "story_branches": "Expanded StoryNode graph",
+      "character_options": "Additional Race/Skill implementations",
+      "advanced_combat": "CombatSystem special abilities",
+      "audio": "AudioController class (not shown in core architecture)",
+      "mobile_ui": "Responsive CSS + touch controls"
+    }
+  }
+}

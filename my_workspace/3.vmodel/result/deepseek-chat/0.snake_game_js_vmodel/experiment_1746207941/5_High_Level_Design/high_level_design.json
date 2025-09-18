@@ -1,0 +1,49 @@
+{
+  "component_diagram": "componentDiagram\n    component SnakeGame {\n        [Game Controller]\n        [Game Loop]\n    }\n    component Grid {\n        [2D Grid Representation]\n        [Food Generator]\n    }\n    component Snake {\n        [Movement Logic]\n        [Collision Detection]\n    }\n    component Food {\n        [Position Management]\n    }\n    component GameState {\n        [State Transitions]\n    }\n    component UI {\n        [Canvas Renderer]\n        [Score Display]\n        [Control Buttons]\n    }\n    component InputHandler {\n        [Keyboard Listener]\n        [Touch Handler]\n    }\n    SnakeGame --> Grid\n    SnakeGame --> Snake\n    SnakeGame --> Food\n    SnakeGame --> GameState\n    SnakeGame --> UI\n    SnakeGame --> InputHandler",
+  "component_interactions": {
+    "SnakeGame": "Acts as the main coordinator. Initializes and manages all other components. Handles the game loop and delegates tasks to other components.",
+    "Grid": "Provides the game board structure. Interacts with SnakeGame to report cell states and generate food positions.",
+    "Snake": "Manages snake movement and growth. Reports collisions to SnakeGame. Receives direction changes from InputHandler via SnakeGame.",
+    "Food": "Manages food position. Generates new positions when requested by SnakeGame.",
+    "GameState": "Tracks current game state. Notifies SnakeGame and UI of state changes.",
+    "UI": "Renders the game based on state from SnakeGame. Shows/hides control elements based on GameState.",
+    "InputHandler": "Captures user input and translates it to game commands for SnakeGame."
+  },
+  "data_flow": {
+    "initialization": "1. SnakeGame initializes all components\n2. Grid creates 2D cell structure\n3. Snake creates initial segments\n4. Food generates first position\n5. UI renders initial state",
+    "game_loop": "1. InputHandler sends direction changes to SnakeGame\n2. SnakeGame updates Snake direction\n3. Game loop triggers update:\n   a. Snake moves and checks collisions\n   b. If food eaten: score increases, snake grows, new food generated\n   c. GameState updates if collision occurs\n4. UI re-renders based on new positions\n5. Process repeats at interval",
+    "state_changes": "1. UI buttons send events to SnakeGame\n2. SnakeGame updates GameState\n3. GameState notifies UI to show/hide elements\n4. UI reflects new state (e.g., game over message)"
+  },
+  "algorithms": {
+    "snake_movement": "1. Create new head segment in current direction\n2. Remove tail segment unless growing\n3. Check new head position against:\n   a. Grid boundaries (wall collision)\n   b. Snake segments (self collision)\n   c. Food position (eating)",
+    "food_generation": "1. Generate random x,y within grid bounds\n2. Verify position not occupied by snake\n3. If occupied, repeat generation\n4. Store valid position",
+    "game_loop": "1. Process input (direction change if any)\n2. Move snake\n3. Check collisions\n4. Update score if food eaten\n5. Generate new food if needed\n6. Adjust game speed based on score\n7. Render updates\n8. Schedule next iteration",
+    "collision_detection": "1. Compare head position with:\n   a. Grid dimensions (wall check)\n   b. All snake segment positions (self check)\n   c. Food position (eating check)\n2. Return collision type or null"
+  },
+  "interfaces": {
+    "user_input": {
+      "keyboard": "Arrow keys or WASD for direction control",
+      "touch": "On-screen directional buttons for mobile",
+      "buttons": "Start/Pause/Restart click handlers"
+    },
+    "rendering": {
+      "canvas": "2D context API for grid rendering",
+      "ui_elements": "DOM manipulation for score and controls"
+    },
+    "game_controls": {
+      "public_methods": [
+        "startGame()",
+        "pauseGame()",
+        "restartGame()",
+        "handleInput(direction)"
+      ]
+    },
+    "state_management": {
+      "events": [
+        "stateChanged(newState)",
+        "scoreUpdated(points)",
+        "gameOver(finalScore)"
+      ]
+    }
+  }
+}

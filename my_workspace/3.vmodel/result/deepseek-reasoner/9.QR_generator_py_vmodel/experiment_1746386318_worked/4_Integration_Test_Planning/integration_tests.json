@@ -1,0 +1,201 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "name": "QR Generation with Customization Integration",
+      "description": "Verify QRCore generates base QR image and CustomizationManager applies color/size changes",
+      "components": [
+        "QRCore",
+        "CustomizationManager",
+        "InputValidator"
+      ],
+      "steps": [
+        "1. Provide valid input text (URL, 300 characters)",
+        "2. Set foreground=#FF0000, background=#FFFFFF, size=500px",
+        "3. Trigger generate action",
+        "4. Verify CustomizationManager receives image from QRCore",
+        "5. Check final image dimensions and color histogram"
+      ]
+    },
+    {
+      "id": "IT-002",
+      "name": "Invalid Input Handling",
+      "description": "Test InputValidator blocks invalid data from reaching QRCore",
+      "components": [
+        "InputValidator",
+        "QRCore",
+        "ErrorHandler"
+      ],
+      "steps": [
+        "1. Enter 600-character text (exceeds limit)",
+        "2. Select invalid color #ZZZ123",
+        "3. Attempt generation",
+        "4. Verify QRCore never receives data",
+        "5. Check StatusBar shows specific error messages"
+      ]
+    },
+    {
+      "id": "IT-003",
+      "name": "Real-Time Preview Synchronization",
+      "description": "Test PreviewPanel updates match CustomizationManager changes",
+      "components": [
+        "CustomizationManager",
+        "PreviewPanel",
+        "StateManager"
+      ],
+      "steps": [
+        "1. Generate valid QR code",
+        "2. Change size via slider (300\u2192600px)",
+        "3. Modify foreground color using hex input",
+        "4. Verify preview updates within 500ms",
+        "5. Check canvas aspect ratio preservation"
+      ]
+    },
+    {
+      "id": "IT-004",
+      "name": "Multi-Format Export Pipeline",
+      "description": "Validate FileExportManager produces correct files from PreviewPanel state",
+      "components": [
+        "FileExportManager",
+        "PreviewPanel",
+        "QRCore"
+      ],
+      "steps": [
+        "1. Generate customized QR code",
+        "2. Export as PNG (300dpi), JPG (150dpi), SVG (4x)",
+        "3. Verify file headers match format specifications",
+        "4. Check exported files contain QR data pattern",
+        "5. Confirm resolution settings in file metadata"
+      ]
+    },
+    {
+      "id": "IT-005",
+      "name": "Batch Processing Integration",
+      "description": "Test BatchProcessor coordinates with QRCore and UI progress updates",
+      "components": [
+        "BatchProcessor",
+        "QRCore",
+        "StatusBar"
+      ],
+      "steps": [
+        "1. Upload CSV with 50 valid entries",
+        "2. Start batch processing",
+        "3. Verify parallel thread count \u22644",
+        "4. Monitor batch_progress in StatusBar",
+        "5. Confirm output directory contains 50 valid QR codes"
+      ]
+    },
+    {
+      "id": "IT-006",
+      "name": "Error Correction Level Propagation",
+      "description": "Verify error correction selection affects QRCore generation",
+      "components": [
+        "InputPanel",
+        "QRCore",
+        "InputValidator"
+      ],
+      "steps": [
+        "1. Set error correction to H (high)",
+        "2. Generate QR with 500 characters",
+        "3. Artificially damage 30% of QR code",
+        "4. Verify successful scan despite damage",
+        "5. Repeat with L (low) correction and confirm failure"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "QRCore": [
+      "IT-001",
+      "IT-002",
+      "IT-004",
+      "IT-005",
+      "IT-006"
+    ],
+    "CustomizationManager": [
+      "IT-001",
+      "IT-003"
+    ],
+    "InputValidator": [
+      "IT-001",
+      "IT-002",
+      "IT-006"
+    ],
+    "FileExportManager": [
+      "IT-004"
+    ],
+    "BatchProcessor": [
+      "IT-005"
+    ],
+    "PreviewPanel": [
+      "IT-003",
+      "IT-004"
+    ],
+    "ErrorHandler": [
+      "IT-002"
+    ],
+    "StateManager": [
+      "IT-003"
+    ],
+    "StatusBar": [
+      "IT-002",
+      "IT-005"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without unhandled exceptions",
+      "Component interactions maintain state consistency",
+      "Error messages match validation failures exactly",
+      "Exported files pass format verification tools",
+      "Batch processing completes within 2s per 100 items"
+    ],
+    "non_functional": [
+      "UI remains responsive during batch processing",
+      "Memory usage stays below 500MB for 1000-item batch",
+      "State changes propagate within 500ms"
+    ]
+  },
+  "test_environment": {
+    "os": "Windows 11 / Ubuntu 22.04 LTS",
+    "python": "3.10+ with Tkinter",
+    "libraries": "qrcode 7.4, Pillow 10.0, svgwrite 1.4",
+    "hardware": "4-core CPU, 8GB RAM, SSD storage",
+    "monitoring": "Python profiler, memory usage tracker"
+  },
+  "test_data": {
+    "valid_inputs": {
+      "text": [
+        "https://example.com",
+        "300-char lorem ipsum"
+      ],
+      "colors": [
+        "#FF0000",
+        "#00FF00CC",
+        "rgb(255,255,255)"
+      ],
+      "sizes": [
+        200,
+        500,
+        1000
+      ]
+    },
+    "invalid_inputs": {
+      "text": [
+        "501-character string",
+        "<script>alert()</script>"
+      ],
+      "colors": [
+        "#ZZZ123",
+        "invalidcolor"
+      ],
+      "sizes": [
+        199,
+        1001
+      ]
+    },
+    "batch_files": {
+      "valid_csv": "50 rows with [text, size, colors]",
+      "invalid_csv": "Missing columns, malformed data"
+    }
+  }
+}

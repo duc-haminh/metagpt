@@ -1,0 +1,90 @@
+{
+  "architecture_description": "The system architecture for the Flappy Bird Clone is modular and event-driven, utilizing Pygame for rendering and input handling. The core components include classes for the Bird, Pipes, and GameManager, which coordinate to manage game physics, pipe generation, collision detection, scoring, and game states. Pipes are generated periodically with randomized gaps and scroll continuously from right to left, managed by the GameManager. Collision detection checks for overlaps between the bird sprite and pipes or ground, triggering game over states. The architecture ensures smooth gameplay through frame rate control and efficient event handling, with clear separation of concerns for rendering, physics, and game logic.",
+  "class_diagram": {
+    "Bird": {
+      "properties": [
+        "position (x, y)",
+        "velocity (y)",
+        "gravity",
+        "flap_strength"
+      ],
+      "methods": [
+        "update()",
+        "flap()",
+        "draw()"
+      ]
+    },
+    "Pipe": {
+      "properties": [
+        "position (x, y)",
+        "gap_height",
+        "pipe_width",
+        "scroll_speed"
+      ],
+      "methods": [
+        "update()",
+        "draw()",
+        "is_off_screen()"
+      ]
+    },
+    "GameManager": {
+      "properties": [
+        "score",
+        "game_state",
+        "difficulty_level",
+        "pipe_list",
+        "spawn_timer"
+      ],
+      "methods": [
+        "generate_pipe()",
+        "update()",
+        "check_collisions()",
+        "update_score()",
+        "change_difficulty()"
+      ]
+    }
+  },
+  "data_flow": "Input events (space bar or mouse click) trigger the Bird's flap() method, updating its velocity. The GameManager periodically calls generate_pipe() to add new Pipe instances with randomized gaps. During each frame, the update() methods of Bird and Pipes are called to move sprites based on physics and scroll speed. Collision detection functions compare the Bird's bounding box with each Pipe's bounding boxes and the ground; if a collision occurs, the game state switches to game over. When the Bird passes a Pipe successfully, update_score() increments the score and visual feedback is provided. Difficulty progression adjusts pipe spawn rate and speed based on the current score.",
+  "pygame_setup": {
+    "window_size": "400x600 pixels",
+    "frame_rate": 60,
+    "initialization": "pygame.init(), set_mode(), clock = pygame.time.Clock()",
+    "event_handling": "pygame.event.get() for QUIT, KEYDOWN (space), MOUSEBUTTONDOWN"
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events: check for quit, flap input",
+      "Update bird physics: bird.update()",
+      "Generate new pipes if spawn_timer exceeds threshold",
+      "Update pipes: pipe.update() for each pipe",
+      "Remove off-screen pipes: pipe.is_off_screen()",
+      "Check collisions: game_manager.check_collisions()",
+      "Update score: game_manager.update_score() when bird passes pipes",
+      "Adjust difficulty: game_manager.change_difficulty() based on score",
+      "Render all elements: background, pipes, bird, score",
+      "Maintain frame rate: clock.tick(60)"
+    ]
+  },
+  "state_management": {
+    "states": [
+      "menu",
+      "playing",
+      "game_over"
+    ],
+    "transitions": {
+      "menu to playing": "on start or click",
+      "playing to game_over": "collision detected",
+      "game_over to menu": "on restart"
+    },
+    "handling": "Main loop checks current state and executes corresponding update and render functions"
+  },
+  "requirements_mapping": {
+    "Basic bird physics and pipe generation": "Implemented in Bird and GameManager classes with update() and generate_pipe()",
+    "Collision detection": "Performed in GameManager.check_collisions() comparing Bird and Pipe bounding boxes",
+    "Score system": "Managed in GameManager.update_score() when bird passes pipes",
+    "Game states": "Handled via state_management with transitions between menu, playing, and game over",
+    "Visual feedback": "Score display and pipe/bird rendering",
+    "Sound effects": "Optional extension, integrated during events like flap or collision",
+    "Difficulty progression": "Adjusted in change_difficulty() based on score, affecting pipe speed and spawn rate"
+  }
+}

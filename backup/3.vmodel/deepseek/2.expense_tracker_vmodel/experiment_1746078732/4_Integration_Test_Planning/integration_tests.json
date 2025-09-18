@@ -1,0 +1,173 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify successful addition of new expense through UI and persistence in model",
+      "steps": [
+        "Load application in browser",
+        "Fill and submit add form with valid data",
+        "Verify expense appears in expense list",
+        "Verify expense exists in ExpenseTracker model",
+        "Verify expense is persisted in localStorage"
+      ],
+      "expected_result": "Expense is added to UI, model, and persisted storage"
+    },
+    {
+      "id": "TC2",
+      "description": "Verify edit expense flow updates all system components",
+      "steps": [
+        "Preload test data with one expense",
+        "Click edit button on expense list row",
+        "Modify form values and submit",
+        "Verify updated values in expense list",
+        "Verify ExpenseTracker model contains updated data",
+        "Verify localStorage contains updated data"
+      ],
+      "expected_result": "Expense is updated across UI, model, and storage"
+    },
+    {
+      "id": "TC3",
+      "description": "Verify delete expense flow updates all system components",
+      "steps": [
+        "Preload test data with one expense",
+        "Click delete button on expense list row and confirm",
+        "Verify expense is removed from expense list",
+        "Verify ExpenseTracker model no longer contains the expense",
+        "Verify localStorage no longer contains the expense"
+      ],
+      "expected_result": "Expense is removed from UI, model, and storage"
+    },
+    {
+      "id": "TC4",
+      "description": "Verify category statistics calculation and display",
+      "steps": [
+        "Preload test data with expenses in multiple categories",
+        "Navigate to summary section",
+        "Verify statistics display shows correct sums per category",
+        "Add new expense in existing category",
+        "Verify statistics update automatically with new values"
+      ],
+      "expected_result": "Statistics are calculated correctly and update dynamically"
+    },
+    {
+      "id": "TC5",
+      "description": "Verify data persistence across sessions",
+      "steps": [
+        "Preload test data with multiple expenses",
+        "Close and reopen browser",
+        "Verify all expenses are loaded and displayed correctly",
+        "Verify statistics match persisted data"
+      ],
+      "expected_result": "All data is correctly loaded from persistence layer"
+    },
+    {
+      "id": "TC6",
+      "description": "Verify responsive layout adaptation",
+      "steps": [
+        "Load application on desktop browser",
+        "Verify three-column layout is displayed",
+        "Resize to tablet dimensions",
+        "Verify two-column layout with summary below",
+        "Resize to mobile dimensions",
+        "Verify single-column layout with collapsed menu"
+      ],
+      "expected_result": "UI adapts correctly to different screen sizes"
+    }
+  ],
+  "component_coverage": {
+    "ExpenseTracker": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "UI": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "Main": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "localStorage": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC5"
+    ],
+    "responsive_design": [
+      "TC6"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without errors",
+      "Data remains consistent across UI, model, and storage layers",
+      "State changes propagate correctly through the system",
+      "Persistence layer maintains data integrity"
+    ],
+    "non_functional": [
+      "UI updates within 500ms of user actions",
+      "Layout adaptations occur within 300ms of viewport changes",
+      "Statistics calculations complete within 200ms"
+    ]
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome latest",
+      "Firefox latest",
+      "Edge latest"
+    ],
+    "screen_sizes": [
+      "Desktop (>=1200px)",
+      "Tablet (768px)",
+      "Mobile (375px)"
+    ],
+    "storage": "localStorage enabled",
+    "prerequisites": "Test data setup scripts available"
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "id": 1,
+        "amount": 25.5,
+        "category": "Food",
+        "date": "2023-01-15",
+        "description": "Lunch"
+      },
+      {
+        "id": 2,
+        "amount": 45.0,
+        "category": "Transportation",
+        "date": "2023-01-16",
+        "description": "Taxi"
+      },
+      {
+        "id": 3,
+        "amount": 120.0,
+        "category": "Hotel",
+        "date": "2023-01-17",
+        "description": "Night stay"
+      }
+    ],
+    "categories": [
+      "Food",
+      "Transportation",
+      "Hotel"
+    ],
+    "new_expense": {
+      "amount": 18.75,
+      "category": "Food",
+      "date": "2023-01-18",
+      "description": "Coffee"
+    }
+  }
+}

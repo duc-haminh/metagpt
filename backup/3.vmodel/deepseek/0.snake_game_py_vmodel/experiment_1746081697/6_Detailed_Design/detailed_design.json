@@ -1,0 +1,307 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Main controller that manages the game loop and coordinates between components",
+      "attributes": {
+        "game_state": "Instance of GameState holding current game data",
+        "renderer": "Instance of Renderer for displaying game elements",
+        "clock": "Pygame Clock object for controlling frame rate",
+        "fps": "Integer representing frames per second (default: 10)",
+        "running": "Boolean indicating if game is running"
+      },
+      "methods": {
+        "run": {
+          "description": "Main game loop that processes input, updates state, and renders",
+          "pseudocode": "while running:\n    process_input()\n    update()\n    render()\n    clock.tick(fps)"
+        },
+        "process_input": {
+          "description": "Handles keyboard input for game control",
+          "pseudocode": "for event in pygame.event.get():\n    if event.type == KEYDOWN:\n        if event.key == K_UP and direction != DOWN\n            change direction to UP\n        (similar for other directions)\n        if event.key == K_SPACE:\n            toggle pause\n        if event.key == K_ESCAPE:\n            quit game"
+        },
+        "update": {
+          "description": "Updates game state by moving snake and checking collisions",
+          "pseudocode": "if not paused:\n    game_state.update_snake()\n    if game_state.check_collision() == FOOD:\n        game_state.increase_score()\n        snake.grow()\n        game_state.generate_food()\n    elif game_state.check_collision() in [WALL, SELF]:\n        game_status = GAME_OVER"
+        },
+        "render": {
+          "description": "Triggers rendering of all game elements",
+          "pseudocode": "renderer.draw_snake()\nrenderer.draw_food()\nrenderer.draw_score()\nrenderer.draw_game_status()\npygame.display.update()"
+        }
+      }
+    },
+    "GameState": {
+      "description": "Manages all game state including snake, food, score, and game status",
+      "attributes": {
+        "snake": "Snake object representing the player",
+        "food": "Food object representing the target",
+        "score": "Integer representing current score (default: 0)",
+        "game_status": "Enum [RUNNING, PAUSED, GAME_OVER]",
+        "speed": "Integer representing game speed (default: 10)",
+        "grid_size": "Integer representing play area dimensions (default: 20x20)",
+        "cell_size": "Integer representing pixel size of each grid cell (default: 30)"
+      },
+      "methods": {
+        "update_snake": {
+          "description": "Updates snake position based on current direction",
+          "pseudocode": "snake.move()"
+        },
+        "generate_food": {
+          "description": "Creates new food at random position not occupied by snake",
+          "pseudocode": "while True:\n    position = random position within grid\n    if position not in snake.body:\n        food.position = position\n        break"
+        },
+        "check_collision": {
+          "description": "Detects collisions with walls, self, or food",
+          "pseudocode": "head = snake.body[0]\nif head == food.position:\n    return FOOD\nif head.x < 0 or head.x >= grid_size or head.y < 0 or head.y >= grid_size:\n    return WALL\nif head in snake.body[1:]:\n    return SELF\nreturn NONE"
+        },
+        "increase_score": {
+          "description": "Increments score and adjusts game speed",
+          "pseudocode": "score += 10\nif score % 50 == 0:\n    speed += 1"
+        },
+        "change_speed": {
+          "description": "Adjusts game speed based on score",
+          "pseudocode": "speed = base_speed + floor(score / speed_increase_interval)"
+        }
+      }
+    },
+    "Snake": {
+      "description": "Represents the player-controlled snake",
+      "attributes": {
+        "body": "List of (x,y) tuples representing snake segments",
+        "direction": "Enum [UP, DOWN, LEFT, RIGHT] representing current movement direction",
+        "color": "Tuple representing RGB head color (default: (0, 255, 0))",
+        "body_color": "Tuple representing RGB body color (default: (0, 200, 0))"
+      },
+      "methods": {
+        "move": {
+          "description": "Moves snake in current direction",
+          "pseudocode": "head = body[0]\nif direction == UP: new_head = (head.x, head.y-1)\nif direction == DOWN: new_head = (head.x, head.y+1)\nif direction == LEFT: new_head = (head.x-1, head.y)\nif direction == RIGHT: new_head = (head.x+1, head.y)\nbody.insert(0, new_head)\nif not growing:\n    body.pop()\nelse:\n    growing = False"
+        },
+        "grow": {
+          "description": "Flags snake to grow on next move",
+          "pseudocode": "growing = True"
+        },
+        "change_direction": {
+          "description": "Updates movement direction if valid",
+          "pseudocode": "if (new_direction == UP and direction != DOWN) or\n   (new_direction == DOWN and direction != UP) or\n   (new_direction == LEFT and direction != RIGHT) or\n   (new_direction == RIGHT and direction != LEFT):\n    direction = new_direction"
+        },
+        "check_self_collision": {
+          "description": "Checks if head collides with body",
+          "pseudocode": "return body[0] in body[1:]"
+        }
+      }
+    },
+    "Food": {
+      "description": "Represents the food that makes the snake grow",
+      "attributes": {
+        "position": "(x,y) tuple representing food location",
+        "color": "Tuple representing RGB color (default: (255, 0, 0))",
+        "special": "Boolean indicating special food (future enhancement)"
+      },
+      "methods": {
+        "generate": {
+          "description": "Generates food at random position",
+          "pseudocode": "position = (random(0, grid_size-1), random(0, grid_size-1))"
+        }
+      }
+    },
+    "Renderer": {
+      "description": "Handles all visual rendering of game elements",
+      "attributes": {
+        "screen": "Pygame display surface",
+        "font": "Pygame font object for text rendering",
+        "bg_color": "Tuple representing background color (default: (0, 0, 0))",
+        "grid_color": "Tuple representing grid lines color (default: (50, 50, 50))"
+      },
+      "methods": {
+        "draw_snake": {
+          "description": "Renders snake segments with distinct head color",
+          "pseudocode": "for i, segment in enumerate(snake.body):\n    color = snake.color if i == 0 else snake.body_color\n    draw_rect(segment.x * cell_size, segment.y * cell_size, cell_size, cell_size, color)"
+        },
+        "draw_food": {
+          "description": "Renders food at current position",
+          "pseudocode": "draw_rect(food.position.x * cell_size, food.position.y * cell_size, cell_size, cell_size, food.color)"
+        },
+        "draw_score": {
+          "description": "Displays current score in top right corner",
+          "pseudocode": "text = font.render(f'Score: {score}', True, (255, 255, 255))\nblit(text, (screen_width - text_width - 10, 10))"
+        },
+        "draw_game_status": {
+          "description": "Shows game status messages when paused or game over",
+          "pseudocode": "if game_status == PAUSED:\n    text = font.render('PAUSED', True, (255, 255, 255))\n    blit_centered(text)\nif game_status == GAME_OVER:\n    text = font.render('GAME OVER', True, (255, 0, 0))\n    blit_centered(text)"
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "snake_movement": {
+      "description": "Precise algorithm for updating snake position",
+      "steps": [
+        "Get current head position from body[0]",
+        "Calculate new head position based on current direction:",
+        "  UP: (x, y-1)",
+        "  DOWN: (x, y+1)",
+        "  LEFT: (x-1, y)",
+        "  RIGHT: (x+1, y)",
+        "Insert new head position at beginning of body array",
+        "If growing flag is False, remove last element from body array",
+        "If growing flag is True, set it to False (growth complete)"
+      ],
+      "complexity": "O(1) for movement, O(n) for collision checks"
+    },
+    "food_generation": {
+      "description": "Algorithm for generating food at valid position",
+      "steps": [
+        "Generate random x coordinate between 0 and grid_size-1",
+        "Generate random y coordinate between 0 and grid_size-1",
+        "Create candidate position (x,y)",
+        "Check if candidate position exists in snake.body array",
+        "If position is occupied, repeat generation",
+        "If position is free, set food.position to candidate",
+        "Return successful position"
+      ],
+      "complexity": "O(n) where n is snake length (collision check)"
+    },
+    "collision_detection": {
+      "description": "Comprehensive collision checking",
+      "types": [
+        {
+          "type": "Wall collision",
+          "steps": [
+            "Get snake head position (body[0])",
+            "Check if head.x < 0 or head.x >= grid_size",
+            "Check if head.y < 0 or head.y >= grid_size",
+            "If any condition true, return WALL collision"
+          ]
+        },
+        {
+          "type": "Self collision",
+          "steps": [
+            "Get snake head position (body[0])",
+            "Check if head exists in body[1:] (rest of segments)",
+            "If found, return SELF collision"
+          ]
+        },
+        {
+          "type": "Food collision",
+          "steps": [
+            "Compare snake head position with food.position",
+            "If equal, return FOOD collision"
+          ]
+        }
+      ],
+      "complexity": "O(n) for self collision check"
+    },
+    "score_management": {
+      "description": "Algorithm for score progression and speed adjustment",
+      "steps": [
+        "When food is consumed:",
+        "  Increment score by base_points (default: 10)",
+        "  Check if score reaches speed_increase_threshold (default: 50)",
+        "  If threshold reached:",
+        "    Increase game speed by speed_increment (default: 1)",
+        "    Calculate next threshold (current + 50)",
+        "Update score display"
+      ],
+      "formula": "speed = base_speed + floor(score / speed_increase_interval)"
+    }
+  },
+  "data_structures": {
+    "Snake": {
+      "body": {
+        "type": "List[Tuple[int, int]]",
+        "description": "Ordered list of (x,y) grid positions representing snake segments",
+        "example": "[(5,5), (5,6), (5,7)]"
+      },
+      "direction": {
+        "type": "Enum[UP, DOWN, LEFT, RIGHT]",
+        "description": "Current movement direction",
+        "values": "0=UP, 1=DOWN, 2=LEFT, 3=RIGHT"
+      }
+    },
+    "Food": {
+      "position": {
+        "type": "Tuple[int, int]",
+        "description": "(x,y) grid position of food",
+        "constraints": "0 <= x < grid_size, 0 <= y < grid_size"
+      }
+    },
+    "GameState": {
+      "score": {
+        "type": "Integer",
+        "description": "Current player score",
+        "constraints": ">= 0, increments by 10 per food"
+      },
+      "game_status": {
+        "type": "Enum[RUNNING, PAUSED, GAME_OVER]",
+        "description": "Current game state",
+        "transitions": "RUNNING <-> PAUSED -> GAME_OVER"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "user_interface": {
+      "input": {
+        "keyboard": {
+          "UP": "K_UP or 'w' - change direction up if not moving down",
+          "DOWN": "K_DOWN or 's' - change direction down if not moving up",
+          "LEFT": "K_LEFT or 'a' - change direction left if not moving right",
+          "RIGHT": "K_RIGHT or 'd' - change direction right if not moving left",
+          "SPACE": "Pause/resume game",
+          "ESC": "Quit game"
+        }
+      },
+      "output": {
+        "visual": {
+          "play_area": "600x600 pixels with 1px grid lines every 30px",
+          "snake": {
+            "head": "Bright green square (30x30)",
+            "body": "Dark green squares (30x30)"
+          },
+          "food": "Red square (30x30)",
+          "score": "White text in top-right corner (font size 20)",
+          "messages": {
+            "pause": "White 'PAUSED' text centered",
+            "game_over": "Red 'GAME OVER' text centered"
+          }
+        }
+      }
+    },
+    "system_interfaces": {
+      "GameEngine": {
+        "run": {
+          "parameters": "None",
+          "returns": "None",
+          "side_effects": "Main game loop execution"
+        },
+        "process_input": {
+          "parameters": "event: Pygame Event",
+          "returns": "None",
+          "side_effects": "Updates game state based on input"
+        }
+      },
+      "GameState": {
+        "update_snake": {
+          "parameters": "None",
+          "returns": "None",
+          "side_effects": "Updates snake position in game state"
+        },
+        "check_collision": {
+          "parameters": "None",
+          "returns": "Enum[FOOD, WALL, SELF, NONE]",
+          "side_effects": "None"
+        }
+      },
+      "Renderer": {
+        "draw_snake": {
+          "parameters": "snake: Snake",
+          "returns": "None",
+          "side_effects": "Draws snake on screen"
+        },
+        "draw_score": {
+          "parameters": "score: int",
+          "returns": "None",
+          "side_effects": "Updates score display"
+        }
+      }
+    }
+  }
+}

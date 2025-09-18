@@ -1,0 +1,166 @@
+{
+  "component_diagram": "componentDiagram\n    direction TB\n    class GameEngine {\n        -game_state\n        -renderer\n        -clock\n        +run()\n        +process_input()\n        +update()\n        +render()\n    }\n    class GameState {\n        -snake\n        -food\n        -score\n        -game_status\n        -speed\n        +update_snake()\n        +generate_food()\n        +check_collision()\n        +increase_score()\n        +change_speed()\n    }\n    class Snake {\n        -body\n        -direction\n        -color\n        +move()\n        +grow()\n        +change_direction()\n        +check_self_collision()\n    }\n    class Food {\n        -position\n        -color\n        +generate()\n    }\n    class Renderer {\n        -screen\n        -font\n        +draw_snake()\n        +draw_food()\n        +draw_score()\n        +draw_game_status()\n    }\n    GameEngine --|> GameState: updates\n    GameEngine --|> Renderer: triggers\n    GameState --|> Snake: contains\n    GameState --|> Food: contains\n    Renderer --|> GameState: queries",
+  "component_interactions": {
+    "GameEngine": {
+      "interacts_with": [
+        {
+          "component": "GameState",
+          "interaction": "Updates game state (snake position, score, etc.) based on game logic and user input"
+        },
+        {
+          "component": "Renderer",
+          "interaction": "Triggers rendering of game elements based on current game state"
+        }
+      ]
+    },
+    "GameState": {
+      "interacts_with": [
+        {
+          "component": "Snake",
+          "interaction": "Manages snake movement, growth, and direction changes"
+        },
+        {
+          "component": "Food",
+          "interaction": "Generates and manages food position"
+        },
+        {
+          "component": "Renderer",
+          "interaction": "Provides current game data for rendering"
+        }
+      ]
+    },
+    "Renderer": {
+      "interacts_with": [
+        {
+          "component": "GameState",
+          "interaction": "Queries for current game data to render"
+        }
+      ]
+    }
+  },
+  "data_flow": {
+    "input_processing": {
+      "description": "Player input is captured by Pygame's event system and processed by the GameEngine",
+      "steps": [
+        "Pygame captures keyboard events",
+        "GameEngine.process_input() interprets events (direction changes, pause, etc.)",
+        "GameEngine updates Snake.direction or game_status in GameState"
+      ]
+    },
+    "game_update": {
+      "description": "GameEngine updates game state based on game logic",
+      "steps": [
+        "GameEngine.update() calls GameState.update_snake() to move snake",
+        "GameState.check_collision() detects food consumption or collisions",
+        "If food eaten: GameState.increase_score() and Snake.grow() are called",
+        "GameState.generate_food() creates new food if needed",
+        "GameState.change_speed() adjusts difficulty based on score"
+      ]
+    },
+    "rendering": {
+      "description": "Renderer draws game elements based on current state",
+      "steps": [
+        "GameEngine.render() calls Renderer methods",
+        "Renderer queries GameState for snake, food, score data",
+        "Renderer.draw_snake() renders snake segments",
+        "Renderer.draw_food() renders food",
+        "Renderer.draw_score() displays current score",
+        "Renderer.draw_game_status() shows game state (running/paused/game over)"
+      ]
+    },
+    "game_loop": {
+      "description": "Main game loop sequence",
+      "steps": [
+        "GameEngine.run() starts the loop",
+        "process_input() handles user input",
+        "update() advances game state",
+        "render() draws current frame",
+        "clock.tick() controls frame rate"
+      ]
+    }
+  },
+  "algorithms": {
+    "snake_movement": {
+      "description": "Updates snake position based on current direction",
+      "steps": [
+        "Get current head position",
+        "Calculate new head position based on direction",
+        "Insert new head at beginning of body array",
+        "Remove last segment unless growing"
+      ]
+    },
+    "collision_detection": {
+      "description": "Checks for wall/self collisions and food consumption",
+      "steps": [
+        "Check if head position equals food position (food consumed)",
+        "Check if head position is outside play area (wall collision)",
+        "Check if head position intersects any body segment (self collision)"
+      ]
+    },
+    "food_generation": {
+      "description": "Generates food at random position not occupied by snake",
+      "steps": [
+        "Generate random coordinates within play area",
+        "Check if coordinates overlap with any snake segment",
+        "If overlap, regenerate; else create food at position"
+      ]
+    },
+    "score_management": {
+      "description": "Updates score and adjusts game speed",
+      "steps": [
+        "Increment score when food is consumed",
+        "Calculate speed increase based on score threshold",
+        "Update game speed in GameState"
+      ]
+    }
+  },
+  "interfaces": {
+    "user_interface": {
+      "input": {
+        "description": "Keyboard input for game control",
+        "methods": [
+          "Arrow keys for direction control",
+          "SPACE for start/pause",
+          "ESC for quit"
+        ]
+      },
+      "output": {
+        "description": "Visual display of game state",
+        "elements": [
+          "600x600 pixel play area with border",
+          "Snake (green segments with light green head)",
+          "Food (red square)",
+          "Score display (top right)",
+          "Game status messages (center screen)"
+        ]
+      }
+    },
+    "system_interfaces": {
+      "GameEngine": {
+        "public_methods": [
+          "run(): Main game loop",
+          "process_input(event): Handles user input",
+          "update(): Advances game state",
+          "render(): Draws current frame"
+        ]
+      },
+      "GameState": {
+        "public_methods": [
+          "update_snake(): Moves snake",
+          "generate_food(): Creates new food",
+          "check_collision(): Detects collisions",
+          "increase_score(): Updates score",
+          "change_speed(): Adjusts game speed"
+        ]
+      },
+      "Renderer": {
+        "public_methods": [
+          "draw_snake(snake): Renders snake",
+          "draw_food(food): Renders food",
+          "draw_score(score): Displays score",
+          "draw_game_status(status): Shows game state"
+        ]
+      }
+    }
+  }
+}

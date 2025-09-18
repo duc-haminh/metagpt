@@ -1,0 +1,252 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-EXP-001",
+      "description": "Test adding a valid expense",
+      "component": "Expense",
+      "function": "addExpense",
+      "steps": [
+        "Call addExpense with valid parameters (amount: 100, category: 'Food', date: '2023-01-01', description: 'Lunch')",
+        "Verify the returned expense object contains the correct data",
+        "Verify the expense was added to the expenses array",
+        "Verify the data was saved to localStorage"
+      ],
+      "expected_result": "Expense object with correct data is returned and stored"
+    },
+    {
+      "id": "TC-EXP-002",
+      "description": "Test adding an invalid expense (missing required fields)",
+      "component": "Expense",
+      "function": "addExpense",
+      "steps": [
+        "Call addExpense with missing amount parameter",
+        "Verify the function throws appropriate validation error"
+      ],
+      "expected_result": "Validation error is thrown for missing required fields"
+    },
+    {
+      "id": "TC-EXP-003",
+      "description": "Test editing an existing expense",
+      "component": "Expense",
+      "function": "editExpense",
+      "steps": [
+        "Add a test expense",
+        "Call editExpense with new valid data",
+        "Verify the expense was updated in the expenses array",
+        "Verify the data was saved to localStorage"
+      ],
+      "expected_result": "Updated expense object is returned and stored"
+    },
+    {
+      "id": "TC-EXP-004",
+      "description": "Test deleting an expense",
+      "component": "Expense",
+      "function": "deleteExpense",
+      "steps": [
+        "Add a test expense",
+        "Call deleteExpense with the expense ID",
+        "Verify the expense was removed from the expenses array",
+        "Verify the data was saved to localStorage"
+      ],
+      "expected_result": "Expense is removed and true is returned"
+    },
+    {
+      "id": "TC-CAT-001",
+      "description": "Test adding a new category",
+      "component": "Category",
+      "function": "addCategory",
+      "steps": [
+        "Call addCategory with a new category name",
+        "Verify the category was added to the categories array",
+        "Verify the returned category object contains the correct data"
+      ],
+      "expected_result": "Category object with correct data is returned and stored"
+    },
+    {
+      "id": "TC-CAT-002",
+      "description": "Test removing a category",
+      "component": "Category",
+      "function": "removeCategory",
+      "steps": [
+        "Add a test category",
+        "Call removeCategory with the category ID",
+        "Verify the category was removed from the categories array"
+      ],
+      "expected_result": "Category is removed and true is returned"
+    },
+    {
+      "id": "TC-STAT-001",
+      "description": "Test calculating total spending",
+      "component": "Statistics",
+      "function": "calculateTotalSpending",
+      "steps": [
+        "Add multiple test expenses with different amounts",
+        "Call calculateTotalSpending",
+        "Verify the returned total matches the sum of all expenses"
+      ],
+      "expected_result": "Correct total spending amount is returned"
+    },
+    {
+      "id": "TC-STAT-002",
+      "description": "Test calculating category spending",
+      "component": "Statistics",
+      "function": "calculateCategorySpending",
+      "steps": [
+        "Add multiple test expenses in different categories",
+        "Call calculateCategorySpending",
+        "Verify the returned object contains correct amounts for each category"
+      ],
+      "expected_result": "Correct spending amounts by category are returned"
+    },
+    {
+      "id": "TC-PERS-001",
+      "description": "Test saving data to localStorage",
+      "component": "Persistence",
+      "function": "saveData",
+      "steps": [
+        "Create test expense data",
+        "Call saveData with the test data",
+        "Verify the data was correctly stored in localStorage"
+      ],
+      "expected_result": "Data is successfully stored in localStorage"
+    },
+    {
+      "id": "TC-PERS-002",
+      "description": "Test loading data from localStorage",
+      "component": "Persistence",
+      "function": "loadData",
+      "steps": [
+        "Store test data in localStorage",
+        "Call loadData",
+        "Verify the returned data matches the stored data"
+      ],
+      "expected_result": "Correct data is loaded from localStorage"
+    },
+    {
+      "id": "TC-UI-001",
+      "description": "Test rendering expense form",
+      "component": "View.Form",
+      "function": "render",
+      "steps": [
+        "Call render",
+        "Verify the form elements are created in the DOM"
+      ],
+      "expected_result": "Form is correctly rendered with all required fields"
+    },
+    {
+      "id": "TC-UI-002",
+      "description": "Test populating expense form",
+      "component": "View.Form",
+      "function": "populate",
+      "steps": [
+        "Create test expense data",
+        "Call populate with the test data",
+        "Verify the form fields contain the correct values"
+      ],
+      "expected_result": "Form fields are populated with the provided data"
+    },
+    {
+      "id": "TC-UI-003",
+      "description": "Test rendering expense list",
+      "component": "View.ExpenseList",
+      "function": "render",
+      "steps": [
+        "Create test expenses array",
+        "Call render with the test data",
+        "Verify the list contains the correct number of items",
+        "Verify each item displays the correct data"
+      ],
+      "expected_result": "List is correctly rendered with all expenses"
+    }
+  ],
+  "component_coverage": {
+    "Expense": [
+      "TC-EXP-001",
+      "TC-EXP-002",
+      "TC-EXP-003",
+      "TC-EXP-004"
+    ],
+    "Category": [
+      "TC-CAT-001",
+      "TC-CAT-002"
+    ],
+    "Statistics": [
+      "TC-STAT-001",
+      "TC-STAT-002"
+    ],
+    "Persistence": [
+      "TC-PERS-001",
+      "TC-PERS-002"
+    ],
+    "View.Form": [
+      "TC-UI-001",
+      "TC-UI-002"
+    ],
+    "View.ExpenseList": [
+      "TC-UI-003"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_coverage": "All components must have at least one passing test case",
+    "success_rate": "100% of test cases must pass",
+    "validation": "All test cases must validate both successful and error cases where applicable",
+    "data_integrity": "All data manipulation tests must verify data integrity before and after operations"
+  },
+  "test_environment": {
+    "runtime": "Node.js 16+ or modern browser environment",
+    "testing_framework": "Jest or similar JavaScript testing framework",
+    "dependencies": [
+      "jest-localstorage-mock for localStorage testing"
+    ],
+    "dom_requirements": "JSDOM or similar for UI component testing"
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "id": "exp-1",
+        "amount": 100,
+        "category": "Food",
+        "date": "2023-01-01",
+        "description": "Lunch"
+      },
+      {
+        "id": "exp-2",
+        "amount": 50,
+        "category": "Transport",
+        "date": "2023-01-02",
+        "description": "Bus ticket"
+      },
+      {
+        "id": "exp-3",
+        "amount": 200,
+        "category": "Food",
+        "date": "2023-01-03",
+        "description": "Groceries"
+      }
+    ],
+    "categories": [
+      {
+        "id": "cat-1",
+        "name": "Food"
+      },
+      {
+        "id": "cat-2",
+        "name": "Transport"
+      }
+    ],
+    "invalid_expenses": [
+      {
+        "amount": null,
+        "category": "Food",
+        "date": "2023-01-01",
+        "description": "Missing amount"
+      },
+      {
+        "amount": 100,
+        "category": null,
+        "date": "2023-01-01",
+        "description": "Missing category"
+      }
+    ]
+  }
+}

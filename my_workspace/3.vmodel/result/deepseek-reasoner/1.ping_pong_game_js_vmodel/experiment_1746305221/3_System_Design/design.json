@@ -1,0 +1,72 @@
+{
+  "architecture_description": "The system follows a modular browser-based architecture with decoupled components for scalability. Core modules include: Game Engine (manages game loop and state transitions), Rendering Module (handles Canvas drawing and UI updates), Input Handler (processes keyboard events for paddle controls), Physics Engine (calculates ball movement and collisions), Sound Manager (triggers audio feedback), and UI Controller (manages interactive elements). Communication between modules occurs via event-driven patterns and centralized state management.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameLoop()\n        +startGame()\n        +pauseGame()\n        +resetGame()\n        -currentState\n    }\n    class Paddle {\n        +positionY\n        +height\n        +width\n        +moveUp()\n        +moveDown()\n    }\n    class Ball {\n        +positionX\n        +positionY\n        +speedX\n        +speedY\n        +radius\n        +reset()\n    }\n    class PhysicsEngine {\n        +handleCollisions()\n        +calculateBallTrajectory()\n        +adjustSpeed()\n    }\n    class InputHandler {\n        +activeKeys\n        +handleKeyDown()\n        +handleKeyUp()\n    }\n    class SoundManager {\n        +playPaddleHit()\n        +playScore()\n        +playWallHit()\n    }\n    class UIController {\n        +updateScoreboard()\n        +showGameOver()\n        +togglePauseScreen()\n        +flashEffect()\n    }\n    class GameStateManager {\n        +currentState\n        +previousState\n        +setState()\n    }\n    GameEngine --> PhysicsEngine\n    GameEngine --> InputHandler\n    GameEngine --> GameStateManager\n    GameEngine --> SoundManager\n    PhysicsEngine --> Ball\n    PhysicsEngine --> Paddle\n    InputHandler --> Paddle\n    UIController --> GameStateManager\n    GameStateManager --> UIController",
+  "data_flow": "1. InputHandler captures keyboard events and streams normalized movement data to GameEngine\n2. GameEngine updates Paddle positions via movement methods\n3. PhysicsEngine receives Ball/Paddle states, calculates collisions and trajectory\n4. Collision events trigger SoundManager effects and PhysicsEngine speed adjustments\n5. GameEngine updates score states on goal collisions\n6. UIController observes state changes via GameStateManager and renders:\n   - Real-time scoreboard updates\n   - Canvas repaints via requestAnimationFrame\n   - UI overlay transitions\n7. SoundManager receives event triggers from PhysicsEngine and GameEngine\n8. State changes propagate through GameStateManager to all observers",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Game Canvas",
+        "behavior": "600x400px canvas centered viewport with 60fps rendering. Neon-styled paddles (cyan/red) and white ball. Dark gradient background with motion blur effect during play."
+      },
+      {
+        "name": "Scoreboard",
+        "behavior": "Flexbox layout above canvas with Player 1/2 scores (48px bold font). Updates instantly via DOM manipulation on score change. Temporary +1 indicator on scoring."
+      },
+      {
+        "name": "Control Panel",
+        "behavior": "Bottom-aligned panel with Start/Pause buttons. Disables during active play. Shows keyboard legend (W/S vs \u2191/\u2193) on hover. Button states sync with GameStateManager."
+      },
+      {
+        "name": "Game Over Overlay",
+        "behavior": "Full-screen semi-transparent overlay with winner announcement and restart button. Triggered by score threshold (first to 11). Includes confetti animation on display."
+      },
+      {
+        "name": "Pause Menu",
+        "behavior": "Translucent overlay with dimmed canvas. Shows resume/restart buttons and control reminders. Activated through ESC key or pause button."
+      }
+    ],
+    "feedback_mechanisms": [
+      "Paddle glow (200ms duration) on ball contact",
+      "Screen edge flash (yellow) on scoring",
+      "Progressive ball trail effect during speed increases",
+      "Low-frequency sound gradient for speed changes"
+    ]
+  },
+  "state_management": {
+    "states": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "transitions": [
+      "START \u2192 PLAYING: Start button click",
+      "PLAYING \u2192 PAUSED: ESC/Pause button",
+      "PAUSED \u2192 PLAYING: Resume button",
+      "PLAYING \u2192 GAME_OVER: Score reaches 11",
+      "GAME_OVER \u2192 START: Restart button"
+    ],
+    "persistence": {
+      "Session Storage": "Maintains win/loss statistics between games",
+      "Ball Speed State": "Resets on new game while preserving session acceleration profile"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Paddle Controls": "InputHandler class + Paddle.move* methods",
+      "Ball Collision": "PhysicsEngine.handleCollisions()",
+      "Score Tracking": "GameEngine score vars + UIController.updateScoreboard()",
+      "Game States": "GameStateManager transitions + UI overlay components"
+    },
+    "P1": {
+      "Ball Acceleration": "PhysicsEngine.adjustSpeed() after 5 collision counter",
+      "Sound Effects": "SoundManager methods triggered in collision handlers",
+      "Responsive UI": "UIController media queries + canvas scaling"
+    },
+    "P2": {
+      "Visual Effects": "UIController.flashEffect() + paddle glow CSS animations",
+      "Countdown Timer": "GameEngine pre-game 3-second interval",
+      "Mobile Controls": "InputHandler touch event listeners (stretch)"
+    }
+  }
+}

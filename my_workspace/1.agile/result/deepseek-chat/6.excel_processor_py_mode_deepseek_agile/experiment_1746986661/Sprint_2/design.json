@@ -1,0 +1,59 @@
+{
+  "architecture_description": "The Excel Processor is designed with a modular architecture to handle Excel file operations and provide a user-friendly interface. The system consists of four main components: ExcelReader for reading and displaying Excel files, ExcelMerger for combining multiple files, NullHandler for managing null values, and MainApp for UI and event handling. The UI is built using PySimpleGUI, ensuring an intuitive and responsive experience. Data display is managed through a scrollable table, and user interactions are handled via event-driven programming.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": {
+        "read_file": "Reads an Excel file and returns a pandas DataFrame.",
+        "get_sheet_names": "Returns the list of sheet names in the Excel file.",
+        "get_data": "Retrieves data from a specified sheet."
+      }
+    },
+    "ExcelMerger": {
+      "methods": {
+        "merge_files": "Combines multiple Excel files into a single DataFrame.",
+        "save_merged_file": "Saves the merged DataFrame to a new Excel file."
+      }
+    },
+    "NullHandler": {
+      "methods": {
+        "replace_nulls": "Replaces null values with 'N/A'.",
+        "skip_nulls": "Skips rows with null values."
+      }
+    },
+    "MainApp": {
+      "methods": {
+        "setup_ui": "Initializes the PySimpleGUI window and UI elements.",
+        "handle_events": "Manages button clicks and user interactions.",
+        "update_display": "Refreshes the data display area with new content."
+      }
+    }
+  },
+  "data_flow": "The data flow begins with the user selecting Excel files via the UI. The MainApp passes these files to the ExcelReader, which reads and returns the data. If the user chooses to merge files, the ExcelMerger processes the data and returns a merged DataFrame. Null handling is applied if specified by the user. The MainApp then updates the scrollable table in the UI to display the processed data. All operations are triggered by UI events, ensuring a seamless user experience.",
+  "library_dependencies": {
+    "PySimpleGUI": "For building the user interface.",
+    "pandas": "For reading, merging, and manipulating Excel data.",
+    "openpyxl": "For supporting .xlsx file format.",
+    "xlrd": "For supporting .xls file format."
+  },
+  "main_loop": {
+    "initialization": "The MainApp sets up the UI and initializes necessary components.",
+    "event_loop": {
+      "file_selection": "Handles file browsing and selection events.",
+      "preview": "Triggers ExcelReader to display selected file content.",
+      "merge": "Calls ExcelMerger to combine files and updates the display.",
+      "null_handling": "Applies NullHandler methods based on user selection."
+    },
+    "display_update": "The scrollable table is refreshed with new data after each operation.",
+    "termination": "Cleans up resources and exits the application."
+  },
+  "state_management": "The application state is managed within the MainApp class, which tracks the currently selected files, merged data, and null handling preferences. UI elements are updated dynamically based on these states. The state is reset when new files are selected or operations are completed.",
+  "requirements_mapping": {
+    "Read and display Excel files": "Implemented in ExcelReader class and MainApp's display management.",
+    "Merge multiple Excel files": "Handled by ExcelMerger class and triggered via UI.",
+    "User-friendly UI": "Achieved through PySimpleGUI with intuitive buttons and a scrollable table.",
+    "Display full content": "Scrollable table in UI shows complete Excel data.",
+    "Handle null values": "NullHandler class provides options to replace or skip nulls.",
+    "Preview button": "UI includes a preview button that calls ExcelReader.get_data.",
+    "Handle Null Values button": "UI includes options for null handling, linked to NullHandler methods."
+  }
+}

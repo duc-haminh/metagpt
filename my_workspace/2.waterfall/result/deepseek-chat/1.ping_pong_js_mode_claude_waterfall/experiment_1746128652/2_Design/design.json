@@ -1,0 +1,90 @@
+{
+  "architecture_description": "The Ping Pong Game is a client-side web application built using HTML, CSS, and JavaScript. The architecture follows a modular design with clear separation of concerns. The main components include the Game Engine (handling game loop and physics), Paddle Controller (managing player and computer paddles), Ball Controller (handling ball movement and collisions), Score Manager (tracking and displaying scores), and UI Manager (handling all user interface elements and interactions). The game uses a canvas element for rendering and implements a state machine to manage different game states (start, play, pause, game over). All components communicate through a centralized event system to maintain loose coupling.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameLoop()\n        +handleCollisions()\n        +updateGameState()\n    }\n    class PaddleController {\n        +playerPaddle\n        +computerPaddle\n        +movePlayerPaddle()\n        +moveComputerPaddle()\n        +checkPaddleCollision()\n    }\n    class BallController {\n        +ball\n        +moveBall()\n        +checkWallCollision()\n        +resetBall()\n    }\n    class ScoreManager {\n        +playerScore\n        +computerScore\n        +updateScore()\n        +displayScore()\n        +checkWinCondition()\n    }\n    class UIManager {\n        +renderCanvas\n        +startButton\n        +pauseButton\n        +gameOverScreen\n        +updateUI()\n        +handleUserInput()\n    }\n    class EventSystem {\n        +subscribe()\n        +publish()\n    }\n    GameEngine --> PaddleController\n    GameEngine --> BallController\n    GameEngine --> ScoreManager\n    GameEngine --> UIManager\n    GameEngine --> EventSystem\n    PaddleController --> EventSystem\n    BallController --> EventSystem\n    ScoreManager --> EventSystem\n    UIManager --> EventSystem",
+  "data_flow": "1. User input (keyboard events) flows to the UIManager which translates them into game actions.\n2. UIManager publishes input events to the EventSystem.\n3. PaddleController subscribes to input events and updates paddle positions accordingly.\n4. GameEngine runs the game loop, requesting updates from all components.\n5. BallController calculates ball movement and checks for collisions with walls/paddles.\n6. Collision events are published to the EventSystem.\n7. ScoreManager subscribes to scoring events and updates the score display.\n8. UIManager subscribes to game state changes and updates the UI accordingly.\n9. All rendering is handled by the UIManager which receives game object positions from respective controllers.",
+  "ui_design": {
+    "game_canvas": {
+      "description": "Centered canvas element (800x600px desktop, 100% width on mobile) where all game objects are rendered.",
+      "behavior": "Continuously redrawn at 60fps during gameplay. Uses requestAnimationFrame for smooth animations."
+    },
+    "start_button": {
+      "description": "Large prominent button in the center of the screen when game is not running.",
+      "behavior": "Triggers transition from 'start' to 'play' state when clicked. Disappears during gameplay."
+    },
+    "pause_button": {
+      "description": "Small button in top corner during gameplay.",
+      "behavior": "Toggles between 'play' and 'pause' states when clicked. Shows pause icon when playing and play icon when paused."
+    },
+    "score_display": {
+      "description": "Two large numeric displays at top of screen (left for player, right for computer).",
+      "behavior": "Updates immediately when points are scored. Flashes briefly when score changes."
+    },
+    "game_over_screen": {
+      "description": "Semi-transparent overlay covering entire canvas when game ends.",
+      "behavior": "Shows winner message and 'Play Again' button. Button resets game to initial state."
+    },
+    "paddle_visuals": {
+      "description": "Rectangular paddles with subtle gradient and rounded corners.",
+      "behavior": "Smooth vertical movement with slight acceleration/deceleration. Small visual 'hit' effect when ball connects."
+    },
+    "ball_visuals": {
+      "description": "Circular ball with radial gradient and slight glow effect.",
+      "behavior": "Smooth movement with realistic bouncing physics. Small trail effect during fast movement."
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": {
+        "description": "Initial state showing start screen.",
+        "transitions": {
+          "start_game": "PLAY"
+        }
+      },
+      "PLAY": {
+        "description": "Active gameplay state.",
+        "transitions": {
+          "pause_game": "PAUSE",
+          "player_scores": "CHECK_WIN",
+          "computer_scores": "CHECK_WIN"
+        }
+      },
+      "PAUSE": {
+        "description": "Game is paused but not ended.",
+        "transitions": {
+          "resume_game": "PLAY",
+          "quit_game": "START"
+        }
+      },
+      "CHECK_WIN": {
+        "description": "Temporary state to check win conditions.",
+        "transitions": {
+          "continue": "PLAY",
+          "game_over": "GAME_OVER"
+        }
+      },
+      "GAME_OVER": {
+        "description": "Final state showing winner and restart options.",
+        "transitions": {
+          "restart": "START"
+        }
+      }
+    },
+    "implementation": "The state machine is implemented as a finite state machine in JavaScript. Each state has entry/exit handlers that manage UI visibility and game behavior. Transitions between states are triggered by game events published through the EventSystem."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Player paddle control": "Implemented in PaddleController with keyboard event listeners and smooth movement logic.",
+      "Computer paddle AI": "Implemented in PaddleController with simple tracking algorithm that follows the ball with slight delay.",
+      "Ball physics": "Implemented in BallController with velocity-based movement, wall/paddle collision detection, and angle calculation based on hit position."
+    },
+    "P1": {
+      "Score tracking": "Implemented in ScoreManager with score increment/decrement logic and win condition checking.",
+      "Game states": "Implemented as state machine in GameEngine with all required states and transitions.",
+      "Responsive design": "Implemented in UIManager with viewport detection, canvas resizing, and control adjustments for mobile."
+    },
+    "P2": {
+      "Visual effects": "Implemented in UIManager with CSS animations and canvas drawing effects for paddles, ball, and scores.",
+      "Sound effects": "Implemented as audio playback triggered by EventSystem events (ball hit, score, game over)."
+    }
+  }
+}

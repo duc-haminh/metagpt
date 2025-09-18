@@ -1,0 +1,169 @@
+{
+  "architecture_description": "The system follows a modular architecture with dedicated classes for game entities and management. The core components include the Tetrimino class representing individual shapes, the GameBoard class managing the grid and collision detection, and the GameManager class orchestrating game states, score, and flow. Pygame handles rendering, input, and event management. The architecture emphasizes smooth controls, responsive UI, and visual polish, with clear separation between game logic and rendering to facilitate UI enhancements and control responsiveness.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": [
+        "shape",
+        "color",
+        "position",
+        "rotation"
+      ],
+      "methods": [
+        "rotate()",
+        "move_left()",
+        "move_right()",
+        "drop()"
+      ]
+    },
+    "GameBoard": {
+      "properties": [
+        "grid",
+        "width",
+        "height",
+        "current_piece"
+      ],
+      "methods": [
+        "detect_collision()",
+        "lock_piece()",
+        "clear_lines()",
+        "spawn_new_piece()"
+      ]
+    },
+    "GameManager": {
+      "properties": [
+        "score",
+        "level",
+        "game_state",
+        "next_piece"
+      ],
+      "methods": [
+        "start_game()",
+        "pause_game()",
+        "resume_game()",
+        "end_game()",
+        "update_score()",
+        "handle_input()"
+      ]
+    }
+  },
+  "data_flow": "User inputs captured via Pygame events are sent to GameManager, which updates the current Tetrimino's position or rotation. The GameBoard checks for collisions and locks the piece if necessary. When lines are cleared, the score is updated, and the next Tetrimino is prepared. Rendering functions fetch current game state data from GameManager and GameBoard to update the UI, including score display, next piece preview, and game grid visuals. The game loop continuously processes events, updates game logic, and renders frames at 60 FPS.",
+  "pygame_setup": {
+    "window_size": "800x600 pixels",
+    "frame_rate": 60,
+    "event_handling": "Uses pygame.event.get() to handle key presses for left/right movement, rotation, drop, pause/resume, and reset. Implements key repeat for smooth controls. Sets up display surface and clock for timing."
+  },
+  "game_loop": "Initialize Pygame and create window. While game is running: process events for user input, update current Tetrimino position based on input and timer, check for collisions, lock Tetrimino if needed, clear completed lines, update score and level, render game grid, score, next piece, and UI elements. Handle game states (playing, paused, game over) to control flow and rendering. Maintain consistent frame rate for smooth gameplay and UI responsiveness.",
+  "state_management": "Game states are managed via a state variable in GameManager: 'menu', 'playing', 'paused', 'game_over'. Transitions occur based on user input (start, pause, reset) and game conditions (stack to top). UI updates accordingly, with visual cues for pause and game over screens, ensuring clear feedback and smooth transitions.",
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Handled in Tetrimino class and event handling in game loop",
+    "Collision detection": "Implemented in GameBoard.detect_collision()",
+    "Line clearing and scoring": "Managed in GameBoard.clear_lines() and GameManager.update_score()",
+    "Game states": "Controlled via game_state variable in GameManager",
+    "Next Tetrimino preview": "Displayed using next_piece property in UI rendering",
+    "Visual polish and animations": "Enhanced through rendering functions with smooth animations and clear visual feedback",
+    "Sound effects": "Optional addition, triggered during events like line clear or game over"
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Cyan"
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "Yellow"
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Purple"
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": "Green"
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": "Red"
+    },
+    "J": {
+      "shape": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Blue"
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": "Orange"
+    }
+  },
+  "scoring_system": "Players earn points for each line cleared: 100 points for 1 line, 300 for 2 lines, 500 for 3 lines, and 800 for 4 lines (Tetris). The score increases cumulatively, encouraging efficient play and planning. The game speeds up as the level increases, adding challenge over time.",
+  "ui_polish_focus": "Controls are mapped to intuitive keys with smooth response. Visual feedback includes clear score display, next piece preview, and responsive game grid. UI elements are designed with high contrast and large fonts for accessibility. Transition animations and visual cues for pause and game over enhance user experience, ensuring a polished and engaging interface."
+}

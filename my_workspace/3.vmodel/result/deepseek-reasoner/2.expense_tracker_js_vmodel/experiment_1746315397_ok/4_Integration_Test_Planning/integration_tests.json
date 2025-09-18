@@ -1,0 +1,170 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "objective": "Verify end-to-end expense creation flow with valid/invalid inputs",
+      "steps": [
+        "Submit form with valid expense data",
+        "Submit form with negative amount value",
+        "Submit form with empty category"
+      ],
+      "expected_results": [
+        "Valid submission persists to localStorage and updates ExpenseListUI/StatsManager",
+        "Invalid submissions show inline errors via CSS classes",
+        "HeaderPanel updates total amount in real-time"
+      ]
+    },
+    {
+      "id": "TC2",
+      "objective": "Test expense update lifecycle",
+      "steps": [
+        "Select expense card edit button",
+        "Modify amount/category in form",
+        "Submit updated data"
+      ],
+      "expected_results": [
+        "Form auto-populates with selected expense data",
+        "StorageService updates correct record via ID",
+        "StatsManager recalculates category percentages"
+      ]
+    },
+    {
+      "id": "TC3",
+      "objective": "Validate category filtering integration",
+      "steps": [
+        "Set currentCategoryFilter to 'Food'",
+        "Add expense with 'Transport' category",
+        "Toggle filter between 'All' and 'Food'"
+      ],
+      "expected_results": [
+        "ExpenseListUI renders only matching category cards",
+        "Filter changes trigger EXPENSE_UPDATED events",
+        "SummaryPanel chart updates slice proportions"
+      ]
+    },
+    {
+      "id": "TC4",
+      "objective": "Verify data persistence across sessions",
+      "steps": [
+        "Add multiple expenses",
+        "Reload browser page",
+        "Clear localStorage via dev tools"
+      ],
+      "expected_results": [
+        "ExpenseListUI renders persisted data on reload",
+        "StatsManager recalculates from localStorage data",
+        "Empty storage shows empty state UI components"
+      ]
+    },
+    {
+      "id": "TC5",
+      "objective": "Test cross-component chart updates",
+      "steps": [
+        "Add expenses across 3 categories",
+        "Delete largest category expense",
+        "Switch between mobile/desktop views"
+      ],
+      "expected_results": [
+        "Pie chart redraws with new percentages",
+        "SummaryPanel totals match visible expenses",
+        "Responsive layout adapts chart positioning"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "ExpenseFormUI": [
+      "TC1",
+      "TC2"
+    ],
+    "StorageService": [
+      "TC1",
+      "TC2",
+      "TC4"
+    ],
+    "ExpenseListUI": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "StatsManager": [
+      "TC1",
+      "TC3",
+      "TC5"
+    ],
+    "ExpenseTracker": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "HeaderPanel": [
+      "TC1",
+      "TC4"
+    ],
+    "SummaryPanel": [
+      "TC3",
+      "TC5"
+    ]
+  },
+  "pass_criteria": {
+    "data_integrity": "All UI state changes match localStorage data snapshot",
+    "ui_consistency": "DOM updates complete within 500ms of storage events",
+    "validation": "Invalid inputs prevent form submission with visible feedback",
+    "cross_tab_sync": "Browser tabs show identical data after storage events",
+    "responsive_layout": "All components adapt to breakpoints per design specs"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome 112+",
+      "Firefox 110+"
+    ],
+    "tools": [
+      "DevTools Storage Inspector",
+      "Network Throttling"
+    ],
+    "screen_sizes": [
+      "320x568 (Mobile)",
+      "1440x900 (Desktop)"
+    ],
+    "prerequisites": [
+      "Cleared browser cache",
+      "Mock Chart.js renderer"
+    ]
+  },
+  "test_data": {
+    "valid_expenses": [
+      {
+        "amount": 25.99,
+        "category": "Food",
+        "date": "2023-07-15"
+      },
+      {
+        "amount": 45.5,
+        "category": "Transport",
+        "date": "2023-07-16"
+      }
+    ],
+    "invalid_inputs": [
+      {
+        "amount": -10,
+        "category": "",
+        "date": ""
+      },
+      {
+        "amount": "abc",
+        "category": "Utilities",
+        "date": "2023-07-20"
+      }
+    ],
+    "update_operations": [
+      {
+        "id": "exp-1",
+        "newAmount": 30.0
+      },
+      {
+        "id": "exp-2",
+        "newCategory": "Entertainment"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "component_diagram": "graph TD\n    A[Word Selection Module] -->|getWord()| B[Game Logic Controller]\n    B -->|update state| C[User Input Handler]\n    C -->|submit guess| B\n    B -->|render updates| D[Visual Rendering System]\n    B -->|update score| E[Score Manager]\n    B -->|set difficulty| F[Difficulty Manager]\n    F -->|getDifficulty()| B",
+  "component_interactions": "The Word Selection Module retrieves a word and sends it to the Game Logic Controller. The Game Logic Controller manages the game state and interacts with the User Input Handler to process player guesses. It updates the Visual Rendering System to reflect the current game state, including the hangman drawing and the word display. The Score Manager tracks the player's score based on their performance and communicates with the Game Logic Controller to update the score. The Difficulty Manager allows the Game Logic Controller to set and retrieve the current difficulty level, influencing word selection and game mechanics.",
+  "data_flow": "When the player starts the game, the Game Logic Controller calls the Word Selection Module to retrieve a word. The word is then displayed in the Visual Rendering System with blanks for unguessed letters. As the player inputs a letter through the User Input Handler, the guess is sent to the Game Logic Controller, which checks the guess against the selected word. The Game Logic Controller updates the game state based on the guess, checking for win or lose conditions. The Visual Rendering System is updated to show the current state of the word, the hangman drawing, and the lists of correct and incorrect guesses. The Score Manager updates the score based on the player's performance, and the current score is displayed in the Visual Rendering System. The Difficulty Manager allows the player to select a difficulty level, which affects the word selection process.",
+  "algorithms": {
+    "startGame": "1. Call Word Selection Module to get a word. 2. Initialize game state to 'in_progress'. 3. Update Visual Rendering System to display blanks for the word.",
+    "guessLetter": "1. Receive letter input from User Input Handler. 2. Check if letter is in the word. 3. Update game state with correct or incorrect guess. 4. Call checkWinCondition() and checkLoseCondition(). 5. Update Visual Rendering System with current guesses and hangman stage.",
+    "checkWinCondition": "1. Check if all letters in the word have been guessed. 2. If true, transition to 'won' state and update Visual Rendering System with win message.",
+    "checkLoseCondition": "1. Check if the number of incorrect guesses exceeds the limit. 2. If true, transition to 'lost' state and update Visual Rendering System with lose message.",
+    "resetGame": "1. Reset game state to 'initial'. 2. Call startGame() to initialize a new game."
+  },
+  "interfaces": {
+    "Word Selection Module": {
+      "methods": [
+        "getWord()",
+        "setWordList(words: List<String>)"
+      ],
+      "description": "Provides functionality to retrieve a word for the game from a predefined list or an external API."
+    },
+    "Game Logic Controller": {
+      "methods": [
+        "startGame()",
+        "guessLetter(letter: String)",
+        "checkWinCondition()",
+        "checkLoseCondition()",
+        "resetGame()"
+      ],
+      "description": "Manages the game state, processes player guesses, and checks win/lose conditions."
+    },
+    "User Input Handler": {
+      "methods": [
+        "submitGuess(letter: String)"
+      ],
+      "description": "Handles player input for guessing letters and communicates with the Game Logic Controller."
+    },
+    "Visual Rendering System": {
+      "methods": [
+        "renderHangman(stage: Integer)",
+        "updateWordDisplay(word: String)",
+        "updateCorrectGuesses(guesses: List<String>)",
+        "updateIncorrectGuesses(guesses: List<String>)",
+        "showScore(score: Integer)",
+        "showMessage(message: String)"
+      ],
+      "description": "Responsible for displaying the current game state, including the hangman drawing, word display, and messages."
+    },
+    "Score Manager": {
+      "methods": [
+        "incrementScore()",
+        "getScore() : Integer"
+      ],
+      "description": "Tracks and manages the player's score throughout the game."
+    },
+    "Difficulty Manager": {
+      "methods": [
+        "setDifficulty(level: String)",
+        "getDifficulty() : String"
+      ],
+      "description": "Allows the player to select and retrieve the current difficulty level, affecting word selection and game mechanics."
+    }
+  }
+}

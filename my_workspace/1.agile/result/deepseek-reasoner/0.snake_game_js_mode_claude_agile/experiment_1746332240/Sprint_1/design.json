@@ -1,0 +1,38 @@
+{
+  "architecture_description": "The architecture centers on a grid-based system using HTML5 Canvas for rendering. Core components include: 1) GameGrid managing cell states and food placement 2) Snake handling segment positions/direction 3) GameController coordinating updates and input. Movement follows grid-cell increments with direction locking to prevent 180\u00b0 turns.",
+  "class_diagram": "classDiagram\n    class GameGrid {\n        +number rows\n        +number cols\n        +number cellSize\n        +initializeGrid()\n        +drawCell(x,y,color)\n        +spawnFood()\n    }\n    class Snake {\n        +Array segments\n        +Direction currentDir\n        +move()\n        +changeDirection(newDir)\n        +checkSelfCollision()\n        +grow()\n    }\n    class GameController {\n        -gameLoop()\n        +handleInput()\n        +detectCollisions()\n        +updateScore()\n    }\n    GameController --> GameGrid: Updates rendering\n    GameController --> Snake: Controls movement",
+  "data_flow": "1) User input \u2192 GameController (direction change) 2) GameLoop \u2192 Snake.move() updates positions 3) Collision detection checks wall/self contact 4) If food eaten: GameGrid.spawnFood() and score update 5) Canvas redraws all cells through GameGrid.drawCell()",
+  "ui_design": {
+    "Canvas": "600x600px grid with 20x20 cells (30px each). Renders snake segments as green rectangles, food as red circle via Canvas API",
+    "ScoreDisplay": "Top-mounted text updated immediately after food consumption",
+    "GridLines": "1px gray lines between cells drawn during grid initialization",
+    "InputHandling": "Arrow keys enqueue direction changes processed in game loop to prevent mid-frame updates"
+  },
+  "state_management": {
+    "SnakeState": {
+      "segments": "Array of {x,y} positions (head first)",
+      "direction": "Enum: UP/DOWN/LEFT/RIGHT",
+      "pendingDirection": "Next queued move"
+    },
+    "GridState": {
+      "foodPosition": "{x,y} updated on spawn",
+      "cells": "2D array tracking occupied positions"
+    },
+    "GameState": {
+      "isRunning": "Boolean",
+      "score": "Number incremented per food"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Snake movement": "Snake.move() updates head/tail positions using direction vector",
+      "Game grid": "GameGrid class manages cell dimensions and coordinate system",
+      "Collision detection": "GameController checks head vs walls/segments",
+      "Food spawning": "GameGrid.spawnFood() uses random exclusion on snake positions"
+    },
+    "UI": {
+      "Responsive grid": "Canvas scaled via CSS transform while maintaining 1:1 cell ratio",
+      "Score display": "DOM textContent updated in updateScore()"
+    }
+  }
+}

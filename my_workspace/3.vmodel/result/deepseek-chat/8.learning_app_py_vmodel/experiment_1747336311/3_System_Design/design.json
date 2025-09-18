@@ -1,0 +1,114 @@
+{
+  "architecture_description": "The English Learning Companion follows a modular, microservices-based architecture with a Flask backend and a responsive web frontend. The system is divided into several components: User Management, Vocabulary Builder, Grammar Engine, Pronunciation Evaluator, Conversation AI, Progress Tracker, Gamification Engine, and Admin Interface. These components communicate via RESTful APIs and share a common PostgreSQL database. The architecture supports horizontal scaling for high-traffic components like the Conversation AI and Pronunciation Evaluator, which can be deployed as separate services. The frontend is built with React for dynamic UI updates and interacts with the backend through API calls. Redis is used for caching frequently accessed content and managing user sessions.",
+  "class_diagram": "classDiagram\n    class User {\n        +int user_id\n        +string username\n        +string email\n        +string password_hash\n        +datetime created_at\n        +datetime last_login\n        +int current_level\n        +int total_points\n        +save()\n        +authenticate()\n    }\n    \n    class VocabularyCard {\n        +int card_id\n        +string word\n        +string definition\n        +string example\n        +string image_url\n        +int difficulty_level\n        +string category\n    }\n    \n    class GrammarExercise {\n        +int exercise_id\n        +string question\n        +string correct_answer\n        +string[] wrong_answers\n        +string explanation\n        +int difficulty_level\n        +string grammar_point\n    }\n    \n    class UserProgress {\n        +int progress_id\n        +int user_id\n        +int vocabulary_mastered\n        +int grammar_exercises_completed\n        +float pronunciation_score\n        +int conversations_completed\n        +datetime last_activity\n        +update_progress()\n        +get_analytics()\n    }\n    \n    class Achievement {\n        +int achievement_id\n        +string name\n        +string description\n        +int points_value\n        +string badge_image\n    }\n    \n    class ConversationSession {\n        +int session_id\n        +int user_id\n        +datetime start_time\n        +datetime end_time\n        +string[] user_inputs\n        +string[] ai_responses\n        +float accuracy_score\n        +save_transcript()\n    }\n    \n    User \"1\" -- \"*\" UserProgress: has\n    User \"1\" -- \"*\" ConversationSession: initiates\n    User \"*\" -- \"*\" Achievement: earns\n    User \"*\" -- \"*\" VocabularyCard: masters\n    User \"*\" -- \"*\" GrammarExercise: completes",
+  "data_flow": "1. User Authentication Flow:\n   - Frontend sends credentials to /auth/login\n   - Backend verifies credentials, creates session token\n   - Token stored in Redis, returned to frontend\n\n2. Vocabulary Learning Flow:\n   - Frontend requests cards from /vocabulary/{level}\n   - Backend queries database, applies spaced repetition algorithm\n   - User interactions sent to /progress/vocabulary to update mastery\n\n3. Grammar Exercise Flow:\n   - Frontend requests exercise from /grammar/{topic}\n   - Backend selects appropriate exercise, returns to frontend\n   - User submission sent to /grammar/check for evaluation\n   - Feedback returned with explanation\n\n4. Pronunciation Flow:\n   - Frontend captures audio, sends to /pronunciation/evaluate\n   - Backend uses speech recognition API, returns accuracy score\n   - Score saved via /progress/pronunciation\n\n5. Conversation Flow:\n   - Frontend sends user message to /conversation/respond\n   - AI service processes input, generates response\n   - Full transcript saved when session ends\n\n6. Progress Tracking:\n   - All modules report to Progress service via internal API\n   - Analytics computed hourly via batch process\n\n7. Gamification Flow:\n   - Progress service triggers achievement checks\n   - Badges awarded via /achievements/unlock\n   - Points added to user profile",
+  "ui_design": {
+    "login_page": {
+      "components": [
+        "Email/password fields",
+        "Social login buttons",
+        "Remember me checkbox",
+        "Forgot password link"
+      ],
+      "behavior": "Validates inputs client-side before submission. Shows loading spinner during authentication. Redirects to dashboard on success."
+    },
+    "dashboard": {
+      "components": [
+        "Progress summary cards",
+        "Activity timeline",
+        "Recommended lessons",
+        "Achievement badges",
+        "Quick access toolbar"
+      ],
+      "behavior": "Fetches user data on load. Animates progress updates. Clicking lessons navigates to respective modules."
+    },
+    "vocabulary_module": {
+      "components": [
+        "Flashcard container",
+        "Word/definition toggle",
+        "Example sentence",
+        "Mastery buttons (Easy/Medium/Hard)",
+        "Progress indicator"
+      ],
+      "behavior": "Cards flip on click. Buttons trigger spaced repetition algorithm. Visual feedback on correct/incorrect."
+    },
+    "grammar_module": {
+      "components": [
+        "Exercise prompt",
+        "Multiple choice options",
+        "Submit button",
+        "Explanation panel",
+        "Next exercise button"
+      ],
+      "behavior": "Highlights selected option. Shows instant feedback on submission. Explanation appears after feedback."
+    },
+    "pronunciation_module": {
+      "components": [
+        "Target phrase display",
+        "Record button",
+        "Waveform visualizer",
+        "Accuracy meter",
+        "Model audio player"
+      ],
+      "behavior": "Records on button press. Visual feedback during recording. Score appears after processing."
+    },
+    "conversation_module": {
+      "components": [
+        "Chat window",
+        "Message input",
+        "Send button",
+        "Topic selector",
+        "Help prompts",
+        "End session button"
+      ],
+      "behavior": "Messages animate in. Input validates for English text. Session summary shows on ending."
+    },
+    "profile_page": {
+      "components": [
+        "Personal info section",
+        "Progress charts",
+        "Achievement gallery",
+        "Learning statistics",
+        "Settings cog"
+      ],
+      "behavior": "Charts animate on load. Hover details on stats. Modal for settings changes."
+    }
+  },
+  "state_management": {
+    "client_side": {
+      "auth_state": "JWT token in secure cookies, user data in React context",
+      "ui_state": "Redux for module navigation, active exercises, and temporary progress",
+      "session_state": "Local storage for unsaved progress recovery"
+    },
+    "server_side": {
+      "user_state": "PostgreSQL for persistent data, Redis for active sessions",
+      "content_state": "Database for core content, CDN for media assets",
+      "progress_state": "Time-series database for analytics, regular PostgreSQL for milestones"
+    },
+    "api_state": {
+      "request_validation": "JWT in Authorization header for authenticated routes",
+      "rate_limiting": "Redis-tracked counters per endpoint per user",
+      "background_processing": "Celery tasks for speech evaluation and AI responses"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "user_authentication": "Implemented via Flask-Login with JWT, password hashing",
+      "vocabulary_builder": "Flashcard component with spaced repetition scheduling",
+      "grammar_exercises": "Exercise generator with feedback pipeline",
+      "progress_tracking": "Central progress service with dashboard integration"
+    },
+    "P1": {
+      "pronunciation_practice": "Speech recognition API integration with scoring",
+      "conversation_AI": "Dialogflow integration with conversation history",
+      "personalized_paths": "Recommendation engine using progress data",
+      "gamification": "Achievement service with badge awarding logic"
+    },
+    "P2": {
+      "advanced_analytics": "Data warehouse integration for detailed insights",
+      "multi_level_difficulty": "Content tagging system with level mapping",
+      "cultural_notes": "CMS integration for curated content",
+      "third_party_AI": "Adapter pattern for multiple AI service providers"
+    }
+  }
+}

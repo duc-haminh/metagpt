@@ -1,0 +1,252 @@
+{
+  "architecture_description": "The architecture is designed around three main classes: Tetrimino, GameBoard, and GameManager. The Tetrimino class handles individual piece properties and transformations. The GameBoard class manages the grid state and collision detection. The GameManager orchestrates gameplay, including scoring and level progression. Line clearing is handled by the GameBoard, which scans completed rows and removes them, while scoring is calculated by the GameManager based on the number of lines cleared simultaneously.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing the piece's shape",
+        "color": "RGB tuple for piece color",
+        "position": "(x,y) coordinates on the grid",
+        "rotation": "Current rotation state (0-3)"
+      },
+      "methods": [
+        "rotate()",
+        "move(dx, dy)"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing occupied cells",
+        "width": "Number of columns (typically 10)",
+        "height": "Number of rows (typically 20)",
+        "current_piece": "Active Tetrimino object"
+      },
+      "methods": [
+        "check_collision()",
+        "merge_piece()",
+        "clear_lines()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current player score",
+        "level": "Current game level",
+        "game_state": "Enum (MENU, PLAYING, PAUSED, GAME_OVER)",
+        "next_piece": "Next Tetrimino to appear"
+      },
+      "methods": [
+        "update_score(lines_cleared)",
+        "increase_level()",
+        "handle_game_over()"
+      ]
+    }
+  },
+  "data_flow": {
+    "movement": "Player input \u2192 GameManager \u2192 Tetrimino.move() \u2192 GameBoard.check_collision()",
+    "rotation": "Player input \u2192 GameManager \u2192 Tetrimino.rotate() \u2192 GameBoard.check_collision()",
+    "line_clearing": "GameBoard.clear_lines() \u2192 returns lines cleared \u2192 GameManager.update_score()",
+    "scoring": "GameManager tracks score changes \u2192 updates display"
+  },
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "event_handling": {
+      "keyboard_events": {
+        "left": "K_LEFT",
+        "right": "K_RIGHT",
+        "rotate": "K_UP",
+        "drop": "K_SPACE",
+        "pause": "K_p"
+      },
+      "mouse_events": {
+        "start_button": "MOUSEBUTTONDOWN on start area",
+        "pause_button": "MOUSEBUTTONDOWN on pause area"
+      }
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "1. Handle input events",
+      "2. Move current piece downward (timed)",
+      "3. Check for collisions",
+      "4. If collision detected:",
+      "   a. Merge piece with grid",
+      "   b. Check for completed lines",
+      "   c. Clear lines and update score",
+      "   d. Spawn new piece or end game",
+      "5. Redraw game state",
+      "6. Handle level progression based on score"
+    ],
+    "line_clearing_logic": {
+      "process": "Scan each row from bottom to top, check if all cells in row are occupied",
+      "clearing": "Remove completed rows, shift above rows down",
+      "scoring": "Pass number of lines cleared to GameManager"
+    }
+  },
+  "state_management": {
+    "states": {
+      "MENU": "Displays start button and title",
+      "PLAYING": "Active gameplay with piece movement",
+      "PAUSED": "Freezes game state, shows resume button",
+      "GAME_OVER": "Shows final score and reset button"
+    },
+    "transitions": {
+      "start_game": "MENU \u2192 PLAYING",
+      "pause_game": "PLAYING \u2192 PAUSED",
+      "resume_game": "PAUSED \u2192 PLAYING",
+      "game_over": "PLAYING \u2192 GAME_OVER",
+      "reset_game": "GAME_OVER \u2192 MENU"
+    }
+  },
+  "requirements_mapping": {
+    "line_clearing": "Implemented in GameBoard.clear_lines()",
+    "scoring": "Implemented in GameManager.update_score()",
+    "related_requirements": [
+      "Score increases when player clears lines",
+      "Game speeds up as player progresses",
+      "Provide clear visual feedback for game state and scoring"
+    ]
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        255
+      ]
+    },
+    "O": {
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        255,
+        0
+      ]
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        128,
+        0,
+        128
+      ]
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        165,
+        0
+      ]
+    },
+    "J": {
+      "shape": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        0,
+        0,
+        255
+      ]
+    },
+    "S": {
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "color": [
+        0,
+        255,
+        0
+      ]
+    },
+    "Z": {
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "color": [
+        255,
+        0,
+        0
+      ]
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "1_line": 100,
+      "2_lines": 300,
+      "3_lines": 500,
+      "4_lines": 800,
+      "level_multiplier": "Score is multiplied by (current_level + 1)"
+    },
+    "level_progression": "Level increases every 10 lines cleared",
+    "speed_increase": "Fall speed increases with each level"
+  }
+}

@@ -1,0 +1,92 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">LearnEnglish</div>
+        <nav class="nav-menu">
+            <button class="nav-item active" data-section="dashboard">Dashboard</button>
+            <button class="nav-item" data-section="flashcards">Flashcards</button>
+            <button class="nav-item" data-section="grammar">Grammar</button>
+            <button class="nav-item" data-section="listening">Listening</button>
+            <button class="nav-item" data-section="speaking">Speaking</button>
+        </nav>
+        <div class="user-area">
+            <div id="points">Points: 0</div>
+            <button id="authBtn">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="dashboard-grid">
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                </div>
+                <div class="streak-calendar"></div>
+            </div>
+        </section>
+
+        <!-- Flashcards Section -->
+        <section id="flashcards" class="content-section">
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="front">Hello</div>
+                    <div class="back">Bonjour</div>
+                </div>
+                <div class="flashcard-controls">
+                    <button onclick="handleSwipe('left')">←</button>
+                    <button onclick="handleSwipe('right')">→</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grammar Section -->
+        <section id="grammar" class="content-section">
+            <div class="grammar-lesson">
+                <h3>Present Simple Tense</h3>
+                <div class="quiz">
+                    <p>I ____ to school every day.</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">go</button>
+                        <button class="quiz-option">went</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listening Section -->
+        <section id="listening" class="content-section">
+            <div class="audio-player">
+                <audio controls id="audioElement">
+                    <source src="https://cdn.example.com/lesson1.mp3" type="audio/mpeg">
+                </audio>
+                <div class="transcript" id="transcript"></div>
+            </div>
+        </section>
+
+        <!-- Speaking Section -->
+        <section id="speaking" class="content-section">
+            <div class="recording-ui">
+                <button id="recordBtn" class="mic-button"></button>
+                <div id="vuMeter"></div>
+                <div id="pronunciationScore"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

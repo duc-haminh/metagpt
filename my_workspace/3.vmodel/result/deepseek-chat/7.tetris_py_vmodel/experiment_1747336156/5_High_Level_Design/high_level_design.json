@@ -1,0 +1,71 @@
+{
+  "component_diagram": "componentDiagram\n    component GameLoop {\n        Main game cycle\n        State management\n    }\n    component TetriminoGenerator {\n        Piece creation\n        Next piece queue\n        Hold piece logic\n    }\n    component MovementController {\n        Input handling\n        Position updates\n        Rotation logic\n    }\n    component CollisionDetector {\n        Boundary checks\n        Block collision\n        Rotation validation\n    }\n    component LineClearer {\n        Row detection\n        Line removal\n        Block shifting\n    }\n    component ScoreManager {\n        Score calculation\n        Combo tracking\n        High score\n    }\n    component LevelManager {\n        Speed progression\n        Level tracking\n        Difficulty curve\n    }\n    component UIRenderer {\n        Playfield display\n        UI elements\n        Visual effects\n    }\n\n    GameLoop --> TetriminoGenerator\n    GameLoop --> MovementController\n    MovementController --> CollisionDetector\n    GameLoop --> LineClearer\n    LineClearer --> ScoreManager\n    ScoreManager --> LevelManager\n    GameLoop --> UIRenderer\n    UIRenderer --> GameLoop",
+  "component_interactions": {
+    "GameLoop": "Coordinates all components, manages game state transitions, and controls the main update-render cycle",
+    "TetriminoGenerator": "Provides new pieces to GameLoop when needed, manages next piece queue and hold piece functionality",
+    "MovementController": "Receives input from GameLoop, validates movements through CollisionDetector, updates piece positions",
+    "CollisionDetector": "Validates all piece movements and rotations against current game state, prevents invalid operations",
+    "LineClearer": "Scans completed rows when triggered by GameLoop, clears lines and updates grid, notifies ScoreManager",
+    "ScoreManager": "Receives line clear events from LineClearer, calculates and maintains score, triggers level updates",
+    "LevelManager": "Adjusts game speed based on level, provides timing information to GameLoop",
+    "UIRenderer": "Receives all renderable objects from GameLoop, handles display updates and visual feedback"
+  },
+  "data_flow": {
+    "input_processing": "User input \u2192 GameLoop \u2192 MovementController \u2192 CollisionDetector \u2192 Game state update",
+    "piece_generation": "GameLoop request \u2192 TetriminoGenerator \u2192 New piece data \u2192 GameLoop \u2192 UIRenderer",
+    "line_clearing": "GameLoop detection \u2192 LineClearer \u2192 Grid modification \u2192 ScoreManager update \u2192 LevelManager check \u2192 UIRenderer update",
+    "rendering_cycle": "GameLoop gathers state \u2192 UIRenderer processes \u2192 Display output",
+    "game_progression": "ScoreManager threshold \u2192 LevelManager update \u2192 GameLoop speed adjustment",
+    "hold_piece_flow": "User input \u2192 GameLoop \u2192 TetriminoGenerator swap \u2192 UIRenderer update"
+  },
+  "algorithms": {
+    "game_loop": "1. Process input\n2. Update game state\n   a. Move current piece down (timed)\n   b. Handle user movements\n   c. Check for line clears\n   d. Check game over\n3. Render frame\n4. Repeat at configured FPS",
+    "tetrimino_generation": "1. Maintain bag of 7 pieces\n2. When empty, refill bag randomly\n3. Serve pieces from bag\n4. For hold:\n   a. Swap current with held\n   b. If no held piece, generate new current",
+    "collision_detection": "1. For each block in piece:\n   a. Check if position is within grid\n   b. Check if position occupied in grid\n2. Return collision status",
+    "line_clearing": "1. Scan grid rows bottom-up\n2. For complete rows:\n   a. Remove row\n   b. Shift above rows down\n   c. Count cleared lines\n3. Return cleared lines count",
+    "score_calculation": "1. Base score = lines^2 * 100\n2. Apply level multiplier\n3. Add combo bonus if applicable\n4. Update total score",
+    "level_progression": "1. Level = floor(lines_cleared / 10)\n2. Fall delay = max(100, 1000 - (level * 50))\n3. Update game timing"
+  },
+  "interfaces": {
+    "GameLoop": {
+      "inputs": "User input events, system timer",
+      "outputs": "Game state updates, render commands",
+      "methods": "run(), pause(), reset(), get_state()"
+    },
+    "TetriminoGenerator": {
+      "inputs": "Generation requests, hold commands",
+      "outputs": "Tetrimino objects, next piece data",
+      "methods": "generate_piece(), get_next(), hold_current()"
+    },
+    "MovementController": {
+      "inputs": "Movement commands, current game state",
+      "outputs": "Validated position updates",
+      "methods": "move_left(), move_right(), rotate(), hard_drop()"
+    },
+    "CollisionDetector": {
+      "inputs": "Proposed piece position, game grid",
+      "outputs": "Collision boolean",
+      "methods": "check_collision(), validate_rotation()"
+    },
+    "LineClearer": {
+      "inputs": "Game grid state",
+      "outputs": "Modified grid, clear count",
+      "methods": "clear_lines(), get_grid()"
+    },
+    "ScoreManager": {
+      "inputs": "Lines cleared, level data",
+      "outputs": "Score updates, level triggers",
+      "methods": "update_score(), get_score()"
+    },
+    "LevelManager": {
+      "inputs": "Score updates",
+      "outputs": "Level updates, speed settings",
+      "methods": "get_level(), get_fall_speed()"
+    },
+    "UIRenderer": {
+      "inputs": "Game state objects",
+      "outputs": "Visual display",
+      "methods": "render_frame(), show_menu(), show_game_over()"
+    }
+  }
+}

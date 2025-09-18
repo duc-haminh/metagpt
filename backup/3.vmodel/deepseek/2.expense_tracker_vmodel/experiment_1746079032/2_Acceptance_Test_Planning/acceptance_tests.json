@@ -1,0 +1,128 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description).",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Fill in the amount field with a valid number.",
+        "Select a category from the dropdown (Food, Transportation, Hotel).",
+        "Enter a valid date using the date picker.",
+        "Fill in the description field with text.",
+        "Click the 'Add Expense' button."
+      ],
+      "expected_result": "The expense is added to the expense history list with all the entered details."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that the expense history displays all added expenses in a list or table format.",
+      "steps": [
+        "Add multiple expenses with different categories and dates.",
+        "Navigate to the expense history section."
+      ],
+      "expected_result": "All added expenses are displayed in a list or table format, sorted by date (newest first)."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an existing expense can be edited.",
+      "steps": [
+        "Add an expense.",
+        "Click the 'Edit' button next to the expense in the history list.",
+        "Modify the amount, category, date, or description.",
+        "Save the changes."
+      ],
+      "expected_result": "The expense is updated in the history list with the modified details."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that an existing expense can be deleted.",
+      "steps": [
+        "Add an expense.",
+        "Click the 'Delete' button next to the expense in the history list.",
+        "Confirm the deletion."
+      ],
+      "expected_result": "The expense is removed from the history list."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are displayed correctly.",
+      "steps": [
+        "Add multiple expenses with different categories.",
+        "Navigate to the summary statistics section."
+      ],
+      "expected_result": "A visual representation (e.g., pie chart or bar graph) shows the total expenses by category."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the application is responsive and works on both mobile and desktop devices.",
+      "steps": [
+        "Open the application on a desktop browser and verify the layout.",
+        "Open the application on a mobile browser and verify the layout."
+      ],
+      "expected_result": "The UI adapts to the screen size, with form and table stacking vertically on mobile devices and resizing appropriately."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that data persists across sessions.",
+      "steps": [
+        "Add an expense.",
+        "Close the browser and reopen the application."
+      ],
+      "expected_result": "The previously added expense is still present in the history list."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the interactive UI elements (buttons, forms) work as expected.",
+      "steps": [
+        "Click all buttons (Add, Edit, Delete) to ensure they respond.",
+        "Fill out the form and submit it."
+      ],
+      "expected_result": "All buttons and form elements are interactive and function as intended."
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC6"
+    ],
+    "P1": [
+      "TC5",
+      "TC8"
+    ],
+    "P2": []
+  },
+  "pass_criteria": {
+    "functional": "All test cases (TC1-TC8) must pass with expected results.",
+    "non_functional": "The application must load within 3 seconds on both mobile and desktop devices. The UI must be responsive and adapt to different screen sizes without layout issues."
+  },
+  "test_environment": {
+    "hardware": "Desktop computer with minimum 1920x1080 resolution, mobile device with minimum 720x1280 resolution.",
+    "software": "Latest versions of Chrome, Firefox, Safari, and Edge browsers.",
+    "network": "Stable internet connection (if backend is involved), otherwise local testing is sufficient."
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "amount": 10.5,
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Lunch at cafe"
+      },
+      {
+        "amount": 25.0,
+        "category": "Transportation",
+        "date": "2023-10-02",
+        "description": "Bus tickets"
+      },
+      {
+        "amount": 100.0,
+        "category": "Hotel",
+        "date": "2023-10-03",
+        "description": "Hotel stay"
+      }
+    ]
+  }
+}

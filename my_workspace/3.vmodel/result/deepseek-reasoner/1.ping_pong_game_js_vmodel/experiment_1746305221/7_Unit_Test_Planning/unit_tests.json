@@ -1,0 +1,223 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "component": "InputHandler",
+      "description": "Verify paddle movement boundary clamping",
+      "steps": [
+        "1. Set paddle Y position to canvas_height - paddle_height",
+        "2. Send move down command",
+        "3. Call _normalizeInput and movement calculations"
+      ],
+      "expected": "Paddle Y position remains at canvas boundary"
+    },
+    {
+      "id": "TC2",
+      "component": "PhysicsEngine",
+      "description": "Test paddle collision angle calculation",
+      "steps": [
+        "1. Position ball at different paddle hit zones (top/middle/bottom)",
+        "2. Trigger _detectPaddleCollision",
+        "3. Verify reflection angle calculations"
+      ],
+      "expected": "Angles match -45\u00b0 to +45\u00b0 range based on collision position"
+    },
+    {
+      "id": "TC3",
+      "component": "GameEngine",
+      "description": "Validate score increment and reset sequence",
+      "steps": [
+        "1. Force ball position beyond paddle boundary",
+        "2. Verify score increment",
+        "3. Check ball reset after score_reset_delay"
+      ],
+      "expected": "Score increases +1, ball resets to center after delay"
+    },
+    {
+      "id": "TC4",
+      "component": "PhysicsEngine",
+      "description": "Verify ball speed acceleration",
+      "steps": [
+        "1. Simulate 10 consecutive paddle hits",
+        "2. Track speed after each collision"
+      ],
+      "expected": "Speed increases by ball_speed_increment each hit, clamped at max_ball_speed"
+    },
+    {
+      "id": "TC5",
+      "component": "GameEngine",
+      "description": "Test game state transitions",
+      "steps": [
+        "1. Trigger ESC key during PLAYING state",
+        "2. Send spacebar in START state",
+        "3. Force winning score condition"
+      ],
+      "expected": "Proper state transitions: PLAYING\u2194PAUSED, START\u2192PLAYING, PLAYING\u2192GAME_OVER"
+    },
+    {
+      "id": "TC6",
+      "component": "InputHandler",
+      "description": "Verify input deadzone filtering",
+      "steps": [
+        "1. Send small analog input values below deadzone threshold",
+        "2. Process through _applyDeadzone"
+      ],
+      "expected": "Input values below threshold normalized to 0"
+    },
+    {
+      "id": "TC7",
+      "component": "PhysicsEngine",
+      "description": "Test wall collision handling",
+      "steps": [
+        "1. Position ball at top/bottom canvas boundaries",
+        "2. Set vertical velocity toward boundaries",
+        "3. Process collision detection"
+      ],
+      "expected": "Ball Y velocity inverts direction on collision"
+    },
+    {
+      "id": "TC8",
+      "component": "GameEngine",
+      "description": "Verify victory condition handling",
+      "steps": [
+        "1. Set player score to max_score - 1",
+        "2. Trigger scoring event",
+        "3. Check state transition"
+      ],
+      "expected": "Game transitions to GAME_OVER state when score reaches max_score"
+    },
+    {
+      "id": "TC9",
+      "component": "InputHandler",
+      "description": "Test input smoothing calculations",
+      "steps": [
+        "1. Send abrupt input changes",
+        "2. Measure paddle movement over frames"
+      ],
+      "expected": "Paddle position follows easing function with input_smoothing factor"
+    },
+    {
+      "id": "TC10",
+      "component": "PhysicsEngine",
+      "description": "Verify trajectory prediction accuracy",
+      "steps": [
+        "1. Set ball with known velocity vector",
+        "2. Call calculateFrame with deltaTime",
+        "3. Measure actual vs predicted position"
+      ],
+      "expected": "Position matches predicted location within 1px tolerance"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC3",
+      "TC5",
+      "TC8"
+    ],
+    "PhysicsEngine": [
+      "TC2",
+      "TC4",
+      "TC7",
+      "TC10"
+    ],
+    "InputHandler": [
+      "TC1",
+      "TC6",
+      "TC9"
+    ],
+    "GameStateManager": [
+      "TC5",
+      "TC8"
+    ],
+    "UIController": [],
+    "SoundManager": []
+  },
+  "pass_criteria": {
+    "success_threshold": "All test cases must pass",
+    "coverage_requirements": {
+      "statement_coverage": "\u226595%",
+      "branch_coverage": "\u226590%"
+    },
+    "performance_metrics": {
+      "physics_calculation": "<2ms per frame",
+      "input_processing": "<1ms per event"
+    }
+  },
+  "test_environment": {
+    "runtime": "Node.js 18+ with Jest",
+    "browser_apis": "Mocked requestAnimationFrame",
+    "testing_tools": [
+      "Jest framework",
+      "jsdom for canvas simulation",
+      "Sinon for timers"
+    ],
+    "dependencies": [
+      "Mocked WebAudioAPI",
+      "Virtual DOM implementation"
+    ]
+  },
+  "test_data": {
+    "ball_positions": [
+      {
+        "x": 50,
+        "y": 300
+      },
+      {
+        "x": 750,
+        "y": 50
+      },
+      {
+        "x": 400,
+        "y": 590
+      }
+    ],
+    "paddle_states": [
+      {
+        "y": 0,
+        "height": 100
+      },
+      {
+        "y": 500,
+        "height": 100
+      }
+    ],
+    "input_sequences": [
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "durations": [
+          100,
+          200
+        ]
+      },
+      {
+        "keys": [
+          "KeyW",
+          "KeyS"
+        ],
+        "durations": [
+          150,
+          150
+        ]
+      }
+    ],
+    "game_states": [
+      {
+        "scores": [
+          10,
+          9
+        ],
+        "current_state": "PLAYING"
+      },
+      {
+        "scores": [
+          11,
+          5
+        ],
+        "current_state": "GAME_OVER"
+      }
+    ]
+  }
+}

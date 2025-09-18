@@ -1,0 +1,169 @@
+{
+  "architecture_description": "The architecture for the Flappy Bird Clone is designed to ensure smooth gameplay with responsive controls, visual and sound effects, and gradual difficulty progression. The system is built around three main classes (Bird, Pipe, and GameManager) that handle the core game mechanics. Pygame is used for rendering, input handling, and sound. The game loop manages updates, collisions, and state transitions, while the GameManager oversees scoring, difficulty, and game states (menu, playing, game over). Polish and enhancements are integrated through visual feedback, sound effects, and dynamic difficulty adjustments.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": 100,
+          "y": 300
+        },
+        "velocity": 0,
+        "gravity": 0.5,
+        "flap_strength": -10,
+        "animation_frames": [],
+        "current_frame": 0,
+        "animation_speed": 0.15
+      },
+      "methods": [
+        "flap()",
+        "update()",
+        "draw()",
+        "check_collision()"
+      ]
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "gap_height": 150,
+        "pipe_width": 70,
+        "scroll_speed": 3,
+        "passed": false,
+        "top_pipe_height": 0,
+        "bottom_pipe_height": 0
+      },
+      "methods": [
+        "update()",
+        "draw()",
+        "generate_gap()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": 0,
+        "high_score": 0,
+        "game_state": "menu",
+        "difficulty_level": 1,
+        "pipe_spawn_timer": 0,
+        "pipe_spawn_interval": 1500
+      },
+      "methods": [
+        "update_score()",
+        "increase_difficulty()",
+        "reset_game()",
+        "draw_menu()",
+        "draw_game_over()"
+      ]
+    }
+  },
+  "data_flow": "1. Player input (space bar or mouse click) triggers the Bird's flap() method, altering its velocity. 2. The game loop updates Bird and Pipe positions, checks for collisions, and updates the score. 3. The GameManager tracks the score, adjusts difficulty, and manages game states. 4. Visual and audio feedback are triggered by events (e.g., scoring, collisions). 5. Pipes are generated and scrolled based on the GameManager's pipe_spawn_interval, which adjusts with difficulty.",
+  "pygame_setup": {
+    "window_size": {
+      "width": 400,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": {
+      "keydown": [
+        "K_SPACE for flap"
+      ],
+      "mouse": [
+        "MOUSEBUTTONDOWN for flap"
+      ],
+      "quit": [
+        "QUIT event for closing the game"
+      ]
+    },
+    "assets": {
+      "sounds": [
+        "flap.wav",
+        "score.wav",
+        "collision.wav"
+      ],
+      "images": [
+        "bird.png",
+        "pipe.png",
+        "background.png"
+      ]
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "1. Handle input events (flap, quit).",
+      "2. Update game objects: Bird (position, velocity), Pipes (scroll, spawn new pipes).",
+      "3. Check collisions (Bird vs Pipes, Bird vs Ground).",
+      "4. Update score if Bird passes a Pipe.",
+      "5. Adjust difficulty based on score (e.g., increase scroll_speed, decrease pipe_spawn_interval).",
+      "6. Play sound effects for flaps, scoring, and collisions.",
+      "7. Render all objects (background, Bird, Pipes, score, UI elements).",
+      "8. Cap frame rate to 60 FPS."
+    ]
+  },
+  "state_management": {
+    "menu": {
+      "actions": [
+        "Display title and instructions.",
+        "Wait for player input (space or click) to transition to 'playing' state."
+      ]
+    },
+    "playing": {
+      "actions": [
+        "Run the main game loop.",
+        "Transition to 'game_over' on collision."
+      ]
+    },
+    "game_over": {
+      "actions": [
+        "Display final score and high score.",
+        "Wait for player input to reset the game and return to 'menu'."
+      ]
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Basic bird physics and pipe generation": "Handled by Bird and Pipe classes.",
+      "Collision detection": "Bird.check_collision() and GameManager checks.",
+      "Score system": "GameManager.update_score()."
+    },
+    "P1": {
+      "Game states (menu, game over)": "GameManager state management.",
+      "Visual feedback": "Score display, bird animations, and UI elements."
+    },
+    "P2": {
+      "Sound effects": "Integrated into game loop events.",
+      "Difficulty progression": "GameManager.increase_difficulty()."
+    }
+  },
+  "bird_details": {
+    "physics": {
+      "gravity": "0.5 (applied each frame to velocity).",
+      "flap_strength": "-10 (added to velocity on flap).",
+      "max_velocity": "10 (terminal velocity).",
+      "rotation": "Bird tilts based on velocity for visual polish."
+    },
+    "controls": {
+      "input_methods": [
+        "Space bar or mouse click."
+      ],
+      "responsive_feedback": "Immediate velocity change and flap sound."
+    },
+    "animation": {
+      "wing_flap": "Cycles through 3 frames for smooth motion.",
+      "death_animation": "Tumbles on collision for polish."
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "pipe_passed": "Score increases by 1 when Bird's x > Pipe's x + pipe_width.",
+      "visual_feedback": "Score display flashes and plays sound.",
+      "high_score": "Persists between game sessions (saved to file)."
+    },
+    "difficulty_progression": {
+      "scroll_speed_increase": "Speed increases by 0.5 every 5 points.",
+      "gap_height_decrease": "Gap decreases by 5 pixels every 10 points (min 100).",
+      "pipe_spawn_interval": "Decreases by 100ms every 7 points (min 900ms)."
+    }
+  }
+}

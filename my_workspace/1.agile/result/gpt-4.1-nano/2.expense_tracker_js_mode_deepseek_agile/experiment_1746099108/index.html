@@ -1,0 +1,64 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Expense Tracker Pro</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker Pro</h1>
+    </header>
+    <nav>
+        <!-- Navigation can be expanded later -->
+        <button id="nav-dashboard">Dashboard</button>
+        <button id="nav-expenses">Expenses</button>
+        <button id="nav-categories">Categories</button>
+    </nav>
+    <main>
+        <!-- Expense Form -->
+        <section id="expense-section">
+            <h2>Add Expense</h2>
+            <form id="expense-form">
+                <label>
+                    Amount:
+                    <input type="number" id="expense-amount" required />
+                </label>
+                <label>
+                    Date:
+                    <input type="date" id="expense-date" required />
+                </label>
+                <label>
+                    Category:
+                    <select id="expense-category" required></select>
+                </label>
+                <label>
+                    Tags:
+                    <input type="text" id="expense-tags" placeholder="Comma separated tags" />
+                </label>
+                <label>
+                    Description:
+                    <input type="text" id="expense-description" />
+                </label>
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+        <!-- Expense List -->
+        <section id="expense-list-section">
+            <h2>Expenses</h2>
+            <ul id="expense-list"></ul>
+        </section>
+        <!-- Dashboard (placeholder for now) -->
+        <section id="dashboard-section" style="display:none;">
+            <h2>Dashboard</h2>
+            <div id="dashboard-content">
+                <!-- Visualizations can be added here later -->
+                <p>Dashboard coming soon...</p>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

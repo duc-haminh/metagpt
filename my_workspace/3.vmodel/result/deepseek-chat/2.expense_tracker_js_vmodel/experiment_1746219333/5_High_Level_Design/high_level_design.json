@@ -1,0 +1,210 @@
+{
+  "component_diagram": "componentDiagram\n    component \"UI Controller\" as ui {\n        component \"Header\"\n        component \"Add Expense Form\"\n        component \"Expense Table\"\n        component \"Statistics Section\"\n        component \"Modals\"\n    }\n    component \"Expense Tracker\" as tracker {\n        component \"Data Model\"\n        component \"Statistics Engine\"\n    }\n    component \"Storage Service\" as storage\n    \n    ui --> tracker: CRUD operations\n    tracker --> storage: Persist/load data\n    tracker --> ui: Data updates\n    storage --> tracker: Initial load",
+  "component_interactions": {
+    "UI_Controller": {
+      "interacts_with": [
+        {
+          "component": "ExpenseTracker",
+          "purpose": "Sends user actions (add/edit/delete expenses) and receives updated data for rendering"
+        }
+      ],
+      "internal_components": [
+        {
+          "name": "Header",
+          "interaction": "Receives summary statistics from ExpenseTracker"
+        },
+        {
+          "name": "Add Expense Form",
+          "interaction": "Validates and submits new expenses to ExpenseTracker"
+        },
+        {
+          "name": "Expense Table",
+          "interaction": "Displays and manages expense list from ExpenseTracker"
+        },
+        {
+          "name": "Statistics Section",
+          "interaction": "Requests and displays statistics from ExpenseTracker"
+        },
+        {
+          "name": "Modals",
+          "interaction": "Handles edit/delete confirmation flows with ExpenseTracker"
+        }
+      ]
+    },
+    "ExpenseTracker": {
+      "interacts_with": [
+        {
+          "component": "UI_Controller",
+          "purpose": "Receives commands and provides data/statistics"
+        },
+        {
+          "component": "StorageService",
+          "purpose": "Persists and loads expense data"
+        }
+      ],
+      "internal_components": [
+        {
+          "name": "Data Model",
+          "purpose": "Manages in-memory expense records and categories"
+        },
+        {
+          "name": "Statistics Engine",
+          "purpose": "Calculates summary metrics on demand"
+        }
+      ]
+    },
+    "StorageService": {
+      "interacts_with": [
+        {
+          "component": "ExpenseTracker",
+          "purpose": "Saves and loads serialized expense data"
+        }
+      ]
+    }
+  },
+  "data_flow": {
+    "add_expense": [
+      "1. User submits form in UI_Controller",
+      "2. UI_Controller validates inputs",
+      "3. Valid data sent to ExpenseTracker.addExpense()",
+      "4. ExpenseTracker updates Data Model",
+      "5. ExpenseTracker requests StorageService.saveExpenses()",
+      "6. UI_Controller fetches updated list via getExpenses()",
+      "7. UI_Controller re-renders affected components"
+    ],
+    "edit_expense": [
+      "1. User clicks edit in UI_Controller",
+      "2. UI_Controller shows modal with current data",
+      "3. User submits edited data",
+      "4. UI_Controller validates and sends to ExpenseTracker.editExpense()",
+      "5. ExpenseTracker updates Data Model and persists via StorageService",
+      "6. UI_Controller refreshes display"
+    ],
+    "delete_expense": [
+      "1. User clicks delete in UI_Controller",
+      "2. UI_Controller shows confirmation modal",
+      "3. On confirm, calls ExpenseTracker.deleteExpense()",
+      "4. ExpenseTracker updates Data Model and persists",
+      "5. UI_Controller refreshes display"
+    ],
+    "initial_load": [
+      "1. On app start, ExpenseTracker requests StorageService.loadExpenses()",
+      "2. StorageService returns persisted data or empty array",
+      "3. ExpenseTracker initializes Data Model",
+      "4. UI_Controller requests initial data for rendering"
+    ],
+    "statistics_update": [
+      "1. UI_Controller requests statistics via getStatistics()",
+      "2. ExpenseTracker's Statistics Engine calculates metrics",
+      "3. Results returned to UI_Controller",
+      "4. UI_Controller updates Statistics Section and Header"
+    ]
+  },
+  "algorithms": {
+    "add_expense": {
+      "steps": [
+        "1. Generate unique ID for new expense",
+        "2. Create new Expense object with validated data",
+        "3. Add to expenses array in Data Model",
+        "4. Sort array by date (descending)",
+        "5. Persist updated array to storage",
+        "6. Return success/failure status"
+      ],
+      "complexity": "O(n) for insertion and sorting"
+    },
+    "calculate_statistics": {
+      "steps": [
+        "1. Filter expenses by active time period (if any)",
+        "2. Group filtered expenses by category",
+        "3. Calculate total for each category",
+        "4. Calculate overall total",
+        "5. Compute percentages for each category",
+        "6. Return structured statistics object"
+      ],
+      "complexity": "O(n) for filtering and grouping"
+    },
+    "persist_data": {
+      "steps": [
+        "1. Serialize expenses array to JSON",
+        "2. Attempt localStorage.setItem()",
+        "3. On success, return true",
+        "4. On failure, maintain in-memory copy and return false"
+      ],
+      "complexity": "O(n) for JSON serialization"
+    },
+    "sort_expenses": {
+      "steps": [
+        "1. Determine sort column and direction from UI state",
+        "2. Create copy of expenses array",
+        "3. Implement custom sort comparator for each column type",
+        "4. Return sorted array"
+      ],
+      "complexity": "O(n log n) for typical sort"
+    }
+  },
+  "interfaces": {
+    "UI_Controller": {
+      "public_methods": [
+        {
+          "name": "init()",
+          "description": "Initializes the application, binds event handlers, and renders initial UI"
+        },
+        {
+          "name": "renderExpenseList()",
+          "description": "Fetches current expenses and updates the table display"
+        },
+        {
+          "name": "renderStatistics()",
+          "description": "Requests and displays current statistics"
+        }
+      ]
+    },
+    "ExpenseTracker": {
+      "public_methods": [
+        {
+          "name": "addExpense(expenseData)",
+          "description": "Validates and adds new expense to the model",
+          "parameters": "Object with amount, category, date, description",
+          "returns": "Boolean success status"
+        },
+        {
+          "name": "editExpense(id, newData)",
+          "description": "Updates existing expense by ID",
+          "parameters": "String ID and object with updated fields",
+          "returns": "Boolean success status"
+        },
+        {
+          "name": "deleteExpense(id)",
+          "description": "Removes expense by ID",
+          "parameters": "String ID",
+          "returns": "Boolean success status"
+        },
+        {
+          "name": "getExpenses()",
+          "description": "Returns current array of expenses",
+          "returns": "Array of Expense objects"
+        },
+        {
+          "name": "getStatistics()",
+          "description": "Calculates and returns summary statistics",
+          "returns": "Object with totals, by-category breakdown, etc."
+        }
+      ]
+    },
+    "StorageService": {
+      "public_methods": [
+        {
+          "name": "saveExpenses(expenses)",
+          "description": "Persists expenses array to localStorage",
+          "parameters": "Array of Expense objects",
+          "returns": "Boolean success status"
+        },
+        {
+          "name": "loadExpenses()",
+          "description": "Loads expenses from localStorage",
+          "returns": "Array of Expense objects or empty array if none"
+        }
+      ]
+    }
+  }
+}

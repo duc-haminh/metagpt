@@ -1,0 +1,151 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "name": "Tetrimino Spawn Integration",
+      "description": "Verify new Tetrimino spawns correctly at grid top-center and updates UI",
+      "procedure": "1. Initialize game\n2. Call spawn_piece()\n3. Verify GridManager matrix at (4,19) contains new piece\n4. Check UIManager draw_piece called with initial coordinates"
+    },
+    {
+      "id": "IT-002",
+      "name": "Movement Collision Check",
+      "description": "Test left movement collision detection flow",
+      "procedure": "1. Spawn I-shaped Tetrimino at left edge\n2. Send left movement input\n3. Verify CollisionSystem.check_wall_collision() returns True\n4. Confirm piece position remains unchanged in GridManager"
+    },
+    {
+      "id": "IT-003",
+      "name": "Rotation Boundary Handling",
+      "description": "Test wall kick behavior during rotation near right boundary",
+      "procedure": "1. Position T-shaped Tetrimino at column 8\n2. Trigger rotate command\n3. Verify CollisionSystem checks all potential wall kick offsets\n4. Confirm successful rotation with position adjustment in GridManager"
+    },
+    {
+      "id": "IT-004",
+      "name": "Hard Drop Integration",
+      "description": "Validate hard drop merges piece and triggers line check",
+      "procedure": "1. Spawn piece above existing blocks\n2. Trigger hard drop\n3. Verify GridManager.merge_piece() called\n4. Check ScoreManager received line clear notification\n5. Confirm UIManager particle effect trigger"
+    },
+    {
+      "id": "IT-005",
+      "name": "Line Clear Scoring",
+      "description": "Test quad line clear updates score and level",
+      "procedure": "1. Setup grid with 4 complete lines\n2. Trigger line clear\n3. Verify ScoreManager received 4-line clear event\n4. Check score increased by 800*(current_level+1)\n5. Confirm level increase if threshold met"
+    },
+    {
+      "id": "IT-006",
+      "name": "Game Over State Transition",
+      "description": "Test spawn collision triggers game over",
+      "procedure": "1. Fill grid to top row\n2. Attempt new piece spawn\n3. Verify GameManager.check_game_over() returns True\n4. Confirm state transition to GAME_OVER\n5. Check UI overlay appears with restart button"
+    },
+    {
+      "id": "IT-007",
+      "name": "Pause State Persistence",
+      "description": "Verify game state preservation during pause",
+      "procedure": "1. Start game and pause\n2. Modify Tetrimino position in memory\n3. Resume game\n4. Verify original position restored\n5. Confirm ScoreManager maintains pre-pause values"
+    },
+    {
+      "id": "IT-008",
+      "name": "Frame-Rate Independent Movement",
+      "description": "Validate variable frame-rate handling",
+      "procedure": "1. Set game speed to 1G (1 cell/60 frames)\n2. Simulate 30 FPS for 2 seconds\n3. Verify piece descent matches 60-cell expectation\n4. Confirm UIManager renders intermediate positions"
+    },
+    {
+      "id": "IT-009",
+      "name": "Level Speed Scaling",
+      "description": "Test game speed increases with level",
+      "procedure": "1. Force set level to 5\n2. Verify ScoreManager.calculate_speed() returns 53 frames/cell\n3. Confirm GameManager uses updated speed\n4. Check UI level indicator pulsates"
+    },
+    {
+      "id": "IT-010",
+      "name": "Hold Mechanism Integration",
+      "description": "Test piece swapping with hold functionality",
+      "procedure": "1. Store initial piece in hold\n2. Spawn next piece from queue\n3. Trigger hold swap\n4. Verify original piece reappears\n5. Check hold cooldown enforced\n6. Confirm UI hold area updates"
+    }
+  ],
+  "component_coverage": {
+    "GameManager": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-006",
+      "IT-007",
+      "IT-009",
+      "IT-010"
+    ],
+    "Tetrimino": [
+      "IT-001",
+      "IT-003",
+      "IT-010"
+    ],
+    "GridManager": [
+      "IT-001",
+      "IT-004",
+      "IT-005",
+      "IT-006"
+    ],
+    "CollisionSystem": [
+      "IT-002",
+      "IT-003",
+      "IT-004"
+    ],
+    "UIManager": [
+      "IT-001",
+      "IT-004",
+      "IT-006",
+      "IT-008",
+      "IT-009",
+      "IT-010"
+    ],
+    "ScoreManager": [
+      "IT-004",
+      "IT-005",
+      "IT-007",
+      "IT-009"
+    ],
+    "HoldManager": [
+      "IT-010"
+    ],
+    "NextPieceManager": [
+      "IT-001",
+      "IT-010"
+    ]
+  },
+  "pass_criteria": {
+    "IT-001": "New piece appears centered at top with correct shape/color in UI",
+    "IT-002": "Piece position remains unchanged after invalid movement",
+    "IT-003": "Successful rotation with wall kick adjustment",
+    "IT-004": "Piece merges with grid and score updates immediately",
+    "IT-005": "Score increases by exact amount per scoring rules",
+    "IT-006": "Game transitions to GAME_OVER state with correct overlay",
+    "IT-007": "All game state attributes preserved through pause cycle",
+    "IT-008": "Piece movement matches expected cells regardless of frame rate",
+    "IT-009": "Game speed matches level progression curve",
+    "IT-010": "Successful piece swap with cooldown enforcement and UI update"
+  },
+  "test_environment": {
+    "pygame_version": "2.5.0",
+    "python_version": "3.11+",
+    "os": "Windows 10/Ubuntu 22.04 LTS",
+    "display": "1920x1080 @ 60Hz",
+    "input_simulation": "PyAutoGUI 0.9.54"
+  },
+  "test_data": {
+    "tetrimino_sequences": [
+      "Forced I/L/J/S/Z/T/O sequences",
+      "Predefined collision scenarios"
+    ],
+    "grid_states": [
+      "Empty grid",
+      "Nearly filled game over state",
+      "4-line clear setup"
+    ],
+    "level_progression": [
+      "Level 0-10 speed parameters",
+      "Score thresholds for level ups"
+    ],
+    "persistence_states": [
+      "Mid-game pause state snapshot",
+      "High score table template"
+    ]
+  }
+}

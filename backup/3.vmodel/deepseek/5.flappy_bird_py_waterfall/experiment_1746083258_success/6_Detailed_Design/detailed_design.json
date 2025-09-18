@@ -1,0 +1,267 @@
+{
+  "component_specs": {
+    "Game_Loop": {
+      "description": "Orchestrates the game flow by coordinating all other components. Runs at 60 FPS and sequences the update and render cycles.",
+      "functions": [
+        "process_input_events",
+        "update_game_state",
+        "render_game_objects",
+        "cap_fps"
+      ],
+      "dependencies": [
+        "Bird_Controller",
+        "Pipe_Generator",
+        "Collision_Detector",
+        "Score_Manager",
+        "Physics_Engine",
+        "UI_Renderer"
+      ]
+    },
+    "Bird_Controller": {
+      "description": "Handles player input (SPACE key) to make the bird flap and communicates with Physics_Engine for movement calculation.",
+      "functions": [
+        "handle_input",
+        "update_bird_position"
+      ],
+      "dependencies": [
+        "Physics_Engine"
+      ]
+    },
+    "Pipe_Generator": {
+      "description": "Creates new pipe obstacles at regular intervals and manages their movement. Adjusts parameters based on difficulty level.",
+      "functions": [
+        "generate_pipes",
+        "move_pipes",
+        "remove_pipes",
+        "adjust_difficulty"
+      ],
+      "dependencies": [
+        "Physics_Engine",
+        "Score_Manager"
+      ]
+    },
+    "Collision_Detector": {
+      "description": "Checks for collisions between the bird and pipes/ground using pixel-perfect detection. Triggers game over state.",
+      "functions": [
+        "check_collision",
+        "trigger_game_over"
+      ],
+      "dependencies": [
+        "Physics_Engine",
+        "Score_Manager"
+      ]
+    },
+    "Score_Manager": {
+      "description": "Tracks and updates the current score when pipes are passed. Manages high score persistence between game sessions.",
+      "functions": [
+        "update_score",
+        "save_high_score",
+        "load_high_score",
+        "update_difficulty"
+      ],
+      "dependencies": []
+    },
+    "Physics_Engine": {
+      "description": "Handles gravity, velocity, and position calculation for the bird and pipes. Provides collision data to Collision_Detector.",
+      "functions": [
+        "apply_gravity",
+        "update_velocity",
+        "update_position",
+        "check_collision_data"
+      ],
+      "dependencies": []
+    },
+    "UI_Renderer": {
+      "description": "Manages all visual elements including the bird, pipes, background, and UI text. Handles animations.",
+      "functions": [
+        "render_bird",
+        "render_pipes",
+        "render_background",
+        "render_ui",
+        "render_animations"
+      ],
+      "dependencies": [
+        "Score_Manager"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "game_loop": {
+      "steps": [
+        "1. Process input events (keyboard input for bird flap).",
+        "2. Update game state (physics, collision, score).",
+        "3. Render all game objects (bird, pipes, background, UI).",
+        "4. Cap the frame rate to 60 FPS.",
+        "5. Repeat the loop until the game is over."
+      ]
+    },
+    "bird_physics": {
+      "steps": [
+        "1. Apply constant gravity to the bird's velocity.",
+        "2. On flap, set a negative velocity (flap_strength).",
+        "3. Update the bird's position using the current velocity.",
+        "4. Constrain the bird's position to the screen bounds."
+      ]
+    },
+    "pipe_management": {
+      "steps": [
+        "1. Spawn a new pipe pair every 1500 milliseconds.",
+        "2. Move all pipes left at the current speed.",
+        "3. Remove pipes that are off-screen.",
+        "4. Adjust speed and gap between pipes based on difficulty."
+      ]
+    },
+    "collision_detection": {
+      "steps": [
+        "1. Check if the bird hits the ground or ceiling.",
+        "2. For each pipe, check for bounding box overlap.",
+        "3. If overlap occurs, perform pixel-perfect mask collision detection.",
+        "4. Return collision status (true/false)."
+      ]
+    },
+    "score_calculation": {
+      "steps": [
+        "1. Track the rightmost x-position of each pipe.",
+        "2. When a pipe's x-position is less than the bird's x-position and not already passed:",
+        "   a. Increment the score.",
+        "   b. Mark the pipe as passed.",
+        "3. Update the high score if the current score exceeds it."
+      ]
+    }
+  },
+  "data_structures": {
+    "Bird": {
+      "properties": {
+        "x": "integer (position on x-axis)",
+        "y": "integer (position on y-axis)",
+        "velocity": "float (current velocity of the bird)",
+        "flap_strength": "float (force applied on flap)",
+        "gravity": "float (constant downward force)"
+      }
+    },
+    "Pipe": {
+      "properties": {
+        "x": "integer (position on x-axis)",
+        "y": "integer (position on y-axis)",
+        "width": "integer (width of the pipe)",
+        "height": "integer (height of the pipe)",
+        "speed": "float (movement speed of the pipe)",
+        "passed": "boolean (whether the pipe has been passed by the bird)"
+      }
+    },
+    "Score": {
+      "properties": {
+        "current_score": "integer (current score of the game)",
+        "high_score": "integer (highest score achieved)",
+        "difficulty": "integer (current difficulty level)"
+      }
+    },
+    "Game_State": {
+      "properties": {
+        "is_running": "boolean (whether the game is running)",
+        "is_game_over": "boolean (whether the game is over)",
+        "current_frame": "integer (current frame number)"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "user_input": {
+      "description": "Keyboard interface for controlling the bird's flap.",
+      "methods": [
+        {
+          "name": "handle_key_press",
+          "parameters": [
+            "key (string)"
+          ],
+          "returns": "void"
+        }
+      ]
+    },
+    "graphical_output": {
+      "description": "Renders the game graphics on a 400x600 pixel screen.",
+      "methods": [
+        {
+          "name": "render",
+          "parameters": [
+            "surface (pygame.Surface)"
+          ],
+          "returns": "void"
+        }
+      ]
+    },
+    "physics_interface": {
+      "description": "Provides physics calculations for the game.",
+      "methods": [
+        {
+          "name": "apply_gravity",
+          "parameters": [
+            "entity (Bird or Pipe)"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "update_velocity",
+          "parameters": [
+            "entity (Bird or Pipe)"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "update_position",
+          "parameters": [
+            "entity (Bird or Pipe)"
+          ],
+          "returns": "void"
+        }
+      ]
+    },
+    "scoring_interface": {
+      "description": "Manages the game score and difficulty.",
+      "methods": [
+        {
+          "name": "update_score",
+          "parameters": [
+            "points (integer)"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "get_high_score",
+          "parameters": [],
+          "returns": "integer"
+        },
+        {
+          "name": "update_difficulty",
+          "parameters": [],
+          "returns": "void"
+        }
+      ]
+    },
+    "rendering_interface": {
+      "description": "Handles the rendering of all game objects.",
+      "methods": [
+        {
+          "name": "render_bird",
+          "parameters": [
+            "bird (Bird)"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "render_pipes",
+          "parameters": [
+            "pipes (list of Pipe)"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "render_ui",
+          "parameters": [
+            "score (Score)"
+          ],
+          "returns": "void"
+        }
+      ]
+    }
+  }
+}

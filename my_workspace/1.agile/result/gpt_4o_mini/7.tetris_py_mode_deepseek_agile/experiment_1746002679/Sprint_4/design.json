@@ -1,0 +1,243 @@
+{
+  "architecture_description": "The architecture of the Tetris Clone is designed around a modular approach, where each component of the game is encapsulated within its own class. The GameManager class oversees the overall game state and manages the score and level progression. The GameBoard class represents the grid where Tetriminos fall, handling the current piece and collision detection. The Tetrimino class defines the properties of each Tetrimino shape, including its position, rotation, and color. This separation of concerns allows for easier maintenance and scalability of the game.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "List of coordinates representing the Tetrimino shape",
+        "color": "Color of the Tetrimino",
+        "position": "Current position on the grid (x, y)",
+        "rotation": "Current rotation state"
+      }
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing the game grid",
+        "width": "Width of the grid",
+        "height": "Height of the grid",
+        "current_piece": "Current Tetrimino being controlled"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current score of the player",
+        "level": "Current level of the game",
+        "game_state": "Current state of the game (menu, playing, paused, game over)",
+        "next_piece": "Next Tetrimino to be played"
+      }
+    }
+  },
+  "data_flow": "The GameManager initializes the GameBoard and handles user input for moving and rotating Tetriminos. The GameBoard updates the grid based on the current Tetrimino's position and checks for collisions. When a line is cleared, the GameBoard notifies the GameManager to update the score. The GameManager also updates the UI elements such as the score display and next Tetrimino preview based on the current game state.",
+  "pygame_setup": {
+    "window_size": "800x600",
+    "frame_rate": "60",
+    "event_handling_setup": "Pygame event loop to capture key presses for movement, rotation, and game state changes"
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events for user input (movement, rotation, drop)",
+      "Update the position of the current Tetrimino",
+      "Check for collisions with the GameBoard",
+      "If collision occurs, place Tetrimino on the grid and check for line clears",
+      "Update score based on lines cleared",
+      "Render the game state including the grid, current Tetrimino, score, and next Tetrimino"
+    ]
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "menu",
+        "description": "Initial state where the player can start a new game or exit"
+      },
+      {
+        "name": "playing",
+        "description": "Active game state where Tetriminos are falling and player can interact"
+      },
+      {
+        "name": "paused",
+        "description": "State where the game is paused and player can resume or exit"
+      },
+      {
+        "name": "game over",
+        "description": "State when the game ends, displaying final score and options to restart or exit"
+      }
+    ]
+  },
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Implemented in Tetrimino class with event handling in game loop",
+    "Collision detection": "Handled in GameBoard class during Tetrimino updates",
+    "Line clearing and scoring": "Implemented in GameBoard class with score updates in GameManager",
+    "Game states (menu, playing, paused, game over)": "Managed in GameManager with state transitions",
+    "Next Tetrimino preview": "Displayed in UI, updated by GameManager",
+    "Visual polish and animations": "Handled in rendering logic within the game loop",
+    "Sound effects": "To be implemented in the game loop for actions like line clears and game over"
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "color": "Cyan"
+    },
+    "O": {
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "Yellow"
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Purple"
+    },
+    "S": {
+      "shape": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "Green"
+    },
+    "Z": {
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Red"
+    },
+    "J": {
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Blue"
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Orange"
+    }
+  },
+  "scoring_system": {
+    "rules": [
+      {
+        "lines_cleared": 1,
+        "score": 100
+      },
+      {
+        "lines_cleared": 2,
+        "score": 300
+      },
+      {
+        "lines_cleared": 3,
+        "score": 500
+      },
+      {
+        "lines_cleared": 4,
+        "score": 800
+      }
+    ]
+  }
+}

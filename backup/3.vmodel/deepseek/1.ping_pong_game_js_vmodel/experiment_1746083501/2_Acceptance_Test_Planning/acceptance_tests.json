@@ -1,0 +1,133 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify left paddle movement using W and S keys",
+      "steps": [
+        "Press the W key",
+        "Observe the left paddle movement upwards",
+        "Press the S key",
+        "Observe the left paddle movement downwards"
+      ],
+      "expected_result": "The left paddle moves up when W is pressed and down when S is pressed."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify right paddle movement using Up and Down arrow keys",
+      "steps": [
+        "Press the Up arrow key",
+        "Observe the right paddle movement upwards",
+        "Press the Down arrow key",
+        "Observe the right paddle movement downwards"
+      ],
+      "expected_result": "The right paddle moves up when the Up arrow key is pressed and down when the Down arrow key is pressed."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify ball bounces off paddles",
+      "steps": [
+        "Start the game",
+        "Move the left paddle to hit the ball",
+        "Observe the ball direction after collision"
+      ],
+      "expected_result": "The ball changes direction upon colliding with a paddle."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify ball bounces off top and bottom walls",
+      "steps": [
+        "Start the game",
+        "Allow the ball to hit the top or bottom wall",
+        "Observe the ball direction after collision"
+      ],
+      "expected_result": "The ball changes direction upon colliding with the top or bottom wall."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify score increments when ball passes paddle",
+      "steps": [
+        "Start the game",
+        "Allow the ball to pass the left or right paddle",
+        "Observe the score display"
+      ],
+      "expected_result": "The opposing player's score increments by 1 when the ball passes a paddle."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify game states (start, pause, game over)",
+      "steps": [
+        "Launch the game",
+        "Verify the game is in the start state",
+        "Start the game and then pause it",
+        "Verify the game is in the pause state",
+        "Allow a player to reach the winning score",
+        "Verify the game transitions to the game over state"
+      ],
+      "expected_result": "The game correctly transitions between start, pause, and game over states."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify ball speed increases after a certain number of hits",
+      "steps": [
+        "Start the game",
+        "Count the number of paddle hits",
+        "Observe the ball speed after a set number of hits"
+      ],
+      "expected_result": "The ball speed increases after a predefined number of paddle hits."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify sound effects for ball-paddle collisions and scoring",
+      "steps": [
+        "Start the game with sound enabled",
+        "Hit the ball with a paddle",
+        "Verify a sound effect plays",
+        "Allow a player to score",
+        "Verify a different sound effect plays"
+      ],
+      "expected_result": "Appropriate sound effects play for ball-paddle collisions and scoring."
+    },
+    {
+      "id": "TC9",
+      "description": "Verify visual effects when the ball is hit",
+      "steps": [
+        "Start the game",
+        "Hit the ball with a paddle",
+        "Observe the visual effects"
+      ],
+      "expected_result": "Visual effects are displayed when the ball is hit by a paddle."
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "P1": [
+      "TC7",
+      "TC8",
+      "TC9"
+    ]
+  },
+  "pass_criteria": {
+    "must_have": "All P0 test cases must pass for the system to be accepted.",
+    "should_have": "At least 80% of P1 test cases should pass for the system to be considered fully functional.",
+    "could_have": "P2 requirements are not mandatory for acceptance but can enhance user experience if implemented."
+  },
+  "test_environment": {
+    "browser": "Latest versions of Chrome, Firefox, and Edge",
+    "os": "Windows 10/11, macOS Monterey, Ubuntu 20.04 LTS",
+    "screen_resolution": "Minimum 1024x768",
+    "sound": "Audio output enabled"
+  },
+  "test_data": {
+    "initial_ball_position": "Center of the screen",
+    "initial_paddle_positions": "Left and right edges of the screen",
+    "initial_scores": "0 for both players",
+    "hit_count_for_speed_increase": "5 hits"
+  }
+}

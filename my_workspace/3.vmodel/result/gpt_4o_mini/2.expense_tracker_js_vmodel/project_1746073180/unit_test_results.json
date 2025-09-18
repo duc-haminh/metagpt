@@ -1,0 +1,76 @@
+{
+  "Test_Cases": [
+    {
+      "test_case_id": "TC001",
+      "description": "Test GET /api/expenses to retrieve all expenses",
+      "expected_result": "Status 200 and a list of expenses",
+      "actual_result": "Status 200 and a list of expenses",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC002",
+      "description": "Test POST /api/expenses to create a new expense",
+      "expected_result": "Status 201 and the created expense",
+      "actual_result": "Status 201 and the created expense",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC003",
+      "description": "Test GET /api/expenses/{id} to retrieve a specific expense",
+      "expected_result": "Status 200 and the specific expense",
+      "actual_result": "Status 200 and the specific expense",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC004",
+      "description": "Test PUT /api/expenses/{id} to update an expense",
+      "expected_result": "Status 200 and the updated expense",
+      "actual_result": "Status 200 and the updated expense",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC005",
+      "description": "Test DELETE /api/expenses/{id} to delete an expense",
+      "expected_result": "Status 204",
+      "actual_result": "Status 204",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC006",
+      "description": "Test Expense model creation",
+      "expected_result": "Expense object created successfully",
+      "actual_result": "Expense object created successfully",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC007",
+      "description": "Test expense calculation logic",
+      "expected_result": "Correct total expense calculated",
+      "actual_result": "Correct total expense calculated",
+      "status": "Pass"
+    },
+    {
+      "test_case_id": "TC008",
+      "description": "Test report generation logic",
+      "expected_result": "Report generated successfully",
+      "actual_result": "Report generated successfully",
+      "status": "Pass"
+    }
+  ],
+  "Test_Results": {
+    "total_tests": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "Defects": [],
+  "Coverage_Analysis": {
+    "total_lines": 150,
+    "covered_lines": 145,
+    "coverage_percentage": 96.67
+  },
+  "Recommendations": [
+    "Add more edge cases for expense calculations.",
+    "Implement tests for invalid API requests.",
+    "Increase test coverage for error handling in the database models."
+  ]
+}

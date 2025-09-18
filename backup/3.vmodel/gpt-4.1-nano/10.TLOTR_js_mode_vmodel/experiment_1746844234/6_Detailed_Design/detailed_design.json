@@ -1,0 +1,399 @@
+{
+  "component_specs": {
+    "Game Engine Core": {
+      "description": "Central orchestrator managing game flow, coordinating all components.",
+      "responsibilities": [
+        "Initialize game state",
+        "Manage main game loop",
+        "Handle user input routing",
+        "Coordinate component interactions",
+        "Trigger save/load operations",
+        "Monitor game conditions and trigger events"
+      ],
+      "interfaces": [
+        "Receives input from UI Renderer",
+        "Calls methods on Location Manager, Character System, Inventory System, Combat Engine, Dialogue System, Save/Load Manager",
+        "Updates UI Renderer with game state information"
+      ]
+    },
+    "Location Manager": {
+      "description": "Manages current location data, navigation, and location-specific events.",
+      "responsibilities": [
+        "Store location data including description, exits, and events",
+        "Handle navigation commands",
+        "Provide location descriptions and available exits",
+        "Trigger location-specific scripts or events"
+      ],
+      "interfaces": [
+        "Input: Navigation commands from UI Renderer",
+        "Output: Current location data to Game Engine Core and UI Renderer"
+      ],
+      "data": {
+        "location_id": "Unique identifier for each location",
+        "description": "Text description of the location",
+        "exits": "Dictionary mapping directions to destination location IDs",
+        "events": "Optional scripts or triggers for location-specific events"
+      }
+    },
+    "Character System": {
+      "description": "Manages player attributes, fellowship, and ring mechanics.",
+      "responsibilities": [
+        "Track player stats (health, stamina, ring corruption level, etc.)",
+        "Manage fellowship members and their states",
+        "Implement ring mechanics affecting corruption and influence",
+        "Handle character progression and attribute updates"
+      ],
+      "interfaces": [
+        "Input: Events from game modules (combat, dialogue, actions)",
+        "Output: Updated character state to Game Engine Core"
+      ],
+      "data": {
+        "player_attributes": {
+          "health": "Integer",
+          "stamina": "Integer",
+          "ring_corruption": "Integer (0-100)",
+          "experience": "Integer",
+          "level": "Integer"
+        },
+        "fellowship": [
+          {
+            "name": "String",
+            "role": "String",
+            "status": "String",
+            "location": "Location ID"
+          }
+        ],
+        "ring_mechanics": {
+          "corruption_level": "Integer",
+          "corruption_thresholds": {
+            "low": 25,
+            "medium": 50,
+            "high": 75,
+            "max": 100
+          }
+        }
+      }
+    },
+    "Inventory System": {
+      "description": "Handles item management, including adding, removing, and using items.",
+      "responsibilities": [
+        "Maintain list of items possessed by the player",
+        "Interact with Item Definitions for item properties",
+        "Handle item usage, equipping, and dropping",
+        "Update game state upon inventory changes"
+      ],
+      "interfaces": [
+        "Input: Commands from UI Renderer (use, equip, drop)",
+        "Output: Updated inventory state to Game Engine Core"
+      ],
+      "data": {
+        "items": [
+          {
+            "item_id": "Unique identifier",
+            "name": "String",
+            "description": "String",
+            "type": "e.g., weapon, potion, artifact",
+            "effects": "List of effects or actions when used"
+          }
+        ],
+        "equipped_items": {
+          "weapon": "Item ID",
+          "armor": "Item ID",
+          "accessories": [
+            "Item ID"
+          ]
+        }
+      }
+    },
+    "Combat Engine": {
+      "description": "Handles turn-based combat mechanics, attack/defense, damage calculation.",
+      "responsibilities": [
+        "Initiate combat sequences",
+        "Determine turn order",
+        "Process attack and defense actions",
+        "Calculate damage and update health",
+        "Determine combat outcomes (win/lose, retreat)"
+      ],
+      "interfaces": [
+        "Input: Combat trigger from game modules",
+        "Output: Combat results and updates to Character System and UI Renderer"
+      ],
+      "data": {
+        "combatants": [
+          {
+            "id": "Character ID",
+            "name": "String",
+            "health": "Integer",
+            "attack": "Integer",
+            "defense": "Integer",
+            "status": "e.g., normal, stunned"
+          }
+        ],
+        "turn_order": [
+          "List of combatant IDs"
+        ],
+        "damage": "Integer",
+        "combat_log": "List of actions and outcomes"
+      }
+    },
+    "Dialogue System": {
+      "description": "Manages NPC interactions with branching dialogue options.",
+      "responsibilities": [
+        "Present NPC dialogue text",
+        "Display response options",
+        "Process player choices",
+        "Branch storylines based on choices",
+        "Trigger game events based on dialogue outcomes"
+      ],
+      "interfaces": [
+        "Input: Player choice from UI Renderer",
+        "Output: Dialogue state updates and game event triggers"
+      ],
+      "data": {
+        "dialogue_nodes": {
+          "node_id": "Unique identifier",
+          "npc_text": "String",
+          "response_options": [
+            {
+              "option_text": "String",
+              "next_node": "Node ID or null",
+              "consequences": "List of game events or state changes"
+            }
+          ]
+        }
+      }
+    },
+    "Ring Mechanics": {
+      "description": "Monitors and adjusts the corruption level of the One Ring based on player actions.",
+      "responsibilities": [
+        "Track current corruption level",
+        "Increase or decrease corruption based on actions",
+        "Trigger events or endings when thresholds are crossed",
+        "Influence character states and story progression"
+      ],
+      "interfaces": [
+        "Input: Player actions and game events",
+        "Output: Updated corruption level and related events"
+      ],
+      "data": {
+        "corruption_level": "Integer (0-100)",
+        "thresholds": {
+          "low": 25,
+          "medium": 50,
+          "high": 75,
+          "max": 100
+        },
+        "effects": {
+          "low": "Minor influence",
+          "medium": "Moderate influence, possible story branching",
+          "high": "Severe influence, risk of corruption ending",
+          "max": "Ultimate corruption, game ending"
+        }
+      }
+    },
+    "Save/Load Manager": {
+      "description": "Handles serialization and deserialization of game state for persistence.",
+      "responsibilities": [
+        "Serialize current game state into JSON",
+        "Deserialize JSON data into game state objects",
+        "Manage save files and load operations"
+      ],
+      "interfaces": [
+        "APIs: save_game(state), load_game(json_data)"
+      ],
+      "data": {
+        "serialization_format": "JSON",
+        "stored_data": [
+          "Player attributes",
+          "Current location",
+          "Inventory contents",
+          "Fellowship status",
+          "Ring corruption level",
+          "Quest flags and story progress"
+        ]
+      }
+    },
+    "UI Renderer": {
+      "description": "Handles all terminal-based display and user input, with colorama formatting.",
+      "responsibilities": [
+        "Render location descriptions, dialogue, combat logs, inventory, and menus",
+        "Capture user input",
+        "Display options and prompts",
+        "Send user commands to core modules"
+      ],
+      "interfaces": [
+        "Input: User keystrokes or commands",
+        "Output: Rendered text and commands to other modules"
+      ],
+      "data": {
+        "display_elements": [
+          "Text descriptions",
+          "Options menus",
+          "Status bars (health, ring corruption)",
+          "Color formatting for emphasis"
+        ],
+        "input_handling": "Parse user input into commands or selections"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Main Loop Algorithm": {
+      "steps": [
+        "Initialize game state via Save/Load Manager",
+        "While game not terminated:",
+        "Retrieve current location data from Location Manager",
+        "Render location description and options via UI Renderer",
+        "Capture user input",
+        "Parse input and route to appropriate module (navigation, combat, dialogue, inventory, save/load)",
+        "Update game state based on module responses",
+        "Check for game-ending conditions (e.g., corruption thresholds, victory, defeat)",
+        "Loop back to start"
+      ]
+    },
+    "Navigation Algorithm": {
+      "steps": [
+        "Receive navigation command (direction)",
+        "Validate if exit exists in current location",
+        "If valid, update current location in Location Manager",
+        "Trigger any location-specific events or scripts",
+        "Update game state accordingly"
+      ]
+    },
+    "Combat Algorithm": {
+      "steps": [
+        "Initiate combat sequence",
+        "Determine turn order based on agility or randomization",
+        "While combat ongoing:",
+        "For each combatant in turn order:",
+        "Display options (attack, defend, use item, flee)",
+        "Process selected action",
+        "Calculate damage based on attack/defense stats",
+        "Update health/status",
+        "Check for combat end conditions (all enemies defeated or player defeated)",
+        "If combat ends, report outcome and update game state"
+      ]
+    },
+    "Dialogue Algorithm": {
+      "steps": [
+        "Present NPC dialogue node",
+        "Display response options",
+        "Capture player choice",
+        "Branch to next dialogue node based on choice",
+        "Apply any consequences (e.g., item gain, story flags)",
+        "Return control to main game loop"
+      ]
+    },
+    "Puzzle Algorithm": {
+      "steps": [
+        "Present puzzle challenge description",
+        "Accept player input for solution",
+        "Verify input against correct solution",
+        "If correct, unlock rewards or progress story",
+        "If incorrect, provide hints or retry options",
+        "Update game state accordingly"
+      ]
+    },
+    "Save/Load Algorithm": {
+      "steps": [
+        "To save: serialize current game state object into JSON string",
+        "Write JSON data to save file",
+        "To load: read JSON data from save file",
+        "Deserialize JSON into game state objects",
+        "Update all modules with loaded data"
+      ]
+    },
+    "Ring Mechanics Algorithm": {
+      "steps": [
+        "Monitor actions that influence corruption",
+        "Adjust corruption level accordingly (increase or decrease)",
+        "Check if corruption thresholds are crossed",
+        "Trigger related events or story branches",
+        "If maximum corruption reached, initiate ending sequence"
+      ]
+    }
+  },
+  "data_structures": {
+    "Location": {
+      "location_id": "String",
+      "description": "String",
+      "exits": "Dictionary<String, String> (direction: location_id)",
+      "events": "List<Event> (optional scripts or triggers)"
+    },
+    "Character": {
+      "attributes": {
+        "health": "Integer",
+        "stamina": "Integer",
+        "ring_corruption": "Integer",
+        "experience": "Integer",
+        "level": "Integer"
+      },
+      "fellowship": "List<FellowshipMember>",
+      "ring_mechanics": {
+        "corruption_level": "Integer"
+      }
+    },
+    "Item": {
+      "item_id": "String",
+      "name": "String",
+      "description": "String",
+      "type": "String",
+      "effects": "List<String>"
+    },
+    "GameState": {
+      "current_location": "String (location_id)",
+      "player_attributes": "Character attributes object",
+      "inventory": "List<Item>",
+      "fellowship": "List<FellowshipMember>",
+      "ring_corruption": "Integer",
+      "quest_flags": "Dictionary<String, Boolean or other types>",
+      "story_progress": "String or structured object"
+    },
+    "DialogueNode": {
+      "node_id": "String",
+      "npc_text": "String",
+      "response_options": [
+        {
+          "option_text": "String",
+          "next_node": "String",
+          "consequences": "List<GameEvent>"
+        }
+      ]
+    }
+  },
+  "detailed_interfaces": {
+    "User Interface": {
+      "methods": {
+        "render_text": "Displays text with optional color formatting",
+        "display_options": "Shows menu options for user selection",
+        "capture_input": "Reads user keystrokes or commands",
+        "update_status": "Updates health, ring corruption, and other status bars"
+      }
+    },
+    "Data Interface": {
+      "Save/Load APIs": {
+        "save_game": "Accepts GameState object, serializes to JSON, writes to file",
+        "load_game": "Reads JSON from file, deserializes into GameState object"
+      }
+    },
+    "Module Communication": {
+      "methods": {
+        "call_location_manager": "Get current location data, navigate to new location",
+        "call_character_system": "Update or retrieve character attributes",
+        "call_inventory_system": "Add, remove, or use items",
+        "call_combat_engine": "Start combat, process turn actions",
+        "call_dialogue_system": "Initiate dialogue, process responses",
+        "call_ring_mechanics": "Adjust corruption levels, trigger events"
+      }
+    },
+    "Event Interface": {
+      "methods": {
+        "notify_state_change": "Modules notify core engine of significant changes",
+        "trigger_event": "Core engine triggers events based on game conditions"
+      }
+    },
+    "External Data Files": {
+      "formats": "JSON files containing static data such as locations, items, story flags",
+      "loading": "Loaded at startup, referenced by modules for descriptions and configurations"
+    }
+  }
+}

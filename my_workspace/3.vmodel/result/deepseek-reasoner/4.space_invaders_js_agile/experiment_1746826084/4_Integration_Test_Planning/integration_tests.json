@@ -1,0 +1,187 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Player ship movement and bullet firing integration",
+      "steps": [
+        "Simulate LEFT arrow key press",
+        "Verify PlayerShip.position.x decreases",
+        "Simulate SPACE key press",
+        "Check EntityManager for new Projectile entity",
+        "Verify projectile moves upward at defined speed"
+      ],
+      "components": [
+        "InputHandler",
+        "EntityManager",
+        "PlayerShip",
+        "GameEngine"
+      ]
+    },
+    {
+      "id": "TC2",
+      "description": "Player bullet-alien collision and scoring",
+      "steps": [
+        "Pre-position player projectile under alien",
+        "Run CollisionSystem.checkCollisions()",
+        "Verify alien removal from EntityManager",
+        "Check UIManager.score increase by alien point value",
+        "Confirm explosion sound effect triggered"
+      ],
+      "components": [
+        "CollisionSystem",
+        "EntityManager",
+        "UIManager",
+        "AudioSystem"
+      ]
+    },
+    {
+      "id": "TC3",
+      "description": "Alien fleet bullet interaction",
+      "steps": [
+        "Force AlienInvader.fire() via timer",
+        "Verify downward-moving projectile creation",
+        "Position projectile at player ship Y-coordinate",
+        "Check lives counter reduction on collision",
+        "Validate game over transition at 0 lives"
+      ],
+      "components": [
+        "AlienInvader",
+        "EntityManager",
+        "StateManager",
+        "UIManager"
+      ]
+    },
+    {
+      "id": "TC4",
+      "description": "Game state transition integrity",
+      "steps": [
+        "Initial state=START",
+        "Click play button \u2192 verify state=PLAYING",
+        "Press ESC \u2192 verify state=PAUSED with overlay",
+        "Resume button click \u2192 state=PLAYING",
+        "Force player death \u2192 state=GAME_OVER"
+      ],
+      "components": [
+        "StateManager",
+        "UIManager",
+        "GameEngine",
+        "InputHandler"
+      ]
+    },
+    {
+      "id": "TC5",
+      "description": "Mobile touch control integration",
+      "steps": [
+        "Enable mobile viewport simulation",
+        "Tap right movement zone \u2192 verify ship moves right",
+        "Tap fire button \u2192 check projectile creation",
+        "Swipe pause control \u2192 verify state=PAUSED"
+      ],
+      "components": [
+        "InputHandler",
+        "UIManager",
+        "PlayerShip",
+        "StateManager"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC1",
+      "TC4",
+      "TC5"
+    ],
+    "EntityManager": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "CollisionSystem": [
+      "TC2",
+      "TC3"
+    ],
+    "InputHandler": [
+      "TC1",
+      "TC4",
+      "TC5"
+    ],
+    "UIManager": [
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "StateManager": [
+      "TC3",
+      "TC4"
+    ],
+    "PlayerShip": [
+      "TC1",
+      "TC5"
+    ],
+    "AlienInvader": [
+      "TC3"
+    ],
+    "AudioSystem": [
+      "TC2"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without system crashes or component communication errors",
+    "performance": "Collision detection completes within 16ms frame budget",
+    "state_integrity": "100% correct state transitions with proper UI feedback",
+    "scoring": "Accurate score updates across all point sources (aliens, UFOs)",
+    "cross_platform": "Consistent behavior across Chrome, Firefox, and mobile Safari"
+  },
+  "test_environment": {
+    "browsers": [
+      "Chrome 115+",
+      "Firefox 110+",
+      "Safari 16.4+"
+    ],
+    "devices": [
+      "Desktop (1920x1080)",
+      "Mobile (360x640 touch)"
+    ],
+    "tools": [
+      "Selenium WebDriver",
+      "Jest",
+      "Chrome DevTools Profiler"
+    ],
+    "preconditions": [
+      "Fresh game instance",
+      "Mocked timer system",
+      "Predetermined entity positions"
+    ]
+  },
+  "test_data": {
+    "positions": {
+      "player_start": {
+        "x": 400,
+        "y": 550
+      },
+      "alien_grid": "5x11 matrix starting at (200, 100)"
+    },
+    "input_sequences": [
+      {
+        "type": "keyboard",
+        "sequence": [
+          "ArrowLeft",
+          "Space"
+        ]
+      },
+      {
+        "type": "touch",
+        "zones": [
+          "right_control",
+          "fire_button"
+        ]
+      }
+    ],
+    "collision_scenarios": [
+      "Player bullet center-alien hit",
+      "Alien projectile edge-player collision",
+      "UFO boundary contact"
+    ]
+  }
+}

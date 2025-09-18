@@ -1,0 +1,206 @@
+Here is the complete design document in JSON format:
+
+{
+  "architecture_description": "The Flappy Bird game architecture is designed as a single-player arcade game with a simple yet engaging gameplay loop. The architecture consists of a main game loop that handles user input, updates game state, renders graphics, and manages collisions. The game uses Pygame for rendering, event handling, and collision detection. The core components include the Bird class (player-controlled entity), Pipe class (obstacles), and Game class (managing game state and logic). The game runs at 60 FPS with a fixed screen size of 400x600 pixels. Physics are simulated using gravity and velocity calculations for the bird's movement. The game progressively increases difficulty by increasing pipe speed and decreasing gap size between pipes as the score increases.",
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "Bird",
+        "attributes": [
+          "x: int",
+          "y: int",
+          "velocity: float",
+          "gravity: float",
+          "flap_strength: float",
+          "images: list",
+          "current_image: int",
+          "mask: pygame.mask"
+        ],
+        "methods": [
+          "flap()",
+          "update()",
+          "draw(screen)",
+          "get_mask()"
+        ]
+      },
+      {
+        "name": "Pipe",
+        "attributes": [
+          "x: int",
+          "height: int",
+          "gap: int",
+          "top_pipe: pygame.Surface",
+          "bottom_pipe: pygame.Surface",
+          "passed: bool",
+          "speed: int"
+        ],
+        "methods": [
+          "update()",
+          "draw(screen)",
+          "collide(bird)"
+        ]
+      },
+      {
+        "name": "Game",
+        "attributes": [
+          "screen: pygame.Surface",
+          "bird: Bird",
+          "pipes: list",
+          "score: int",
+          "high_score: int",
+          "font: pygame.font",
+          "clock: pygame.time.Clock",
+          "game_active: bool",
+          "pipe_timer: int",
+          "difficulty: int"
+        ],
+        "methods": [
+          "run()",
+          "handle_events()",
+          "update()",
+          "draw()",
+          "spawn_pipe()",
+          "check_collisions()",
+          "increase_difficulty()",
+          "reset()"
+        ]
+      }
+    ],
+    "relationships": [
+      "Game contains 1 Bird",
+      "Game contains 0..* Pipes",
+      "Game manages Bird and Pipe interactions"
+    ]
+  },
+  "data_flow": {
+    "input_flow": "Player presses SPACE → Game.handle_events() receives event → calls Bird.flap()",
+    "update_flow": "Game.update() → updates Bird.position → updates Pipe.positions → checks collisions → updates score",
+    "render_flow": "Game.draw() → draws background → draws Pipes → draws Bird → draws UI elements",
+    "collision_flow": "Game.check_collisions() → Bird.mask collides with Pipe.mask or ground → triggers game over",
+    "scoring_flow": "Pipe passes screen edge → Game.score increments → Game.increase_difficulty() called"
+  },
+  "ui_design": {
+    "screen": {
+      "dimensions": "400x600 pixels",
+      "background": "Scrolling sky background with clouds",
+      "elements": [
+        {
+          "name": "Score Display",
+          "position": "Top center (200, 50)",
+          "appearance": "White text with black outline",
+          "behavior": "Updates in real-time as player scores"
+        },
+        {
+          "name": "Start Screen",
+          "position": "Center",
+          "appearance": "Large 'Flappy Bird' title and 'Press SPACE to start'",
+          "behavior": "Displays at game start and disappears on first key press"
+        },
+        {
+          "name": "Game Over Screen",
+          "position": "Center",
+          "appearance": "Game Over text with final score and high score",
+          "behavior": "Appears when collision occurs, disappears on SPACE press"
+        }
+      ]
+    },
+    "bird": {
+      "appearance": "Animated sprite with 3 wing positions",
+      "animation": "Cycles through wing positions every 5 frames",
+      "movement": "Falls with gravity, jumps on SPACE press"
+    },
+    "pipes": {
+      "appearance": "Green pipes with beige border",
+      "spacing": "Vertical gap of 150 pixels (adjusts with difficulty)",
+      "spawn_rate": "Every 1500ms (adjusts with difficulty)",
+      "movement": "Scrolls left at constant speed (increases with score)"
+    }
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "START",
+        "description": "Initial state showing title screen",
+        "transitions": "SPACE press → PLAYING"
+      },
+      {
+        "name": "PLAYING",
+        "description": "Main gameplay state",
+        "transitions": "Collision → GAME_OVER"
+      },
+      {
+        "name": "GAME_OVER",
+        "description": "Shows final score and waits for restart",
+        "transitions": "SPACE press → START (with reset)"
+      }
+    ],
+    "variables": {
+      "game_active": "Boolean flag for PLAYING state",
+      "score": "Current session score",
+      "high_score": "Persistent high score",
+      "difficulty": "Integer tracking difficulty level"
+    }
+  },
+  "requirement_mapping": {
+    "PRD_requirements": {
+      "P0": [
+        {
+          "requirement": "Implement bird control via spacebar",
+          "implementation": "Bird.flap() method called on SPACE press"
+        },
+        {
+          "requirement": "Create scrolling pipe",
+          "implementation": "Pipe class with update() method moving pipes left"
+        },
+        {
+          "requirement": "Detect collisions",
+          "implementation": "Game.check_collisions() using pygame.mask"
+        },
+        {
+          "requirement": "Track and display score",
+          "implementation": "Game.score increments when pipes pass, rendered via pygame.font"
+        },
+        {
+          "requirement": "Manage game states",
+          "implementation": "State machine in Game class with START/PLAYING/GAME_OVER"
+        }
+      ],
+      "P1": [
+        {
+          "requirement": "Progressive difficulty",
+          "implementation": "Game.increase_difficulty() adjusts pipe speed and gap"
+        },
+        {
+          "requirement": "Colorful UI",
+          "implementation": "Bright color scheme in UI elements"
+        },
+        {
+          "requirement": "Gravity physics",
+          "implementation": "Bird.update() applies gravity to velocity"
+        },
+        {
+          "requirement": "Animated bird",
+          "implementation": "Cycling through 3 sprite images in Bird.draw()"
+        }
+      ],
+      "P2": [
+        {
+          "requirement": "Sound effects",
+          "implementation": "Not implemented in this design (would use pygame.mixer)"
+        },
+        {
+          "requirement": "High score tracking",
+          "implementation": "Game.high_score persists between sessions"
+        },
+        {
+          "requirement": "Background music",
+          "implementation": "Not implemented in this design"
+        },
+        {
+          "requirement": "Multiple skins",
+          "implementation": "Not implemented in this design"
+        }
+      ]
+    }
+  }
+}

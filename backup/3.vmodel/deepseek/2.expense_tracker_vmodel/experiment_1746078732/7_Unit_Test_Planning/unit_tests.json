@@ -1,0 +1,320 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Test addExpense function with valid expense data",
+      "component": "ExpenseManager",
+      "steps": [
+        "Create a valid expense object",
+        "Call addExpense with the valid expense",
+        "Verify the expense is added to the expenses array",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Expense is successfully added and success is returned"
+    },
+    {
+      "id": "TC-002",
+      "description": "Test addExpense function with invalid expense data",
+      "component": "ExpenseManager",
+      "steps": [
+        "Create an invalid expense object (missing amount)",
+        "Call addExpense with the invalid expense",
+        "Verify the expense is not added to the expenses array",
+        "Verify the function returns an error"
+      ],
+      "expected_result": "Expense is not added and error is returned"
+    },
+    {
+      "id": "TC-003",
+      "description": "Test editExpense function with valid data",
+      "component": "ExpenseManager",
+      "steps": [
+        "Add a test expense",
+        "Modify the expense amount",
+        "Call editExpense with the updated expense",
+        "Verify the expense is updated in the expenses array",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Expense is successfully updated and success is returned"
+    },
+    {
+      "id": "TC-004",
+      "description": "Test deleteExpense function",
+      "component": "ExpenseManager",
+      "steps": [
+        "Add a test expense",
+        "Call deleteExpense with the expense ID",
+        "Verify the expense is removed from the expenses array",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Expense is successfully deleted and success is returned"
+    },
+    {
+      "id": "TC-005",
+      "description": "Test validateExpense function with valid data",
+      "component": "ExpenseManager",
+      "steps": [
+        "Create a valid expense object",
+        "Call validateExpense",
+        "Verify the function returns true"
+      ],
+      "expected_result": "Validation passes for valid expense"
+    },
+    {
+      "id": "TC-006",
+      "description": "Test validateExpense function with invalid data",
+      "component": "ExpenseManager",
+      "steps": [
+        "Create an invalid expense object (negative amount)",
+        "Call validateExpense",
+        "Verify the function returns false with appropriate error"
+      ],
+      "expected_result": "Validation fails for invalid expense"
+    },
+    {
+      "id": "TC-007",
+      "description": "Test addCategory function",
+      "component": "CategoryManager",
+      "steps": [
+        "Create a new category object",
+        "Call addCategory",
+        "Verify the category is added to the categories array",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Category is successfully added and success is returned"
+    },
+    {
+      "id": "TC-008",
+      "description": "Test editCategory function",
+      "component": "CategoryManager",
+      "steps": [
+        "Add a test category",
+        "Modify the category name",
+        "Call editCategory with the updated category",
+        "Verify the category is updated in the categories array",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Category is successfully updated and success is returned"
+    },
+    {
+      "id": "TC-009",
+      "description": "Test deleteCategory function",
+      "component": "CategoryManager",
+      "steps": [
+        "Add a test category",
+        "Call deleteCategory with the category ID",
+        "Verify the category is removed from the categories array",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Category is successfully deleted and success is returned"
+    },
+    {
+      "id": "TC-010",
+      "description": "Test getCategories function",
+      "component": "CategoryManager",
+      "steps": [
+        "Add multiple test categories",
+        "Call getCategories",
+        "Verify all added categories are returned"
+      ],
+      "expected_result": "All categories are returned correctly"
+    },
+    {
+      "id": "TC-011",
+      "description": "Test calculateTotalExpenses function",
+      "component": "StatisticsCalculator",
+      "steps": [
+        "Add multiple test expenses with different amounts",
+        "Call calculateTotalExpenses",
+        "Verify the returned total matches the sum of all expenses"
+      ],
+      "expected_result": "Correct total of all expenses is calculated"
+    },
+    {
+      "id": "TC-012",
+      "description": "Test calculateCategoryExpenses function",
+      "component": "StatisticsCalculator",
+      "steps": [
+        "Add multiple test expenses in different categories",
+        "Call calculateCategoryExpenses",
+        "Verify the returned amounts match the sum for each category"
+      ],
+      "expected_result": "Correct totals per category are calculated"
+    },
+    {
+      "id": "TC-013",
+      "description": "Test calculatePercentage function",
+      "component": "StatisticsCalculator",
+      "steps": [
+        "Add test expenses creating known percentage distribution",
+        "Call calculatePercentage",
+        "Verify the returned percentages match expected values"
+      ],
+      "expected_result": "Correct percentages per category are calculated"
+    },
+    {
+      "id": "TC-014",
+      "description": "Test saveData function",
+      "component": "DataPersistence",
+      "steps": [
+        "Add test expenses",
+        "Call saveData",
+        "Verify data is stored in localStorage",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Data is successfully saved to storage"
+    },
+    {
+      "id": "TC-015",
+      "description": "Test loadData function",
+      "component": "DataPersistence",
+      "steps": [
+        "Save test data to localStorage",
+        "Call loadData",
+        "Verify the returned data matches the saved data"
+      ],
+      "expected_result": "Data is successfully loaded from storage"
+    },
+    {
+      "id": "TC-016",
+      "description": "Test clearData function",
+      "component": "DataPersistence",
+      "steps": [
+        "Save test data to localStorage",
+        "Call clearData",
+        "Verify localStorage is empty",
+        "Verify the function returns success"
+      ],
+      "expected_result": "Data is successfully cleared from storage"
+    },
+    {
+      "id": "TC-017",
+      "description": "Test renderList function with empty expenses",
+      "component": "ListRenderer",
+      "steps": [
+        "Call renderList with empty array",
+        "Verify empty state is displayed correctly"
+      ],
+      "expected_result": "Empty state is rendered correctly"
+    },
+    {
+      "id": "TC-018",
+      "description": "Test renderList function with multiple expenses",
+      "component": "ListRenderer",
+      "steps": [
+        "Create array of test expenses",
+        "Call renderList with the test data",
+        "Verify all expenses are rendered correctly"
+      ],
+      "expected_result": "All expenses are rendered correctly"
+    },
+    {
+      "id": "TC-019",
+      "description": "Test renderSummary function",
+      "component": "SummaryRenderer",
+      "steps": [
+        "Create test statistics data",
+        "Call renderSummary with the test data",
+        "Verify all statistics are displayed correctly"
+      ],
+      "expected_result": "Summary statistics are rendered correctly"
+    },
+    {
+      "id": "TC-020",
+      "description": "Test validateForm function with valid data",
+      "component": "FormHandler",
+      "steps": [
+        "Create valid form data",
+        "Call validateForm",
+        "Verify the function returns true"
+      ],
+      "expected_result": "Form validation passes for valid data"
+    }
+  ],
+  "component_coverage": {
+    "ExpenseManager": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-004",
+      "TC-005",
+      "TC-006"
+    ],
+    "CategoryManager": [
+      "TC-007",
+      "TC-008",
+      "TC-009",
+      "TC-010"
+    ],
+    "StatisticsCalculator": [
+      "TC-011",
+      "TC-012",
+      "TC-013"
+    ],
+    "DataPersistence": [
+      "TC-014",
+      "TC-015",
+      "TC-016"
+    ],
+    "ListRenderer": [
+      "TC-017",
+      "TC-018"
+    ],
+    "SummaryRenderer": [
+      "TC-019"
+    ],
+    "FormHandler": [
+      "TC-020"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases must pass with expected results",
+    "coverage": "All components must have at least 90% code coverage",
+    "performance": "Each test case must complete within 100ms",
+    "error_handling": "All error cases must be properly handled and tested"
+  },
+  "test_environment": {
+    "runtime": "Node.js v16+",
+    "testing_framework": "Jest",
+    "dependencies": [
+      "jest-localstorage-mock"
+    ],
+    "browser_compatibility": "Chrome latest, Firefox latest"
+  },
+  "test_data": {
+    "valid_expense": {
+      "amount": 100,
+      "category": "Food",
+      "description": "Lunch",
+      "date": "2023-01-01"
+    },
+    "invalid_expense_missing_amount": {
+      "category": "Food",
+      "description": "Lunch",
+      "date": "2023-01-01"
+    },
+    "invalid_expense_negative_amount": {
+      "amount": -100,
+      "category": "Food",
+      "description": "Lunch",
+      "date": "2023-01-01"
+    },
+    "test_category": {
+      "name": "Transport",
+      "description": "Transportation expenses"
+    },
+    "test_statistics": {
+      "totalExpenses": 500,
+      "categoryExpenses": {
+        "Food": 300,
+        "Transport": 200
+      },
+      "percentage": {
+        "Food": 60,
+        "Transport": 40
+      },
+      "highestSpending": "Food",
+      "lowestSpending": "Transport"
+    }
+  }
+}

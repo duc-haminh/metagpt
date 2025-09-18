@@ -1,0 +1,79 @@
+{
+  "architecture_description": "The Expense Tracker follows a client-side MVC architecture with three main components: Model (data and business logic), View (UI components), and Controller (event handlers and application flow). The application is built using HTML for structure, CSS for responsive styling, and JavaScript for functionality. Data persistence is achieved using the browser's localStorage API. The architecture supports all CRUD operations for expenses, category management, and real-time statistics calculation.",
+  "class_diagram": "classDiagram\n    class ExpenseTracker {\n        -expenses: Expense[]\n        -categories: string[]\n        +addExpense(amount, category, date, description)\n        +editExpense(id, newData)\n        +deleteExpense(id)\n        +getExpenses()\n        +getCategories()\n        +calculateStatistics()\n        +saveToLocalStorage()\n        +loadFromLocalStorage()\n    }\n    \n    class Expense {\n        -id: string\n        -amount: number\n        -category: string\n        -date: Date\n        -description: string\n        +getId()\n        +getAmount()\n        +getCategory()\n        +getDate()\n        +getDescription()\n    }\n    \n    class UI {\n        -form: HTMLElement\n        -expenseList: HTMLElement\n        -summarySection: HTMLElement\n        +renderExpenseList(expenses)\n        +renderSummary(statistics)\n        +clearForm()\n        +showMobileView()\n        +showDesktopView()\n    }\n    \n    class EventHandlers {\n        -expenseTracker: ExpenseTracker\n        -ui: UI\n        +handleFormSubmit()\n        +handleEditClick()\n        +handleDeleteClick()\n        +handleWindowResize()\n    }\n    \n    ExpenseTracker --> Expense\n    EventHandlers --> ExpenseTracker\n    EventHandlers --> UI",
+  "data_flow": "1. Initialization: On app load, ExpenseTracker loads data from localStorage and initializes the UI\n2. Adding Expense: User fills form -> EventHandler captures submit -> ExpenseTracker creates new Expense -> UI updates list and statistics\n3. Editing Expense: User clicks edit -> EventHandler shows form with data -> ExpenseTracker updates Expense -> UI refreshes display\n4. Deleting Expense: User clicks delete -> EventHandler confirms -> ExpenseTracker removes Expense -> UI updates display\n5. Data Persistence: After any CRUD operation, ExpenseTracker saves to localStorage\n6. Statistics: UI requests statistics from ExpenseTracker which calculates category totals and percentages\n7. Responsive Layout: Window resize events trigger UI to adjust layout between mobile and desktop views",
+  "ui_design": {
+    "header": {
+      "description": "App title and brief description",
+      "behavior": "Static element, remains fixed during scrolling on desktop"
+    },
+    "add_expense_form": {
+      "description": "Form with amount (number input), category (dropdown), date (date picker), description (text area), and submit button",
+      "behavior": "Validates inputs before submission, clears after successful add, shows error messages for invalid data",
+      "mobile": "Fields stack vertically, larger touch targets",
+      "desktop": "Fields align horizontally with appropriate spacing"
+    },
+    "expense_list": {
+      "description": "Scrollable list/table of expenses with columns for all fields and action buttons",
+      "behavior": "Each row has edit and delete buttons that trigger respective actions, sorts by date by default",
+      "mobile": "Card layout with one expense per card, buttons below content",
+      "desktop": "Table layout with fixed header, hover effects on rows"
+    },
+    "summary_section": {
+      "description": "Visual representation of spending by category (pie chart) and total spending",
+      "behavior": "Updates in real-time after any expense modification, click on chart segments to filter list",
+      "mobile": "Simplified chart with legend below",
+      "desktop": "Detailed chart with legend to the side"
+    }
+  },
+  "state_management": {
+    "expense_data": {
+      "description": "Array of Expense objects stored in ExpenseTracker instance",
+      "persistence": "Saved to localStorage after every modification",
+      "sync": "UI re-renders whenever data changes"
+    },
+    "ui_state": {
+      "form_mode": {
+        "values": [
+          "add",
+          "edit"
+        ],
+        "description": "Tracks whether form is being used to add new or edit existing expense"
+      },
+      "current_edit_id": {
+        "description": "ID of expense being edited, null when in add mode"
+      },
+      "view_mode": {
+        "values": [
+          "mobile",
+          "desktop"
+        ],
+        "description": "Tracks current responsive layout mode",
+        "change_trigger": "Window resize event"
+      }
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Add new expenses": "Implemented in addExpense method and form submission handler",
+      "Display expense history": "UI.renderExpenseList method creates the list/table display",
+      "Edit and delete expenses": "editExpense/deleteExpense methods with corresponding UI buttons",
+      "Responsive design": "UI.showMobileView/UI.showDesktopView methods with media queries"
+    },
+    "P1": {
+      "Summary statistics": "calculateStatistics method and summary section rendering",
+      "Real-time updates": "Automatic UI refresh after any data modification"
+    },
+    "P2": {
+      "Export to CSV": "Not implemented in current architecture (would require new method in ExpenseTracker)",
+      "Multi-user support": "Not implemented (would require server-side components)"
+    },
+    "user_stories": {
+      "Add expense": "Covered by form and addExpense implementation",
+      "View history": "Covered by expense list rendering",
+      "See statistics": "Covered by summary section",
+      "Edit/delete": "Covered by respective methods and UI controls",
+      "Cross-device use": "Covered by responsive design implementation"
+    }
+  }
+}

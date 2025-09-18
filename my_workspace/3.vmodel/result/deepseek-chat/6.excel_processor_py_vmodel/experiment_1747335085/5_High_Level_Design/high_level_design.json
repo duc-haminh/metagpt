@@ -1,0 +1,39 @@
+{
+  "component_diagram": "componentDiagram\n    component UI {\n        component FileBrowser\n        component DataDisplay\n        component UserControls\n    }\n    component ExcelProcessor {\n        component FileReader\n        component DataMerger\n        component NullValueHandler\n        component ErrorHandler\n    }\n    component DataStore {\n        component LoadedFiles\n        component MergedData\n    }\n    UI --> ExcelProcessor: File paths/user actions\n    ExcelProcessor --> DataStore: Store/retrieve data\n    ExcelProcessor --> UI: Data preview/status updates",
+  "component_interactions": {
+    "UI_to_ExcelProcessor": "The UI sends file paths and user actions (preview, merge, save) to the ExcelProcessor. The ExcelProcessor returns data for preview and status messages.",
+    "ExcelProcessor_internal": "FileReader processes files into DataFrames, DataMerger combines them, NullValueHandler processes nulls, and ErrorHandler manages exceptions. All components interact through the ExcelProcessor controller.",
+    "ExcelProcessor_to_DataStore": "Loaded files and merged data are stored in DataStore components. The ExcelProcessor retrieves this data for processing and preview operations."
+  },
+  "data_flow": {
+    "file_loading": "1. User selects files via UI FileBrowser -> 2. Paths sent to ExcelProcessor FileReader -> 3. FileReader loads data into pandas DataFrame -> 4. DataFrame stored in DataStore LoadedFiles",
+    "data_preview": "1. User selects file in UI -> 2. UI requests preview from ExcelProcessor -> 3. ExcelProcessor retrieves DataFrame from DataStore -> 4. Data sent to UI DataDisplay component",
+    "null_processing": "1. User selects strategy in UI -> 2. UI sends request to ExcelProcessor NullValueHandler -> 3. Handler processes current DataFrame -> 4. Updated DataFrame stored and sent back for preview",
+    "file_merging": "1. User triggers merge -> 2. ExcelProcessor DataMerger combines all DataFrames -> 3. Result stored in DataStore MergedData -> 4. UI notified of completion",
+    "file_saving": "1. User triggers save -> 2. ExcelProcessor retrieves merged DataFrame -> 3. Data written to specified output path -> 4. Status returned to UI"
+  },
+  "algorithms": {
+    "file_reading": "1. Detect file extension -> 2. Use pandas.read_excel with appropriate engine -> 3. Store DataFrame with metadata -> 4. Return success/failure status",
+    "null_handling": "1. Receive strategy selection -> 2. For 'Skip nulls': drop null rows -> 3. For 'Replace with N/A': fill nulls -> 4. Return modified DataFrame",
+    "file_merging": "1. Verify at least 2 files loaded -> 2. Concatenate all DataFrames vertically -> 3. Reset index -> 4. Validate merged data integrity",
+    "error_handling": "1. Catch pandas exceptions -> 2. Log detailed error -> 3. Return user-friendly message -> 4. Maintain application state consistency"
+  },
+  "interfaces": {
+    "user_interface": {
+      "input": "Mouse/keyboard interactions, file selections, button clicks",
+      "output": "Data displays in table format, status messages, error alerts"
+    },
+    "file_io": {
+      "input": "File paths for reading, output path for saving",
+      "output": "DataFrame objects from files, Excel files to disk"
+    },
+    "processing_interface": {
+      "input": "DataFrames and processing commands",
+      "output": "Modified DataFrames, processing status"
+    },
+    "error_interface": {
+      "input": "Exception objects",
+      "output": "Formatted error messages, recovery suggestions"
+    }
+  }
+}

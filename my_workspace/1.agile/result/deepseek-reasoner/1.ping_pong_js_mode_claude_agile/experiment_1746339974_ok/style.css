@@ -1,0 +1,83 @@
+/* style.css */
+:root {
+    --neon-blue: #0ff;
+    --neon-pink: #f0f;
+    --dark-bg: radial-gradient(circle at center, #1a1a2e 0%, #16213e 100%);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--dark-bg);
+    color: white;
+    font-family: 'Arial', sans-serif;
+}
+
+#gameCanvas {
+    background: linear-gradient(45deg, #000428 0%, #004e92 100%);
+    border-radius: 8px;
+    box-shadow: 0 0 30px var(--neon-blue);
+    touch-action: none;
+}
+
+#score {
+    width: min(90%, 600px);
+    margin: 2rem 0;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.score-player {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.score-player.active {
+    background: var(--glass-bg);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.glass-btn {
+    padding: 12px 24px;
+    margin: 0 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+.glass-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes screen-shake {
+    0%, 100% { transform: translate(0); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(5px, -5px); }
+    75% { transform: translate(-5px, -5px); }
+}
+
+.pulse { animation: pulse 0.3s ease; }
+.screen-shake { animation: screen-shake 0.15s ease-in-out; }

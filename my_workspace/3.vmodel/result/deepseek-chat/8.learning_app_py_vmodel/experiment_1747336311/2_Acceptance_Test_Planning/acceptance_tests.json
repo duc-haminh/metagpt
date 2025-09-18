@@ -1,0 +1,225 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Verify user registration with valid credentials",
+      "steps": [
+        "Navigate to the registration page",
+        "Enter valid email and password",
+        "Submit the form"
+      ],
+      "expected_result": "User account is created successfully and confirmation message is displayed"
+    },
+    {
+      "id": "TC-002",
+      "description": "Verify user login with valid credentials",
+      "steps": [
+        "Navigate to the login page",
+        "Enter registered email and password",
+        "Submit the form"
+      ],
+      "expected_result": "User is authenticated and redirected to the dashboard"
+    },
+    {
+      "id": "TC-003",
+      "description": "Verify vocabulary flashcard presentation",
+      "steps": [
+        "Login as a valid user",
+        "Navigate to vocabulary section",
+        "Start flashcard exercise"
+      ],
+      "expected_result": "Flashcards are displayed with word, definition, and example sentence"
+    },
+    {
+      "id": "TC-004",
+      "description": "Verify grammar exercise feedback",
+      "steps": [
+        "Login as a valid user",
+        "Navigate to grammar section",
+        "Complete a multiple-choice exercise",
+        "Submit answers"
+      ],
+      "expected_result": "Instant feedback is provided showing correct/incorrect answers with explanations"
+    },
+    {
+      "id": "TC-005",
+      "description": "Verify pronunciation evaluation accuracy",
+      "steps": [
+        "Login as a valid user",
+        "Navigate to pronunciation section",
+        "Record a sample word or phrase",
+        "Submit for evaluation"
+      ],
+      "expected_result": "System provides accurate feedback on pronunciation with score and improvement suggestions"
+    },
+    {
+      "id": "TC-006",
+      "description": "Verify AI conversation flow",
+      "steps": [
+        "Login as a valid user",
+        "Navigate to conversation section",
+        "Engage in a conversation with AI",
+        "Use varied sentence structures"
+      ],
+      "expected_result": "AI maintains natural conversation flow with appropriate responses and corrections"
+    },
+    {
+      "id": "TC-007",
+      "description": "Verify progress tracking updates",
+      "steps": [
+        "Login as a valid user",
+        "Complete several exercises across different modules",
+        "Navigate to progress dashboard"
+      ],
+      "expected_result": "Dashboard accurately reflects completed exercises and shows progress metrics"
+    },
+    {
+      "id": "TC-008",
+      "description": "Verify gamification rewards",
+      "steps": [
+        "Login as a valid user",
+        "Complete sufficient exercises to earn a badge",
+        "Navigate to profile page"
+      ],
+      "expected_result": "Earned badge is displayed in profile with correct point calculation"
+    },
+    {
+      "id": "TC-009",
+      "description": "Verify multi-level difficulty selection",
+      "steps": [
+        "Login as a valid user",
+        "Navigate to settings",
+        "Change difficulty level",
+        "Return to exercises"
+      ],
+      "expected_result": "Exercises adjust to selected difficulty level appropriately"
+    },
+    {
+      "id": "TC-010",
+      "description": "Verify system performance under load",
+      "steps": [
+        "Simulate 100 concurrent users",
+        "Monitor system response times",
+        "Verify all features remain functional"
+      ],
+      "expected_result": "System maintains acceptable response times (<2s) under load with no errors"
+    }
+  ],
+  "requirements_coverage": {
+    "User authentication system": [
+      "TC-001",
+      "TC-002"
+    ],
+    "Interactive vocabulary builder with flashcards": [
+      "TC-003"
+    ],
+    "Grammar exercises with instant feedback": [
+      "TC-004"
+    ],
+    "Basic progress tracking": [
+      "TC-007"
+    ],
+    "Pronunciation practice with speech recognition": [
+      "TC-005"
+    ],
+    "Conversation practice with AI": [
+      "TC-006"
+    ],
+    "Personalized learning paths": [
+      "TC-009"
+    ],
+    "Gamification elements (badges, points)": [
+      "TC-008"
+    ],
+    "Advanced progress analytics": [
+      "TC-007"
+    ],
+    "Multi-level difficulty system": [
+      "TC-009"
+    ],
+    "Cultural notes and real-world usage examples": [
+      "TC-003"
+    ],
+    "Integration with third-party AI services": [
+      "TC-005",
+      "TC-006"
+    ]
+  },
+  "pass_criteria": {
+    "authentication": "All authentication test cases must pass with 100% success rate",
+    "core_features": "At least 90% of core feature test cases (P0 requirements) must pass",
+    "extended_features": "At least 80% of extended feature test cases (P1 requirements) must pass",
+    "performance": "System must maintain required performance metrics under load",
+    "usability": "All critical user journeys must be completable without errors"
+  },
+  "test_environment": {
+    "hardware": "Standard test machines (minimum 4GB RAM, dual-core processor)",
+    "software": [
+      "Windows 10/macOS latest",
+      "Chrome/Firefox latest versions",
+      "Python 3.8+ environment",
+      "Test automation framework (PyTest)"
+    ],
+    "network": "Stable internet connection (minimum 10Mbps)",
+    "test_accounts": "Dedicated test accounts for each user role",
+    "load_testing": "JMeter or equivalent for performance testing"
+  },
+  "test_data": {
+    "user_accounts": [
+      {
+        "level": "beginner",
+        "email": "test_beginner@test.com",
+        "password": "test123"
+      },
+      {
+        "level": "intermediate",
+        "email": "test_intermediate@test.com",
+        "password": "test123"
+      },
+      {
+        "level": "advanced",
+        "email": "test_advanced@test.com",
+        "password": "test123"
+      }
+    ],
+    "vocabulary_sets": [
+      {
+        "level": "beginner",
+        "words": [
+          "apple",
+          "book",
+          "cat"
+        ],
+        "definitions": [
+          "..."
+        ],
+        "examples": [
+          "..."
+        ]
+      }
+    ],
+    "grammar_exercises": [
+      {
+        "level": "intermediate",
+        "type": "multiple_choice",
+        "questions": [
+          "..."
+        ]
+      }
+    ],
+    "pronunciation_samples": [
+      {
+        "text": "The quick brown fox jumps over the lazy dog",
+        "expected_score": 85
+      }
+    ],
+    "conversation_scenarios": [
+      {
+        "context": "ordering food",
+        "expected_responses": [
+          "..."
+        ]
+      }
+    ]
+  }
+}

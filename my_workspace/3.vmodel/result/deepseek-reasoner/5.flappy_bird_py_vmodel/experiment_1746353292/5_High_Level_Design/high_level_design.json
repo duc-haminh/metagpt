@@ -1,0 +1,98 @@
+{
+  "component_diagram": "componentDiagram\n    component GameLoop\n    component BirdController\n    component PipeGenerator\n    component CollisionDetector\n    component ScoreManager\n    component PhysicsEngine\n    component UIRenderer\n    component GameStateManager\n\n    GameLoop --> GameStateManager: Polls state\n    GameLoop --> PhysicsEngine: Updates physics\n    GameLoop --> UIRenderer: Triggers redraw\n    BirdController --> PhysicsEngine: Provides position/velocity\n    PipeGenerator --> CollisionDetector: Pipe rects\n    PhysicsEngine --> CollisionDetector: Entity positions\n    CollisionDetector --> GameStateManager: Collision events\n    CollisionDetector --> ScoreManager: Pipe passage\n    ScoreManager --> UIRenderer: Score data\n    GameStateManager --> UIRenderer: UI state\n    GameStateManager --> PipeGenerator: Spawn control",
+  "component_interactions": {
+    "GameLoop": "Orchestrates frame processing, delegates to subsystems. Manages clock synchronization (60 FPS) and delta time calculation",
+    "BirdController": "Handles spacebar input for flap mechanics, maintains animation states, exposes position rect to collision system",
+    "PipeGenerator": "Manages pipe pair spawning (1.5s interval), horizontal movement, and gap positioning. Notifies ScoreManager on pipe exits",
+    "CollisionDetector": "Performs AABB checks between bird rect and pipes/ground. Handles trigger zones for score increments",
+    "PhysicsEngine": "Applies gravity (980 px/s\u00b2) and velocity updates. Implements frame-rate independent motion via delta time",
+    "ScoreManager": "Tracks current/high scores using observer pattern. Persists data to file on game over",
+    "UIRenderer": "Renders layered elements: parallax background, entities, UI text. Handles screen transitions and particle effects"
+  },
+  "data_flow": {
+    "initialization": "GameLoop initializes Pygame, loads assets, creates component instances",
+    "input_handling": "Keyboard events \u2192 GameLoop \u2192 GameStateManager (state transitions) + BirdController (flap)",
+    "state_transitions": "GameStateManager broadcasts state changes \u2192 PipeGenerator (reset pipes) + UIRenderer (screen updates)",
+    "physics_update": "PhysicsEngine receives BirdController.velocity \u2192 applies gravity \u2192 updates BirdController.position",
+    "pipe_processing": "PipeGenerator moves pipes \u2190 GameLoop.delta_time \u2192 CollisionDetector checks for offscreen pipes \u2192 ScoreManager.increment()",
+    "collision_check": "CollisionDetector compares BirdController.rect with PipeGenerator.pipe_rects \u2192 notifies GameStateManager if collision",
+    "rendering": "UIRenderer composites: background \u2190 PipeGenerator.pipes \u2190 BirdController.sprite \u2190 ScoreManager.text \u2190 GameStateManager.overlay"
+  },
+  "algorithms": {
+    "main_loop": "while running:\n    dt = clock.tick(60)/1000\n    process_input()\n    if state=PLAYING: update_entities(dt)\n    check_collisions()\n    draw_frame()",
+    "flap_mechanics": "on_flap():\n    bird.velocity = -flap_strength\n    play_sound('wing')\n    reset_rotation()",
+    "pipe_generation": "spawn_pipe():\n    y = random(gap_min, gap_max)\n    add PipePair(top_pipe_rect, bottom_pipe_rect)\n    schedule next spawn in 1500ms",
+    "collision_detection": "check_collisions():\n    return any(bird_rect.colliderect(pipe) \n               or bird_rect.bottom >= ground_level)",
+    "score_increment": "on_pipe_exit(screen_rect):\n    if pipe.right < 0 and not scored:\n        current_score +=1\n        play_sound('point')",
+    "parallax_scrolling": "update_background():\n    for layer in background_layers:\n        layer.x -= speed * dt\n        if layer.right < 0: reset position"
+  },
+  "interfaces": {
+    "GameLoop": {
+      "public_methods": [
+        "initialize()",
+        "run()"
+      ],
+      "events_handled": [
+        "pygame.QUIT",
+        "KEYDOWN"
+      ]
+    },
+    "BirdController": {
+      "public_methods": [
+        "flap()",
+        "get_position()",
+        "reset()"
+      ],
+      "exposed_data": [
+        "sprite_rect",
+        "rotation_angle"
+      ]
+    },
+    "PipeGenerator": {
+      "public_methods": [
+        "spawn_pipe()",
+        "reset()"
+      ],
+      "exposed_data": [
+        "pipe_rects[]"
+      ]
+    },
+    "CollisionDetector": {
+      "public_methods": [
+        "check_entity_collisions()"
+      ],
+      "events_emitted": [
+        "SCORE_INCREMENT",
+        "COLLISION"
+      ]
+    },
+    "PhysicsEngine": {
+      "public_methods": [
+        "apply_gravity(entity)",
+        "update_positions(dt)"
+      ]
+    },
+    "ScoreManager": {
+      "public_methods": [
+        "increment()",
+        "reset()",
+        "save_highscore()"
+      ],
+      "exposed_data": [
+        "current_score",
+        "high_score"
+      ]
+    },
+    "UIRenderer": {
+      "public_methods": [
+        "draw_start_screen()",
+        "draw_game_screen()",
+        "draw_game_over()"
+      ],
+      "resources": [
+        "font_cache",
+        "sprite_sheets"
+      ]
+    }
+  }
+}

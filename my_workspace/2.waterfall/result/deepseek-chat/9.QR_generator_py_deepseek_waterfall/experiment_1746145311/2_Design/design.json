@@ -1,0 +1,162 @@
+{
+  "architecture_description": "The QR Code Generator system is designed with a modular architecture to support both GUI and CLI interfaces while sharing a common core for QR code generation. The system consists of three main layers: Presentation Layer (GUI and CLI), Business Logic Layer (QR generation and customization), and Data Layer (file handling). The GUI is built with Tkinter, providing interactive controls for customization. The CLI uses argparse for parameter processing. The core QR generation leverages the qrcode library, while image manipulation (logo embedding, color changes) uses Pillow. All components communicate through well-defined interfaces to maintain separation of concerns.",
+  "class_diagram": "classDiagram\n    class QRGenerator {\n        +generate_qr(text: str, size: int, fg_color: str, bg_color: str, ec_level: str, version: int, border: int) : QRCode\n        +add_logo(qr_code: QRCode, logo_path: str) : Image\n        +save_image(image: Image, path: str, format: str) : None\n    }\n    class GUIApplication {\n        -qr_generator: QRGenerator\n        +run() : None\n        -setup_ui() : None\n        -handle_generate() : None\n        -handle_save() : None\n    }\n    class CLIApplication {\n        -qr_generator: QRGenerator\n        +run(args: list) : None\n        -parse_args() : dict\n        -batch_process() : None\n    }\n    class QRCode {\n        +get_matrix() : list\n        +get_image() : Image\n    }\n    class Image {\n        +save(path: str, format: str) : None\n        +resize(size: tuple) : Image\n    }\n    GUIApplication --> QRGenerator\n    CLIApplication --> QRGenerator\n    QRGenerator --> QRCode\n    QRGenerator --> Image",
+  "data_flow": "1. GUI Flow:\n   - User inputs parameters via GUI controls\n   - GUI collects parameters and calls QRGenerator\n   - QRGenerator creates QR code and applies customizations\n   - Generated image is displayed in preview pane\n   - On save, image data is passed to file handler\n\n2. CLI Flow:\n   - Parameters are parsed from command line\n   - For batch processing, input file is read\n   - Each set of parameters is passed to QRGenerator\n   - Generated images are saved to specified locations\n\n3. Common Core Flow:\n   - Text and parameters are validated\n   - QR code matrix is generated with specified version/error correction\n   - Colors are applied to the QR pattern\n   - Logo is embedded if specified\n   - Border is added according to parameters\n   - Final image is rendered in requested format",
+  "ui_design": {
+    "main_window": {
+      "title": "QR Code Generator",
+      "size": "800x600",
+      "resizable": false
+    },
+    "input_panel": {
+      "text_input": {
+        "type": "TextArea",
+        "label": "QR Content:",
+        "placeholder": "Enter text or URL",
+        "validation": "Non-empty check"
+      },
+      "size_control": {
+        "type": "SpinBox",
+        "label": "Size (pixels):",
+        "range": [
+          100,
+          2000
+        ],
+        "default": 300
+      },
+      "error_correction": {
+        "type": "Dropdown",
+        "label": "Error Correction:",
+        "options": [
+          "L (7%)",
+          "M (15%)",
+          "Q (25%)",
+          "H (30%)"
+        ],
+        "default": "M (15%)"
+      },
+      "colors": {
+        "foreground": {
+          "type": "ColorPicker",
+          "label": "Foreground Color:",
+          "default": "#000000"
+        },
+        "background": {
+          "type": "ColorPicker",
+          "label": "Background Color:",
+          "default": "#FFFFFF"
+        }
+      },
+      "border": {
+        "type": "SpinBox",
+        "label": "Border Size:",
+        "range": [
+          1,
+          10
+        ],
+        "default": 4
+      },
+      "logo": {
+        "type": "FilePicker",
+        "label": "Add Logo:",
+        "filters": [
+          [
+            "Image Files",
+            "*.png *.jpg *.jpeg"
+          ]
+        ]
+      },
+      "version": {
+        "type": "SpinBox",
+        "label": "QR Version (1-40):",
+        "range": [
+          1,
+          40
+        ],
+        "default": 1,
+        "tooltip": "Higher versions support more data"
+      }
+    },
+    "action_buttons": {
+      "generate": {
+        "label": "Generate QR Code",
+        "action": "Creates and displays QR code"
+      },
+      "save": {
+        "label": "Save As...",
+        "action": "Opens save dialog",
+        "formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "disabled": true
+      },
+      "clear": {
+        "label": "Clear All",
+        "action": "Resets all inputs"
+      }
+    },
+    "preview_pane": {
+      "type": "ImageCanvas",
+      "size": "400x400",
+      "default_text": "QR Code Preview",
+      "refresh": "On generate button click"
+    },
+    "status_bar": {
+      "content": "Shows generation status and errors",
+      "temporary_messages": true
+    }
+  },
+  "state_management": {
+    "application_state": {
+      "current_qr_image": "Stores the last generated QR code image object",
+      "generation_parameters": "Stores all current input parameters",
+      "save_enabled": "Boolean flag indicating if save is possible"
+    },
+    "gui_state": {
+      "input_values": "Tracks all user inputs in controls",
+      "preview_visible": "Whether preview is showing an image",
+      "logo_loaded": "Whether a logo image is currently loaded"
+    },
+    "validation_state": {
+      "text_valid": "Whether content text is valid",
+      "size_valid": "Whether size value is in range",
+      "logo_valid": "Whether logo file exists and is valid"
+    },
+    "transitions": {
+      "on_generate": "Validates inputs \u2192 generates QR \u2192 updates preview \u2192 enables save",
+      "on_save": "Checks permissions \u2192 saves file \u2192 updates status",
+      "on_clear": "Resets all inputs \u2192 clears preview \u2192 disables save"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Generate QR codes from text input": "Implemented in QRGenerator.generate_qr()",
+      "Customizable QR code size": "Size parameter in generation method and GUI spinbox",
+      "Save QR code as image file": "Image.save() method with format options",
+      "GUI interface with input fields and preview": "GUIApplication class with all UI components",
+      "Command-line interface for batch generation": "CLIApplication class with argparse integration"
+    },
+    "P1": {
+      "Customizable QR code colors": "Color pickers in GUI and fg/bg parameters in generation",
+      "Error correction levels": "Dropdown in GUI and ec_level parameter",
+      "Support for generating QR codes with logos": "Logo file picker and add_logo() method",
+      "Support for generating QR codes with different border sizes": "Border control in GUI and border parameter"
+    },
+    "P2": {
+      "Support for generating QR codes with different versions": "Version spinbox in GUI and version parameter"
+    },
+    "User Stories": {
+      "Share information easily": "Core generation functionality",
+      "Customize size": "Size control implementation",
+      "Change colors": "Color customization system",
+      "Select error correction": "EC level integration",
+      "Save as image": "File saving functionality",
+      "GUI interface": "Tkinter implementation",
+      "CLI for batch": "CLIApplication design",
+      "Add logo": "Logo embedding feature",
+      "Specify versions": "Version parameter handling",
+      "Adjust border": "Border size implementation"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify that user input controls paddle movement and updates are reflected in the game rendering.",
+      "preconditions": "Game is in Idle or Playing state.",
+      "steps": [
+        "Simulate pressing W/S keys for left paddle and Up/Down arrow keys for right paddle.",
+        "Observe the paddle positions on the Canvas.",
+        "Release keys and verify paddles stop moving."
+      ],
+      "expected_result": "Paddle positions update correctly in response to user inputs and are rendered accurately on the Canvas."
+    },
+    {
+      "id": "TC002",
+      "description": "Verify that the game controller correctly manages the game loop and physics updates when starting the game.",
+      "preconditions": "Game is in Idle state.",
+      "steps": [
+        "Click the 'Start' button.",
+        "Observe the game loop initiation.",
+        "Check that the PhysicsEngine updates ball position over successive frames."
+      ],
+      "expected_result": "Game transitions to Playing state; ball moves according to physics calculations, and rendering updates accordingly."
+    },
+    {
+      "id": "TC003",
+      "description": "Test collision detection between ball and paddles/walls and verify physics response.",
+      "preconditions": "Game is in Playing state with active ball movement.",
+      "steps": [
+        "Position paddles to intercept the ball.",
+        "Allow the game to run until the ball hits a paddle or wall.",
+        "Observe collision detection triggers and physics response."
+      ],
+      "expected_result": "Collision is detected accurately; ball trajectory changes as expected; visual and sound effects are triggered."
+    },
+    {
+      "id": "TC004",
+      "description": "Verify score updates and display when a player scores a point.",
+      "preconditions": "Ball passes beyond a paddle boundary indicating a score.",
+      "steps": [
+        "Allow the ball to pass beyond a paddle.",
+        "Observe the ScoreManager updating scores.",
+        "Check the ScoreDisplay rendering the updated scores."
+      ],
+      "expected_result": "Scores increment correctly; visual score display updates in real-time; score-related sound effects are played."
+    },
+    {
+      "id": "TC005",
+      "description": "Ensure sound effects are triggered appropriately during game events.",
+      "preconditions": "Game is in Playing state.",
+      "steps": [
+        "Trigger paddle-ball collision.",
+        "Trigger scoring event.",
+        "Observe sound playback."
+      ],
+      "expected_result": "Paddle hit sound plays on collision; score sound plays on scoring; sounds are synchronized with events."
+    },
+    {
+      "id": "TC006",
+      "description": "Test visual effects overlay on the canvas during ball hits.",
+      "preconditions": "Collision between ball and paddle occurs.",
+      "steps": [
+        "Allow collision to happen.",
+        "Observe visual effects such as glow or particles on the Canvas."
+      ],
+      "expected_result": "Visual effects appear synchronized with collision events and are rendered correctly."
+    },
+    {
+      "id": "TC007",
+      "description": "Verify game state transitions via UI controls (Start, Pause, Restart).",
+      "preconditions": "Game is in Idle or Playing state.",
+      "steps": [
+        "Click 'Pause' button during gameplay.",
+        "Verify game loop pauses and rendering halts.",
+        "Click 'Start' to resume.",
+        "Click 'Restart' to reset game state."
+      ],
+      "expected_result": "Game transitions correctly between states; game loop pauses/resumes; game resets appropriately on restart."
+    },
+    {
+      "id": "TC008",
+      "description": "Test responsiveness and layout adaptation across devices.",
+      "preconditions": "UI loaded on different device viewports.",
+      "steps": [
+        "Resize browser window or test on mobile device.",
+        "Verify Canvas and UI components resize and reposition appropriately.",
+        "Ensure controls remain accessible and scores visible."
+      ],
+      "expected_result": "UI layout adapts smoothly; all elements remain functional and visible across device sizes."
+    }
+  ],
+  "component_coverage": {
+    "PaddleControllers": [
+      "TC001",
+      "TC007"
+    ],
+    "GameEngine": [
+      "TC002",
+      "TC003",
+      "TC007"
+    ],
+    "PhysicsEngine": [
+      "TC003"
+    ],
+    "CollisionDetection": [
+      "TC003"
+    ],
+    "ScoreManager": [
+      "TC004"
+    ],
+    "ScoreDisplay": [
+      "TC004"
+    ],
+    "SoundManager": [
+      "TC005"
+    ],
+    "VisualEffectsRenderer": [
+      "TC006"
+    ],
+    "UIControls": [
+      "TC007",
+      "TC008"
+    ]
+  },
+  "pass_criteria": "All test cases execute successfully with expected outcomes. Integration points between modules (input handling, physics, rendering, scoring, sound) function seamlessly without errors. Visual and audio effects synchronize correctly with game events. UI layout remains responsive and controls are functional across devices.",
+  "test_environment": {
+    "hardware": "Desktop, tablet, and mobile devices with varying screen sizes.",
+    "software": "Modern web browsers supporting HTML5 Canvas, JavaScript ES6+, and Web Audio API.",
+    "network": "Local environment; no network dependency required.",
+    "tools": "Browser developer tools for debugging, performance monitoring, and console logs."
+  },
+  "test_data": {
+    "keyboard_inputs": [
+      "W",
+      "S",
+      "ArrowUp",
+      "ArrowDown"
+    ],
+    "initial_scores": {
+      "left": 0,
+      "right": 0
+    },
+    "paddle_positions": {
+      "left": 50,
+      "right": 50
+    },
+    "ball_initial_position": {
+      "x": 50,
+      "y": 50
+    },
+    "ball_speed": "Standard speed, with variations for speed increase tests",
+    "collision_scenarios": "Ball trajectory aligned to collide with paddles and walls",
+    "UI interactions": "Button clicks for Start, Pause, Restart"
+  }
+}

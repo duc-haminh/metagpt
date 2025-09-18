@@ -1,0 +1,58 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Hangman Game</h1>
+            <div class="stats">
+                <div>Games: <span id="games-played">0</span></div>
+                <div>Wins: <span id="games-won">0</span></div>
+                <div>Streak: <span id="win-streak">0</span></div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="hangman-display" id="hangman">
+                <!-- SVG parts will be added by JavaScript -->
+            </div>
+            <div class="word-display" id="word-display"></div>
+        </main>
+
+        <footer class="game-footer">
+            <div class="keyboard" id="keyboard">
+                <!-- Keyboard buttons will be added by JavaScript -->
+            </div>
+            <div class="controls">
+                <select id="category-select" class="category-select">
+                    <option value="animals">Animals</option>
+                    <option value="countries">Countries</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="random">Random</option>
+                </select>
+                <button id="start-button" class="control-button">Start Game</button>
+                <button id="play-again-button" class="control-button hidden">Play Again</button>
+            </div>
+        </footer>
+
+        <div class="modal hidden" id="game-over-modal">
+            <div class="modal-content">
+                <h2 id="game-over-message"></h2>
+                <p>The word was: <span id="revealed-word"></span></p>
+                <div class="modal-buttons">
+                    <button id="modal-play-again" class="control-button">Play Again</button>
+                    <button id="modal-return-start" class="control-button">Return to Start</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

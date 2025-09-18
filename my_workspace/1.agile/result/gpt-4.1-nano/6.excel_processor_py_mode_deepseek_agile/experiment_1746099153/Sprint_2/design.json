@@ -1,0 +1,45 @@
+{
+  "architecture_description": "The system architecture is modular, leveraging object-oriented principles to separate concerns. The core components include dedicated classes for reading Excel files (ExcelReader), merging multiple files (ExcelMerger), and handling null values (NullHandler). The MainApp class manages the user interface, event handling, and data display. The application uses PySimpleGUI for the UI, pandas for data manipulation, and supporting libraries like openpyxl and xlrd for format compatibility. Data flows from file selection through reading and processing, then to the display area, with user interactions triggering events that update the application state and UI dynamically. This design ensures maintainability, scalability, and a responsive, user-friendly interface focused on data display and UI improvements such as scrollable views and clear status updates.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(file_path)",
+        "get_sheet_names()",
+        "get_data(sheet_name=None)"
+      ]
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(file_list)",
+        "save_merged_file(output_path)"
+      ]
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(dataframe, replacement='N/A')",
+        "skip_nulls(dataframe)"
+      ]
+    },
+    "MainApp": {
+      "methods": [
+        "setup_ui()",
+        "bind_events()",
+        "load_files()",
+        "display_data(dataframe)",
+        "handle_preview()",
+        "handle_merge()",
+        "update_status(message)"
+      ]
+    }
+  },
+  "data_flow": "User initiates file selection via the UI, triggering MainApp to invoke ExcelReader.read_file for each selected file. The data is loaded into pandas DataFrames, which are then processed for null handling via NullHandler if needed. For merging, ExcelMerger combines multiple DataFrames into a single DataFrame. The processed data is passed to the display component in MainApp, which updates the scrollable table view. User actions like preview or merge invoke corresponding methods, updating the UI and status bar accordingly. Data flows seamlessly between reading, processing, and display modules, ensuring real-time responsiveness and clarity.",
+  "library_dependencies": [
+    "PySimpleGUI",
+    "pandas",
+    "openpyxl",
+    "xlrd"
+  ],
+  "main_loop": "The main application loop waits for user events such as button clicks. When 'Select Files' is clicked, it opens a file dialog and loads selected files via ExcelReader. 'Preview' triggers data display of the selected file, updating the scrollable table. 'Merge Files' combines selected files using ExcelMerger and displays the merged data. The 'Handle Null Values' checkbox toggles null handling options, which are applied during data processing. Status updates are shown in the status bar to inform the user of current operations. The loop continues until the application is closed, maintaining responsiveness and real-time updates.",
+  "state_management": "Application state is maintained within the MainApp class, including current file list, loaded DataFrames, merge status, null handling options, and the currently displayed data. State variables are updated upon user actions, ensuring consistency across UI components. Event handlers modify these states and trigger UI refreshes, enabling smooth interaction and data integrity throughout the session.",
+  "requirements_mapping": "The architecture directly supports core PRD requirements: reading and displaying Excel files (ExcelReader), providing a user-friendly UI with file selection and data preview (MainApp with PySimpleGUI components), handling null values with options (NullHandler), and merging multiple files (ExcelMerger). The scrollable data display enhances data inspection, fulfilling the P0 priority for data preview and display. UI improvements like scrollbars and status updates improve usability, aligning with product goals of simplicity and powerful data processing. Support for both .xlsx and .xls formats is managed via openpyxl and xlrd libraries, ensuring seamless format handling."
+}

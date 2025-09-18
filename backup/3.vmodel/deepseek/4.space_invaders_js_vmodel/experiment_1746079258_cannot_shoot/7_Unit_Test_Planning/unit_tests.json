@@ -1,0 +1,412 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Player ship moves left within boundaries",
+      "component": "PlayerShipController",
+      "steps": [
+        "Set player position to right boundary",
+        "Simulate left movement input",
+        "Update player position",
+        "Verify position is within boundaries"
+      ],
+      "expected_result": "Player ship moves left without exceeding left boundary"
+    },
+    {
+      "id": "TC-002",
+      "description": "Player ship moves right within boundaries",
+      "component": "PlayerShipController",
+      "steps": [
+        "Set player position to left boundary",
+        "Simulate right movement input",
+        "Update player position",
+        "Verify position is within boundaries"
+      ],
+      "expected_result": "Player ship moves right without exceeding right boundary"
+    },
+    {
+      "id": "TC-003",
+      "description": "Player ship cannot move beyond left boundary",
+      "component": "PlayerShipController",
+      "steps": [
+        "Set player position to left boundary",
+        "Simulate left movement input",
+        "Update player position",
+        "Verify position remains at boundary"
+      ],
+      "expected_result": "Player ship position remains at left boundary"
+    },
+    {
+      "id": "TC-004",
+      "description": "Player ship cannot move beyond right boundary",
+      "component": "PlayerShipController",
+      "steps": [
+        "Set player position to right boundary",
+        "Simulate right movement input",
+        "Update player position",
+        "Verify position remains at boundary"
+      ],
+      "expected_result": "Player ship position remains at right boundary"
+    },
+    {
+      "id": "TC-005",
+      "description": "Player ship shooting cooldown enforcement",
+      "component": "PlayerShipController",
+      "steps": [
+        "Trigger shoot command",
+        "Verify bullet creation",
+        "Immediately trigger shoot command again",
+        "Verify no new bullet created"
+      ],
+      "expected_result": "Second shoot command is ignored due to cooldown"
+    },
+    {
+      "id": "TC-006",
+      "description": "Alien fleet moves horizontally",
+      "component": "AlienFleetManager",
+      "steps": [
+        "Record initial fleet position",
+        "Update fleet position",
+        "Verify new position reflects horizontal movement"
+      ],
+      "expected_result": "Fleet position changes horizontally according to speed and direction"
+    },
+    {
+      "id": "TC-007",
+      "description": "Alien fleet reverses direction and steps down at right edge",
+      "component": "AlienFleetManager",
+      "steps": [
+        "Position fleet near right edge",
+        "Update fleet position until edge collision",
+        "Verify direction reversal and downward movement"
+      ],
+      "expected_result": "Fleet changes direction and moves down when reaching right edge"
+    },
+    {
+      "id": "TC-008",
+      "description": "Alien fleet reverses direction and steps down at left edge",
+      "component": "AlienFleetManager",
+      "steps": [
+        "Position fleet near left edge",
+        "Update fleet position until edge collision",
+        "Verify direction reversal and downward movement"
+      ],
+      "expected_result": "Fleet changes direction and moves down when reaching left edge"
+    },
+    {
+      "id": "TC-009",
+      "description": "Alien shooting frequency",
+      "component": "AlienFleetManager",
+      "steps": [
+        "Run multiple update cycles",
+        "Count number of bullets created",
+        "Verify frequency matches expected probability"
+      ],
+      "expected_result": "Bullet creation frequency matches configured probability"
+    },
+    {
+      "id": "TC-010",
+      "description": "Player bullet creation",
+      "component": "BulletManager",
+      "steps": [
+        "Request player bullet creation",
+        "Verify bullet properties (position, speed, type)"
+      ],
+      "expected_result": "Bullet is created with correct properties at player ship position"
+    },
+    {
+      "id": "TC-011",
+      "description": "Alien bullet creation",
+      "component": "BulletManager",
+      "steps": [
+        "Request alien bullet creation",
+        "Verify bullet properties (position, speed, type)"
+      ],
+      "expected_result": "Bullet is created with correct properties at alien position"
+    },
+    {
+      "id": "TC-012",
+      "description": "Bullet movement - player bullet",
+      "component": "BulletManager",
+      "steps": [
+        "Create player bullet",
+        "Update bullet position",
+        "Verify position changes according to speed"
+      ],
+      "expected_result": "Player bullet moves upward at correct speed"
+    },
+    {
+      "id": "TC-013",
+      "description": "Bullet movement - alien bullet",
+      "component": "BulletManager",
+      "steps": [
+        "Create alien bullet",
+        "Update bullet position",
+        "Verify position changes according to speed"
+      ],
+      "expected_result": "Alien bullet moves downward at correct speed"
+    },
+    {
+      "id": "TC-014",
+      "description": "Bullet cleanup when off-screen",
+      "component": "BulletManager",
+      "steps": [
+        "Create bullet",
+        "Move bullet off-screen",
+        "Verify bullet is removed from active list"
+      ],
+      "expected_result": "Off-screen bullets are automatically removed"
+    },
+    {
+      "id": "TC-015",
+      "description": "Player bullet collides with alien",
+      "component": "CollisionDetectionSystem",
+      "steps": [
+        "Position player bullet overlapping alien",
+        "Check collisions",
+        "Verify collision detected and correct objects identified"
+      ],
+      "expected_result": "Collision between player bullet and alien is detected"
+    },
+    {
+      "id": "TC-016",
+      "description": "Alien bullet collides with player",
+      "component": "CollisionDetectionSystem",
+      "steps": [
+        "Position alien bullet overlapping player ship",
+        "Check collisions",
+        "Verify collision detected and correct objects identified"
+      ],
+      "expected_result": "Collision between alien bullet and player is detected"
+    },
+    {
+      "id": "TC-017",
+      "description": "No collision when objects not overlapping",
+      "component": "CollisionDetectionSystem",
+      "steps": [
+        "Position objects not overlapping",
+        "Check collisions",
+        "Verify no collision detected"
+      ],
+      "expected_result": "No false positive collision detection"
+    },
+    {
+      "id": "TC-018",
+      "description": "Score increases when alien is hit",
+      "component": "ScoreTracker",
+      "steps": [
+        "Record initial score",
+        "Simulate alien hit (type small)",
+        "Verify score increases by correct amount"
+      ],
+      "expected_result": "Score increases by points value of alien type"
+    },
+    {
+      "id": "TC-019",
+      "description": "Life decreases when player is hit",
+      "component": "ScoreTracker",
+      "steps": [
+        "Record initial lives count",
+        "Simulate player hit",
+        "Verify lives count decreases by 1"
+      ],
+      "expected_result": "Lives count decreases by 1 after hit"
+    },
+    {
+      "id": "TC-020",
+      "description": "Game over when lives reach zero",
+      "component": "ScoreTracker",
+      "steps": [
+        "Set lives count to 1",
+        "Simulate player hit",
+        "Verify game over state is triggered"
+      ],
+      "expected_result": "Game transitions to GAME_OVER state when lives reach zero"
+    },
+    {
+      "id": "TC-021",
+      "description": "Level progression when all aliens destroyed",
+      "component": "LevelManager",
+      "steps": [
+        "Set up level with one remaining alien",
+        "Simulate destruction of last alien",
+        "Verify level transition state is triggered"
+      ],
+      "expected_result": "Game transitions to LEVEL_TRANSITION state when last alien is destroyed"
+    },
+    {
+      "id": "TC-022",
+      "description": "Difficulty increases on level progression",
+      "component": "LevelManager",
+      "steps": [
+        "Record initial difficulty parameters",
+        "Simulate level completion",
+        "Verify difficulty parameters are increased"
+      ],
+      "expected_result": "Alien speed and shooting frequency increase for next level"
+    },
+    {
+      "id": "TC-023",
+      "description": "Game state transition from START to PLAY",
+      "component": "GameStateController",
+      "steps": [
+        "Initialize game in START state",
+        "Trigger start game command",
+        "Verify transition to PLAY state"
+      ],
+      "expected_result": "Game state changes from START to PLAY"
+    },
+    {
+      "id": "TC-024",
+      "description": "Game state pause toggle",
+      "component": "GameStateController",
+      "steps": [
+        "Set game to PLAY state",
+        "Trigger pause command",
+        "Verify transition to PAUSE state",
+        "Trigger pause command again",
+        "Verify return to PLAY state"
+      ],
+      "expected_result": "Pause command toggles between PLAY and PAUSE states"
+    }
+  ],
+  "component_coverage": {
+    "GameStateController": [
+      "TC-023",
+      "TC-024"
+    ],
+    "PlayerShipController": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-004",
+      "TC-005"
+    ],
+    "AlienFleetManager": [
+      "TC-006",
+      "TC-007",
+      "TC-008",
+      "TC-009"
+    ],
+    "BulletManager": [
+      "TC-010",
+      "TC-011",
+      "TC-012",
+      "TC-013",
+      "TC-014"
+    ],
+    "CollisionDetectionSystem": [
+      "TC-015",
+      "TC-016",
+      "TC-017"
+    ],
+    "ScoreTracker": [
+      "TC-018",
+      "TC-019",
+      "TC-020"
+    ],
+    "LevelManager": [
+      "TC-021",
+      "TC-022"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "coverage": "All component methods are exercised by at least one test case",
+    "boundary": "All boundary conditions are tested and handled correctly",
+    "error_handling": "Component behaves as expected with invalid inputs or edge cases",
+    "performance": "Critical functions (collision detection, position updates) meet performance requirements"
+  },
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": "Unit testing framework (e.g., JUnit, pytest)",
+    "dependencies": "Mock objects for rendering and input systems",
+    "initial_state": "Fresh game initialization for each test case",
+    "isolation": "Tests run in isolation with no shared state"
+  },
+  "test_data": {
+    "player_positions": [
+      {
+        "x": 0,
+        "y": 500
+      },
+      {
+        "x": 736,
+        "y": 500
+      },
+      {
+        "x": 368,
+        "y": 500
+      }
+    ],
+    "alien_formations": [
+      {
+        "rows": 5,
+        "columns": 11,
+        "spacing": {
+          "x": 60,
+          "y": 50
+        }
+      },
+      {
+        "rows": 1,
+        "columns": 1,
+        "spacing": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "bullet_properties": {
+      "player": {
+        "speed": -500,
+        "size": {
+          "width": 3,
+          "height": 15
+        }
+      },
+      "alien": {
+        "speed": 300,
+        "size": {
+          "width": 3,
+          "height": 15
+        }
+      }
+    },
+    "collision_scenarios": [
+      {
+        "type": "player_bullet->alien",
+        "positions": {
+          "bullet": {
+            "x": 100,
+            "y": 100
+          },
+          "alien": {
+            "x": 95,
+            "y": 95
+          }
+        }
+      },
+      {
+        "type": "alien_bullet->player",
+        "positions": {
+          "bullet": {
+            "x": 400,
+            "y": 490
+          },
+          "player": {
+            "x": 395,
+            "y": 485
+          }
+        }
+      }
+    ],
+    "score_values": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  }
+}

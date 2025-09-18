@@ -1,0 +1,53 @@
+{
+  "architecture_description": "The architecture follows a Model-View-Controller pattern with PySimpleGUI handling the UI (View), pandas managing Excel operations (Model), and MainApp coordinating interactions (Controller). The system prioritizes file reading capabilities with ExcelReader as the core component, using pandas' read_excel() with engine selection based on file extension (.xlsx via openpyxl, .xls via xlrd).",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": {
+        "read_file(file_path)": "Loads Excel file into DataFrame using pandas, detects file format",
+        "get_sheet_names()": "Returns list of worksheet names",
+        "get_data(sheet_name)": "Returns DataFrame content for specified sheet"
+      }
+    },
+    "MainApp": {
+      "methods": {
+        "setup_ui()": "Creates PySimpleGUI window with file input controls and table element",
+        "handle_file_selection()": "Manages file picker dialog and stores valid paths",
+        "display_preview(data)": "Populates table element with DataFrame contents"
+      }
+    }
+  },
+  "data_flow": "1. User selects files via UI buttons -> 2. MainApp validates file types -> 3. ExcelReader processes first sheet by default -> 4. Data stored in application state -> 5. Table element updates with DataFrame values -> 6. Scroll bars auto-adjust based on row/column count",
+  "library_dependencies": {
+    "PySimpleGUI": "Handles GUI components and event loop",
+    "pandas": "Data processing with DataFrame storage",
+    "openpyxl": ".xlsx file parsing",
+    "xlrd": ".xls legacy format support"
+  },
+  "main_loop": {
+    "structure": [
+      "Initialize MainApp and create window",
+      "While True:",
+      "  Read event and values from window",
+      "  If event == 'Browse': Call handle_file_selection()",
+      "  If event == 'Preview': Fetch data via ExcelReader.get_data() and update table",
+      "  Update status bar with file count/errors",
+      "Exit on window close"
+    ]
+  },
+  "state_management": {
+    "files": "List of selected file paths with validation status",
+    "current_data": "Active DataFrame shown in preview",
+    "sheet_map": "Dictionary tracking sheets per file",
+    "state_flags": {
+      "valid_files_exist": "Boolean for button enablement",
+      "last_error": "Stores parsing issues for status display"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Read and display Excel files": "ExcelReader class with pandas integration",
+      "Basic UI with file selection": "MainApp.setup_ui() with browse/remove buttons",
+      "Preview functionality": "display_preview() method updating table element"
+    }
+  }
+}

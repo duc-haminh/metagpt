@@ -1,0 +1,555 @@
+{
+  "component_specs": {
+    "UI_Controller": {
+      "Header": {
+        "description": "Displays application title and summary statistics",
+        "functions": {
+          "updateSummary": {
+            "description": "Updates the header with current total spending and period",
+            "parameters": {
+              "total": "Number - current total expenses",
+              "period": "String - current time period being displayed"
+            }
+          }
+        },
+        "styles": {
+          "responsive": "Collapses to icon+total on mobile, expands to full summary on desktop"
+        }
+      },
+      "Add_Expense_Form": {
+        "description": "Handles new expense input and validation",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "number",
+            "validation": "Required, positive number with 2 decimal places"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "validation": "Must be in predefined categories list"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "validation": "Required, not in future"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "validation": "Optional, max 100 characters"
+          }
+        ],
+        "functions": {
+          "validateForm": {
+            "description": "Validates all form fields before submission",
+            "returns": "Boolean - true if all validations pass"
+          },
+          "resetForm": {
+            "description": "Clears form fields after successful submission"
+          }
+        },
+        "events": {
+          "submit": "Calls UI_Controller.handleAddExpense()"
+        }
+      },
+      "Expense_Table": {
+        "description": "Displays and manages the list of expenses",
+        "columns": [
+          {
+            "name": "date",
+            "sortable": true,
+            "format": "YYYY-MM-DD"
+          },
+          {
+            "name": "category",
+            "sortable": true
+          },
+          {
+            "name": "description",
+            "sortable": false
+          },
+          {
+            "name": "amount",
+            "sortable": true,
+            "format": "currency"
+          },
+          {
+            "name": "actions",
+            "sortable": false
+          }
+        ],
+        "functions": {
+          "renderRows": {
+            "description": "Generates table rows from expense data",
+            "parameters": {
+              "expenses": "Array - list of expense objects"
+            }
+          },
+          "sortByColumn": {
+            "description": "Handles column header clicks for sorting",
+            "parameters": {
+              "column": "String - column name to sort by",
+              "direction": "String - 'asc' or 'desc'"
+            }
+          }
+        },
+        "events": {
+          "editClick": "Triggers edit modal for expense",
+          "deleteClick": "Triggers delete confirmation"
+        },
+        "styles": {
+          "responsive": "Horizontal scroll on mobile, hides description column on small screens"
+        }
+      },
+      "Statistics_Section": {
+        "description": "Visualizes expense breakdown and trends",
+        "charts": [
+          {
+            "type": "pie",
+            "data": "Category breakdown",
+            "responsive": "Full width on mobile, half width on desktop"
+          },
+          {
+            "type": "bar",
+            "data": "Monthly totals",
+            "responsive": "Full width on mobile, half width on desktop"
+          }
+        ],
+        "time_periods": [
+          "week",
+          "month",
+          "year",
+          "all"
+        ],
+        "functions": {
+          "renderCharts": {
+            "description": "Updates charts with current statistics data",
+            "parameters": {
+              "stats": "Object - statistics data from ExpenseTracker"
+            }
+          }
+        }
+      },
+      "Modals": {
+        "description": "Manages all modal dialogs in the application",
+        "types": [
+          {
+            "name": "edit",
+            "fields": "Same as Add Expense Form plus ID field",
+            "buttons": [
+              "Save",
+              "Cancel"
+            ]
+          },
+          {
+            "name": "delete",
+            "content": "Confirmation message with expense details",
+            "buttons": [
+              "Delete",
+              "Cancel"
+            ]
+          }
+        ],
+        "functions": {
+          "showModal": {
+            "description": "Displays specified modal with given data",
+            "parameters": {
+              "type": "String - modal type",
+              "data": "Object - data to populate modal"
+            }
+          },
+          "hideModal": {
+            "description": "Hides currently visible modal"
+          }
+        }
+      }
+    },
+    "ExpenseTracker": {
+      "Data_Model": {
+        "description": "Manages the in-memory expense data and categories",
+        "data_structures": {
+          "expenses": "Array of Expense objects (see data_structures section)",
+          "categories": "Array of predefined category strings"
+        },
+        "functions": {
+          "add": {
+            "description": "Adds new expense to the model",
+            "parameters": {
+              "expense": "Expense object"
+            },
+            "returns": "Boolean - success status"
+          },
+          "update": {
+            "description": "Updates existing expense",
+            "parameters": {
+              "id": "String - expense ID",
+              "newData": "Object - fields to update"
+            },
+            "returns": "Boolean - success status"
+          },
+          "remove": {
+            "description": "Removes expense by ID",
+            "parameters": {
+              "id": "String - expense ID"
+            },
+            "returns": "Boolean - success status"
+          },
+          "getAll": {
+            "description": "Returns all expenses",
+            "returns": "Array of Expense objects"
+          },
+          "getById": {
+            "description": "Finds expense by ID",
+            "parameters": {
+              "id": "String - expense ID"
+            },
+            "returns": "Expense object or null"
+          }
+        }
+      },
+      "Statistics_Engine": {
+        "description": "Calculates various statistics from expense data",
+        "functions": {
+          "calculateTotals": {
+            "description": "Computes overall and category-specific totals",
+            "parameters": {
+              "expenses": "Array - expense data",
+              "period": "String - time period filter"
+            },
+            "returns": "Object with total, byCategory, etc."
+          },
+          "calculateTrends": {
+            "description": "Computes time-based spending trends",
+            "parameters": {
+              "expenses": "Array - expense data",
+              "granularity": "String - 'weekly', 'monthly', etc."
+            },
+            "returns": "Array of period totals"
+          }
+        }
+      }
+    },
+    "StorageService": {
+      "description": "Handles persistence of expense data to localStorage",
+      "configuration": {
+        "storage_key": "expense_tracker_data",
+        "backup_interval": "300000 (5 minutes)"
+      },
+      "functions": {
+        "save": {
+          "description": "Saves all expenses to localStorage",
+          "parameters": {
+            "expenses": "Array - expense data to save"
+          },
+          "returns": "Boolean - success status"
+        },
+        "load": {
+          "description": "Loads expenses from localStorage",
+          "returns": "Array - loaded expense data or empty array"
+        },
+        "backup": {
+          "description": "Creates timestamped backup in localStorage",
+          "parameters": {
+            "expenses": "Array - expense data to backup"
+          }
+        }
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "add_expense": {
+      "steps": [
+        "1. Validate input fields (amount > 0, valid category, etc.)",
+        "2. Generate unique ID using UUID v4 or timestamp+random suffix",
+        "3. Create new Expense object with:",
+        "   - id: generated ID",
+        "   - amount: rounded to 2 decimal places",
+        "   - category: validated against categories list",
+        "   - date: formatted as ISO string",
+        "   - description: trimmed string",
+        "   - createdAt: current timestamp",
+        "4. Add to expenses array in Data Model",
+        "5. Sort array by date (newest first)",
+        "6. Persist to storage via StorageService.save()",
+        "7. Return success/failure status"
+      ],
+      "error_handling": {
+        "validation_failure": "Return false with validation errors",
+        "storage_failure": "Keep in memory, return false with storage error"
+      }
+    },
+    "edit_expense": {
+      "steps": [
+        "1. Find expense by ID in Data Model",
+        "2. Validate new data fields",
+        "3. Create updated expense object merging old and new data",
+        "4. Replace in expenses array",
+        "5. Persist to storage",
+        "6. Return success/failure status"
+      ]
+    },
+    "delete_expense": {
+      "steps": [
+        "1. Find expense by ID in Data Model",
+        "2. Remove from expenses array",
+        "3. Persist updated array to storage",
+        "4. Return success/failure status"
+      ]
+    },
+    "calculate_statistics": {
+      "steps": [
+        "1. Filter expenses by selected time period (if not 'all')",
+        "2. Calculate overall total (sum of amounts)",
+        "3. Group by category:",
+        "   - Initialize empty object with all categories set to 0",
+        "   - Iterate through expenses, summing amounts by category",
+        "4. Calculate percentages:",
+        "   - For each category: (categoryTotal / overallTotal) * 100",
+        "5. Calculate monthly trends:",
+        "   - Group expenses by month",
+        "   - Sum amounts for each month",
+        "   - Sort chronologically",
+        "6. Return object with:",
+        "   - total",
+        "   - byCategory (array of {category, amount, percentage})",
+        "   - monthlyTrends (array of {month, total})"
+      ]
+    },
+    "persist_data": {
+      "steps": [
+        "1. Stringify expenses array to JSON",
+        "2. Try localStorage.setItem() with storage_key",
+        "3. If successful:",
+        "   - Create timestamped backup",
+        "   - Return true",
+        "4. If failed:",
+        "   - Log error to console",
+        "   - Return false"
+      ]
+    },
+    "load_data": {
+      "steps": [
+        "1. Try localStorage.getItem() with storage_key",
+        "2. If data exists:",
+        "   - Parse JSON",
+        "   - Validate schema",
+        "   - Return parsed data",
+        "3. If no data or invalid:",
+        "   - Return empty array"
+      ]
+    }
+  },
+  "data_structures": {
+    "Expense": {
+      "id": {
+        "type": "string",
+        "format": "UUID v4",
+        "description": "Unique identifier"
+      },
+      "amount": {
+        "type": "number",
+        "precision": 2,
+        "description": "Positive number representing expense amount"
+      },
+      "category": {
+        "type": "string",
+        "description": "One of predefined categories",
+        "examples": [
+          "Food",
+          "Transport",
+          "Entertainment"
+        ]
+      },
+      "date": {
+        "type": "string",
+        "format": "ISO 8601 (YYYY-MM-DD)",
+        "description": "Date when expense occurred"
+      },
+      "description": {
+        "type": "string",
+        "max_length": 100,
+        "description": "Optional note about the expense"
+      },
+      "createdAt": {
+        "type": "number",
+        "description": "Timestamp when record was created"
+      }
+    },
+    "Category": {
+      "type": "string",
+      "predefined_values": [
+        "Housing",
+        "Utilities",
+        "Food",
+        "Transportation",
+        "Healthcare",
+        "Insurance",
+        "Entertainment",
+        "Education",
+        "Personal",
+        "Other"
+      ],
+      "custom_allowed": true,
+      "max_custom": 5
+    },
+    "Statistics": {
+      "total": {
+        "type": "number",
+        "description": "Sum of all expenses in period"
+      },
+      "byCategory": [
+        {
+          "category": "string",
+          "amount": "number",
+          "percentage": "number"
+        }
+      ],
+      "monthlyTrends": [
+        {
+          "month": "string (YYYY-MM)",
+          "total": "number"
+        }
+      ],
+      "averageDaily": {
+        "type": "number",
+        "description": "Mean daily spending in period"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "UI_Controller": {
+      "init": {
+        "description": "Initializes the application",
+        "steps": [
+          "1. Bind all event handlers",
+          "2. Load initial data from ExpenseTracker",
+          "3. Render initial UI state",
+          "4. Set up periodic statistics refresh"
+        ]
+      },
+      "handleAddExpense": {
+        "description": "Handles form submission for new expenses",
+        "parameters": {
+          "formData": "Object - raw form data"
+        },
+        "steps": [
+          "1. Validate form data",
+          "2. Call ExpenseTracker.addExpense()",
+          "3. On success: reset form, refresh UI",
+          "4. On failure: show validation errors"
+        ]
+      },
+      "handleEditExpense": {
+        "description": "Manages expense edit flow",
+        "parameters": {
+          "id": "String - expense ID",
+          "newData": "Object - updated fields"
+        },
+        "steps": [
+          "1. Validate new data",
+          "2. Call ExpenseTracker.editExpense()",
+          "3. On success: hide modal, refresh UI",
+          "4. On failure: show error in modal"
+        ]
+      },
+      "handleDeleteExpense": {
+        "description": "Manages expense deletion flow",
+        "parameters": {
+          "id": "String - expense ID"
+        },
+        "steps": [
+          "1. Call ExpenseTracker.deleteExpense()",
+          "2. On success: hide modal, refresh UI",
+          "3. On failure: show error message"
+        ]
+      },
+      "refreshUI": {
+        "description": "Updates all UI components with current data",
+        "steps": [
+          "1. Fetch current expenses from ExpenseTracker",
+          "2. Update Expense Table",
+          "3. Fetch and update statistics",
+          "4. Update header summary"
+        ]
+      }
+    },
+    "ExpenseTracker": {
+      "addExpense": {
+        "description": "Public interface for adding new expenses",
+        "parameters": {
+          "expenseData": {
+            "amount": "number",
+            "category": "string",
+            "date": "string",
+            "description": "string (optional)"
+          }
+        },
+        "returns": {
+          "success": "boolean",
+          "errors": "array (if validation failed)"
+        }
+      },
+      "editExpense": {
+        "description": "Public interface for editing expenses",
+        "parameters": {
+          "id": "string",
+          "newData": {
+            "amount": "number (optional)",
+            "category": "string (optional)",
+            "date": "string (optional)",
+            "description": "string (optional)"
+          }
+        },
+        "returns": {
+          "success": "boolean",
+          "errors": "array (if validation failed)"
+        }
+      },
+      "deleteExpense": {
+        "description": "Public interface for deleting expenses",
+        "parameters": {
+          "id": "string"
+        },
+        "returns": {
+          "success": "boolean",
+          "error": "string (if failed)"
+        }
+      },
+      "getExpenses": {
+        "description": "Returns current expenses array",
+        "parameters": {
+          "sortBy": "string (optional column name)",
+          "sortDirection": "string (optional 'asc' or 'desc')"
+        },
+        "returns": "array of Expense objects"
+      },
+      "getStatistics": {
+        "description": "Calculates and returns statistics",
+        "parameters": {
+          "period": "string (optional time period filter)"
+        },
+        "returns": "Statistics object"
+      }
+    },
+    "StorageService": {
+      "saveExpenses": {
+        "description": "Persists expenses to localStorage",
+        "parameters": {
+          "expenses": "array of Expense objects"
+        },
+        "returns": {
+          "success": "boolean",
+          "error": "string (if failed)"
+        }
+      },
+      "loadExpenses": {
+        "description": "Loads expenses from localStorage",
+        "returns": {
+          "data": "array of Expense objects",
+          "fromBackup": "boolean (true if loaded from backup)"
+        }
+      }
+    }
+  }
+}

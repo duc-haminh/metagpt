@@ -1,0 +1,55 @@
+{
+  "architecture_description": "Client-side MVC architecture with Canvas rendering. Core components: GameEngine (controller), CanvasRenderer (view), GameState (model). Separate modules for snake mechanics, food management, collision detection, and UI components. Event-driven input handling with state transitions managed through a finite state machine. Performance optimized through requestAnimationFrame and delta-time calculations.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +gameLoop()\n        +handleStateTransition()\n        +updateDifficulty()\n        -currentState\n        -frameInterval\n    }\n    class Snake {\n        +bodySegments[]\n        +currentDirection\n        +grow()\n        +move()\n        +changeDirection()\n    }\n    class Food {\n        +position\n        +spawn()\n        +checkConsumption()\n    }\n    class CollisionSystem {\n        +checkWallCollision()\n        +checkSelfCollision()\n        +checkFoodCollision()\n    }\n    class InputHandler {\n        +keyMap{}\n        +touchStartPosition\n        +handleKeyboard()\n        +handleTouch()\n    }\n    class UIManager {\n        +updateScoreDisplay()\n        +togglePauseButton()\n        +showGameOver()\n        +handleResponsiveLayout()\n    }\n    class HighScoreManager {\n        +loadHighScore()\n        +saveHighScore()\n    }\n    GameEngine --> Snake\n    GameEngine --> Food\n    GameEngine --> CollisionSystem\n    GameEngine --> InputHandler\n    GameEngine --> UIManager\n    UIManager --> HighScoreManager",
+  "data_flow": "1. User input (keyboard/touch) \u2192 InputHandler \u2192 GameEngine\n2. GameEngine updates Snake position and Food status\n3. CollisionSystem receives updated positions \u2192 returns collision status\n4. GameEngine processes collisions \u2192 updates GameState\n5. ScoreManager updates values \u2192 UIManager refreshes display\n6. Renderer receives GameState \u2192 draws canvas elements\n7. State changes trigger UI overlay updates\n8. HighScoreManager persists data to localStorage on game over",
+  "ui_design": {
+    "canvas": "400x400px grid (20x20 cells) with dynamic scaling. Renders snake body segments as neon-green squares, food as flashing red circle. Grid lines visible at low opacity.",
+    "score_panel": {
+      "current_score": "Top-left numeric display updates instantly on food consumption",
+      "high_score": "Top-right display shows persisted value from localStorage"
+    },
+    "control_buttons": {
+      "start_pause": "Center-aligned toggle button. Start \u2192 Running, Pause \u2192 Suspended state",
+      "restart": "Appears in game over overlay with click animation"
+    },
+    "mobile_controls": "Semi-transparent directional pad (bottom overlay). TouchStart events trigger direction changes with swipe threshold detection",
+    "game_over_overlay": "Centered modal with score summary and restart button. Dark semi-transparent background with blur effect"
+  },
+  "state_management": {
+    "states": {
+      "INITIALIZED": "Start screen visible, snake stationary",
+      "RUNNING": "Game loop active, input enabled",
+      "PAUSED": "Game loop suspended, pause overlay visible",
+      "GAME_OVER": "Movement stopped, game over overlay shown"
+    },
+    "transitions": {
+      "START_GAME": "INITIALIZED \u2192 RUNNING",
+      "PAUSE_TOGGLE": "RUNNING \u2194 PAUSED",
+      "COLLISION_DETECTED": "RUNNING \u2192 GAME_OVER",
+      "RESTART": "GAME_OVER \u2192 INITIALIZED"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Snake movement": "Snake class move() + InputHandler direction mapping",
+      "Food spawning": "Food.spawn() uses collision-free random positioning",
+      "Collision system": "CollisionSystem methods with grid boundary checks",
+      "Score logic": "GameEngine increments score on food consumption event",
+      "Game loop": "requestAnimationFrame with delta-time compensation"
+    },
+    "P1": {
+      "Score UI": "UIManager.updateScoreDisplay() with CSS animations",
+      "Game states": "State machine in GameEngine.handleStateTransition()",
+      "Responsive canvas": "UIManager.handleResponsiveLayout() with viewport queries",
+      "Touch controls": "InputHandler.handleTouch() with swipe direction calculation",
+      "High scores": "HighScoreManager with localStorage integration"
+    },
+    "P2": {
+      "Progressive difficulty": "GameEngine.updateDifficulty() modifies frameInterval",
+      "Visual effects": "CanvasRenderer.drawFood() with scaling animation",
+      "Audio system": "SoundManager class (not shown) with event listeners",
+      "Control settings": "InputHandler.keyMap configuration storage",
+      "Pause hotkey": "InputHandler detects Escape key press"
+    }
+  }
+}

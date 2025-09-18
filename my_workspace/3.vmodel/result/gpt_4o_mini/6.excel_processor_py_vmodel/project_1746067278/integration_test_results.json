@@ -1,0 +1,75 @@
+{
+  "Integration_Scenarios": [
+    {
+      "Scenario": "File Reader and Data Processor Integration",
+      "Description": "Tested reading Excel files and processing them with the Null Processor.",
+      "Result": "Passed"
+    },
+    {
+      "Scenario": "GUI and Backend Integration",
+      "Description": "Tested GUI interactions with the File Reader and Data Merger.",
+      "Result": "Passed"
+    },
+    {
+      "Scenario": "Full Workflow from File Selection to Processing",
+      "Description": "Selected files, previewed data, processed nulls, and merged data.",
+      "Result": "Passed"
+    },
+    {
+      "Scenario": "Error Handling Integration",
+      "Description": "Simulated file errors and checked error messages displayed in the GUI.",
+      "Result": "Passed"
+    },
+    {
+      "Scenario": "Data Flow Between Components",
+      "Description": "Verified data flow from file selection to merging and saving.",
+      "Result": "Passed"
+    }
+  ],
+  "Interface_Results": [
+    {
+      "Interface": "FileReader",
+      "Input": "Valid and invalid file paths",
+      "Output": "DataFrame or error message",
+      "Result": "Passed"
+    },
+    {
+      "Interface": "DataMerger",
+      "Input": "List of DataFrames",
+      "Output": "Merged DataFrame",
+      "Result": "Passed"
+    },
+    {
+      "Interface": "NullProcessor",
+      "Input": "DataFrame and null handling option",
+      "Output": "Processed DataFrame",
+      "Result": "Passed"
+    },
+    {
+      "Interface": "ErrorHandler",
+      "Input": "Error message",
+      "Output": "User notification",
+      "Result": "Passed"
+    }
+  ],
+  "System_Behavior": {
+    "Overall_Result": "The system behaves as expected with all components interacting correctly.",
+    "Performance": "System performs well with small to medium-sized files; large files require further testing.",
+    "User_Friendliness": "User interface is intuitive and easy to navigate."
+  },
+  "Integration_Issues": [],
+  "Recommendations": [
+    {
+      "Suggestion": "Conduct performance testing with larger Excel files to ensure stability."
+    },
+    {
+      "Suggestion": "Enhance error handling to provide more detailed feedback for different error types."
+    },
+    {
+      "Suggestion": "Consider adding more null handling options based on user feedback."
+    },
+    {
+      "Suggestion": "Implement unit tests for individual components to ensure reliability."
+    }
+  ]
+}

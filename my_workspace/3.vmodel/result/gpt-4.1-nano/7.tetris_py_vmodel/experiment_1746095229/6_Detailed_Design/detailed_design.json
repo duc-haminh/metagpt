@@ -1,0 +1,174 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Controls the main game cycle, orchestrating updates, rendering, and timing.",
+      "methods": {
+        "start": "Initializes game state, starts timers, and begins the game loop.",
+        "update": "Performs per-frame updates: processes input, moves pieces, checks collisions, clears lines, updates score and level, and triggers rendering.",
+        "stop": "Terminates timers, halts game updates, and performs cleanup."
+      }
+    },
+    "TetriminoGenerator": {
+      "description": "Generates new Tetrimino pieces based on a random or predefined sequence.",
+      "methods": {
+        "generateNext": "Returns a new Tetrimino object with shape, orientation, and initial position."
+      },
+      "details": {
+        "shapes": [
+          "I",
+          "O",
+          "T",
+          "S",
+          "Z",
+          "J",
+          "L"
+        ],
+        "randomization": "Uniform random selection with optional bag system to prevent streaks."
+      }
+    },
+    "MovementController": {
+      "description": "Handles user and automatic movements of the active Tetrimino.",
+      "methods": {
+        "moveLeft": "Attempts to move the active piece left.",
+        "moveRight": "Attempts to move the active piece right.",
+        "moveDown": "Attempts to move the active piece downward.",
+        "rotate": "Attempts to rotate the active piece clockwise or counter-clockwise.",
+        "hardDrop": "Instantly moves the piece to the lowest valid position.",
+        "hold": "Swaps the current active piece with the hold piece."
+      }
+    },
+    "CollisionDetector": {
+      "description": "Detects collisions between the active piece and the grid or boundaries.",
+      "methods": {
+        "detectCollision": "Checks if the active piece at its current or proposed position overlaps with occupied cells or boundaries.",
+        "resolveCollision": "Handles collision responses, such as locking the piece in place."
+      }
+    },
+    "LineClearer": {
+      "description": "Checks for complete lines, clears them, and updates the game state.",
+      "methods": {
+        "checkAndClearLines": "Scans the grid for full lines, removes them, and shifts above lines downward.",
+        "updateScore": "Calculates score based on lines cleared and updates the total score."
+      }
+    },
+    "ScoreManager": {
+      "description": "Manages scoring logic and display updates.",
+      "methods": {
+        "calculateScore": "Computes score increments based on game events.",
+        "updateDisplay": "Updates the visual score display."
+      }
+    },
+    "LevelManager": {
+      "description": "Tracks game level and adjusts difficulty parameters.",
+      "methods": {
+        "updateLevel": "Increases level based on score or lines cleared.",
+        "adjustSpeed": "Modifies fall speed according to current level."
+      }
+    },
+    "UIRenderer": {
+      "description": "Handles all visual rendering of game components.",
+      "methods": {
+        "drawPlayfield": "Renders the grid with current piece positions.",
+        "drawNextPiece": "Displays the upcoming Tetrimino.",
+        "drawHoldArea": "Displays the held piece.",
+        "drawScoreAndLevel": "Shows current score and level.",
+        "drawGameStates": "Displays pause, game over, or other states."
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "PieceGeneration": {
+      "algorithm": "When generateNext() is called, select a shape randomly from the shape list. Initialize the piece at spawn position (top center). Use a bag system to prevent streaks: shuffle all shapes and draw sequentially."
+    },
+    "MovementAndRotation": {
+      "algorithm": "On user input, propose new position/orientation. Call detectCollision() with proposed state. If no collision, update active piece position/orientation. For rotation, apply rotation matrix or predefined shape states."
+    },
+    "CollisionDetection": {
+      "algorithm": "For each block in the active piece, check if the target cell is outside grid bounds or occupied. Return true if collision detected, false otherwise."
+    },
+    "LineClearing": {
+      "algorithm": "After locking a piece, iterate through each row. If all cells are occupied, mark row for removal. Remove marked rows, shift above rows downward, and increment score accordingly."
+    },
+    "ScoringAndLevelProgression": {
+      "algorithm": "Calculate score based on number of lines cleared simultaneously, applying multipliers for combos. Update total score. If score exceeds threshold, increase level and call adjustSpeed()."
+    },
+    "GameLoop": {
+      "algorithm": "On each tick: process user input, move active piece down based on current speed, detect collision, lock piece if collision occurs, clear lines, spawn new piece, update score/level, render, and check for game over."
+    },
+    "StateTransitions": {
+      "algorithm": "On user command or game event, change game state (e.g., pause, resume, game over). Ensure components respond accordingly, halting or resuming updates and rendering."
+    }
+  },
+  "data_structures": {
+    "Grid": {
+      "type": "2D array",
+      "size": "20 rows x 10 columns",
+      "cells": "Each cell contains null or color/shape identifier"
+    },
+    "Tetrimino": {
+      "shape": "Enum or string identifier",
+      "rotationStates": "Array of 4x4 matrices representing orientations",
+      "position": {
+        "row": "Integer",
+        "col": "Integer"
+      }
+    },
+    "Score": {
+      "total": "Integer",
+      "linesCleared": "Integer",
+      "level": "Integer"
+    },
+    "GameState": {
+      "status": "Enum (Playing, Paused, GameOver)",
+      "activePiece": "Tetrimino object",
+      "nextPiece": "Tetrimino object",
+      "holdPiece": "Tetrimino object or null"
+    }
+  },
+  "detailed_interfaces": {
+    "UserInput": {
+      "description": "Captures keyboard events and maps to game commands.",
+      "methods": {
+        "onKeyPress": "Receives key code, translates to move/rotate/hold commands."
+      }
+    },
+    "Rendering": {
+      "description": "Provides current game state data to UIRenderer for drawing.",
+      "methods": {
+        "getGrid": "Returns current grid array.",
+        "getActivePiece": "Returns current active Tetrimino.",
+        "getNextPiece": "Returns upcoming Tetrimino.",
+        "getHoldPiece": "Returns held Tetrimino.",
+        "getScore": "Returns current score and level.",
+        "getGameState": "Returns current game status."
+      }
+    },
+    "GameStateData": {
+      "description": "Shared data object accessible by components for synchronization.",
+      "properties": {
+        "grid": "2D array of cells",
+        "activePiece": "Tetrimino object",
+        "nextPiece": "Tetrimino object",
+        "holdPiece": "Tetrimino object or null",
+        "score": "Integer",
+        "level": "Integer",
+        "status": "Enum"
+      }
+    },
+    "Timing": {
+      "description": "Provides periodic callbacks for automatic piece fall and game updates.",
+      "methods": {
+        "startTimer": "Begins interval timer based on current fall speed.",
+        "stopTimer": "Stops the timer."
+      }
+    },
+    "ExternalSystem": {
+      "description": "Underlying system interfaces, e.g., Pygame for window management, event polling, and rendering.",
+      "methods": {
+        "initialize": "Sets up display window and event handlers.",
+        "pollEvents": "Captures user input events.",
+        "updateDisplay": "Refreshes the visual output."
+      }
+    }
+  }
+}

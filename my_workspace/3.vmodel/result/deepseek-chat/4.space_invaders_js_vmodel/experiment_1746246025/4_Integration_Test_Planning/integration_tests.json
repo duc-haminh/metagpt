@@ -1,0 +1,215 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Player ship movement and bullet firing integration",
+      "steps": [
+        "Initialize game in play state",
+        "Simulate left arrow key press",
+        "Verify player ship moves left",
+        "Simulate right arrow key press",
+        "Verify player ship moves right",
+        "Simulate spacebar press",
+        "Verify bullet is created at player position",
+        "Verify bullet moves upward"
+      ],
+      "expected_result": "Player responds to input controls correctly and fires bullets as expected"
+    },
+    {
+      "id": "TC2",
+      "description": "Alien fleet movement and bullet firing integration",
+      "steps": [
+        "Initialize game in play state",
+        "Record initial alien positions",
+        "Advance game loop by 10 frames",
+        "Verify aliens have moved according to pattern",
+        "Wait for random shooting interval",
+        "Verify alien bullet is created",
+        "Verify alien bullet moves downward"
+      ],
+      "expected_result": "Alien fleet moves in formation and fires bullets at random intervals"
+    },
+    {
+      "id": "TC3",
+      "description": "Player bullet collision with aliens",
+      "steps": [
+        "Initialize game in play state",
+        "Position player directly below specific alien",
+        "Fire player bullet",
+        "Advance game loop until collision occurs",
+        "Verify alien is removed from game",
+        "Verify score increases by correct amount",
+        "Verify bullet is removed"
+      ],
+      "expected_result": "Collision between player bullet and alien is detected, scoring works correctly"
+    },
+    {
+      "id": "TC4",
+      "description": "Alien bullet collision with player",
+      "steps": [
+        "Initialize game in play state",
+        "Position alien bullet directly above player",
+        "Advance game loop until collision occurs",
+        "Verify player lives decrease by 1",
+        "Verify bullet is removed",
+        "Repeat until 0 lives",
+        "Verify game transitions to game over state"
+      ],
+      "expected_result": "Player damage system works and game over state triggers correctly"
+    },
+    {
+      "id": "TC5",
+      "description": "Bullet collision with bunkers",
+      "steps": [
+        "Initialize game in play state",
+        "Position player bullet near bunker",
+        "Advance game loop until collision occurs",
+        "Verify bunker health decreases",
+        "Verify bullet is removed",
+        "Repeat until bunker is destroyed",
+        "Verify bunker is removed from game"
+      ],
+      "expected_result": "Bunker damage system works as expected"
+    },
+    {
+      "id": "TC6",
+      "description": "UFO spawning and scoring integration",
+      "steps": [
+        "Initialize game in play state",
+        "Advance game until UFO appears",
+        "Verify UFO moves horizontally",
+        "Fire player bullet and hit UFO",
+        "Verify UFO is removed",
+        "Verify score increases by random UFO value"
+      ],
+      "expected_result": "UFO system integrates correctly with scoring and bullet systems"
+    },
+    {
+      "id": "TC7",
+      "description": "Game state transitions",
+      "steps": [
+        "Initialize game in start state",
+        "Click play button",
+        "Verify transition to play state",
+        "Press pause button",
+        "Verify transition to pause state",
+        "Click resume button",
+        "Verify return to play state",
+        "Reduce player lives to 0",
+        "Verify transition to game over state",
+        "Click restart button",
+        "Verify return to start state"
+      ],
+      "expected_result": "All game state transitions work correctly"
+    },
+    {
+      "id": "TC8",
+      "description": "Score persistence across game sessions",
+      "steps": [
+        "Initialize game in start state",
+        "Play game and achieve score",
+        "Trigger game over",
+        "Verify high score updates if applicable",
+        "Restart game",
+        "Verify high score persists"
+      ],
+      "expected_result": "Score manager maintains high score between game sessions"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7"
+    ],
+    "Player": [
+      "TC1",
+      "TC4"
+    ],
+    "Alien": [
+      "TC2",
+      "TC3"
+    ],
+    "Bullet": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "Bunker": [
+      "TC5"
+    ],
+    "UFO": [
+      "TC6"
+    ],
+    "ScoreManager": [
+      "TC3",
+      "TC6",
+      "TC8"
+    ],
+    "StateManager": [
+      "TC7"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without errors",
+      "Components interact as specified in design",
+      "Game state transitions occur correctly",
+      "Collision detection works for all object types",
+      "Scoring system updates correctly for all events"
+    ],
+    "performance": [
+      "Game maintains consistent frame rate during all test cases",
+      "Input response time < 100ms",
+      "State transitions complete within 1 frame"
+    ]
+  },
+  "test_environment": {
+    "hardware": [
+      "Desktop computer with keyboard",
+      "Mobile device with touch screen"
+    ],
+    "software": [
+      "Modern web browser (Chrome, Firefox, Safari)",
+      "Mobile browser (Chrome, Safari)",
+      "Developer tools for debugging"
+    ],
+    "test_tools": [
+      "Automated testing framework (e.g., Jest)",
+      "Input simulation tools",
+      "Performance profiling tools"
+    ]
+  },
+  "test_data": {
+    "player_data": [
+      "Initial position coordinates",
+      "Movement speed values",
+      "Bullet firing cooldown timer"
+    ],
+    "alien_data": [
+      "Formation patterns",
+      "Movement speed values",
+      "Shooting probability values"
+    ],
+    "bullet_data": [
+      "Speed values for player and alien bullets",
+      "Collision detection radii"
+    ],
+    "scoring_data": [
+      "Points for different alien types",
+      "UFO point values",
+      "High score storage format"
+    ],
+    "state_data": [
+      "Valid state transition matrix",
+      "UI element visibility rules per state"
+    ]
+  }
+}

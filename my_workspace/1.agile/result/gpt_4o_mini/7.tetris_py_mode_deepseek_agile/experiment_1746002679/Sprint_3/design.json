@@ -1,0 +1,232 @@
+{
+  "architecture_description": "The architecture of the Tetris Clone is designed around a modular approach, where each component has a specific responsibility. The GameManager oversees the overall game state, including score and level management. The GameBoard handles the grid and current Tetrimino, while the Tetrimino class represents the individual shapes with their properties. This separation allows for clear data flow and easier maintenance of the game logic.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "List of coordinates representing the Tetrimino shape",
+        "color": "Color of the Tetrimino",
+        "position": "Current position on the GameBoard",
+        "rotation": "Current rotation state"
+      }
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array representing the game grid",
+        "width": "Width of the grid",
+        "height": "Height of the grid",
+        "current_piece": "Current Tetrimino being controlled"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current score of the player",
+        "level": "Current level of the game",
+        "game_state": "Current state of the game (menu, playing, paused, game over)",
+        "next_piece": "Next Tetrimino to be spawned"
+      }
+    }
+  },
+  "data_flow": "The GameManager initializes the GameBoard and Tetrimino instances. The GameBoard updates the grid based on the current Tetrimino's position. When a line is cleared, the GameBoard notifies the GameManager, which updates the score accordingly. The GameManager also handles the transition of game states and updates the next Tetrimino.",
+  "pygame_setup": {
+    "window_size": "800x600",
+    "frame_rate": "60",
+    "event_handling_setup": "Pygame event loop to capture user inputs for movement, rotation, and game state changes."
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events for movement and rotation of Tetriminos.",
+      "Check for collisions with the GameBoard boundaries and other Tetriminos.",
+      "Update the position of the current Tetrimino.",
+      "Check for line clearing after each move.",
+      "Update the score based on lines cleared.",
+      "Render the updated game state to the screen."
+    ]
+  },
+  "state_management": {
+    "states": [
+      {
+        "name": "menu",
+        "description": "Initial state where the player can start or exit the game."
+      },
+      {
+        "name": "playing",
+        "description": "Active game state where Tetriminos fall and the player interacts."
+      },
+      {
+        "name": "paused",
+        "description": "State where the game is temporarily halted, allowing the player to resume or exit."
+      },
+      {
+        "name": "game over",
+        "description": "State triggered when Tetriminos stack to the top, displaying final score and options to restart."
+      }
+    ]
+  },
+  "requirements_mapping": {
+    "Basic Tetrimino movement and rotation": "Implemented in the Tetrimino class with event handling in the game loop.",
+    "Collision detection": "Handled in the GameBoard class during the game loop.",
+    "Line clearing and scoring": "Implemented in the GameBoard class, with score updates managed by the GameManager.",
+    "Game states (menu, playing, paused, game over)": "Managed by the GameManager class.",
+    "Next Tetrimino preview": "Handled by the GameManager, displaying the next piece in the UI.",
+    "Visual polish and animations": "To be implemented in the rendering phase of the game loop.",
+    "Sound effects": "To be added during the game state transitions and actions."
+  },
+  "tetrimino_details": {
+    "I": {
+      "shape": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "color": "Cyan"
+    },
+    "O": {
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "Yellow"
+    },
+    "T": {
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Purple"
+    },
+    "S": {
+      "shape": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "Green"
+    },
+    "Z": {
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Red"
+    },
+    "J": {
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Blue"
+    },
+    "L": {
+      "shape": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "color": "Orange"
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "single_line_clear": 100,
+      "double_line_clear": 300,
+      "triple_line_clear": 500,
+      "tetris_clear": 800
+    },
+    "description": "Score increases based on the number of lines cleared at once. Clearing multiple lines in a single move yields higher scores."
+  }
+}

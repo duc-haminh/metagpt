@@ -1,0 +1,172 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "description": "Verify that all 7 Tetrimino shapes (I, J, L, O, S, T, Z) spawn correctly at game start.",
+      "steps": [
+        "Start a new game.",
+        "Observe the initial spawned piece."
+      ],
+      "expected_result": "A valid Tetrimino shape appears at the top center of the playfield, and all 7 shapes can spawn correctly over multiple game starts."
+    },
+    {
+      "id": "TC002",
+      "description": "Test rotation of each Tetrimino shape in all possible orientations.",
+      "steps": [
+        "Spawn each Tetrimino shape.",
+        "Perform rotation commands (clockwise and counter-clockwise).",
+        "Observe the shape's rotation and position."
+      ],
+      "expected_result": "Each shape rotates correctly without overlapping walls or other pieces, and rotations are limited by collision detection."
+    },
+    {
+      "id": "TC003",
+      "description": "Test moving pieces left and right within the boundaries and against existing blocks.",
+      "steps": [
+        "Spawn a Tetrimino.",
+        "Use left and right controls to move the piece to the edges and around other placed blocks."
+      ],
+      "expected_result": "Pieces move smoothly within the playfield boundaries and do not pass through existing blocks or walls."
+    },
+    {
+      "id": "TC004",
+      "description": "Test dropping a piece faster (hard drop) and soft drop.",
+      "steps": [
+        "Spawn a Tetrimino.",
+        "Use the hard drop key to instantly place the piece at the lowest possible position.",
+        "Use soft drop to accelerate descent temporarily."
+      ],
+      "expected_result": "Piece instantly lands at the lowest valid position during hard drop; soft drop accelerates descent without skipping collision detection."
+    },
+    {
+      "id": "TC005",
+      "description": "Verify collision detection prevents overlapping with walls and existing blocks during movement and rotation.",
+      "steps": [
+        "Place existing blocks near the edges.",
+        "Attempt to move or rotate a new Tetrimino into these areas."
+      ],
+      "expected_result": "Movement or rotation is blocked when collision would occur, preventing overlap."
+    },
+    {
+      "id": "TC006",
+      "description": "Test line clearing when a horizontal line is completely filled.",
+      "steps": [
+        "Arrange blocks to fill a line.",
+        "Drop a Tetrimino to complete the line.",
+        "Observe line clearing."
+      ],
+      "expected_result": "The filled line is cleared, and blocks above move down accordingly, with score updated."
+    },
+    {
+      "id": "TC007",
+      "description": "Verify score increments correctly based on lines cleared.",
+      "steps": [
+        "Clear 1, 2, 3, and 4 lines in separate instances.",
+        "Check score after each event."
+      ],
+      "expected_result": "Score increases appropriately according to the number of lines cleared simultaneously."
+    },
+    {
+      "id": "TC008",
+      "description": "Test level progression and falling speed increase as levels advance.",
+      "steps": [
+        "Clear enough lines to reach subsequent levels.",
+        "Observe the falling speed of new pieces."
+      ],
+      "expected_result": "Falling speed increases with each level, making gameplay more challenging."
+    },
+    {
+      "id": "TC009",
+      "description": "Verify game over condition when new piece cannot spawn at the top.",
+      "steps": [
+        "Fill the top rows with blocks.",
+        "Attempt to spawn a new piece."
+      ],
+      "expected_result": "Game over is triggered, and a game over notification is displayed with final score."
+    },
+    {
+      "id": "TC010",
+      "description": "Test next piece preview displays correctly and updates after each piece placement.",
+      "steps": [
+        "Start game and observe the next piece preview area.",
+        "Place the current piece.",
+        "Observe the next piece preview updates."
+      ],
+      "expected_result": "Next piece preview shows the upcoming Tetrimino accurately and updates after each placement."
+    },
+    {
+      "id": "TC011",
+      "description": "Test hold piece functionality allows saving and swapping pieces.",
+      "steps": [
+        "Hold a piece before placing it.",
+        "Spawn a new piece and then swap with the held piece.",
+        "Repeat holding and swapping."
+      ],
+      "expected_result": "Held piece is stored correctly, and swapping works as intended, allowing strategic play."
+    },
+    {
+      "id": "TC012",
+      "description": "Verify game states: start, pause, resume, and game over transitions.",
+      "steps": [
+        "Start a new game.",
+        "Pause the game and verify the paused state.",
+        "Resume the game and verify gameplay continues.",
+        "Trigger game over condition."
+      ],
+      "expected_result": "Transitions between states are smooth, and game resumes or ends appropriately."
+    },
+    {
+      "id": "TC013",
+      "description": "Test UI displays score, level, next piece, hold piece, and game states correctly.",
+      "steps": [
+        "Start game and observe UI elements.",
+        "Perform actions that change score, level, or game state.",
+        "Verify UI updates accordingly."
+      ],
+      "expected_result": "All UI elements reflect current game data accurately and update in real-time."
+    }
+  ],
+  "requirements_coverage": {
+    "Implement core game mechanics (piece movement, rotation, collision detection, line clearing)": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006"
+    ],
+    "Design and develop UI with score, level, next piece, hold piece, and game states": [
+      "TC010",
+      "TC011",
+      "TC013"
+    ],
+    "Implement game states (start, playing, paused, game over)": [
+      "TC012"
+    ],
+    "Add level progression with increasing speed": [
+      "TC008"
+    ],
+    "Implement hold piece functionality": [
+      "TC011"
+    ],
+    "Create high-quality graphics and animations": [
+      "TC013"
+    ],
+    "Implement scoring system based on lines cleared": [
+      "TC006",
+      "TC007"
+    ],
+    "Develop next piece preview feature": [
+      "TC010"
+    ],
+    "Ensure game stability and bug fixes": [
+      "All test cases"
+    ],
+    "Optimize for performance and responsiveness": [
+      "All test cases"
+    ]
+  },
+  "pass_criteria": "The system passes acceptance testing if all test cases execute successfully, with actual results matching expected results, and no critical bugs or issues are identified that impair core gameplay, UI accuracy, or game state transitions.",
+  "test_environment": "Testing should be conducted on a modern desktop or laptop with Python 3.x and Pygame installed. The environment should support standard input devices (keyboard) and display capabilities. The game should be run in a windowed mode with consistent resolution and performance. Testing should include different screen resolutions and input responsiveness checks.",
+  "test_data": "No specific external data is required. Test data includes various game scenarios such as different initial game states, pre-filled playfield configurations for line clearing, and filled top rows for game over testing."
+}

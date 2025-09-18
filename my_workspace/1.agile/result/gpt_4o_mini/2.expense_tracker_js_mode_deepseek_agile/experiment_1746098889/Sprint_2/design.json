@@ -1,0 +1,76 @@
+{
+  "architecture_description": "The architecture of Expense Tracker Pro is a client-side web application built using HTML, CSS, and vanilla JavaScript. It utilizes localStorage for data persistence, allowing users to store and retrieve their expense data without a backend server. The application is structured into modular components that handle different functionalities such as expense management, category management, reporting, and budget tracking. The UI is designed to be responsive, ensuring compatibility across various devices.",
+  "data_model": {
+    "expenses": [
+      {
+        "id": "unique_expense_id",
+        "amount": 0,
+        "category": "string",
+        "description": "string",
+        "date": "YYYY-MM-DD"
+      }
+    ],
+    "categories": [
+      {
+        "id": "unique_category_id",
+        "name": "string",
+        "color": "string"
+      }
+    ],
+    "budgets": [
+      {
+        "categoryId": "unique_category_id",
+        "limit": 0,
+        "alertThreshold": 0
+      }
+    ]
+  },
+  "ui_components": {
+    "expenseForm": {
+      "description": "A form for adding and editing expenses, including fields for amount, category, description, and date.",
+      "behavior": "On submission, the form validates input and triggers the appropriate CRUD operation (create or update)."
+    },
+    "expenseList": {
+      "description": "A list displaying all expenses with options to edit or delete each entry.",
+      "behavior": "Each expense item includes buttons for editing and deleting, which trigger the respective CRUD operations."
+    },
+    "categoryManager": {
+      "description": "A component for managing expense categories, allowing users to add, edit, or delete categories.",
+      "behavior": "Changes to categories update the category list and reflect in the expense entries."
+    },
+    "dashboard": {
+      "description": "A visual representation of expenses using charts and summary cards.",
+      "behavior": "Updates dynamically based on the current expenses and categories, providing insights into spending patterns."
+    },
+    "reportGenerator": {
+      "description": "Generates weekly and monthly reports based on the recorded expenses.",
+      "behavior": "Users can request reports, which are generated and displayed in a user-friendly format."
+    },
+    "budgetTracker": {
+      "description": "Allows users to set budgets for categories and view alerts when limits are approached or exceeded.",
+      "behavior": "Monitors expenses against set budgets and provides visual alerts on the dashboard."
+    }
+  },
+  "data_flow": {
+    "description": "Data flows from the UI components to the localStorage for persistence. When a user adds or modifies an expense or category, the data is updated in localStorage. The expenseList and dashboard components listen for changes in localStorage and re-render to reflect the current state. Reports and budget tracking components also pull data from localStorage to generate insights."
+  },
+  "state_management": {
+    "description": "The application state is managed using localStorage as the single source of truth. Each time a CRUD operation is performed, the state is updated in localStorage. The UI components are designed to read from localStorage on initialization and listen for changes to update their displays accordingly. This ensures that the UI is always in sync with the underlying data."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "expense_crud_operations": "Implemented through expenseForm and expenseList components.",
+      "basic_dashboard": "Provided by the dashboard component visualizing expenses.",
+      "localStorage_integration": "All data is stored and retrieved from localStorage."
+    },
+    "P1": {
+      "categories_and_tags": "Managed through the categoryManager component.",
+      "reports_generation": "Handled by the reportGenerator component for weekly and monthly reports."
+    },
+    "P2": {
+      "budget_tracking": "Implemented in the budgetTracker component allowing users to set and monitor budgets.",
+      "notifications": "Alerts are provided in the dashboard when budgets are approached or exceeded.",
+      "advanced_visualizations": "Enhanced visualizations in the dashboard component for better insights."
+    }
+  }
+}

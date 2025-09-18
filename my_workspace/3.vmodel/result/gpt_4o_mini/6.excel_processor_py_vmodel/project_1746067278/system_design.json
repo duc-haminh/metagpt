@@ -1,0 +1,199 @@
+{
+  "Architectural_Design": {
+    "MainApplicationFlow": {
+      "Step1": "User launches the application.",
+      "Step2": "User selects Excel files to process.",
+      "Step3": "Application reads and displays the content of selected files.",
+      "Step4": "User previews the content before merging.",
+      "Step5": "User selects options for handling null values.",
+      "Step6": "User initiates the merge process.",
+      "Step7": "Application processes the files and saves the merged output."
+    },
+    "FileProcessingPipeline": {
+      "Step1": "File selection and validation.",
+      "Step2": "Reading Excel files using the File Reader component.",
+      "Step3": "Processing null values using the Null Processor component.",
+      "Step4": "Merging data using the Data Merger component.",
+      "Step5": "Saving the merged file with a timestamp."
+    },
+    "GUIFrameworkSelection": "Tkinter",
+    "CoreProcessingModules": [
+      "File Reader Module",
+      "Data Merger Module",
+      "Null Processor Module",
+      "Error Handler Module"
+    ]
+  },
+  "Component_Design": {
+    "FileReaderComponent": {
+      "Description": "Handles reading of .xlsx and .xls files.",
+      "Methods": [
+        {
+          "MethodName": "read_file",
+          "Parameters": [
+            "file_path"
+          ],
+          "Returns": "DataFrame containing the content of the Excel file."
+        }
+      ]
+    },
+    "DataMergerComponent": {
+      "Description": "Merges multiple DataFrames into a single DataFrame.",
+      "Methods": [
+        {
+          "MethodName": "merge_dataframes",
+          "Parameters": [
+            "dataframes_list"
+          ],
+          "Returns": "Merged DataFrame."
+        }
+      ]
+    },
+    "NullProcessorComponent": {
+      "Description": "Processes null values based on user selection.",
+      "Methods": [
+        {
+          "MethodName": "process_nulls",
+          "Parameters": [
+            "dataframe",
+            "option"
+          ],
+          "Returns": "DataFrame with processed null values."
+        }
+      ]
+    },
+    "GUIComponents": {
+      "MainWindow": {
+        "Components": [
+          "File selection area",
+          "Preview pane with scrollable table",
+          "Control buttons (Preview, Merge, Handle Nulls)",
+          "Status bar"
+        ]
+      },
+      "PreviewPane": {
+        "Description": "Displays the content of selected Excel files in a scrollable view."
+      },
+      "ControlButtons": {
+        "Buttons": [
+          "Preview Button",
+          "Merge Button",
+          "Handle Nulls Button"
+        ]
+      }
+    },
+    "ErrorHandlerComponent": {
+      "Description": "Handles errors related to file processing.",
+      "Methods": [
+        {
+          "MethodName": "handle_error",
+          "Parameters": [
+            "error_message"
+          ],
+          "Returns": "Displays error message to the user."
+        }
+      ]
+    }
+  },
+  "Interface_Design": {
+    "ComponentInterfaces": {
+      "FileReader": {
+        "Input": "File path",
+        "Output": "DataFrame"
+      },
+      "DataMerger": {
+        "Input": "List of DataFrames",
+        "Output": "Merged DataFrame"
+      },
+      "NullProcessor": {
+        "Input": "DataFrame and null handling option",
+        "Output": "Processed DataFrame"
+      },
+      "ErrorHandler": {
+        "Input": "Error message",
+        "Output": "User notification"
+      }
+    },
+    "DataFlow": {
+      "Step1": "User selects files -> FileReader reads files -> DataFrames created.",
+      "Step2": "DataFrames passed to NullProcessor -> Processed DataFrames.",
+      "Step3": "Processed DataFrames passed to DataMerger -> Merged DataFrame.",
+      "Step4": "Merged DataFrame saved to file."
+    }
+  },
+  "Data_Design": {
+    "DataStructures": {
+      "ExcelDataFrame": {
+        "Type": "Pandas DataFrame",
+        "Fields": [
+          "Column Names",
+          "Row Data",
+          "Null Values"
+        ]
+      },
+      "MergedDataFrame": {
+        "Type": "Pandas DataFrame",
+        "Fields": [
+          "Combined Column Names",
+          "Combined Row Data"
+        ]
+      }
+    }
+  },
+  "Integration_Strategy": {
+    "ComponentIntegration": {
+      "Step1": "GUI interacts with FileReader to load files.",
+      "Step2": "FileReader outputs DataFrames to GUI for preview.",
+      "Step3": "User actions trigger NullProcessor and DataMerger.",
+      "Step4": "Merged output is saved and displayed via GUI."
+    }
+  },
+  "Design_Validation_Criteria": {
+    "Criteria": [
+      {
+        "Requirement": "Read and display Excel files",
+        "Validation": "Test with various .xlsx and .xls files."
+      },
+      {
+        "Requirement": "Merge multiple Excel files",
+        "Validation": "Select multiple files and verify merged output."
+      },
+      {
+        "Requirement": "User-friendly UI",
+        "Validation": "Conduct user testing for UI intuitiveness."
+      },
+      {
+        "Requirement": "Display full content of Excel files",
+        "Validation": "Check scrollable view functionality."
+      },
+      {
+        "Requirement": "Handle null values",
+        "Validation": "Test null handling options for correctness."
+      },
+      {
+        "Requirement": "Preview button",
+        "Validation": "Verify preview functionality before merging."
+      },
+      {
+        "Requirement": "Handle Null Values button",
+        "Validation": "Ensure null processing works as expected."
+      },
+      {
+        "Requirement": "Save merged files",
+        "Validation": "Check filename format with timestamp."
+      },
+      {
+        "Requirement": "Performance",
+        "Validation": "Test application with large files for stability."
+      },
+      {
+        "Requirement": "Error handling",
+        "Validation": "Simulate corrupt files and check error messages."
+      },
+      {
+        "Requirement": "Cross-platform compatibility",
+        "Validation": "Run application on Windows, macOS, and Linux."
+      }
+    ]
+  }
+}

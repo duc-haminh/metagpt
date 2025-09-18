@@ -1,0 +1,62 @@
+{
+  "architecture_description": "Three-tier web architecture with Flask backend serving Vue.js frontend. Modular design separating learning components, AI services, and user management. Key elements:\n1. Client: Responsive web UI with dashboard\n2. Application Layer: Flask REST API with Blueprint modules\n3. Services: AI integration (Speech-to-Text, NLP)\n4. Data Layer: PostgreSQL (user data) + MongoDB (content)\n5. External: Google Cloud APIs, Redis caching\n6. Admin Interface: Separate CMS with content CRUD operations",
+  "class_diagram": "classDiagram\n    class User{\n        +String id\n        +String username\n        +String email\n        +String password_hash\n        +save()\n        +authenticate()\n    }\n    class UserProfile{\n        +String user_id\n        +ProficiencyLevel level\n        +LearningPath path\n        +update_progress()\n    }\n    class AuthManager{\n        +register()\n        +login()\n        +oauth_handler()\n    }\n    class VocabularyModule{\n        +Flashcard[] deck\n        +SpacedRepetition scheduler\n        +generate_session()\n    }\n    class GrammarModule{\n        +Exercise[] exercises\n        +FeedbackSystem feedback\n        +validate_answer()\n    }\n    class PronunciationModule{\n        +SpeechRecognition engine\n        +AudioProcessor\n        +analyze_pronunciation()\n    }\n    class ConversationModule{\n        +AIChatEngine\n        +NLPProcessor\n        +generate_response()\n    }\n    class ProgressTracker{\n        +UserProgress metrics\n        +AnalyticsEngine\n        +generate_report()\n    }\n    class GamificationEngine{\n        +Badge[] unlocked\n        +RewardSystem\n        +award_points()\n    }\n    User -- UserProfile\n    VocabularyModule -- SpacedRepetition\n    GrammarModule -- FeedbackSystem\n    PronunciationModule ..|> GoogleSpeechAPI\n    ConversationModule ..|> NLPEngine\n    ProgressTracker -- GamificationEngine",
+  "data_flow": "1. User authentication: UI \u2192 AuthManager (JWT token) \u2194 PostgreSQL\n2. Vocabulary building: Flashcard UI \u2192 VocabularyModule \u2192 SpacedRepetition algo \u2194 MongoDB\n3. Grammar exercises: UI input \u2192 GrammarModule \u2192 FeedbackSystem \u2192 ProgressTracker\n4. Pronunciation: Browser microphone \u2192 PronunciationModule (WebSocket) \u2192 Google Speech API \u2192 Analysis results\n5. AI Conversations: Chat input \u2192 ConversationModule (NLP pipeline) \u2192 DialogFlow \u2192 Response generation\n6. Progress tracking: All modules \u2192 ProgressTracker \u2192 PostgreSQL + Redis cache\n7. Gamification: ProgressTracker events \u2192 GamificationEngine \u2192 Badge allocation\n8. Admin content: CMS \u2192 AdminInterface \u2192 MongoDB content collection\n9. Mobile API: REST endpoints mirroring web interface with OAuth2",
+  "ui_design": {
+    "components": [
+      {
+        "name": "Progress Wheel",
+        "behavior": "Animates clockwise as daily goals complete. Tooltip shows completion percentage. Updates via WebSocket."
+      },
+      {
+        "name": "Skill Matrix",
+        "behavior": "Radar chart with vocabulary/grammar/pronunciation scores. Updates after each session. Drill-down analytics on click."
+      },
+      {
+        "name": "AI Chat Interface",
+        "behavior": "Floating widget with toggle. Speech bubble animation for AI responses. Real-time typing indicators."
+      },
+      {
+        "name": "Pronunciation Visualizer",
+        "behavior": "Waveform display syncs with user speech. Color-coded feedback (red=needs work, green=good match)"
+      },
+      {
+        "name": "Cultural Context Popups",
+        "behavior": "Slide-in from right during exercises. Contains video/image examples. Dismissible with 'Got It' button"
+      }
+    ],
+    "interactions": [
+      {
+        "name": "Drag-and-Drop Grammar",
+        "flow": "User drags words \u2192 Drop zones highlight \u2192 Instant validation \u2192 Error explanations on hover"
+      },
+      {
+        "name": "Badge Unlock",
+        "flow": "Confetti animation + sound effect. Modal shows badge details. Auto-shares to feed if enabled"
+      }
+    ]
+  },
+  "state_management": {
+    "client_side": "Vuex store modules:\n- auth: JWT token, user roles\n- progress: Current scores, streak count\n- ui: Dark mode, active lesson\n- gamification: Unlocked badges\nLocal storage: Cached flashcards, preferences",
+    "server_side": "Redis stores:\n- Active sessions\n- Spaced repetition schedules\n- Leaderboard data\nPostgreSQL:\n- User profiles\n- Exercise history\n- Content relationships",
+    "real_time": "WebSocket channels:\n1. Pronunciation feedback\n2. AI conversation stream\n3. Progress updates\n4. Live leaderboard"
+  },
+  "requirements_mapping": {
+    "P0": {
+      "User Auth": "AuthManager class + JWT implementation",
+      "Flashcards": "VocabularyModule with SpacedRepetition",
+      "Grammar Engine": "GrammarModule + FeedbackSystem",
+      "Progress Dashboard": "ProgressTracker + Skill Matrix UI"
+    },
+    "P1": {
+      "Speech Recognition": "PronunciationModule \u2194 Google API",
+      "AI Conversations": "ConversationModule + DialogFlow",
+      "Gamification": "Badge class + RewardSystem logic"
+    },
+    "P2": {
+      "Cultural Context": "ContentService + Popup UI",
+      "Offline Mode": "Service Worker + IndexedDB",
+      "Advanced Analytics": "ProgressTracker extensions"
+    }
+  }
+}

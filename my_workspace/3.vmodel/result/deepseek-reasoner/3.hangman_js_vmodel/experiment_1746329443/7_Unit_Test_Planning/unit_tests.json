@@ -1,0 +1,160 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "name": "WordManager API fallback to static words",
+      "description": "Verify WordManager uses static words after 3 API failures and 5s timeout",
+      "component": "WordManager",
+      "method": "Simulate API failure and measure fallback timing"
+    },
+    {
+      "id": "TC-002",
+      "name": "Substitution cipher conversion",
+      "description": "Test A=1, B=2,... Z=26 conversion for 'DOG' \u2192 '4-15-7'",
+      "component": "WordManager",
+      "method": "Static input/output validation"
+    },
+    {
+      "id": "TC-003",
+      "name": "Letter validation rules",
+      "description": "Verify input filtering: valid (A-Z), invalid (numbers/symbols), and duplicate handling",
+      "component": "UserInputHandler",
+      "method": "Boundary value analysis with special characters"
+    },
+    {
+      "id": "TC-004",
+      "name": "Hangman drawing stages",
+      "description": "Confirm SVG path visibility matches incorrect guess count (0-6)",
+      "component": "UIRenderer",
+      "method": "Visual regression testing with headless browser"
+    },
+    {
+      "id": "TC-005",
+      "name": "Game state transitions",
+      "description": "Validate state changes: INIT\u2192ACTIVE\u2192WON/LOST/PAUSED",
+      "component": "GameManager",
+      "method": "State machine transition matrix verification"
+    },
+    {
+      "id": "TC-006",
+      "name": "Score calculation formula",
+      "description": "Verify 6-letter medium word with 2 errors \u2192 360 points",
+      "component": "ScoreManager",
+      "method": "Mathematical formula verification"
+    },
+    {
+      "id": "TC-007",
+      "name": "Difficulty parameters",
+      "description": "Check word length ranges and attempt counts per difficulty level",
+      "component": "DifficultyManager",
+      "method": "Parameter boundary testing"
+    },
+    {
+      "id": "TC-008",
+      "name": "LocalStorage caching",
+      "description": "Verify word list persists for 24h with correct encryption",
+      "component": "WordManager",
+      "method": "Time-based storage validation"
+    },
+    {
+      "id": "TC-009",
+      "name": "Duplicate letter penalty",
+      "description": "Confirm repeated guesses don't affect attempt count",
+      "component": "GameManager",
+      "method": "Repeated input simulation"
+    },
+    {
+      "id": "TC-010",
+      "name": "Win condition detection",
+      "description": "Test masked word reveals complete solution",
+      "component": "GameManager",
+      "method": "Predefined winning scenario injection"
+    }
+  ],
+  "component_coverage": {
+    "WordManager": [
+      "TC-001",
+      "TC-002",
+      "TC-008"
+    ],
+    "GameManager": [
+      "TC-005",
+      "TC-009",
+      "TC-010"
+    ],
+    "UIRenderer": [
+      "TC-004"
+    ],
+    "ScoreManager": [
+      "TC-006"
+    ],
+    "DifficultyManager": [
+      "TC-007"
+    ],
+    "UserInputHandler": [
+      "TC-003"
+    ]
+  },
+  "pass_criteria": {
+    "minimum_coverage": "100% component coverage per test plan",
+    "success_metrics": [
+      "All tests execute without errors",
+      "API fallback within 500ms tolerance",
+      "Score calculations accurate to \u00b10.01",
+      "State transitions validated with 0 false positives"
+    ],
+    "acceptance_threshold": "95% test pass rate with critical tests (TC-001, TC-005, TC-010) mandatory"
+  },
+  "test_environment": {
+    "runtime": "Node.js 18+ with JSDOM",
+    "dependencies": [
+      "Jest 29+",
+      "Mock Service Worker 2.0+",
+      "LocalStorage mock",
+      "Headless Chrome 115+"
+    ],
+    "configurations": [
+      "Network throttling: 3G speeds",
+      "Timezone: UTC",
+      "Screen resolution: 1920x1080"
+    ]
+  },
+  "test_data": {
+    "static_words": {
+      "easy": [
+        "DOG",
+        "CAT",
+        "BALL"
+      ],
+      "medium": [
+        "PENCIL",
+        "WINDOW"
+      ],
+      "hard": [
+        "UNIVERSITY",
+        "ECLECTIC"
+      ]
+    },
+    "encrypted_samples": [
+      {
+        "input": "DOG",
+        "output": "4-15-7"
+      },
+      {
+        "input": "TEST",
+        "output": "20-5-19-20"
+      }
+    ],
+    "game_states": [
+      {
+        "encryptedWord": "4-15-7",
+        "guessedLetters": [
+          "D",
+          "O"
+        ],
+        "incorrectCount": 1,
+        "difficulty": "easy"
+      }
+    ]
+  }
+}

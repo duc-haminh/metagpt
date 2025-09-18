@@ -1,0 +1,172 @@
+{
+  "test_case": [
+    {
+      "name": "test_bird_flap",
+      "description": "Test the bird's flap function to ensure it applies the correct upward velocity",
+      "steps": [
+        "Initialize the bird with default position and velocity",
+        "Call the handle_flap function",
+        "Check if the bird's velocity is set to -8"
+      ],
+      "expected_result": "Bird's velocity is -8"
+    },
+    {
+      "name": "test_bird_velocity_limit",
+      "description": "Test the bird's velocity is clamped between -8 and 10",
+      "steps": [
+        "Initialize the bird with velocity -9",
+        "Call the limit_velocity function",
+        "Check if the bird's velocity is clamped to -8",
+        "Initialize the bird with velocity 11",
+        "Call the limit_velocity function",
+        "Check if the bird's velocity is clamped to 10"
+      ],
+      "expected_result": "Bird's velocity is clamped to -8 and 10 respectively"
+    },
+    {
+      "name": "test_pipe_generation",
+      "description": "Test the generation of new pipe pairs at the correct intervals",
+      "steps": [
+        "Initialize the game with frame counter set to 0",
+        "Call the spawn_pipe function",
+        "Check if a new pipe pair is generated",
+        "Increment frame counter to 150",
+        "Call the spawn_pipe function",
+        "Check if another pipe pair is generated"
+      ],
+      "expected_result": "Pipe pairs are generated every 150 frames"
+    },
+    {
+      "name": "test_pipe_scrolling",
+      "description": "Test the scrolling of pipes at the correct speed",
+      "steps": [
+        "Initialize a pipe pair at x position 400",
+        "Call the scroll_pipe function with score 0",
+        "Check if the pipe's x position is decremented by 2",
+        "Call the scroll_pipe function with score 10",
+        "Check if the pipe's x position is decremented by 3"
+      ],
+      "expected_result": "Pipe's x position is decremented by 2 + 0.1 * score"
+    },
+    {
+      "name": "test_collision_detection",
+      "description": "Test the collision detection between bird and pipes",
+      "steps": [
+        "Initialize the bird at position (100, 300)",
+        "Initialize a pipe pair with top pipe at (100, 200) and bottom pipe at (100, 400)",
+        "Call the check_collision function",
+        "Check if collision is detected",
+        "Move the bird to position (200, 300)",
+        "Call the check_collision function",
+        "Check if no collision is detected"
+      ],
+      "expected_result": "Collision is detected when bird is within pipe bounds"
+    },
+    {
+      "name": "test_score_increment",
+      "description": "Test the score increment when bird passes a pipe",
+      "steps": [
+        "Initialize the bird at position (100, 300)",
+        "Initialize a pipe pair at position (50, 300)",
+        "Call the increment_score function",
+        "Check if score is incremented",
+        "Move the bird to position (50, 300)",
+        "Call the increment_score function",
+        "Check if score is not incremented again"
+      ],
+      "expected_result": "Score is incremented once when bird passes a pipe"
+    },
+    {
+      "name": "test_game_state_transition",
+      "description": "Test the transition between game states",
+      "steps": [
+        "Initialize the game in START_SCREEN state",
+        "Simulate a space key press",
+        "Check if game state transitions to PLAYING",
+        "Simulate a collision",
+        "Check if game state transitions to GAME_OVER",
+        "Wait 2 seconds and simulate a space key press",
+        "Check if game state transitions back to START_SCREEN"
+      ],
+      "expected_result": "Game state transitions correctly between states"
+    },
+    {
+      "name": "test_physics_calculation",
+      "description": "Test the physics calculations for bird movement",
+      "steps": [
+        "Initialize the bird with velocity 0",
+        "Call the apply_gravity function",
+        "Check if bird's velocity is incremented by 0.4",
+        "Call the update_position function",
+        "Check if bird's y position is updated by velocity",
+        "Set bird's y position to -1",
+        "Call the enforce_bounds function",
+        "Check if bird's y position is clamped to 0"
+      ],
+      "expected_result": "Physics calculations are applied correctly"
+    }
+  ],
+  "component_coverage": {
+    "BirdController": [
+      "test_bird_flap",
+      "test_bird_velocity_limit"
+    ],
+    "PipeGenerator": [
+      "test_pipe_generation",
+      "test_pipe_scrolling"
+    ],
+    "CollisionDetector": [
+      "test_collision_detection"
+    ],
+    "ScoreManager": [
+      "test_score_increment"
+    ],
+    "GameState": [
+      "test_game_state_transition"
+    ],
+    "PhysicsEngine": [
+      "test_physics_calculation"
+    ]
+  },
+  "pass_criteria": {
+    "test_bird_flap": "Bird's velocity is set to -8",
+    "test_bird_velocity_limit": "Bird's velocity is clamped to -8 and 10",
+    "test_pipe_generation": "Pipe pairs are generated every 150 frames",
+    "test_pipe_scrolling": "Pipe's x position is decremented by 2 + 0.1 * score",
+    "test_collision_detection": "Collision is detected when bird is within pipe bounds",
+    "test_score_increment": "Score is incremented once when bird passes a pipe",
+    "test_game_state_transition": "Game state transitions correctly between states",
+    "test_physics_calculation": "Physics calculations are applied correctly"
+  },
+  "test_environment": {
+    "hardware": "Standard PC",
+    "software": "Python 3.8, Pygame 2.0",
+    "dependencies": [
+      "pygame.time.Clock",
+      "pygame.key.get_pressed",
+      "pygame.Surface",
+      "pygame.font"
+    ]
+  },
+  "test_data": {
+    "bird": {
+      "x": 100,
+      "y": 300,
+      "velocity": 0
+    },
+    "pipe": {
+      "x": 400,
+      "top_pipe": {
+        "y": 200,
+        "height": 400
+      },
+      "bottom_pipe": {
+        "y": 400,
+        "height": 400
+      },
+      "scored": false
+    },
+    "game_state": "START_SCREEN",
+    "score": 0
+  }
+}

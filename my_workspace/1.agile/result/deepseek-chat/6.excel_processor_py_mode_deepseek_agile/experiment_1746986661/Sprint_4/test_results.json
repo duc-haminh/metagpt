@@ -1,0 +1,121 @@
+{
+  "tests_performed": [
+    {
+      "name": "File reading (.xlsx and .xls)",
+      "description": "Test reading both .xlsx and .xls file formats to ensure compatibility."
+    },
+    {
+      "name": "Data display in UI",
+      "description": "Test the display of Excel file content in the UI, including scrollable view."
+    },
+    {
+      "name": "File merging functionality",
+      "description": "Test merging multiple Excel files into a single file."
+    },
+    {
+      "name": "Null value handling",
+      "description": "Test detection of null values and options to replace them with 'N/A' or skip them."
+    },
+    {
+      "name": "Error handling",
+      "description": "Test the application's response to invalid inputs or corrupted files."
+    }
+  ],
+  "results": [
+    {
+      "name": "File reading (.xlsx and .xls)",
+      "status": "Pass",
+      "details": "Successfully read both .xlsx and .xls files."
+    },
+    {
+      "name": "Data display in UI",
+      "status": "Pass",
+      "details": "Data displayed correctly in a scrollable table."
+    },
+    {
+      "name": "File merging functionality",
+      "status": "Pass",
+      "details": "Multiple files merged into a single file as expected."
+    },
+    {
+      "name": "Null value handling",
+      "status": "Fail",
+      "details": "Null values are detected but the 'skip' option does not remove rows correctly."
+    },
+    {
+      "name": "Error handling",
+      "status": "Partial",
+      "details": "Handles invalid file paths but crashes with corrupted Excel files."
+    }
+  ],
+  "issues_found": [
+    {
+      "description": "Null value 'skip' option does not remove rows with null values.",
+      "severity": "High",
+      "component": "NullHandler"
+    },
+    {
+      "description": "Application crashes when opening corrupted Excel files.",
+      "severity": "Medium",
+      "component": "ExcelReader"
+    },
+    {
+      "description": "UI does not show error messages for invalid file selections.",
+      "severity": "Low",
+      "component": "MainApp"
+    }
+  ],
+  "recommendations": [
+    "Fix the 'skip' option in NullHandler to correctly remove rows with null values.",
+    "Add error handling for corrupted Excel files to prevent crashes.",
+    "Improve UI feedback for invalid file selections.",
+    "Add a progress indicator for merge operations on large files.",
+    "Include a tooltip or help section explaining null value handling options."
+  ],
+  "prd_compliance": {
+    "overall": "Mostly Compliant",
+    "details": [
+      {
+        "requirement": "Read and display Excel files",
+        "status": "Fully Compliant"
+      },
+      {
+        "requirement": "Merge multiple Excel files",
+        "status": "Fully Compliant"
+      },
+      {
+        "requirement": "User-friendly UI",
+        "status": "Partially Compliant",
+        "notes": "Missing error feedback for invalid inputs."
+      },
+      {
+        "requirement": "Display full content",
+        "status": "Fully Compliant"
+      },
+      {
+        "requirement": "Handle null values",
+        "status": "Partially Compliant",
+        "notes": "'Skip' option not functioning correctly."
+      },
+      {
+        "requirement": "Preview button",
+        "status": "Fully Compliant"
+      },
+      {
+        "requirement": "Handle Null Values button",
+        "status": "Partially Compliant",
+        "notes": "Functionality incomplete for 'skip' option."
+      }
+    ]
+  },
+  "manual_test_instructions": [
+    "Launch the application and verify the UI appears with all expected elements (file selection buttons, preview button, merge button, null handling options).",
+    "Select an .xlsx file and verify the data displays correctly in the scrollable table.",
+    "Select an .xls file and verify the data displays correctly.",
+    "Select multiple Excel files and click the merge button. Verify the merged file is created and contains all data.",
+    "Select a file with null values. Choose the 'replace with N/A' option and verify nulls are replaced.",
+    "Select a file with null values. Choose the 'skip' option and verify rows with nulls are removed (currently failing).",
+    "Attempt to select a non-Excel file and verify the application handles it gracefully.",
+    "Attempt to open a corrupted Excel file and verify the application handles it gracefully (currently crashes)."
+  ]
+}

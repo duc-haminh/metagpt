@@ -1,0 +1,70 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>English Language Learning App</title>
+</head>
+<body>
+    <div id="app">
+        <nav class="navigation-bar">
+            <ul>
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('vocabulary')">Vocabulary</a></li>
+                <li><a href="#" onclick="showSection('grammar')">Grammar</a></li>
+                <li><a href="#" onclick="showSection('listening')">Listening</a></li>
+                <li><a href="#" onclick="showSection('speaking')">Speaking</a></li>
+                <li><a href="#" onclick="showSection('profile')">Profile</a></li>
+            </ul>
+        </nav>
+
+        <div id="home" class="section">
+            <h1>Welcome to the English Language Learning App</h1>
+            <div id="login-form">
+                <input type="text" id="username" placeholder="Username">
+                <input type="password" id="password" placeholder="Password">
+                <button onclick="login()">Login</button>
+            </div>
+        </div>
+
+        <div id="vocabulary" class="section hidden">
+            <h2>Vocabulary Builder</h2>
+            <div id="flashcard-container"></div>
+            <input type="text" id="new-flashcard" placeholder="New Flashcard">
+            <button onclick="addFlashcard()">Add Flashcard</button>
+        </div>
+
+        <div id="grammar" class="section hidden">
+            <h2>Grammar Lessons</h2>
+            <div id="lesson-list"></div>
+        </div>
+
+        <div id="listening" class="section hidden">
+            <h2>Listening Exercises</h2>
+            <audio id="audio-player" controls></audio>
+            <div id="exercise-questions"></div>
+        </div>
+
+        <div id="speaking" class="section hidden">
+            <h2>Speaking Practice</h2>
+            <button onclick="startRecording()">Record</button>
+            <button onclick="stopRecording()" disabled>Stop</button>
+            <audio id="recorded-audio" controls></audio>
+            <div id="evaluation"></div>
+        </div>
+
+        <div id="profile" class="section hidden">
+            <h2>Your Profile</h2>
+            <div id="progress-tracker"></div>
+            <div id="gamification">
+                <p>Points: <span id="points">0</span></p>
+                <p>Badges: <span id="badges"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

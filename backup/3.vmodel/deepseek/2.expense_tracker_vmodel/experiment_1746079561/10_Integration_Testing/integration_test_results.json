@@ -1,0 +1,60 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "description": "Verify that adding a new expense via UI updates ExpenseManager and persists data in localStorage",
+      "result": "Pass",
+      "details": "Expense was added to the UI, ExpenseManager updated correctly, and data was persisted in localStorage."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify editing an existing expense updates ExpenseManager and localStorage",
+      "result": "Pass",
+      "details": "Expense was successfully edited in the UI, ExpenseManager updated correctly, and localStorage reflected the changes."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify deleting an expense removes it from UI, ExpenseManager, and localStorage",
+      "result": "Pass",
+      "details": "Expense was removed from the UI, ExpenseManager, and localStorage as expected."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify statistics section updates correctly after expense data changes",
+      "result": "Pass",
+      "details": "Statistics section updated correctly after adding, editing, and deleting expenses."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify data persistence across sessions",
+      "result": "Pass",
+      "details": "Expenses persisted correctly after page reload and were displayed accurately."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify responsive UI components adapt correctly on different screen sizes",
+      "result": "Fail",
+      "details": "UI did not adapt correctly on mobile dimensions; form and expense list did not stack vertically as expected."
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 6,
+    "passed": 5,
+    "failed": 1,
+    "pass_percentage": 83.33
+  },
+  "issues_found": [
+    {
+      "test_id": "TC6",
+      "description": "Responsive UI components did not adapt correctly on mobile dimensions.",
+      "severity": "Medium",
+      "details": "The form and expense list did not stack vertically when the browser window was resized to mobile dimensions. The layout remained horizontal, causing usability issues on smaller screens."
+    }
+  ],
+  "recommendations": [
+    {
+      "test_id": "TC6",
+      "recommendation": "Review and update the CSS media queries to ensure proper stacking of form and expense list components on mobile dimensions. Test the UI on actual mobile devices to verify the fix."
+    }
+  ]
+}

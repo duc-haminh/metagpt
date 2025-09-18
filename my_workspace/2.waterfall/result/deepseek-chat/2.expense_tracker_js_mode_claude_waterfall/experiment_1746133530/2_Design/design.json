@@ -1,0 +1,120 @@
+{
+  "architecture_description": "The Expense Tracker Application follows a client-side architecture built with HTML, CSS, and JavaScript. The application is structured into three main layers: Presentation Layer (UI components), Business Logic Layer (data handling and processing), and Data Layer (local storage). The Presentation Layer handles all user interactions and displays data, the Business Logic Layer processes user inputs, manages application state, and performs calculations, while the Data Layer persists all expense and budget data in the browser's local storage. The architecture is designed to be modular, with clear separation of concerns to facilitate maintenance and scalability.",
+  "class_diagram": "classDiagram\n    class ExpenseTracker {\n        -expenses: Array\n        -categories: Array\n        -budget: Number\n        +addExpense(amount, date, category, description)\n        +editExpense(id, newData)\n        +deleteExpense(id)\n        +getExpensesByFilter(filter)\n        +calculateTotalExpenses()\n        +getBudgetStatus()\n        +exportToCSV()\n        +loadFromLocalStorage()\n        +saveToLocalStorage()\n    }\n    class UI {\n        -renderExpenseList(expenses)\n        -renderDashboard()\n        -renderBudget()\n        -renderCharts()\n        +handleUserInput()\n        +updateUI()\n    }\n    class LocalStorage {\n        +getData(key)\n        +setData(key, data)\n        +clearData(key)\n    }\n    ExpenseTracker --> LocalStorage\n    UI --> ExpenseTracker",
+  "data_flow": "1. User interacts with UI components (e.g., adds new expense)\n2. UI captures user input and sends it to ExpenseTracker class\n3. ExpenseTracker processes the data (validates, formats) and updates its internal state\n4. ExpenseTracker saves updated data to LocalStorage\n5. ExpenseTracker notifies UI of changes\n6. UI retrieves updated data from ExpenseTracker\n7. UI re-renders affected components with new data\n8. For data visualization:\n   - UI requests filtered data from ExpenseTracker\n   - ExpenseTracker returns processed data\n   - UI renders charts using Chart.js\n9. For data export:\n   - UI triggers export command\n   - ExpenseTracker formats data as CSV\n   - UI initiates download using FileSaver.js",
+  "ui_design": {
+    "Navigation": {
+      "Component": "Top navigation bar",
+      "Behavior": "Contains links to Dashboard, Expenses, Budget, and Reports sections. Collapses to hamburger menu on mobile.",
+      "Elements": [
+        "Logo",
+        "Nav links",
+        "Mobile menu button"
+      ]
+    },
+    "Dashboard": {
+      "Component": "Main dashboard view",
+      "Behavior": "Displays summary cards (total expenses, budget status), recent transactions list, and quick action buttons.",
+      "Elements": [
+        "Summary cards",
+        "Recent transactions table",
+        "Add Expense button",
+        "Export Data button"
+      ]
+    },
+    "ExpenseForm": {
+      "Component": "Modal form for adding/editing expenses",
+      "Behavior": "Appears when user clicks 'Add Expense' or edits an existing expense. Validates inputs before submission.",
+      "Elements": [
+        "Amount input",
+        "Date picker",
+        "Category dropdown",
+        "Description textarea",
+        "Save/Cancel buttons"
+      ]
+    },
+    "ExpenseList": {
+      "Component": "Tabular list of expenses",
+      "Behavior": "Displays all expenses with sorting and filtering capabilities. Supports pagination on mobile.",
+      "Elements": [
+        "Filter controls",
+        "Sortable table headers",
+        "Expense rows with edit/delete buttons",
+        "Pagination controls"
+      ]
+    },
+    "BudgetTracker": {
+      "Component": "Budget management section",
+      "Behavior": "Shows budget progress with visual indicators. Allows budget amount modification.",
+      "Elements": [
+        "Budget input",
+        "Progress bar",
+        "Remaining amount display",
+        "Budget history chart"
+      ]
+    },
+    "Reports": {
+      "Component": "Data visualization section",
+      "Behavior": "Displays interactive charts of spending patterns. Allows time range selection.",
+      "Elements": [
+        "Time range selector",
+        "Chart type selector",
+        "Pie chart (by category)",
+        "Bar chart (over time)"
+      ]
+    },
+    "ResponsiveAdaptations": {
+      "Mobile": [
+        "Collapsed navigation",
+        "Stacked card layout",
+        "Horizontal-scrolling tables",
+        "Simplified chart views"
+      ],
+      "Tablet": [
+        "Adaptive column layouts",
+        "Medium-sized chart visualizations"
+      ],
+      "Desktop": [
+        "Full-width layouts",
+        "Detailed data visualizations",
+        "Side-by-side components"
+      ]
+    }
+  },
+  "state_management": {
+    "ApplicationState": {
+      "expenses": "Array of all expense objects",
+      "categories": "Array of available categories",
+      "budget": "Current budget amount",
+      "filters": "Active filter settings",
+      "uiState": "Current active view and modal states"
+    },
+    "StateHandling": {
+      "Initialization": "Loads data from local storage on app start",
+      "Updates": "State changes trigger UI updates and local storage saves",
+      "Persistence": "All critical data automatically saved to local storage",
+      "UndoSupport": "Last action can be undone (stored in temporary state)"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Add expenses": "Implemented via ExpenseForm component and ExpenseTracker.addExpense()",
+      "Categorize expenses": "Handled by category dropdown in ExpenseForm and category property in data model",
+      "View expense history": "Implemented in ExpenseList component",
+      "Filter expenses": "Provided by filter controls in ExpenseList",
+      "Total calculation": "ExpenseTracker.calculateTotalExpenses() used in Dashboard",
+      "Budget tracking": "BudgetTracker component with progress visualization",
+      "Local storage": "LocalStorage class handles all data persistence",
+      "Responsive design": "UI components adapt via ResponsiveAdaptations rules"
+    },
+    "P1": {
+      "Data visualization": "Reports section with Chart.js integration",
+      "Export functionality": "ExportToCSV method in ExpenseTracker with UI button"
+    },
+    "P2": {
+      "Advanced filtering": "Future enhancement to ExpenseList filters",
+      "Multi-language": "Potential i18n implementation",
+      "Dark mode": "Future CSS theme system"
+    }
+  }
+}

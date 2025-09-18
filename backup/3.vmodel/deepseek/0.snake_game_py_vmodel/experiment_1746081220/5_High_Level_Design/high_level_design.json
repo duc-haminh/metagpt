@@ -1,0 +1,54 @@
+{
+  "component_diagram": "componentDiagram\n    direction TB\n    GameLoop --> SnakeController: Updates position\n    GameLoop --> FoodGenerator: Checks for food\n    GameLoop --> CollisionDetector: Checks collisions\n    GameLoop --> ScoreManager: Updates score\n    GameLoop --> UIRenderer: Renders game state\n    SnakeController --> CollisionDetector: Reports position\n    FoodGenerator --> UIRenderer: Provides food position\n    ScoreManager --> UIRenderer: Provides score data\n    UIRenderer --> Player: Displays game UI\n    Player --> GameLoop: Provides input",
+  "component_interactions": {
+    "GameLoop": "Orchestrates the game by updating components in sequence: processing input, updating game state, checking collisions, and rendering.",
+    "SnakeController": "Manages snake movement and growth based on input from GameLoop and reports position to CollisionDetector.",
+    "FoodGenerator": "Generates food at random positions when requested by GameLoop and provides food data to UIRenderer.",
+    "CollisionDetector": "Receives snake and food positions from SnakeController and FoodGenerator, checks for collisions, and reports results to GameLoop.",
+    "ScoreManager": "Tracks score based on food consumption events from GameLoop and provides score data to UIRenderer.",
+    "UIRenderer": "Collects data from all components and renders the game screen, score display, and state messages for the player."
+  },
+  "data_flow": {
+    "Input": "Player input is captured by GameLoop and passed to SnakeController to update direction.",
+    "PositionUpdate": "SnakeController updates snake position and sends it to CollisionDetector and UIRenderer.",
+    "FoodCheck": "GameLoop requests food status from FoodGenerator, which provides current food position to CollisionDetector and UIRenderer.",
+    "CollisionCheck": "CollisionDetector checks snake position against food, walls, and itself, sending results to GameLoop.",
+    "ScoreUpdate": "GameLoop notifies ScoreManager when food is eaten, which updates score and sends to UIRenderer.",
+    "Render": "UIRenderer receives all game state data and renders the screen for the player."
+  },
+  "algorithms": {
+    "GameLoop": "1. Process input\n2. Update snake position\n3. Check for food consumption\n4. Check for collisions\n5. Update score if needed\n6. Render game state\n7. Repeat at configured FPS",
+    "SnakeMovement": "1. Store tail position\n2. Move head in current direction\n3. If growing, keep tail\n4. Else, remove last segment",
+    "FoodGeneration": "1. Generate random coordinates\n2. Check against snake positions\n3. If collision, repeat\n4. Else, place food",
+    "CollisionDetection": "1. Check if head == food: food collision\n2. Check if head in walls: wall collision\n3. Check if head in body segments: self collision",
+    "ScoreHandling": "1. Initialize score at 0\n2. On food collision: score += 10\n3. Update display with current value",
+    "StateRendering": "1. Clear screen\n2. Draw snake segments\n3. Draw food\n4. Draw score\n5. Draw state-specific UI\n6. Update display"
+  },
+  "interfaces": {
+    "PlayerInput": {
+      "description": "Keyboard interface for controlling snake direction and game states",
+      "methods": {
+        "ArrowKeys": "Changes snake direction (up/down/left/right)",
+        "Space": "Pauses/resumes game",
+        "Enter": "Starts/restarts game"
+      }
+    },
+    "DisplayOutput": {
+      "description": "Graphical interface showing game state",
+      "elements": {
+        "GameGrid": "800x600 pixel play area",
+        "ScoreDisplay": "Top-centered text showing current score",
+        "StateMessages": "Centered text for start/pause/game over states"
+      }
+    },
+    "GameStateAPI": {
+      "description": "Internal interface for managing game flow",
+      "methods": {
+        "startGame": "Transitions from start to running state",
+        "pauseGame": "Toggles between running and paused states",
+        "endGame": "Transitions to game over state",
+        "resetGame": "Returns to start state with clean slate"
+      }
+    }
+  }
+}

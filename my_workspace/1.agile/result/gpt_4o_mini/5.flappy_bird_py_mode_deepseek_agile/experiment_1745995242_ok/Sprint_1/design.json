@@ -1,0 +1,82 @@
+{
+  "architecture_description": "The architecture of the Flappy Bird Clone consists of three main classes: Bird, Pipe, and GameManager. The Bird class handles the physics of the bird, including its position, velocity, gravity, and flap strength. The Pipe class manages the properties of the pipes, including their position, gap height, width, and scroll speed. The GameManager class oversees the overall game state, score tracking, and difficulty progression. The game runs in a loop, processing events, updating game state, and rendering graphics based on the current state.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": "tuple (x, y)",
+        "velocity": "float",
+        "gravity": "float",
+        "flap_strength": "float"
+      },
+      "methods": [
+        "flap()",
+        "update()",
+        "draw()"
+      ]
+    },
+    "Pipe": {
+      "properties": {
+        "position": "tuple (x, y)",
+        "gap_height": "int",
+        "pipe_width": "int",
+        "scroll_speed": "float"
+      },
+      "methods": [
+        "update()",
+        "draw()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "game_state": "string (menu, playing, game over)",
+        "difficulty_level": "int"
+      },
+      "methods": [
+        "start_game()",
+        "update_score()",
+        "check_collision()",
+        "update_difficulty()",
+        "reset_game()"
+      ]
+    }
+  },
+  "data_flow": "The Bird class receives input from the player to flap, which affects its velocity and position. The GameManager class updates the score when the bird successfully passes a pipe. The Pipe class generates new pipes and updates their position as they scroll across the screen. The GameManager checks for collisions between the bird and pipes or the ground, updating the game state accordingly.",
+  "pygame_setup": {
+    "window_size": "400x600",
+    "frame_rate": 60,
+    "event_handling": "pygame.event.get() to handle user inputs for flapping"
+  },
+  "game_loop": {
+    "structure": [
+      "Handle events (check for flap input)",
+      "Update bird position and velocity based on gravity and flap input",
+      "Update pipe positions and check for new pipe generation",
+      "Check for collisions (bird vs pipes, bird vs ground)",
+      "Update score if the bird passes a pipe",
+      "Update difficulty based on score or time",
+      "Render the current game state (bird, pipes, score)"
+    ]
+  },
+  "state_management": {
+    "states": {
+      "menu": "Display start menu with options to start the game",
+      "playing": "Main game loop where the bird is controlled and pipes are generated",
+      "game_over": "Display game over screen with score and option to restart"
+    },
+    "transitions": [
+      "From menu to playing on start game input",
+      "From playing to game_over on collision detection",
+      "From game_over to menu on restart input"
+    ]
+  },
+  "requirements_mapping": {
+    "Basic bird physics and pipe generation": "Implemented in Bird and Pipe classes with physics calculations.",
+    "Collision detection": "Handled in GameManager class with check_collision() method.",
+    "Score system": "Managed in GameManager class with score tracking and updating.",
+    "Game states (menu, game over)": "Handled in GameManager class with state management.",
+    "Visual feedback": "Implemented in rendering methods of Bird and Pipe classes.",
+    "Sound effects": "To be added in future iterations (priority 2).",
+    "Difficulty progression": "Managed in GameManager class with update_difficulty() method."
+  }
+}

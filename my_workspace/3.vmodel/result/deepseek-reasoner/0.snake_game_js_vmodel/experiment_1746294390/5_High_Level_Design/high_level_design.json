@@ -1,0 +1,47 @@
+{
+  "component_diagram": "componentDiagram\n    direction TB\n    component GameEngine {\n        Controller\n        - Manages game loop\n        - Handles state transitions\n    }\n    component CanvasRenderer {\n        View\n        - Draws grid/snake/food\n        - Handles animations\n    }\n    component GameState {\n        Model\n        - Stores positions\n        - Tracks score/state\n    }\n    component Snake {\n        - Body segments array\n        - Direction handling\n    }\n    component Food {\n        - Position tracking\n        - Spawn logic\n    }\n    component CollisionSystem {\n        - Wall/self/food checks\n    }\n    component InputHandler {\n        - Keyboard/touch events\n    }\n    component UIManager {\n        - Score display\n        - Overlay controls\n    }\n    component HighScoreManager {\n        - localStorage integration\n    }\n    GameEngine --> GameState\n    GameEngine --> CanvasRenderer\n    GameEngine --> Snake\n    GameEngine --> Food\n    GameEngine --> CollisionSystem\n    GameEngine --> InputHandler\n    GameEngine --> UIManager\n    UIManager --> HighScoreManager",
+  "component_interactions": {
+    "Core Controller": "GameEngine coordinates all components through the game loop",
+    "Input Flow": "InputHandler converts raw events \u2192 normalized direction commands \u2192 GameEngine \u2192 Snake",
+    "Collision Handling": "CollisionSystem receives positions from GameState \u2192 returns collision type \u2192 triggers GameEngine state changes",
+    "UI Updates": "UIManager observes GameState changes \u2192 updates DOM elements and canvas overlay components",
+    "Data Persistence": "HighScoreManager loads during initialization \u2192 saves when GameEngine enters GAME_OVER state"
+  },
+  "data_flow": {
+    "Input Processing": "KeyboardEvent/TouchEvent \u2192 InputHandler.normalizeDirection() \u2192 GameEngine.handleInput() \u2192 Snake.changeDirection()",
+    "Game Loop": "requestAnimationFrame \u2192 GameEngine.update() \u2192 Snake.move() \u2192 CollisionSystem.checkAll() \u2192 GameState.update()",
+    "Rendering Pipeline": "GameState.getSnapshot() \u2192 CanvasRenderer.drawGrid() \u2192 drawSnakeSegments() \u2192 drawFood() \u2192 applyVisualEffects()",
+    "Score Handling": "Food consumption event \u2192 GameState.incrementScore() \u2192 UIManager.updateScoreDisplay() \u2192 HighScoreManager.compareAndUpdate()",
+    "State Transitions": "CollisionSystem detection \u2192 GameEngine.changeState() \u2192 UIManager.toggleOverlay() \u2192 CanvasRenderer.applyStateEffects()"
+  },
+  "algorithms": {
+    "Game Loop": "1. Calculate deltaTime\n2. Accumulate frame time\n3. If accumulatedTime \u2265 frameInterval:\n   a. Update Snake position\n   b. Check collisions\n   c. Process game logic\n   d. Reset accumulatedTime\n4. Render frame\n5. Request next animation frame",
+    "Collision Detection": "For wall collision:\n1. Check head X/Y against grid boundaries\nFor self collision:\n1. Compare head position with all body segments\nFor food collision:\n1. Calculate distance between head and food\n2. Check \u2264 collision threshold",
+    "Direction Handling": "Keyboard:\n1. Map keyCode to direction enum\n2. Prevent 180\u00b0 turns\nTouch:\n1. Record touchStart position\n2. Calculate swipe vector on touchEnd\n3. Determine dominant axis (X/Y)\n4. Convert to direction change",
+    "Food Spawning": "1. Generate random grid position\n2. Check against Snake body positions\n3. If collision detected, repeat from step 1\n4. Store valid position in GameState",
+    "Snake Movement": "1. Create new head position\n2. Shift all body segments\n3. If growth pending:\n   a. Keep tail segment\n   b. Reset growth flag\n4. Update GameState positions"
+  },
+  "interfaces": {
+    "User Input Interface": {
+      "Keyboard": "InputHandler.handleKeyboard(e: KeyboardEvent)",
+      "Touch": "InputHandler.handleTouchStart(e: TouchEvent)\nInputHandler.handleTouchMove(e: TouchEvent)"
+    },
+    "Rendering Interface": {
+      "Canvas Methods": "CanvasRenderer.drawGrid(ctx)\nCanvasRenderer.drawSnake(ctx, positions)\nCanvasRenderer.drawFood(ctx, position)",
+      "Animation": "requestAnimationFrame(callback)\ncancelAnimationFrame(id)"
+    },
+    "State Management Interface": {
+      "State Transitions": "GameEngine.handleStateTransition(newState: GameStateEnum)",
+      "Persisted Data": "HighScoreManager.load(): number\nHighScoreManager.save(score: number)"
+    },
+    "Game Configuration": {
+      "Grid Size": "CONST.GRID_SIZE = 20",
+      "Movement": "CONST.BASE_FRAME_INTERVAL = 100",
+      "Scoring": "CONST.SCORE_PER_FOOD = 10"
+    },
+    "UI Control Interface": {
+      "Button Bindings": "UIManager.bindStartButton(callback)\nUIManager.bindRestartButton(callback)",
+      "Responsive Layout": "UIManager.handleResize(width: number, height: number)"
+    }
+  }
+}

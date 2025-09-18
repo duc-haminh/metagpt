@@ -1,0 +1,120 @@
+{
+  "architecture_description": "The architecture for the Flappy Bird Clone is designed around a simple, object-oriented structure using Pygame. The core components include a Bird class for player control and physics, a Pipe class for obstacles, and a GameManager class to handle game state and scoring. The system uses Pygame's event loop for input handling and rendering, with collision detection and physics updates processed each frame.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": 100,
+          "y": 300
+        },
+        "velocity": 0,
+        "gravity": 0.5,
+        "flap_strength": -10
+      },
+      "methods": {
+        "flap": "Adjusts velocity upward by flap_strength",
+        "update": "Applies gravity to velocity and updates position"
+      }
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "gap_height": 150,
+        "pipe_width": 60,
+        "scroll_speed": -2
+      },
+      "methods": {
+        "update": "Moves pipe left based on scroll_speed",
+        "is_offscreen": "Checks if pipe has moved off the left edge"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": 0,
+        "game_state": "menu",
+        "difficulty_level": 1
+      },
+      "methods": {
+        "increase_score": "Increments score when bird passes a pipe",
+        "increase_difficulty": "Gradually increases scroll_speed of pipes"
+      }
+    }
+  },
+  "data_flow": "Player input (space/mouse) triggers the Bird's flap method. Each frame, the game loop updates all active Pipes and the Bird's position. The GameManager checks for collisions between the Bird and Pipes/ground, updates the score when pipes are passed, and adjusts difficulty. Game state changes (menu -> playing -> game over) are managed by the GameManager based on collisions or player actions.",
+  "pygame_setup": {
+    "window_size": {
+      "width": 400,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": {
+      "keydown": "Space bar triggers bird flap",
+      "mouseclick": "Left click triggers bird flap",
+      "quit": "Closing window exits game"
+    }
+  },
+  "game_loop": {
+    "steps": [
+      "Handle input events (flap, quit)",
+      "Update Bird position (apply gravity, handle flap)",
+      "Update Pipe positions (scroll left)",
+      "Check collisions (Bird vs Pipes, Bird vs ground)",
+      "Update score if Bird passes a Pipe",
+      "Adjust difficulty based on score",
+      "Render all game objects",
+      "Cap frame rate to 60 FPS"
+    ]
+  },
+  "state_management": {
+    "menu": {
+      "actions": "Displays title, waits for player input to start",
+      "transitions": "Space/mouse -> playing"
+    },
+    "playing": {
+      "actions": "Runs main game loop with physics and scoring",
+      "transitions": "Collision -> game_over"
+    },
+    "game_over": {
+      "actions": "Shows score, waits for restart input",
+      "transitions": "Space/mouse -> menu"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Basic bird physics": "Implemented in Bird class (gravity, flap)",
+      "Pipe generation": "Pipe class with scrolling behavior",
+      "Collision detection": "Game loop checks Bird vs Pipe/ground",
+      "Score system": "GameManager tracks and updates score"
+    },
+    "P1": {
+      "Game states": "GameManager handles menu/playing/game_over",
+      "Visual feedback": "Score display and collision effects"
+    }
+  },
+  "bird_details": {
+    "physics": {
+      "initial_position": {
+        "x": 100,
+        "y": 300
+      },
+      "gravity": "0.5 pixels/frame\u00b2 (applied each frame)",
+      "flap_force": "-10 pixels/frame (instant velocity change)",
+      "max_velocity": "10 pixels/frame (terminal velocity)"
+    },
+    "controls": {
+      "input_methods": [
+        "Space bar",
+        "Mouse click"
+      ],
+      "response_time": "Immediate (processed next frame)"
+    }
+  },
+  "scoring_system": {
+    "rules": "1 point awarded when Bird's x position passes a Pipe's x position",
+    "display": "Large white numbers at top center of screen",
+    "persistence": "Score resets to 0 on game over"
+  }
+}

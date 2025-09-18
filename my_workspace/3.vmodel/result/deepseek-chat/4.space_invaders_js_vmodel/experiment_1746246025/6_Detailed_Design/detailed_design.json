@@ -1,0 +1,438 @@
+{
+  "component_specs": {
+    "PlayerShipController": {
+      "description": "Manages player ship behavior and interactions",
+      "movement": {
+        "speed": "5 pixels per frame",
+        "bounds": "Confined to canvas width (800px)",
+        "controls": {
+          "keyboard": "Left/Right arrows for movement, Space to fire",
+          "touch": "Virtual left/right buttons and fire button"
+        }
+      },
+      "shooting": {
+        "cooldown": "500ms between shots",
+        "bullet_origin": "Top-center of ship"
+      },
+      "collision": {
+        "hitbox": "Rectangle covering 80% of ship sprite",
+        "damage_response": "Invulnerability flash (0.5s) after hit"
+      }
+    },
+    "AlienFleetManager": {
+      "description": "Controls alien formation behavior and patterns",
+      "formation": {
+        "rows": "5 rows of 11 aliens",
+        "types": [
+          {
+            "points": 30,
+            "sprite": "top_row"
+          },
+          {
+            "points": 20,
+            "sprite": "middle_rows"
+          },
+          {
+            "points": 10,
+            "sprite": "bottom_row"
+          }
+        ],
+        "spacing": "40px horizontal, 30px vertical"
+      },
+      "movement": {
+        "initial_speed": "0.5px/frame",
+        "acceleration": "10% speed increase per level",
+        "edge_behavior": "Move down 20px and reverse direction",
+        "bottom_threshold": "Stop 50px above player ship"
+      },
+      "shooting": {
+        "rate": "1 alien bullet every 2 seconds (random alien)",
+        "speed": "3px/frame downward"
+      },
+      "UFO": {
+        "spawn_chance": "2% per frame when no UFO present",
+        "points": "Random 50, 100, or 150 points",
+        "speed": "2px/frame horizontally"
+      }
+    },
+    "BulletManager": {
+      "description": "Manages all bullet instances in the game",
+      "player_bullets": {
+        "speed": "7px/frame upward",
+        "max_concurrent": "1 bullet on screen",
+        "sprite": "Vertical line (5x15px)"
+      },
+      "alien_bullets": {
+        "speed": "5px/frame downward",
+        "max_concurrent": "3 bullets on screen",
+        "sprite": "Dotted line (3x12px)"
+      },
+      "cleanup": "Remove bullets when out of bounds"
+    },
+    "CollisionDetectionSystem": {
+      "description": "Handles all collision checks in the game",
+      "player_bullet_collisions": {
+        "check_rate": "Every frame",
+        "method": "Bounding box check against alien grid"
+      },
+      "alien_bullet_collisions": {
+        "check_rate": "Every frame",
+        "method": "Bounding box check against player and bunkers"
+      },
+      "alien_player_collisions": {
+        "check_rate": "Every frame",
+        "method": "Bounding box check when aliens reach bottom"
+      }
+    },
+    "ScoreAndLivesTracker": {
+      "description": "Manages scoring system and player lives",
+      "scoring": {
+        "alien_points": [
+          10,
+          20,
+          30
+        ],
+        "UFO_points": [
+          50,
+          100,
+          150
+        ],
+        "bonus_life": "Every 10000 points"
+      },
+      "lives": {
+        "initial_count": 3,
+        "death_penalty": "Lose 1 life",
+        "game_over": "When lives reach 0"
+      },
+      "persistence": {
+        "high_score": "Stored in localStorage"
+      }
+    },
+    "LevelManager": {
+      "description": "Controls game difficulty progression",
+      "difficulty": {
+        "speed_increase": "10% per level",
+        "shooting_rate": "+5% per level",
+        "UFO_chance": "+1% per level"
+      },
+      "level_transition": {
+        "condition": "All aliens destroyed",
+        "delay": "1.5 seconds before next level",
+        "reset": "Recreate full alien formation"
+      }
+    },
+    "GameStateController": {
+      "description": "Manages game state machine",
+      "states": [
+        {
+          "name": "START",
+          "actions": "Show menu, wait for input"
+        },
+        {
+          "name": "PLAY",
+          "actions": "Run game loop"
+        },
+        {
+          "name": "PAUSE",
+          "actions": "Freeze game state"
+        },
+        {
+          "name": "GAME_OVER",
+          "actions": "Show score, wait for restart"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "START",
+          "to": "PLAY",
+          "trigger": "Play button"
+        },
+        {
+          "from": "PLAY",
+          "to": "PAUSE",
+          "trigger": "Pause button"
+        },
+        {
+          "from": "PAUSE",
+          "to": "PLAY",
+          "trigger": "Resume button"
+        },
+        {
+          "from": "PLAY",
+          "to": "GAME_OVER",
+          "trigger": "Lives depleted"
+        },
+        {
+          "from": "GAME_OVER",
+          "to": "START",
+          "trigger": "Restart button"
+        }
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "player_movement": {
+      "description": "Process player ship movement",
+      "steps": [
+        "1. Check keyboard/touch input state",
+        "2. If left pressed and x > 0: x -= speed",
+        "3. If right pressed and x < (canvas_width - ship_width): x += speed",
+        "4. Clamp position to canvas bounds",
+        "5. Update ship sprite position"
+      ]
+    },
+    "alien_formation_movement": {
+      "description": "Calculate alien formation movement",
+      "steps": [
+        "1. Move entire formation in current direction (left/right)",
+        "2. Check if any alien reaches canvas edge (with 20px margin)",
+        "3. If edge reached:",
+        "   a. Move formation down by 20px",
+        "   b. Reverse horizontal direction",
+        "   c. Check if formation reached bottom threshold",
+        "4. Apply speed multiplier based on current level"
+      ]
+    },
+    "bullet_management": {
+      "description": "Handle bullet creation and movement",
+      "player_bullets": [
+        "1. On fire command:",
+        "   a. Check cooldown timer",
+        "   b. If no bullet on screen:",
+        "      i. Create bullet at ship position",
+        "      ii. Start cooldown timer",
+        "2. Update: Move bullet upward each frame",
+        "3. Remove if bullet y < 0"
+      ],
+      "alien_bullets": [
+        "1. Random chance to fire based on level difficulty",
+        "2. Select random bottom-most alien in column",
+        "3. Create bullet moving downward",
+        "4. Remove if bullet y > canvas height"
+      ]
+    },
+    "collision_detection": {
+      "description": "Detailed collision checking",
+      "player_bullets": [
+        "1. For each player bullet:",
+        "   a. Check against each alien's bounding box",
+        "   b. If collision:",
+        "      i. Remove bullet and alien",
+        "      ii. Add points based on alien type",
+        "      iii. Check if all aliens destroyed (level complete)"
+      ],
+      "alien_bullets": [
+        "1. For each alien bullet:",
+        "   a. Check against player ship hitbox",
+        "   b. If collision:",
+        "      i. Remove bullet",
+        "      ii. Trigger player damage sequence",
+        "   c. Check against bunker segments",
+        "   d. If collision:",
+        "      i. Remove bullet",
+        "      ii. Damage bunker segment"
+      ]
+    },
+    "level_transition": {
+      "description": "Handle level progression",
+      "steps": [
+        "1. When last alien destroyed:",
+        "   a. Increment level counter",
+        "   b. Start transition timer",
+        "   c. After delay:",
+        "      i. Reset alien formation",
+        "      ii. Increase movement speed",
+        "      iii. Increase alien firing rate",
+        "      iv. Resume game"
+      ]
+    }
+  },
+  "data_structures": {
+    "PlayerShip": {
+      "properties": {
+        "x": "number (position)",
+        "y": "number (position)",
+        "width": "number (40)",
+        "height": "number (24)",
+        "speed": "number (5)",
+        "isInvulnerable": "boolean",
+        "invulnerabilityTimer": "number"
+      }
+    },
+    "Alien": {
+      "properties": {
+        "type": "enum (top|middle|bottom)",
+        "x": "number",
+        "y": "number",
+        "width": "number (36)",
+        "height": "number (24)",
+        "points": "number",
+        "isAlive": "boolean"
+      }
+    },
+    "Bullet": {
+      "properties": {
+        "x": "number",
+        "y": "number",
+        "width": "number (5)",
+        "height": "number (15)",
+        "speed": "number",
+        "direction": "enum (up|down)",
+        "isPlayerBullet": "boolean"
+      }
+    },
+    "GameState": {
+      "properties": {
+        "currentState": "enum (START|PLAY|PAUSE|GAME_OVER)",
+        "previousState": "enum",
+        "transitionTimer": "number"
+      }
+    },
+    "ScoreData": {
+      "properties": {
+        "currentScore": "number",
+        "highScore": "number",
+        "lives": "number",
+        "level": "number",
+        "nextLifeAt": "number"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "PlayerShipController": {
+      "methods": {
+        "move": {
+          "params": {
+            "direction": "number (-1 for left, 1 for right)"
+          },
+          "returns": "void",
+          "description": "Moves player ship horizontally"
+        },
+        "fireBullet": {
+          "params": {},
+          "returns": "boolean (success)",
+          "description": "Attempts to fire player bullet"
+        },
+        "takeDamage": {
+          "params": {},
+          "returns": "boolean (game over)",
+          "description": "Handles player hit by alien bullet"
+        }
+      },
+      "events": {
+        "playerDeath": {
+          "data": {
+            "remainingLives": "number"
+          },
+          "description": "Triggered when player loses a life"
+        },
+        "bulletFired": {
+          "data": {
+            "x": "number",
+            "y": "number"
+          },
+          "description": "Triggered when player fires bullet"
+        }
+      }
+    },
+    "AlienFleetManager": {
+      "methods": {
+        "updateFormation": {
+          "params": {
+            "deltaTime": "number"
+          },
+          "returns": "void",
+          "description": "Updates alien positions and checks edge conditions"
+        },
+        "spawnUFO": {
+          "params": {},
+          "returns": "boolean (success)",
+          "description": "Attempts to spawn UFO at random edge"
+        }
+      },
+      "events": {
+        "alienDestroyed": {
+          "data": {
+            "points": "number",
+            "x": "number",
+            "y": "number"
+          },
+          "description": "Triggered when alien is destroyed"
+        },
+        "formationReachedBottom": {
+          "data": {},
+          "description": "Triggered when aliens reach bottom threshold"
+        }
+      }
+    },
+    "BulletManager": {
+      "methods": {
+        "addBullet": {
+          "params": {
+            "x": "number",
+            "y": "number",
+            "isPlayerBullet": "boolean"
+          },
+          "returns": "boolean (success)",
+          "description": "Adds new bullet to game world"
+        },
+        "updateBullets": {
+          "params": {
+            "deltaTime": "number"
+          },
+          "returns": "void",
+          "description": "Updates all bullet positions"
+        }
+      },
+      "events": {
+        "bulletOutOfBounds": {
+          "data": {
+            "id": "number"
+          },
+          "description": "Triggered when bullet leaves play area"
+        }
+      }
+    },
+    "GameStateController": {
+      "methods": {
+        "setState": {
+          "params": {
+            "newState": "string"
+          },
+          "returns": "void",
+          "description": "Transitions to new game state"
+        },
+        "isPaused": {
+          "params": {},
+          "returns": "boolean",
+          "description": "Returns true if game is paused"
+        }
+      },
+      "events": {
+        "stateChanged": {
+          "data": {
+            "newState": "string",
+            "previousState": "string"
+          },
+          "description": "Triggered on game state transition"
+        }
+      }
+    },
+    "PersistenceInterface": {
+      "methods": {
+        "loadHighScore": {
+          "params": {},
+          "returns": "number",
+          "description": "Loads high score from localStorage"
+        },
+        "saveHighScore": {
+          "params": {
+            "score": "number"
+          },
+          "returns": "void",
+          "description": "Saves high score to localStorage"
+        }
+      }
+    }
+  }
+}

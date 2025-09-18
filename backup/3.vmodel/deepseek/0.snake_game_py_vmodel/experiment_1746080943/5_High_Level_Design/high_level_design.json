@@ -1,0 +1,52 @@
+{
+  "component_diagram": "componentDiagram\n    direction TB\n    class Game {\n        -screen\n        -clock\n        -score\n        -game_over\n        -paused\n        +run()\n        +handle_events()\n        +update()\n        +draw()\n        +reset()\n    }\n    class Snake {\n        -body\n        -direction\n        -block_size\n        -color\n        +move()\n        +grow()\n        +draw()\n        +check_collision()\n    }\n    class Food {\n        -position\n        -block_size\n        -color\n        +spawn()\n        +draw()\n    }\n    class UI {\n        +render_score()\n        +render_game_state()\n        +render_game_elements()\n    }\n    Game --> Snake\n    Game --> Food\n    Game --> UI\n    Game --> Pygame",
+  "component_interactions": {
+    "Game_loop": "Orchestrates the game state, manages the main loop at 60 FPS, and coordinates updates between all components",
+    "Snake_controller": "Handles snake movement based on input direction, manages growth when food is eaten, and checks for self-collisions",
+    "Food_generator": "Generates food at random positions on the grid, ensuring it doesn't spawn on the snake's body",
+    "Collision_detector": "Checks for collisions between snake and food (for scoring), snake and boundaries, or snake with itself",
+    "Score_manager": "Tracks and updates score based on food consumption, increases game speed as score rises",
+    "UI_renderer": "Handles all visual output including snake, food, score display, and game state messages"
+  },
+  "data_flow": {
+    "input_flow": "Keyboard events \u2192 Pygame event system \u2192 Game.handle_events() \u2192 Snake.direction update",
+    "game_state_flow": "Game.update() \u2192 Snake.move() \u2192 Collision checks \u2192 Food.spawn() if eaten \u2192 Score update",
+    "rendering_flow": "Game.draw() \u2192 UI.render_game_elements() \u2192 Snake.draw() + Food.draw() \u2192 UI.render_score() \u2192 UI.render_game_state() \u2192 Pygame display update",
+    "state_transitions": "Keyboard inputs \u2192 Game state machine transitions between START/PLAYING/PAUSED/GAME_OVER states"
+  },
+  "algorithms": {
+    "snake_movement": "1. Store current head position\n2. Calculate new head position based on direction\n3. Insert new head at front of body array\n4. Remove last segment unless growth flag is set",
+    "food_spawning": "1. Generate random x,y within grid boundaries\n2. Check against all snake body segments\n3. If collision, repeat from step 1\n4. Store valid position",
+    "collision_detection": {
+      "wall_collision": "Compare head position against game boundaries",
+      "self_collision": "Check if head position matches any body segment",
+      "food_collision": "Check if head position matches food position"
+    },
+    "game_loop": "1. Process input events\n2. Update game state if not paused/over\n3. Clear screen\n4. Draw all game elements\n5. Update display\n6. Maintain 60 FPS timing"
+  },
+  "interfaces": {
+    "user_input": {
+      "keyboard": {
+        "arrow_keys": "Change snake direction (up/down/left/right)",
+        "ESC": "Toggle pause state",
+        "SPACE": "Start game/restart after game over"
+      }
+    },
+    "visual_output": {
+      "display": "800x600 pixel window with black background",
+      "game_elements": {
+        "snake": "Green squares (20x20px)",
+        "food": "Red square (20x20px)",
+        "score": "White text at top center (24px font)"
+      },
+      "state_messages": "Centered white text for start/pause/game over screens"
+    },
+    "system_interface": {
+      "pygame": {
+        "display": "Handles window creation and rendering",
+        "event": "Processes keyboard input events",
+        "time": "Manages game clock and FPS"
+      }
+    }
+  }
+}

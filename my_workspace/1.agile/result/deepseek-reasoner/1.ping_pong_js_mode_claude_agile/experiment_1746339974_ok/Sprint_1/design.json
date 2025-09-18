@@ -1,0 +1,34 @@
+{
+  "architecture_description": "The architecture follows a component-based structure with core classes managing game entities and systems. The GameManager orchestrates the game loop and state transitions. Paddle objects handle movement constraints and collision boundaries. InputHandler processes user input from multiple sources while maintaining separation between control logic and game physics. The Renderer updates visual elements through the Canvas API, synchronized with the browser's refresh rate via requestAnimationFrame.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        +start()\n        +pause()\n        +reset()\n        +updateGameState()\n        -gameLoop()\n    }\n    class Paddle {\n        +moveUp()\n        +moveDown()\n        +handleCollision()\n        -positionY\n        -speed\n        -height\n    }\n    class Ball {\n        +updatePosition()\n        +checkCollisions()\n        -positionX\n        -positionY\n        -velocity\n    }\n    class InputHandler {\n        +handleKeyboard()\n        +handleTouch()\n        -keyState\n        -touchPosition\n    }\n    class Renderer {\n        +drawCanvas()\n        +updateScore()\n        -context\n        -canvas\n    }\n    GameManager --> Paddle\n    GameManager --> Ball\n    GameManager --> InputHandler\n    GameManager --> Renderer\n    InputHandler --> Paddle\n    Ball --> Paddle",
+  "data_flow": "1. User input (keyboard/touch) captured by InputHandler\n2. InputHandler translates events to paddle movement deltas\n3. GameManager processes paddle positions in game loop\n4. Paddle objects enforce vertical movement boundaries\n5. Renderer receives updated positions and redraws canvas\n6. Collision detection data flows from Ball to Paddle objects\n7. Score updates trigger Renderer's display update",
+  "ui_design": {
+    "canvas": "Responsive play area rendering paddles/ball at 60fps. Dynamically scales while maintaining aspect ratio.",
+    "control_buttons": "Start/Pause/Reset buttons positioned below canvas. Disabled states during active gameplay.",
+    "score_display": "Top-mounted counters updated via Renderer. Flashing animation on score changes.",
+    "paddle_visuals": "Vertical movement with smooth CSS transitions. Glow effect on collision events."
+  },
+  "state_management": {
+    "states": {
+      "START": "Initial state with centered paddles/ball. Accepts first input",
+      "PLAYING": "Active game loop processing physics/input",
+      "PAUSED": "Frozen state maintaining positions/scores",
+      "RESET": "Position reset without score clearing"
+    },
+    "transitions": {
+      "startGame": "START \u2192 PLAYING",
+      "pauseGame": "PLAYING \u2194 PAUSED",
+      "resetGame": "* \u2192 RESET",
+      "scorePoint": "PLAYING \u2192 PLAYING (with position reset)"
+    }
+  },
+  "requirements_mapping": {
+    "P0.Core game loop": "GameManager.gameLoop()",
+    "P0.Keyboard input": "InputHandler.handleKeyboard()",
+    "P0.Collision detection": "Ball.checkCollisions() + Paddle.handleCollision()",
+    "P0.Score system": "GameManager tracks scores, Renderer.updateScore()",
+    "P0.AI movement": "Paddle.moveUp()/moveDown() called by AI logic in GameManager",
+    "P1.Touch controls": "InputHandler.handleTouch()",
+    "P1.Pause functionality": "GameManager.pause() state transition"
+  }
+}

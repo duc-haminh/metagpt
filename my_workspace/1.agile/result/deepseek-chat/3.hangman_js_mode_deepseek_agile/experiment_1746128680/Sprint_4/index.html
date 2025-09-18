@@ -1,0 +1,58 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .word-display {
+            font-size: 2em;
+            letter-spacing: 0.5em;
+            margin: 20px 0;
+        }
+        .keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .key {
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        .key.used {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .game-info {
+            margin: 20px 0;
+        }
+        #reset {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hangman</h1>
+    <div class="game-info">
+        <p>Attempts remaining: <span id="attempts">6</span></p>
+        <p>Guessed letters: <span id="guessed-letters"></span></p>
+    </div>
+    <div class="word-display" id="word-display"></div>
+    <div class="keyboard" id="keyboard"></div>
+    <button id="reset">New Game</button>
+    <script src="script.js"></script>
+</body>
+</html>

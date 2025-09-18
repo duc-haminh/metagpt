@@ -1,0 +1,59 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lord of the Rings Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <div id="header">
+            <h1>The Lord of the Rings Adventure</h1>
+        </div>
+        
+        <div id="main-content">
+            <div id="game-text" class="scrollable"></div>
+            
+            <div id="choices-container" class="scrollable"></div>
+            
+            <div id="sidebar">
+                <div id="character-info">
+                    <h3>Character</h3>
+                    <div id="character-stats"></div>
+                    <div id="character-equipment"></div>
+                </div>
+                
+                <div id="inventory">
+                    <h3>Inventory</h3>
+                    <div id="inventory-items"></div>
+                    <div id="inventory-capacity"></div>
+                </div>
+                
+                <div id="location-info">
+                    <h3>Location</h3>
+                    <div id="current-location"></div>
+                    <div id="location-description"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="footer">
+            <button id="save-btn">Save Game</button>
+            <button id="load-btn">Load Game</button>
+            <button id="menu-btn">Menu</button>
+        </div>
+    </div>
+    
+    <div id="modal" class="hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

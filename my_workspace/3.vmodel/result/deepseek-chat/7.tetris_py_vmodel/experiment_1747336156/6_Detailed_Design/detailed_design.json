@@ -1,0 +1,343 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Main game controller managing the game state and update cycle",
+      "states": [
+        "MENU",
+        "PLAYING",
+        "PAUSED",
+        "GAME_OVER"
+      ],
+      "update_rate": "60Hz",
+      "subsystems": {
+        "state_manager": "Handles transitions between game states",
+        "timer": "Manages frame timing and piece auto-fall intervals"
+      }
+    },
+    "TetriminoGenerator": {
+      "description": "Generates and manages Tetrimino pieces",
+      "piece_types": [
+        "I",
+        "O",
+        "T",
+        "S",
+        "Z",
+        "J",
+        "L"
+      ],
+      "generation_method": "7-bag randomization",
+      "queue_size": 3,
+      "hold_system": {
+        "can_hold": true,
+        "swap_limit": "Once per piece placement"
+      }
+    },
+    "MovementController": {
+      "description": "Handles all piece movement operations",
+      "movement_types": {
+        "left": "Instant 1-block left shift",
+        "right": "Instant 1-block right shift",
+        "soft_drop": "Accelerated downward movement",
+        "hard_drop": "Instant placement to lowest valid position",
+        "rotate_cw": "Clockwise rotation",
+        "rotate_ccw": "Counter-clockwise rotation"
+      },
+      "das_system": {
+        "initial_delay": "200ms",
+        "repeat_rate": "30ms"
+      }
+    },
+    "CollisionDetector": {
+      "description": "Validates all piece movements against game boundaries and existing blocks",
+      "check_types": [
+        "boundary",
+        "block",
+        "rotation"
+      ],
+      "wall_kick_system": "Implements SRS wall kick tests"
+    },
+    "LineClearer": {
+      "description": "Handles line clearing and grid compaction",
+      "clear_types": [
+        "single",
+        "double",
+        "triple",
+        "tetris"
+      ],
+      "animation_delay": "500ms",
+      "tspin_detection": {
+        "enabled": true,
+        "requirements": "3 corner checks"
+      }
+    },
+    "ScoreManager": {
+      "description": "Tracks and calculates scoring",
+      "scoring_system": {
+        "single": 100,
+        "double": 300,
+        "triple": 500,
+        "tetris": 800,
+        "tspin_mini": 100,
+        "tspin": 400,
+        "back_to_back": 1.5,
+        "combo": 50
+      },
+      "level_factor": "Score multiplied by (level + 1)"
+    },
+    "LevelManager": {
+      "description": "Manages game difficulty progression",
+      "speed_curve": "Linear increase every 10 lines",
+      "gravity_system": {
+        "initial_delay": "1000ms",
+        "minimum_delay": "100ms",
+        "decrement": "50ms per level"
+      },
+      "level_cap": 15
+    },
+    "UIRenderer": {
+      "description": "Handles all visual output",
+      "display_elements": {
+        "playfield": "10x20 grid with 2 row buffer",
+        "next_piece": "Preview area for 3 pieces",
+        "hold_piece": "Display for held piece",
+        "score_display": "Current score and level",
+        "game_over": "Overlay with restart option"
+      },
+      "effects": {
+        "line_clear": "Flash animation",
+        "piece_lock": "Highlight effect"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "tetrimino_rotation": {
+      "description": "Super Rotation System (SRS) implementation",
+      "steps": [
+        "1. Calculate rotated piece matrix",
+        "2. Apply standard rotation offset",
+        "3. If collision detected, apply wall kick tests in order:",
+        "   a. Test 1: (0, 0)",
+        "   b. Test 2: (0, -1)",
+        "   c. Test 3: (-1, -1)",
+        "   d. Test 4: (2, 0)",
+        "   e. Test 5: (2, -1)",
+        "4. Use first valid kick position or reject rotation"
+      ],
+      "i_piece_offsets": "Special offset table for I piece"
+    },
+    "movement_handling": {
+      "soft_drop": [
+        "1. Move piece down 1 unit",
+        "2. If collision detected:",
+        "   a. Initiate lock delay timer (500ms)",
+        "   b. On timer expiration, lock piece"
+      ],
+      "hard_drop": [
+        "1. Calculate maximum downward movement without collision",
+        "2. Immediately place piece at lowest valid position",
+        "3. Lock piece immediately"
+      ]
+    },
+    "line_clearing": {
+      "standard": [
+        "1. Scan grid from bottom to top",
+        "2. For each complete row:",
+        "   a. Mark row for clearing",
+        "   b. Increment line counter",
+        "3. Remove marked rows",
+        "4. For each row above highest cleared:",
+        "   a. Shift down by number of cleared rows below it",
+        "5. Add new empty rows at top"
+      ],
+      "tspin_detection": [
+        "1. Check if last move was rotation",
+        "2. Verify piece is in T shape",
+        "3. Check 4 corner positions around T center",
+        "4. If 3+ corners are occupied, count as T-Spin"
+      ]
+    },
+    "score_calculation": {
+      "standard": [
+        "1. Determine line clear type",
+        "2. Calculate base score from table",
+        "3. Apply level multiplier: score *= (level + 1)",
+        "4. If back-to-back (previous was Tetris or T-Spin):",
+        "   a. Apply 1.5x multiplier",
+        "5. Add combo bonus: 50 * combo_count",
+        "6. Update total score"
+      ]
+    },
+    "lock_delay": {
+      "steps": [
+        "1. On first collision detection, start 500ms timer",
+        "2. Reset timer on any successful movement",
+        "3. If timer expires without movement:",
+        "   a. Permanently place piece",
+        "   b. Check for line clears",
+        "   c. Spawn new piece"
+      ]
+    }
+  },
+  "data_structures": {
+    "GameGrid": {
+      "type": "2D array",
+      "dimensions": "10x22 (10 wide, 20 visible + 2 buffer)",
+      "cell_values": [
+        "0 = empty",
+        "1-7 = piece types",
+        "8 = ghost piece"
+      ],
+      "storage": "Row-major order"
+    },
+    "Tetrimino": {
+      "properties": {
+        "type": "I|O|T|S|Z|J|L",
+        "rotation": "0-3 (0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0)",
+        "position": "{x, y} grid coordinates",
+        "matrix": "4x4 rotation matrix"
+      },
+      "rotation_tables": {
+        "standard": "SRS offset tables",
+        "i_piece": "Special I-piece offsets"
+      }
+    },
+    "PieceQueue": {
+      "type": "Circular buffer",
+      "size": 3,
+      "generation": "7-bag randomization"
+    },
+    "GameState": {
+      "properties": {
+        "current_piece": "Tetrimino object",
+        "next_pieces": "PieceQueue",
+        "held_piece": "Nullable Tetrimino type",
+        "can_hold": "Boolean",
+        "score": "Integer",
+        "level": "Integer",
+        "lines": "Integer",
+        "grid": "GameGrid"
+      }
+    },
+    "InputBuffer": {
+      "type": "Queue",
+      "properties": {
+        "das_charge": "Movement charge timer",
+        "last_input": "Last processed input",
+        "soft_drop": "Continuous down flag"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameLoop": {
+      "run": {
+        "params": "None",
+        "returns": "void",
+        "behavior": "Main game loop processing input, updating state, and triggering rendering"
+      },
+      "handle_input": {
+        "params": "InputEvent",
+        "returns": "void",
+        "behavior": "Processes user input based on current game state"
+      },
+      "get_state": {
+        "params": "None",
+        "returns": "GameState",
+        "behavior": "Returns current game state for rendering"
+      }
+    },
+    "TetriminoGenerator": {
+      "generate_piece": {
+        "params": "None",
+        "returns": "Tetrimino",
+        "behavior": "Generates new piece using 7-bag system"
+      },
+      "get_next": {
+        "params": "count: Integer",
+        "returns": "Tetrimino[]",
+        "behavior": "Returns next N pieces without consuming"
+      },
+      "hold_piece": {
+        "params": "current: Tetrimino",
+        "returns": "Tetrimino|null",
+        "behavior": "Swaps current piece with held piece"
+      }
+    },
+    "MovementController": {
+      "move": {
+        "params": "direction: Enum(left|right), grid: GameGrid",
+        "returns": "Boolean (success)",
+        "behavior": "Attempts horizontal movement with collision checking"
+      },
+      "rotate": {
+        "params": "direction: Enum(cw|ccw), grid: GameGrid",
+        "returns": "Boolean (success)",
+        "behavior": "Attempts rotation with wall kick tests"
+      },
+      "drop": {
+        "params": "type: Enum(soft|hard), grid: GameGrid",
+        "returns": "Boolean (locked)",
+        "behavior": "Handles downward movement with locking"
+      }
+    },
+    "CollisionDetector": {
+      "check_collision": {
+        "params": "piece: Tetrimino, grid: GameGrid",
+        "returns": "Boolean",
+        "behavior": "Checks if piece overlaps blocks or boundaries"
+      },
+      "validate_rotation": {
+        "params": "piece: Tetrimino, grid: GameGrid, direction: Enum",
+        "returns": "{success: Boolean, offset: {x,y}}",
+        "behavior": "Tests rotation with wall kicks"
+      }
+    },
+    "LineClearer": {
+      "check_lines": {
+        "params": "grid: GameGrid",
+        "returns": "Integer[] (line indices)",
+        "behavior": "Finds all complete lines"
+      },
+      "clear_lines": {
+        "params": "grid: GameGrid, lines: Integer[]",
+        "returns": "GameGrid",
+        "behavior": "Removes lines and shifts grid down"
+      }
+    },
+    "ScoreManager": {
+      "add_lines": {
+        "params": "count: Integer, is_tspin: Boolean, is_back_to_back: Boolean",
+        "returns": "Integer (points earned)",
+        "behavior": "Calculates and adds to score"
+      },
+      "get_combo": {
+        "params": "None",
+        "returns": "Integer",
+        "behavior": "Returns current combo count"
+      }
+    },
+    "LevelManager": {
+      "update_level": {
+        "params": "lines: Integer",
+        "returns": "Integer (new level)",
+        "behavior": "Recalculates level based on lines"
+      },
+      "get_speed": {
+        "params": "None",
+        "returns": "Integer (ms delay)",
+        "behavior": "Returns current fall speed"
+      }
+    },
+    "UIRenderer": {
+      "render": {
+        "params": "state: GameState",
+        "returns": "void",
+        "behavior": "Draws all game elements"
+      },
+      "show_effect": {
+        "params": "type: Enum(line_clear|game_over), data: Object",
+        "returns": "void",
+        "behavior": "Displays visual effects"
+      }
+    }
+  }
+}

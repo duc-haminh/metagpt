@@ -1,0 +1,70 @@
+{
+  "architecture_description": "The system follows a client-side MVC pattern with modular components for game logic, rendering, and input handling. Core architecture consists of:\n1. Game Engine: Manages game loop, collision detection, and rule enforcement\n2. Rendering System: Handles canvas drawing and UI updates\n3. Input Controller: Processes keyboard/touch inputs\n4. State Manager: Maintains game states and transitions\n5. Score System: Tracks and persists scoring data\n6. Difficulty Manager: Adjusts speed based on score progression\nComponents communicate through event-driven updates with a centralized game state object.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        -gameLoop()\n        +startGame()\n        +pauseGame()\n        +resetGame()\n    }\n    class Snake {\n        -bodySegments[]\n        -currentDirection\n        +move()\n        +changeDirection()\n        +grow()\n    }\n    class FoodManager {\n        -currentFoodPosition\n        +generateNewFood()\n    }\n    class CollisionDetector {\n        +checkWallCollision()\n        +checkSelfCollision()\n        +checkFoodCollision()\n    }\n    class InputHandler {\n        +handleKeyboard()\n        +handleTouch()\n    }\n    class UIController {\n        +updateScoreDisplay()\n        +showGameOver()\n        +togglePauseOverlay()\n    }\n    class ScoreManager {\n        -currentScore\n        -highScore\n        +incrementScore()\n        +resetScore()\n    }\n    class StateManager {\n        -currentState\n        +setState()\n        +getState()\n    }\n    GameEngine --> Snake\n    GameEngine --> FoodManager\n    GameEngine --> CollisionDetector\n    GameEngine --> StateManager\n    GameEngine --> ScoreManager\n    InputHandler --> GameEngine\n    UIController --> GameEngine\n    ScoreManager --> UIController\n    StateManager --> UIController",
+  "data_flow": "1. User input \u2192 InputHandler \u2192 GameEngine (direction changes)\n2. GameEngine \u2192 Snake (position updates)\n3. CollisionDetector \u2192 GameEngine (collision events)\n4. FoodManager \u2192 GameEngine (new food position)\n5. GameEngine \u2192 ScoreManager (score updates)\n6. ScoreManager \u2192 UIController (score display)\n7. GameEngine \u2192 StateManager (state transitions)\n8. StateManager \u2192 UIController (UI state updates)\n9. GameEngine \u2192 RenderingSystem (frame redraws)\n10. LocalStorage \u2194 ScoreManager (high score persistence)",
+  "ui_design": {
+    "game_canvas": "400x400px centered canvas with dark background (#1a1a1a). Renders snake segments (gradient green), food (pulsing red circle), and grid lines (semi-transparent white).",
+    "score_display": "Top-center positioned element with white text on transparent background. Updates instantly on score change with animation.",
+    "control_panel": "Bottom-mounted buttons:\n- Start/Pause toggle (spacebar equivalent)\n- Restart (visible post-gameover)\nMobile: On-screen directional pad (semi-transparent circles)",
+    "overlays": {
+      "pause": "Semi-transparent black overlay with 'PAUSED' text and resume button",
+      "game_over": "Red-tinted overlay with final score, high score, and retry button",
+      "welcome": "Initial screen with control instructions and start button"
+    },
+    "animations": {
+      "food_collect": "Particle burst effect at food position",
+      "snake_move": "Smooth transition between grid cells (0.1s linear)",
+      "score_update": "Scale-up animation on score change"
+    },
+    "responsive_behavior": "Canvas scales proportionally up to 90% viewport size. Control layout switches between desktop/mobile modes using CSS media queries."
+  },
+  "state_management": {
+    "states": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "transitions": {
+      "START \u2192 PLAYING": "On start button click",
+      "PLAYING \u2192 PAUSED": "ESC key/pause button",
+      "PAUSED \u2192 PLAYING": "Resume button/ESC",
+      "PLAYING \u2192 GAME_OVER": "Collision detected",
+      "GAME_OVER \u2192 START": "Restart button click"
+    },
+    "state_data": {
+      "PLAYING": {
+        "snakePosition": "Array",
+        "foodPosition": "Object",
+        "currentScore": "Number",
+        "currentSpeed": "Number"
+      },
+      "GAME_OVER": {
+        "finalScore": "Number",
+        "newHighScore": "Boolean"
+      }
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Snake movement": "Snake class with direction handling and move() method",
+      "Food generation": "FoodManager with collision-aware placement",
+      "Score tracking": "ScoreManager with localStorage integration",
+      "Game states": "StateManager with transition logic"
+    },
+    "P1": {
+      "Pause functionality": "State transitions + overlay toggle",
+      "Speed increase": "DifficultyManager adjusting game loop interval",
+      "Responsive UI": "CSS media queries + canvas scaling"
+    },
+    "P2": {
+      "Mobile controls": "Touch event handlers + on-screen D-pad",
+      "High score persistence": "localStorage in ScoreManager"
+    },
+    "Non-functional": {
+      "Browser compatibility": "ES6 feature detection + fallbacks",
+      "Performance": "Optimized canvas rendering loop",
+      "Accessibility": "ARIA labels for UI controls"
+    }
+  }
+}

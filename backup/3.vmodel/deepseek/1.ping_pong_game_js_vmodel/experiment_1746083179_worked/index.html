@@ -1,0 +1,38 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping Pong Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Ping Pong</h1>
+        <div class="score-board">
+            <div class="score" id="player1-score">0</div>
+            <div class="score" id="player2-score">0</div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div class="controls">
+            <button id="start-btn">Start Game</button>
+            <button id="pause-btn">Pause Game</button>
+            <button id="reset-btn">Reset Game</button>
+        </div>
+        <div class="instructions">
+            <p>Player 1: W (Up) / S (Down)</p>
+            <p>Player 2: ↑ (Up) / ↓ (Down)</p>
+        </div>
+        <div class="game-over" id="game-over">
+            <h2>Game Over!</h2>
+            <p id="winner-text">Player 1 wins!</p>
+            <button id="restart-btn">Play Again</button>
+        </div>
+    </div>
+    <audio id="paddle-hit" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU..."></audio>
+    <audio id="wall-hit" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU..."></audio>
+    <audio id="score" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU..."></audio>
+    <script src="script.js"></script>
+</body>
+</html>

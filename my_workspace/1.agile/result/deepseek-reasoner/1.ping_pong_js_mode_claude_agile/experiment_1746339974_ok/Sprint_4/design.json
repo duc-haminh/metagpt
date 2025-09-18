@@ -1,0 +1,54 @@
+{
+  "architecture_description": "The UI architecture follows a component-based design with layered rendering. Core gameplay elements (paddles, ball) are rendered via HTML5 Canvas for performance, while scores and controls use DOM elements for responsiveness. CSS custom properties enable theme consistency, and a dedicated UI controller manages visual feedback effects. The system employs a responsive grid layout with media query fallbacks, separating game logic from presentation concerns through observable state updates.",
+  "class_diagram": "classDiagram\n    class GameManager {\n        +gameState: string\n        +scores: object\n        +handleInput()\n        +updateGameState()\n    }\n    class UIManager {\n        -theme: object\n        +renderScores()\n        +showGameOver()\n        +animateElement()\n    }\n    class PhysicsEngine {\n        +ballPosition: object\n        +calculateCollisions()\n        +updateBallTrajectory()\n    }\n    class Paddle {\n        +position: number\n        +size: object\n        +move()\n    }\n    class Ball {\n        +velocity: object\n        +resetPosition()\n    }\n    class InputHandler {\n        +activeControls: object\n        +detectTouch()\n        +handleKeyPress()\n    }\n    GameManager -- UIManager : Updates\n    GameManager -- PhysicsEngine : Controls\n    PhysicsEngine -- Ball : Modifies\n    GameManager -- InputHandler : Listens\n    InputHandler -- Paddle : Moves",
+  "data_flow": "1. User input events flow from InputHandler to GameManager\n2. PhysicsEngine receives position data from GameManager\n3. Collision detection results update scores in GameManager\n4. Score changes trigger UIManager DOM updates\n5. Ball/paddle positions render via Canvas API\n6. State transitions (pause/restart) propagate through all components\n7. Responsive design updates trigger canvas rescaling",
+  "ui_design": {
+    "canvas": {
+      "styling": "CSS gradient background with radial effect\nNeon glow via box-shadow on paddles/ball\n60fps animation using requestAnimationFrame",
+      "behavior": "Dynamic scaling maintains 4:3 aspect ratio\nTouch drag creates virtual paddle position\nCollision sparks rendered as particle effects"
+    },
+    "score_display": {
+      "styling": "HUD-like overlay with text-shadow\nCSS transitions for score increments\nColor change on lead switch",
+      "behavior": "Smooth number roll animation on change\nPulse effect on point scoring\nPersistent through pause states"
+    },
+    "controls": {
+      "styling": "Glassmorphism design with backdrop-filter\nHover states with scale transforms\nMobile tap targets sized for touch",
+      "behavior": "Disabled states during active gameplay\nConfirmation overlay for reset\nTouch-friendly press animations"
+    },
+    "feedback": {
+      "screen_shake": "Canvas translate animation on score\nIntensity based on point difference",
+      "paddle_glow": "CSS keyframe animation on collision\nColor intensity matches hit velocity"
+    }
+  },
+  "state_management": {
+    "game_states": {
+      "START": "Shows countdown animation\nEnables AI movement\nBegins score tracking",
+      "PAUSE": "Freezes physics calculations\nDimms canvas opacity\nShows resume button",
+      "PLAY": "Active input processing\nContinuous physics updates\nLive score display",
+      "GAME_OVER": "Stops ball movement\nShows restart overlay\nTriggers high score check"
+    },
+    "transitions": {
+      "startGame()": "START \u2192 PLAY",
+      "pauseGame()": "PLAY \u2194 PAUSE",
+      "scorePoint()": "PLAY \u2192 (check win condition)",
+      "resetGame()": "GAME_OVER \u2192 START"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Core game loop": "GameManager class\nrequestAnimationFrame implementation",
+      "Score system": "UIManager score display components\nGameManager score tracking",
+      "AI movement": "PhysicsEngine prediction algorithms\nPaddle class move() method"
+    },
+    "P1": {
+      "Touch controls": "InputHandler touch detection\nCanvas touch event listeners",
+      "Pause/Resume": "State transition handlers\nUI dimming effects",
+      "Responsive canvas": "Viewport size observers\nCSS media query fallbacks"
+    },
+    "P2": {
+      "Visual effects": "UIManager animation methods\nCanvas particle system",
+      "Difficulty levels": "PhysicsEngine velocity modifiers\nUI difficulty selector component",
+      "High scores": "LocalStorage integration\nUIManager leaderboard display"
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-INT-01",
+      "description": "File selection and validation flow",
+      "steps": [
+        "User selects 3 valid Excel files (2 .xlsx, 1 .xls) via FileBrowser",
+        "Double-click to remove one file from SelectedFilesListbox",
+        "Attempt to select invalid file (non-Excel)"
+      ],
+      "components": [
+        "FileHandler",
+        "MainWindow",
+        "ErrorHandler"
+      ],
+      "expected": [
+        "SelectedFilesListbox shows 2 valid files",
+        "Invalid file excluded with error dialog",
+        "StatusBar shows '2 files loaded'"
+      ]
+    },
+    {
+      "id": "TC-INT-02",
+      "description": "End-to-end merge and preview flow",
+      "steps": [
+        "Load 3 test files with matching columns",
+        "Execute merge command",
+        "Request preview",
+        "Apply null handling (replace with 'N/A')"
+      ],
+      "components": [
+        "DataMerger",
+        "FileHandler",
+        "NullHandler",
+        "PreviewTable"
+      ],
+      "expected": [
+        "Merged DataFrame contains sum of source rows",
+        "Preview shows first 100 rows with replaced nulls",
+        "StatusBar progresses through Reading->Merging->Cleaning states"
+      ]
+    },
+    {
+      "id": "TC-INT-03",
+      "description": "Error recovery flow",
+      "steps": [
+        "Select corrupt Excel file",
+        "Attempt merge",
+        "Retry with valid files after error"
+      ],
+      "components": [
+        "ErrorHandler",
+        "FileHandler",
+        "DataMerger"
+      ],
+      "expected": [
+        "Error dialog shows file read failure",
+        "Corrupt file marked in invalid_files list",
+        "Subsequent valid merge succeeds"
+      ]
+    },
+    {
+      "id": "TC-INT-04",
+      "description": "Data persistence through operations",
+      "steps": [
+        "Merge 2 files with null values",
+        "Apply 'Skip Rows' null handling",
+        "Export result",
+        "Reopen exported file"
+      ],
+      "components": [
+        "NullHandler",
+        "FileHandler",
+        "DataMerger"
+      ],
+      "expected": [
+        "Row count decreases appropriately after null processing",
+        "Exported file matches preview data",
+        "Reopened data maintains column structure"
+      ]
+    },
+    {
+      "id": "TC-INT-05",
+      "description": "UI state synchronization",
+      "steps": [
+        "Select files exceeding 1M row limit",
+        "Toggle null handling modes",
+        "Abort export during processing"
+      ],
+      "components": [
+        "MainWindow",
+        "StateManagement",
+        "ErrorHandler"
+      ],
+      "expected": [
+        "Merge button disabled during processing",
+        "StatusBar shows row limit warning",
+        "UI remains responsive after abort"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "FileHandler": [
+      "TC-INT-01",
+      "TC-INT-02",
+      "TC-INT-03",
+      "TC-INT-04"
+    ],
+    "DataMerger": [
+      "TC-INT-02",
+      "TC-INT-04"
+    ],
+    "NullHandler": [
+      "TC-INT-02",
+      "TC-INT-04"
+    ],
+    "ErrorHandler": [
+      "TC-INT-01",
+      "TC-INT-03",
+      "TC-INT-05"
+    ],
+    "MainWindow": [
+      "TC-INT-01",
+      "TC-INT-05"
+    ],
+    "PreviewTable": [
+      "TC-INT-02"
+    ],
+    "StateManagement": [
+      "TC-INT-05"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All merged datasets maintain column integrity across formats",
+      "Null processing reduces null counts as per selected mode",
+      "UI state transitions match processing status enum",
+      "Error logs contain complete exception context"
+    ],
+    "performance": [
+      "1MB Excel file processes in <2s (i5 CPU)",
+      "Preview renders within 1s for 100 rows",
+      "Memory usage remains <500MB for 1M rows"
+    ],
+    "usability": [
+      "Status messages update within 0.5s of state changes",
+      "Error dialogs provide actionable guidance",
+      "Preview table maintains scroll position during updates"
+    ]
+  },
+  "test_environment": {
+    "hardware": "x64 CPU with 8GB RAM",
+    "software": [
+      "Python 3.8+ with pandas=1.3.5",
+      "PySimpleGUI=4.60.1",
+      "xlrd=2.0.1, openpyxl=3.0.9"
+    ],
+    "os": "Windows 10 & Ubuntu 20.04 LTS",
+    "test_files": [
+      "Sample Excel 97-2003 (.xls)",
+      "Modern .xlsx with formulas",
+      "Corrupt Excel file",
+      "1MB/1M row test dataset"
+    ]
+  },
+  "test_data": {
+    "valid_files": [
+      {
+        "type": "Header variations",
+        "content": [
+          "File1: A,B,C",
+          "File2: A,C,D",
+          "File3: A,B,C,D"
+        ]
+      },
+      {
+        "type": "Null patterns",
+        "content": [
+          "Blank cells",
+          "#N/A",
+          "Empty strings"
+        ]
+      }
+    ],
+    "invalid_files": [
+      {
+        "type": "Non-Excel files",
+        "content": [
+          "CSV renamed to .xlsx",
+          "Corrupt header"
+        ]
+      },
+      {
+        "type": "Size limits",
+        "content": [
+          "1.1M rows",
+          "2GB file"
+        ]
+      }
+    ]
+  }
+}

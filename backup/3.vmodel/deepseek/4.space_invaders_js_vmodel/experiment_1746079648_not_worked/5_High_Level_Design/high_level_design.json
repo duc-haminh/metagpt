@@ -1,0 +1,53 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        - GameStateController\n        - GameLoop\n    }\n    component PlayerController {\n        - InputHandler\n        - ShipMovement\n        - ShootingMechanics\n    }\n    component AlienFleetManager {\n        - FormationController\n        - MovementPatterns\n        - AlienShooting\n    }\n    component BulletManager {\n        - PlayerBullets\n        - AlienBullets\n        - BulletPool\n    }\n    component CollisionSystem {\n        - AABBChecker\n        - HitDetection\n        - EventDispatcher\n    }\n    component ScoreManager {\n        - ScoreTracker\n        - LivesTracker\n        - HighScore\n    }\n    component LevelManager {\n        - DifficultyScaler\n        - WaveGenerator\n        - TransitionHandler\n    }\n    component RenderSystem {\n        - CanvasRenderer\n        - UIManager\n        - EffectsAnimator\n    }\n\n    GameEngine --> PlayerController\n    GameEngine --> AlienFleetManager\n    GameEngine --> BulletManager\n    GameEngine --> CollisionSystem\n    GameEngine --> ScoreManager\n    GameEngine --> LevelManager\n    GameEngine --> RenderSystem\n    CollisionSystem --> ScoreManager\n    CollisionSystem --> LevelManager\n    LevelManager --> AlienFleetManager\n    PlayerController --> BulletManager",
+  "component_interactions": {
+    "GameEngine": "Orchestrates all components through the game loop, manages frame updates at 60fps, and handles game state transitions",
+    "PlayerController": "Receives input events, updates player position, and triggers bullet creation. Interfaces with BulletManager for shooting",
+    "AlienFleetManager": "Manages alien formation, movement patterns, and shooting logic. Receives difficulty parameters from LevelManager",
+    "BulletManager": "Maintains pools of active bullets for both player and aliens, handles bullet lifetime and recycling",
+    "CollisionSystem": "Performs AABB checks between entities, triggers score updates and destruction events. Notifies ScoreManager and LevelManager of relevant events",
+    "ScoreManager": "Tracks and persists score/lives data, updates UI elements. Handles game over conditions",
+    "LevelManager": "Controls difficulty progression, manages level transitions, and configures alien waves",
+    "RenderSystem": "Handles all visual output including canvas rendering for game entities and DOM updates for UI elements"
+  },
+  "data_flow": {
+    "input_flow": "Keyboard/touch events \u2192 InputHandler (PlayerController) \u2192 ShipMovement/ShootingMechanics",
+    "bullet_flow": "Shooting commands \u2192 BulletManager (create/update) \u2192 CollisionSystem (detection) \u2192 ScoreManager (points)",
+    "alien_flow": "LevelManager (wave config) \u2192 AlienFleetManager (spawn/move) \u2192 CollisionSystem (player bullet hits) \u2192 ScoreManager + LevelManager",
+    "collision_flow": "AABB checks run each frame \u2192 HitDetection resolves collisions \u2192 EventDispatcher notifies relevant systems",
+    "render_flow": "Game state \u2192 CanvasRenderer (entities) + UIManager (score/lives) + EffectsAnimator (explosions)",
+    "state_flow": "User actions/game events \u2192 GameStateController (transitions) \u2192 Affects all component behaviors"
+  },
+  "algorithms": {
+    "game_loop": "1. Process input\n2. Update all entities\n3. Run collision detection\n4. Handle state transitions\n5. Render frame\n6. Repeat at 60fps via requestAnimationFrame",
+    "alien_movement": "1. Move entire formation horizontally\n2. If edge reached, descend and reverse direction\n3. Speed increases based on remaining aliens and level",
+    "collision_detection": "For each active bullet:\n  1. Check against all aliens (AABB)\n  2. Check against player (if alien bullet)\n  3. Check against bunkers\n  4. Remove collided entities and trigger effects",
+    "bullet_pooling": "1. Maintain inactive bullet pools\n2. On shoot: activate/recycle bullet\n3. On collision/out-of-bounds: return to pool",
+    "difficulty_scaling": "1. Base speed = level * 0.2\n2. Alien shooting frequency = 1/(60 - level*5)\n3. UFO spawn chance = min(5% + level*0.5%, 20%)",
+    "wave_generation": "1. Create 5x11 alien grid\n2. Assign types/points by row\n3. Position above bunkers\n4. Reset movement parameters"
+  },
+  "interfaces": {
+    "user_input": {
+      "keyboard": "Arrow keys (left/right), SPACE (shoot), P (pause), ENTER (start/restart)",
+      "touch": "Virtual buttons for left/right movement and shooting",
+      "gamepad": "Optional support via Gamepad API (left stick + button)"
+    },
+    "rendering": {
+      "canvas": "800x600px game area with black background",
+      "dom_overlays": "HTML elements for score, lives, and state messages",
+      "coordinate_system": "Canvas-relative positioning (top-left origin)"
+    },
+    "data_persistence": {
+      "high_scores": "localStorage API for persistent high score tracking",
+      "game_settings": "Optional configuration object for difficulty presets"
+    },
+    "audio": {
+      "sfx": "Web Audio API for:\n- Player shoot\n- Alien explosions\n- UFO sounds\n- Game over",
+      "music": "Optional background music with mute control"
+    },
+    "system_clock": {
+      "frame_timing": "requestAnimationFrame for 60fps sync",
+      "game_time": "Delta-time calculation for consistent movement"
+    }
+  }
+}

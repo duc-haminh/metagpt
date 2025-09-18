@@ -1,0 +1,341 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "description": "Central controller managing game flow, input processing, and coordination among subsystems.",
+      "responsibilities": [
+        "Initialize all systems at game start.",
+        "Capture and interpret user input.",
+        "Dispatch commands to relevant subsystems.",
+        "Manage main game loop.",
+        "Handle game termination conditions."
+      ],
+      "attributes": {
+        "isRunning": "Boolean indicating if the game loop should continue.",
+        "currentState": "Represents overall game state, including player progress, location, and flags."
+      }
+    },
+    "LocationManager": {
+      "description": "Handles player navigation and location descriptions.",
+      "responsibilities": [
+        "Maintain current location.",
+        "Move to new locations based on player commands.",
+        "Describe current location and available exits."
+      ],
+      "attributes": {
+        "currentLocation": "Reference to a Location object."
+      },
+      "methods": [
+        "moveTo(location)": "Validates and updates currentLocation.",
+        "describeLocation()": "Returns description and exits of current location."
+      ]
+    },
+    "Location": {
+      "description": "Represents a specific place in Middle-earth.",
+      "attributes": {
+        "name": "String name of the location.",
+        "description": "Text description of the location.",
+        "exits": "Dictionary mapping directions to other Location objects.",
+        "interactions": "List of interactable objects or events."
+      },
+      "methods": [
+        "interact()": "Handles interactions specific to this location."
+      ]
+    },
+    "CharacterSystem": {
+      "description": "Manages player and NPC characters, their attributes, skills, and progression.",
+      "responsibilities": [
+        "Create and modify character profiles.",
+        "Track attributes like health, stamina, magic.",
+        "Manage skills and experience points.",
+        "Handle character interactions and dialogues."
+      ],
+      "attributes": {
+        "players": "List containing the main player character.",
+        "NPCs": "List of non-player characters present.",
+        "attributes": "Dictionary of character attributes.",
+        "skills": "Dictionary of skills and levels."
+      },
+      "methods": [
+        "progress()": "Handles experience gain and level-ups.",
+        "interact()": "Facilitates interactions with NPCs or objects."
+      ]
+    },
+    "InventorySystem": {
+      "description": "Tracks items held by the player, manages item addition, removal, and usage.",
+      "attributes": {
+        "playerInventory": "List or dictionary of Item objects."
+      },
+      "methods": [
+        "addItem(item)": "Adds an item to inventory.",
+        "removeItem(item)": "Removes specified item.",
+        "useItem(item)": "Uses an item, triggering its effects."
+      ]
+    },
+    "CombatSystem": {
+      "description": "Handles turn-based combat sequences.",
+      "responsibilities": [
+        "Initiate combat encounters.",
+        "Manage turn order.",
+        "Calculate damage and effects.",
+        "Determine victory or defeat."
+      ],
+      "attributes": {
+        "currentCombat": "Data structure holding combat participants and state."
+      },
+      "methods": [
+        "startCombat()": "Begins combat sequence.",
+        "playerTurn()": "Processes player's action.",
+        "enemyTurn()": "Processes enemy actions.",
+        "calculateDamage(attacker, defender)": "Computes damage based on stats and skills."
+      ]
+    },
+    "DialogueSystem": {
+      "description": "Manages NPC conversations and branching dialogues.",
+      "responsibilities": [
+        "Start dialogues with NPCs.",
+        "Present choices to the player.",
+        "Handle branching based on choices.",
+        "Trigger quests or story events."
+      ],
+      "attributes": {
+        "currentDialogue": "Data structure representing ongoing dialogue."
+      },
+      "methods": [
+        "startDialogue(npc)": "Initiates conversation.",
+        "branchChoices()": "Processes player's dialogue choices.",
+        "triggerQuest()": "Starts or updates quests based on dialogue."
+      ]
+    },
+    "RingMechanics": {
+      "description": "Tracks and applies effects of the One Ring's corruption.",
+      "attributes": {
+        "corruptionLevel": "Integer representing current corruption.",
+        "effects": "List of active effects on characters."
+      },
+      "methods": [
+        "increaseCorruption(amount)": "Raises corruption level.",
+        "applyEffects()": "Applies effects based on current corruption."
+      ]
+    },
+    "FellowshipManager": {
+      "description": "Manages group of companions and their interactions.",
+      "attributes": {
+        "members": "List of NPCs in the fellowship."
+      },
+      "methods": [
+        "manageFellowship()": "Handles group dynamics.",
+        "coordinateActions()": "Coordinates group actions and decisions."
+      ]
+    },
+    "SaveLoadManager": {
+      "description": "Handles game state persistence.",
+      "responsibilities": [
+        "Serialize game state to disk.",
+        "Deserialize and restore game state."
+      ],
+      "methods": [
+        "saveGame()": "Saves current game state.",
+        "loadGame()": "Loads game state from storage."
+      ],
+      "attributes": {
+        "saveFilePath": "Path to save file."
+      }
+    },
+    "UIRenderer": {
+      "description": "Displays game information and prompts to the player.",
+      "responsibilities": [
+        "Render location descriptions.",
+        "Display choices and options.",
+        "Show player status and notifications.",
+        "Render combat sequences and dialogue."
+      ],
+      "methods": [
+        "displayLocation()",
+        "displayChoices()",
+        "displayStatus()",
+        "displayCombat()",
+        "displayDialogue()",
+        "displayNotifications()"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "Main Game Loop": {
+      "steps": [
+        "Initialize all systems.",
+        "While game is active:",
+        "  Capture user input.",
+        "  Process input via GameEngine.",
+        "  Update game state accordingly.",
+        "  Render UI updates.",
+        "  Check for end conditions."
+      ]
+    },
+    "Movement Algorithm": {
+      "steps": [
+        "Receive move command with direction.",
+        "Validate if exit exists in current location.",
+        "If valid, call LocationManager.moveTo(targetLocation).",
+        "Update current location.",
+        "Display new location description."
+      ]
+    },
+    "Combat Algorithm": {
+      "steps": [
+        "Start combat with startCombat().",
+        "While combat ongoing:",
+        "  Player's turn: get action, calculate damage, update enemy health.",
+        "  Check for enemy defeat.",
+        "  Enemy's turn: select action, calculate damage, update player health.",
+        "  Check for player defeat.",
+        "Determine outcome: victory or retreat."
+      ]
+    },
+    "Dialogue Branching": {
+      "steps": [
+        "Start dialogue with NPC.",
+        "Present dialogue options.",
+        "Player selects choice.",
+        "Process choice, update dialogue state.",
+        "Trigger quests or story events if applicable.",
+        "Continue or end dialogue based on flow."
+      ]
+    },
+    "Save/Load": {
+      "steps": [
+        "Serialize current GameState object into JSON or binary.",
+        "Write to disk during save.",
+        "Read from disk during load.",
+        "Deserialize data into GameState object.",
+        "Restore all subsystem states accordingly."
+      ]
+    },
+    "Ring Mechanics": {
+      "steps": [
+        "Periodically or upon specific events, call increaseCorruption().",
+        "Update corruptionLevel.",
+        "Apply effects to character attributes (e.g., reduce health, increase paranoia).",
+        "Check for thresholds triggering story consequences."
+      ]
+    },
+    "Puzzle Resolution": {
+      "steps": [
+        "Present puzzle challenge to player.",
+        "Receive player input/solution.",
+        "Validate input against solution.",
+        "If correct, reward player and update game state.",
+        "If incorrect, possibly trigger penalty or retry."
+      ]
+    },
+    "Fellowship Management": {
+      "steps": [
+        "Add or remove members.",
+        "Coordinate group actions based on member abilities.",
+        "Update narrative based on fellowship status.",
+        "Handle group decisions affecting story outcomes."
+      ]
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "attributes": {
+        "player": "Object containing player attributes, inventory, location, stats.",
+        "currentLocation": "Reference to Location object.",
+        "fellowship": "List of NPCs.",
+        "ring": "RingMechanics object.",
+        "quests": "List of active/completed quests.",
+        "gameFlags": "Dictionary of boolean or state flags.",
+        "saveTimestamp": "Datetime of last save."
+      }
+    },
+    "Location": {
+      "attributes": {
+        "name": "String",
+        "description": "String",
+        "exits": "Dictionary<String, Location>",
+        "interactions": "List of interactable objects or events."
+      }
+    },
+    "Item": {
+      "attributes": {
+        "name": "String",
+        "description": "String",
+        "type": "Enum (e.g., weapon, potion, key)",
+        "effects": "Dictionary of effects when used."
+      }
+    },
+    "Character": {
+      "attributes": {
+        "name": "String",
+        "attributes": "Dictionary<String, Integer>",
+        "skills": "Dictionary<String, Integer>",
+        "health": "Integer",
+        "statusEffects": "List of current effects."
+      }
+    },
+    "Dialogue": {
+      "attributes": {
+        "npc": "Reference to NPC character.",
+        "lines": "List of dialogue lines.",
+        "choices": "List of options with linked dialogue branches."
+      }
+    },
+    "Combat": {
+      "attributes": {
+        "players": "List of Character objects.",
+        "enemies": "List of Character objects.",
+        "currentTurn": "Indicates whose turn it is.",
+        "combatLog": "List of actions taken."
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "User Interface": {
+      "description": "Text-based interface with color highlights, prompts, and feedback.",
+      "methods": [
+        "displayLocation(location)": "Shows location description and exits.",
+        "displayChoices(choices)": "Lists available actions.",
+        "displayStatus(character)": "Shows health, skills, and ring corruption.",
+        "displayCombat(combat)": "Displays combat sequence, health bars, and actions.",
+        "displayDialogue(dialogue)": "Shows dialogue lines and options.",
+        "displayNotifications(message)": "Shows system messages or alerts."
+      ]
+    },
+    "Input Interface": {
+      "description": "Captures player commands via keyboard input.",
+      "methods": [
+        "parseCommand(inputString)": "Interprets input into game actions.",
+        "validateCommand(command)": "Checks command validity.",
+        "executeCommand(command)": "Performs the corresponding game operation."
+      ]
+    },
+    "System APIs": {
+      "description": "Method calls between components.",
+      "examples": [
+        "GameEngine.movePlayer(direction)",
+        "InventorySystem.useItem(itemID)",
+        "CombatSystem.initiateFight(enemyID)",
+        "DialogueSystem.startDialogue(npcID)",
+        "SaveLoadManager.saveGame()",
+        "SaveLoadManager.loadGame()"
+      ]
+    },
+    "Persistence": {
+      "description": "Serialization/deserialization of game state.",
+      "methods": [
+        "serializeGameState(gameState)": "Converts GameState object to JSON.",
+        "deserializeGameState(jsonData)": "Restores GameState from JSON."
+      ],
+      "formats": ["JSON", "Binary"]
+    },
+    "Event Handlers": {
+      "description": "Components trigger events processed by the GameEngine or other systems.",
+      "examples": [
+        "onCombatStart()",
+        "onQuestComplete()",
+        "onItemUsed()",
+        "onLocationEnter()"
+      ]
+    }
+  }
+}

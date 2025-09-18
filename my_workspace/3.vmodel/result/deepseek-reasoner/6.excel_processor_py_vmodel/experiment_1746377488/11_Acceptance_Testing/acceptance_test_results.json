@@ -1,0 +1,89 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC1",
+      "result": "Pass",
+      "details": "Preview displayed data from both .xlsx and .xls files with headers preserved"
+    },
+    {
+      "id": "TC2",
+      "result": "Pass",
+      "details": "Merged output contained all rows from 3 input files in correct order"
+    },
+    {
+      "id": "TC3",
+      "result": "Pass",
+      "details": "Column mismatch error displayed correctly for conflicting headers"
+    },
+    {
+      "id": "TC4",
+      "result": "Pass",
+      "details": "All null values replaced with 'N/A' in output file"
+    },
+    {
+      "id": "TC5",
+      "result": "Pass",
+      "details": "5 null rows successfully excluded from final output"
+    },
+    {
+      "id": "TC6",
+      "result": "Fail",
+      "details": "Listbox displayed 10 files but did not activate vertical scrollbar"
+    },
+    {
+      "id": "TC7",
+      "result": "Pass",
+      "details": "100-row preview rendered within 3 seconds for 5MB file"
+    },
+    {
+      "id": "TC8",
+      "result": "Fail",
+      "details": "Preview limited to first 100 rows, preventing full dataset scrolling"
+    },
+    {
+      "id": "TC9",
+      "result": "Pass",
+      "details": "Proper error message displayed for corrupted file"
+    },
+    {
+      "id": "TC10",
+      "result": "Pass",
+      "details": ".xls file processed identically to .xlsx format"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 8,
+    "failed": 2,
+    "pass_rate": "80%"
+  },
+  "requirements_verified": {
+    "Read and display .xlsx/.xls files": "Verified",
+    "Merge multiple Excel files into one": "Verified",
+    "UI with file selection, Preview, and Merge buttons": "Partially Verified",
+    "Scrollable data preview pane": "Partially Verified",
+    "Null value handling (replace/skip)": "Verified",
+    "Support for Excel 97-2003 (.xls) format": "Verified",
+    "Error handling for invalid files": "Verified"
+  },
+  "issues_found": [
+    {
+      "test_id": "TC6",
+      "description": "File list UI component doesn't activate scrollbar with 10 files",
+      "severity": "Medium",
+      "repro_steps": "Select 10 files through Browse button - listbox displays all files without scrolling"
+    },
+    {
+      "test_id": "TC8",
+      "description": "Preview pane only shows first 100 rows",
+      "severity": "High",
+      "repro_steps": "Preview any file with >100 rows - unable to scroll through full dataset"
+    }
+  ],
+  "recommendations": [
+    "Modify listbox configuration to enable scrollbar when exceeding 8 visible items",
+    "Update preview functionality to display full dataset or implement pagination",
+    "Add configuration option for preview row limit (default=100, allow override)",
+    "Implement performance optimizations for large file scrolling in preview pane"
+  ]
+}

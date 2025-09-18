@@ -1,0 +1,77 @@
+{
+  "component_diagram": "componentDiagram\n    UI_Controller --> User_Input_Processor\n    UI_Controller --> Preview_Handler\n    UI_Controller --> File_Exporter\n    User_Input_Processor --> Input_Validator\n    User_Input_Processor --> QR_Code_Generator_Core\n    QR_Code_Generator_Core --> Customization_Manager\n    Customization_Manager --> Preview_Handler\n    File_Exporter --> QR_Code_Generator_Core\n    Batch_Processor --> QR_Code_Generator_Core\n    Batch_Processor --> File_Exporter\n    Input_Validator --> UI_Controller",
+  "component_interactions": {
+    "UI_Controller": "Manages GUI elements and coordinates component interactions. Handles event routing between panels and business logic layer",
+    "User_Input_Processor": "Receives raw input from GUI, validates through Input_Validator, transforms into structured generation parameters",
+    "QR_Code_Generator_Core": "Creates base QR image using qrcode library. Implements error correction levels and version selection",
+    "Customization_Manager": "Applies color transformations and size adjustments using Pillow/svgwrite. Maintains aspect ratio during resizing",
+    "File_Exporter": "Handles format-specific encoding (PNG/JPG via Pillow, SVG via svgwrite). Manages resolution settings and batch output paths",
+    "Preview_Handler": "Renders real-time preview with zoom capabilities. Listens to Customization_Manager updates",
+    "Batch_Processor": "Processes CSV input with parallel thread pool. Implements progress reporting and error collection",
+    "Input_Validator": "Performs regex validation on text input, color hex codes, and size constraints. Provides error messages for UI"
+  },
+  "data_flow": {
+    "generation_flow": "1. GUI Input → Input_Validator (sanitization) → QR_Code_Generator_Core (base QR) → Customization_Manager (styling) → Preview_Handler → File_Exporter",
+    "batch_flow": "CSV File → Batch_Processor (parse & validate) → Multiple QR_Code_Generator_Core instances → Parallel File_Exporter",
+    "error_flow": "Validation errors → UI_Controller (highlight) → StatusBar\nGeneration errors → ErrorHandler → User notification",
+    "state_flow": "User interactions → StateMachine (update) → Persistent storage\nPreview updates debounced through 500ms timer"
+  },
+  "algorithms": {
+    "qr_generation": {
+      "steps": [
+        "Validate input length against QR version capacity",
+        "Select optimal error correction level",
+        "Generate matrix using qrcode.QRCode.make()",
+        "Convert to PIL Image with default styling"
+      ],
+      "complexity": "O(n^2) where n is QR version size"
+    },
+    "input_validation": {
+      "text": "Regex pattern: ^[\\x00-\\x7F]{1,500}$ (ASCII check)",
+      "colors": "Hex regex: ^#(?:[0-9a-fA-F]{3}){1,2}$",
+      "size": "Range check: 200 ≤ size ≤ 1000 (step 25)"
+    },
+    "color_customization": {
+      "method": "1. Convert image to RGBA\n2. Create color mask\n3. Apply matrix multiplication with alpha blending",
+      "operation": "Per-pixel color replacement with anti-aliasing"
+    },
+    "batch_processing": {
+      "steps": [
+        "Parse CSV → Validate headers/content",
+        "Create thread pool (size=cpu_count*2)",
+        "Process rows with error collection",
+        "Atomic progress counter updates"
+      ],
+      "failure_mode": "Continue-on-error with error report export"
+    }
+  },
+  "interfaces": {
+    "GUI_Interface": {
+      "methods": [
+        "update_preview(image_data: bytes)",
+        "set_validation_status(field: str, valid: bool)",
+        "show_export_dialog(default_path: str)"
+      ],
+      "events": [
+        "generate_clicked(data: dict)",
+        "color_changed(fg: str, bg: str)",
+        "export_requested(format: str)"
+      ]
+    },
+    "QR_Generation_API": {
+      "generate_qr(data: str, version: int, error_correction: str) -> Image",
+      "get_supported_versions() -> list[int]",
+      "get_max_capacity(version: int) -> int"
+    },
+    "File_Export_API": {
+      "export_image(image: Image, format: str, params: dict) -> bytes",
+      "get_supported_formats() -> list[str]",
+      "validate_export_path(path: str) -> bool"
+    },
+    "Batch_Processing_API": {
+      "start_batch(config: dict) -> str (job_id)",
+      "get_batch_status(job_id: str) -> dict",
+      "cancel_batch(job_id: str) -> bool"
+    }
+  }
+}

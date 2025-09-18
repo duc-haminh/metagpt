@@ -1,0 +1,93 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test paddle movement for Player 1 using W/S keys",
+      "expected_result": "Player 1's paddle moves up when 'W' is pressed and down when 'S' is pressed."
+    },
+    {
+      "id": "TC2",
+      "description": "Test paddle movement for Player 2 using arrow keys",
+      "expected_result": "Player 2's paddle moves up when the up arrow is pressed and down when the down arrow is pressed."
+    },
+    {
+      "id": "TC3",
+      "description": "Test ball movement and collision with paddles",
+      "expected_result": "The ball moves in the opposite direction when it collides with either paddle."
+    },
+    {
+      "id": "TC4",
+      "description": "Test scoring system for Player 1",
+      "expected_result": "Player 1's score increases by 1 when the ball passes Player 2's paddle."
+    },
+    {
+      "id": "TC5",
+      "description": "Test scoring system for Player 2",
+      "expected_result": "Player 2's score increases by 1 when the ball passes Player 1's paddle."
+    },
+    {
+      "id": "TC6",
+      "description": "Test game start state",
+      "expected_result": "The game starts when the start button is pressed, and the ball begins moving."
+    },
+    {
+      "id": "TC7",
+      "description": "Test game pause state",
+      "expected_result": "The game pauses when the pause button is pressed, and the ball stops moving."
+    },
+    {
+      "id": "TC8",
+      "description": "Test game over state",
+      "expected_result": "The game ends when a player reaches the winning score, and the game over screen is displayed."
+    },
+    {
+      "id": "TC9",
+      "description": "Test ball speed increase after a set number of hits",
+      "expected_result": "The ball speed increases after a set number of hits."
+    },
+    {
+      "id": "TC10",
+      "description": "Test sound effects for ball-paddle collision",
+      "expected_result": "A sound is played when the ball collides with a paddle."
+    },
+    {
+      "id": "TC11",
+      "description": "Test sound effects for scoring",
+      "expected_result": "A sound is played when a player scores."
+    },
+    {
+      "id": "TC12",
+      "description": "Test visual effects for ball-paddle collision",
+      "expected_result": "A visual effect is displayed when the ball collides with a paddle."
+    }
+  ],
+  "requirement_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5"
+    ],
+    "P1": [
+      "TC6",
+      "TC7",
+      "TC8",
+      "TC10",
+      "TC11"
+    ],
+    "P2": [
+      "TC9",
+      "TC12"
+    ]
+  },
+  "pass_criteria": {
+    "criteria": "All test cases must pass to consider the system as meeting the acceptance criteria."
+  },
+  "test_environment": {
+    "description": "The test environment should include a modern web browser (e.g., Chrome, Firefox, Edge) with JavaScript enabled. The game should be tested on a desktop or laptop with a keyboard for input."
+  },
+  "test_data": {
+    "description": "No specific test data is required beyond the game's default settings. The test cases will use the game's built-in mechanics and controls."
+  }
+}

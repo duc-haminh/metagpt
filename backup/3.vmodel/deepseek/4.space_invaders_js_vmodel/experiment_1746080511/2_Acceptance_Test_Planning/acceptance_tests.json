@@ -1,0 +1,168 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test player ship movement using arrow keys",
+      "expected_result": "Player ship moves left when left arrow key is pressed and right when right arrow key is pressed."
+    },
+    {
+      "id": "TC2",
+      "description": "Test player ship movement using touch controls on mobile",
+      "expected_result": "Player ship moves left when swiping left and right when swiping right on touch-enabled devices."
+    },
+    {
+      "id": "TC3",
+      "description": "Test player ship boundary constraints",
+      "expected_result": "Player ship does not move beyond the left or right edges of the game canvas."
+    },
+    {
+      "id": "TC4",
+      "description": "Test player bullet firing",
+      "expected_result": "Pressing the spacebar or touch screen fires a bullet from the player ship."
+    },
+    {
+      "id": "TC5",
+      "description": "Test bullet collision with aliens",
+      "expected_result": "When a player bullet hits an alien, the alien is destroyed, and the player's score increases."
+    },
+    {
+      "id": "TC6",
+      "description": "Test alien movement pattern",
+      "expected_result": "Aliens move side-to-side and descend gradually, changing direction when reaching the canvas edge."
+    },
+    {
+      "id": "TC7",
+      "description": "Test alien bullet firing",
+      "expected_result": "Aliens fire bullets at random intervals, which move downward toward the player ship."
+    },
+    {
+      "id": "TC8",
+      "description": "Test player bullet collision with bunkers",
+      "expected_result": "Player bullets reduce the bunker's integrity but do not destroy it immediately."
+    },
+    {
+      "id": "TC9",
+      "description": "Test alien bullet collision with bunkers",
+      "expected_result": "Alien bullets reduce the bunker's integrity but do not destroy it immediately."
+    },
+    {
+      "id": "TC10",
+      "description": "Test player collision with alien bullets",
+      "expected_result": "If an alien bullet hits the player ship, the player loses a life."
+    },
+    {
+      "id": "TC11",
+      "description": "Test player collision with aliens",
+      "expected_result": "If the player ship collides with an alien, the player loses a life."
+    },
+    {
+      "id": "TC12",
+      "description": "Test score tracking",
+      "expected_result": "Player score increases when destroying aliens or UFOs, and the score is displayed correctly."
+    },
+    {
+      "id": "TC13",
+      "description": "Test lives system",
+      "expected_result": "Player starts with 3 lives, loses one upon collision with an alien or bullet, and game ends when lives reach zero."
+    },
+    {
+      "id": "TC14",
+      "description": "Test level progression",
+      "expected_result": "When all aliens are destroyed, the game advances to the next level with increased alien speed."
+    },
+    {
+      "id": "TC15",
+      "description": "Test UFO appearance and scoring",
+      "expected_result": "A UFO appears randomly at the top of the screen, and destroying it awards bonus points."
+    },
+    {
+      "id": "TC16",
+      "description": "Test game start state",
+      "expected_result": "Game starts with a title screen and transitions to gameplay when the player presses a key or touches the screen."
+    },
+    {
+      "id": "TC17",
+      "description": "Test pause functionality",
+      "expected_result": "Game pauses when the pause button is pressed and resumes when pressed again."
+    },
+    {
+      "id": "TC18",
+      "description": "Test game over state",
+      "expected_result": "When the player loses all lives, the game displays a game over screen with the final score and an option to restart."
+    }
+  ],
+  "requirement_coverage": {
+    "Player ship with movement controls": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "Basic alien invader formation and movement": [
+      "TC6"
+    ],
+    "Player shooting mechanism": [
+      "TC4"
+    ],
+    "Collision detection for bullet and aliens": [
+      "TC5"
+    ],
+    "Score tracking system": [
+      "TC12"
+    ],
+    "Lives system (3 lives)": [
+      "TC13"
+    ],
+    "Game over state": [
+      "TC18"
+    ],
+    "Alien shooting mechanism": [
+      "TC7"
+    ],
+    "Destructible bunkers": [
+      "TC8",
+      "TC9"
+    ],
+    "Increasing difficulty with level": [
+      "TC14"
+    ],
+    "UFO appearance and bonus points": [
+      "TC15"
+    ],
+    "Start screen": [
+      "TC16"
+    ],
+    "Pause functionality": [
+      "TC17"
+    ],
+    "Mobile touch controls": [
+      "TC2"
+    ],
+    "Game state transitions": [
+      "TC16",
+      "TC17",
+      "TC18"
+    ]
+  },
+  "pass_criteria": {
+    "Player controls": "Player ship moves and fires correctly on both desktop and mobile.",
+    "Alien movement": "Aliens follow the correct movement pattern and descend as expected.",
+    "Bullet mechanics": "Bullets fire, collide, and affect game objects as intended.",
+    "Score & lives": "Score updates correctly, and lives are deducted upon collisions.",
+    "Level progression": "Game advances to the next level when all aliens are destroyed.",
+    "Game states": "Start, pause, and game over states function correctly.",
+    "UFO behavior": "UFO appears randomly and awards points when destroyed."
+  },
+  "test_environment": {
+    "platform": "Desktop (Windows, macOS, Linux) and mobile (iOS, Android) browsers.",
+    "browser": "Latest versions of Chrome, Firefox, Safari, Edge.",
+    "screen_resolution": "Test on various resolutions (1920x1080, 1366x768, 360x640).",
+    "input_methods": "Keyboard (desktop) and touch (mobile)."
+  },
+  "test_data": {
+    "player_ship": "Default player ship position and movement speed.",
+    "aliens": "Initial alien formation and movement speed.",
+    "bullets": "Player and alien bullet speed and collision properties.",
+    "bunkers": "Bunker positions and damage resistance.",
+    "UFO": "Random spawn timing and movement speed."
+  }
+}

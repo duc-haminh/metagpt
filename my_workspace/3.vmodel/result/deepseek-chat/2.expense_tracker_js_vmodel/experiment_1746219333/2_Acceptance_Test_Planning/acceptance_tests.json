@@ -1,0 +1,136 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Verify that a new expense can be added with all required fields (amount, category, date, description).",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Click on the 'Add Expense' button.",
+        "Fill in the amount, select a category, enter a date, and add a description.",
+        "Click 'Submit'."
+      ],
+      "expected_result": "The new expense is displayed in the expense history table with the correct details."
+    },
+    {
+      "id": "TC2",
+      "description": "Verify that an expense can be edited.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add a new expense.",
+        "Click the 'Edit' button next to the expense in the history table.",
+        "Modify any of the fields (amount, category, date, description).",
+        "Click 'Save'."
+      ],
+      "expected_result": "The expense details are updated in the history table."
+    },
+    {
+      "id": "TC3",
+      "description": "Verify that an expense can be deleted.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add a new expense.",
+        "Click the 'Delete' button next to the expense in the history table.",
+        "Confirm the deletion."
+      ],
+      "expected_result": "The expense is removed from the history table."
+    },
+    {
+      "id": "TC4",
+      "description": "Verify that the expense history is displayed correctly.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add multiple expenses with different categories, amounts, and dates.",
+        "View the expense history table."
+      ],
+      "expected_result": "All added expenses are displayed in the history table with correct details."
+    },
+    {
+      "id": "TC5",
+      "description": "Verify that summary statistics by category are displayed accurately.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add multiple expenses across different categories (Food, Transportation, Hotel).",
+        "Navigate to the summary statistics section."
+      ],
+      "expected_result": "The summary statistics correctly display totals for each category."
+    },
+    {
+      "id": "TC6",
+      "description": "Verify that the UI is responsive on mobile devices.",
+      "steps": [
+        "Open the Expense Tracker application on a mobile device.",
+        "Add a new expense.",
+        "View the expense history and summary statistics."
+      ],
+      "expected_result": "The application layout adjusts appropriately for the mobile screen size, and all interactive elements are accessible."
+    },
+    {
+      "id": "TC7",
+      "description": "Verify that data persists after refreshing the page.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Add a new expense.",
+        "Refresh the browser page.",
+        "View the expense history table."
+      ],
+      "expected_result": "The added expense remains in the history table after the refresh."
+    },
+    {
+      "id": "TC8",
+      "description": "Verify that the form validates input before submission.",
+      "steps": [
+        "Open the Expense Tracker application.",
+        "Click on the 'Add Expense' button.",
+        "Leave one or more required fields blank.",
+        "Click 'Submit'."
+      ],
+      "expected_result": "The form displays an error message and does not submit until all required fields are filled."
+    }
+  ],
+  "requirements_coverage": {
+    "P0": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC6",
+      "TC7"
+    ],
+    "P1": [
+      "TC5",
+      "TC8"
+    ],
+    "P2": []
+  },
+  "pass_criteria": {
+    "functional": "All test cases (TC1-TC8) must pass with expected results.",
+    "non_functional": "The application must load within 2 seconds on both mobile and desktop devices. All interactive elements must respond within 1 second of user action."
+  },
+  "test_environment": {
+    "hardware": "Desktop computer with minimum 4GB RAM, mobile device with iOS or Android.",
+    "software": "Latest versions of Chrome, Firefox, Safari, and Edge browsers.",
+    "network": "Stable internet connection for initial load (if any resources are loaded from CDN)."
+  },
+  "test_data": {
+    "expenses": [
+      {
+        "amount": "10.00",
+        "category": "Food",
+        "date": "2023-10-01",
+        "description": "Lunch"
+      },
+      {
+        "amount": "25.50",
+        "category": "Transportation",
+        "date": "2023-10-02",
+        "description": "Taxi"
+      },
+      {
+        "amount": "100.00",
+        "category": "Hotel",
+        "date": "2023-10-03",
+        "description": "Night stay"
+      }
+    ]
+  }
+}

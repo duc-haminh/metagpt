@@ -1,0 +1,86 @@
+{
+  "component_diagram": "componentDiagram\n    component GameLoop {\n        [Main Game Loop]\n        [State Management]\n    }\n    component BirdController {\n        [Position Tracking]\n        [Flap Physics]\n        [Animation]\n    }\n    component PipeGenerator {\n        [Pipe Creation]\n        [Scrolling Logic]\n        [Difficulty Scaling]\n    }\n    component CollisionDetector {\n        [Bird-Pipe Detection]\n        [Bird-Ground Detection]\n    }\n    component ScoreManager {\n        [Score Tracking]\n        [Score Display]\n    }\n    component PhysicsEngine {\n        [Gravity Calculation]\n        [Velocity Updates]\n    }\n    component UIRenderer {\n        [Screen Drawing]\n        [Text Rendering]\n        [Transition Effects]\n    }\n\n    GameLoop --> BirdController\n    GameLoop --> PipeGenerator\n    GameLoop --> CollisionDetector\n    GameLoop --> ScoreManager\n    GameLoop --> UIRenderer\n    BirdController --> PhysicsEngine\n    PipeGenerator --> PhysicsEngine\n    CollisionDetector --> PhysicsEngine",
+  "component_interactions": {
+    "GameLoop": "Orchestrates all components by calling their update/render methods in sequence. Manages game state transitions and frames per second.",
+    "BirdController": "Receives input from GameLoop for flap events. Provides bird position data to CollisionDetector and UIRenderer. Uses PhysicsEngine for movement calculations.",
+    "PipeGenerator": "Creates and manages pipe pairs at intervals. Provides pipe positions to CollisionDetector and UIRenderer. Adjusts difficulty based on ScoreManager data.",
+    "CollisionDetector": "Receives position data from BirdController and PipeGenerator. Sends collision events to GameLoop for state transitions.",
+    "ScoreManager": "Receives pipe passing events from PipeGenerator. Provides score data to UIRenderer for display. Triggers difficulty increases in PipeGenerator.",
+    "PhysicsEngine": "Provides gravity and velocity calculations to BirdController and pipe movement calculations to PipeGenerator.",
+    "UIRenderer": "Receives data from all components to render game visuals. Handles different screen layouts based on GameLoop state."
+  },
+  "data_flow": {
+    "initialization_flow": [
+      "GameLoop initializes all components",
+      "Assets are loaded into UIRenderer",
+      "Initial positions set in BirdController and PipeGenerator"
+    ],
+    "frame_flow": [
+      "Input events \u2192 GameLoop \u2192 BirdController (for flap)",
+      "GameLoop \u2192 PhysicsEngine updates \u2192 BirdController/PipeGenerator",
+      "PipeGenerator checks for new pipe creation",
+      "CollisionDetector checks all collision pairs",
+      "ScoreManager checks for passed pipes",
+      "GameLoop evaluates state transitions",
+      "UIRenderer draws all elements in proper order"
+    ],
+    "event_flow": {
+      "collision": "CollisionDetector \u2192 GameLoop (state change) \u2192 UIRenderer (show game over)",
+      "score_increase": "PipeGenerator \u2192 ScoreManager \u2192 UIRenderer",
+      "state_transition": "GameLoop \u2192 all components (reset/initialize as needed)"
+    }
+  },
+  "algorithms": {
+    "game_loop": "1. Process input\n2. Update game state\n3. Check collisions\n4. Update score\n5. Render frame\n6. Cap frame rate",
+    "bird_physics": "1. Apply gravity to velocity\n2. Update position with velocity\n3. Limit maximum downward velocity\n4. On flap: set upward velocity",
+    "pipe_management": "1. Scroll all pipes left\n2. Remove off-screen pipes\n3. If time for new pipe:\n   a. Generate random gap position\n   b. Create top and bottom pipe pair\n4. Increase speed based on score",
+    "collision_detection": "1. Check bird against ground\n2. For each pipe:\n   a. Check if bird within pipe bounds\n   b. Use pixel-perfect collision for accuracy",
+    "score_calculation": "1. Track right-most pipe passed\n2. Increment score when new pipe passes bird x-position\n3. Store highest score"
+  },
+  "interfaces": {
+    "GameLoop_interface": {
+      "inputs": "Keyboard events, time delta",
+      "outputs": "State changes, frame render calls",
+      "methods": [
+        "run()",
+        "handle_events()",
+        "change_state()"
+      ]
+    },
+    "BirdController_interface": {
+      "inputs": "Flap commands, physics parameters",
+      "outputs": "Position data, collision mask",
+      "methods": [
+        "flap()",
+        "update()",
+        "get_position()"
+      ]
+    },
+    "PipeGenerator_interface": {
+      "inputs": "Difficulty level, game speed",
+      "outputs": "Pipe positions, pass events",
+      "methods": [
+        "generate_pipe()",
+        "update_pipes()",
+        "get_active_pipes()"
+      ]
+    },
+    "CollisionDetector_interface": {
+      "inputs": "Bird and pipe positions",
+      "outputs": "Collision events",
+      "methods": [
+        "check_collisions()",
+        "check_ground_hit()"
+      ]
+    },
+    "UIRenderer_interface": {
+      "inputs": "Game state, score, positions",
+      "outputs": "Visual display",
+      "methods": [
+        "draw_background()",
+        "draw_objects()",
+        "draw_ui()"
+      ]
+    }
+  }
+}

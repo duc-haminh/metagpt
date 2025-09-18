@@ -1,0 +1,154 @@
+{
+  "architecture_description": "Modular component-based architecture with MVC pattern separation. Core systems: GameEngine (controller), GameState (model), TextUI (view). Subsystems include LocationManager, CombatSystem, DialogueSystem, and SaveManager. Event-driven design with JSON serialization for game state persistence. Decoupled systems communicate through engine-mediated events.",
+  "class_diagram": "classDiagram\n    class GameEngine{\n        -current_state: GameState\n        -location_manager: LocationManager\n        -combat_system: CombatSystem\n        -dialogue_system: DialogueSystem\n        -event_system: EventSystem\n        -save_manager: SaveManager\n        +start_game()\n        +process_input()\n        +update_state()\n    }\n    class GameState{\n        -player: Player\n        -party: Fellowship\n        -locations: dict\n        -quests: list\n        -global_flags: dict\n        +serialize()\n        +deserialize()\n    }\n    class Player{\n        -race: str\n        -skills: dict\n        -inventory: Inventory\n        -corruption: int\n    }\n    class Inventory{\n        -items: list\n        -capacity: int\n        +add_item()\n        +remove_item()\n        +check_weight()\n    }\n    class LocationManager{\n        -current_location: Location\n        -location_graph: dict\n        +move_location()\n        +get_description()\n    }\n    class CombatSystem{\n        -combatants: list\n        -turn_order: list\n        +resolve_attack()\n        +calculate_morale()\n    }\n    class DialogueSystem{\n        -dialog_tree: dict\n        -current_node: str\n        +start_conversation()\n        +select_option()\n    }\n    class SaveManager{\n        -save_slots: dict\n        +save_game()\n        +load_game()\n    }\n    GameEngine --> GameState\n    GameEngine --> LocationManager\n    GameEngine --> CombatSystem\n    GameState --> Player\n    Player --> Inventory\n    LocationManager --> Location\n    GameEngine --> DialogueSystem\n    GameEngine --> SaveManager",
+  "data_flow": "1. User input \u2192 TextUI \u2192 GameEngine\n2. GameEngine routes to subsystems:\n   - Movement \u2192 LocationManager\n   - Combat \u2192 CombatSystem\n   - Dialogue \u2192 DialogueSystem\n3. Subsystems modify GameState\n4. LocationManager triggers location-specific events\n5. EventSystem handles random encounters and flag checks\n6. Combat results feed back into Player status\n7. Corruption changes affect dialogue options and skill checks\n8. SaveManager serializes GameState to JSON\n9. UI polls GameState for display updates\n10. Fellowship morale calculated from GameState flags",
+  "ui_design": {
+    "header": {
+      "current_location": {
+        "color": "yellow",
+        "update_trigger": "Location change event"
+      },
+      "health_meter": {
+        "color": "red",
+        "source": "Player.health"
+      },
+      "corruption_meter": {
+        "color": "black",
+        "source": "Player.corruption_level"
+      },
+      "active_quest": {
+        "color": "cyan",
+        "source": "GameState.current_quest"
+      }
+    },
+    "main_panel": {
+      "location_description": {
+        "color": "green",
+        "trigger": "On location entry"
+      },
+      "interactive_objects": {
+        "color": "yellow",
+        "format": "Numbered list with [Examine] options"
+      },
+      "npc_dialogue": {
+        "color": "cyan",
+        "format": "Branching tree with letter-coded options"
+      },
+      "combat_messages": {
+        "color": "red",
+        "content": [
+          "Attack results",
+          "Morale changes",
+          "Round summary"
+        ]
+      }
+    },
+    "input_section": {
+      "navigation": {
+        "type": "numbered",
+        "range": "1-5 options"
+      },
+      "hotkeys": {
+        "I": "Toggle inventory",
+        "C": "Show character sheet",
+        "G": "Equip/unequip gear"
+      },
+      "combat_actions": {
+        "type": "action wheel",
+        "options": [
+          "Attack",
+          "Skill",
+          "Item",
+          "Flee"
+        ]
+      }
+    },
+    "color_rules": {
+      "success": "GREEN",
+      "warning": "YELLOW",
+      "danger": "RED",
+      "npc_response": "CYAN",
+      "item_interaction": "MAGENTA"
+    }
+  },
+  "state_management": {
+    "persistent_states": {
+      "player": {
+        "attributes": [
+          "race",
+          "skills",
+          "inventory",
+          "corruption_level"
+        ],
+        "storage": "GameState.player"
+      },
+      "world": {
+        "locations_visited": "LocationManager.history",
+        "global_flags": "GameState.global_flags",
+        "quest_states": "QuestSystem.active_quests"
+      }
+    },
+    "volatile_states": {
+      "combat": {
+        "storage": "CombatSystem.temporary_state",
+        "includes": [
+          "current_round",
+          "participant_status"
+        ]
+      },
+      "dialogue": {
+        "storage": "DialogueSystem.conversation_state",
+        "includes": [
+          "current_node",
+          "selected_options"
+        ]
+      }
+    },
+    "serialization": {
+      "method": "JSON via SaveManager",
+      "fields": [
+        "Player state",
+        "Inventory",
+        "Location progress",
+        "Global flags"
+      ],
+      "excludes": [
+        "Temporary combat states",
+        "UI position"
+      ]
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Core loop": "GameEngine.update_state()",
+      "Combat": "CombatSystem class",
+      "Inventory": "InventoryManager",
+      "Save system": "SaveManager with JSON",
+      "Key locations": "LocationManager initial set"
+    },
+    "P1": {
+      "Character creation": "PlayerFactory class",
+      "Dialogue trees": "DialogueSystem with YAML storage",
+      "Ring corruption": "Player.corruption_level with event hooks",
+      "Color UI": "TextUI color_rules",
+      "Puzzles": "PuzzleResolver service"
+    },
+    "P2": {
+      "Fellowship morale": "FellowshipManager with morale calculator",
+      "Multiple endings": "EndingResolver with flag analysis",
+      "Advanced combat": "CombatSystem skill trees",
+      "Random events": "EventSystem with weighted tables",
+      "New Game+": "SaveManager meta-data tracking"
+    },
+    "User Stories": {
+      "Race selection": "Player.race attribute",
+      "NPC interactions": "DialogueSystem implementation",
+      "Inventory strategy": "Inventory weight limits",
+      "Multiple endings": "EndingResolver class",
+      "Auto-save": "SaveManager.autosave() trigger",
+      "Atmosphere": "Location.description with color",
+      "Fellowship": "FellowshipManager party stats",
+      "Corruption weight": "Decision impact calculators"
+    }
+  }
+}

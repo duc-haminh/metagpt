@@ -1,0 +1,132 @@
+{
+  "architecture_description": "Client-side web application following MVC pattern with browser storage persistence. Core components: Game Engine (state machine), Story Manager (JSON-based narrative), UI Controller (DOM manipulation), Inventory System (item tracking), Save Manager (LocalStorage operations). Decoupled modules communicate through custom events for maintainability.",
+  "class_diagram": "classDiagram\n    class GameEngine {\n        +currentState: State\n        +startNewGame()\n        +loadGame()\n        +saveGame()\n        +handlePlayerChoice()\n    }\n    class StoryManager {\n        -storyData: JSON\n        +getCurrentScene()\n        +resolveChoice()\n        +checkStoryFlags()\n    }\n    class UIManager {\n        +renderText()\n        +showChoices()\n        +updateInventory()\n        +playTransition()\n    }\n    class InventorySystem {\n        -items: Map\n        +addItem()\n        +useItem()\n        +hasItem()\n    }\n    class SaveSystem {\n        +saveToLocal()\n        +loadFromLocal()\n        +validateSave()\n    }\n    class CombatSystem {\n        +resolveCombat()\n        +calculateDamage()\n    }\n    class AudioManager {\n        +playMusic()\n        +playSFX()\n    }\n    GameEngine --> StoryManager\n    GameEngine --> UIManager\n    GameEngine --> InventorySystem\n    GameEngine --> SaveSystem\n    GameEngine --> CombatSystem\n    UIManager --> AudioManager",
+  "data_flow": "1. Player interacts with choice buttons -> UI emits 'choice' event\n2. GameEngine receives event -> validates against current state\n3. StoryManager processes choice -> updates story flags/state\n4. InventorySystem checks item requirements -> modifies outcome\n5. CombatSystem engages if encounter requires -> resolves battle\n6. UIManager receives new scene data -> renders text/choices\n7. SaveSystem auto-saves on scene change -> updates LocalStorage\n8. AudioManager plays appropriate SFX/music per scene",
+  "ui_design": {
+    "components": {
+      "TitleHeader": "Fixed position with elvish script logo. Menu button toggles settings overlay with save/load options",
+      "MainTextPanel": "Scrollable div with typewriter effect. Background parchment texture with CSS mask. Font size adjusts 14-18px based on viewport",
+      "ChoiceButtons": "Vertical list in right panel. Buttons pulse on new options. Hover shows tooltip with consequence preview",
+      "InventoryPanel": "Collapsible drawer with item icons. Right-click items for contextual actions. Glows when key items are usable",
+      "SaveIndicator": "Golden ring icon with last save timestamp. Rotates during save operations. Error state shows broken ring icon"
+    },
+    "behaviors": {
+      "MobileAdaptation": "Stack panels vertically under 768px. Tap inventory icon swipes from left. Choice buttons become full-width",
+      "Transitions": "Parchment roll animation between locations. Item acquisition zooms icon into inventory. Death scenes burn text slowly",
+      "Accessibility": "ARIA labels for screen readers. Keyboard navigation with number keys for choices. High contrast mode toggle"
+    }
+  },
+  "state_management": {
+    "GameStates": {
+      "START": "Initial menu with new/load game options. Preloads assets",
+      "PLAY": "Main game loop. Tracks: current location, inventory, story flags, fellowship status",
+      "PAUSE": "Settings/load menu overlay. Freezes game timers",
+      "GAME_OVER": "Final outcomes (Ring destroyed/corrupted). Shows restart options"
+    },
+    "SaveSchema": {
+      "version": "1.0",
+      "timestamp": "ISO string",
+      "sceneId": "current_story_node",
+      "inventory": "item_id[]",
+      "flags": {
+        "fellowship": "array of alive members",
+        "locations": "object of visited places",
+        "corruption": "numerical ring influence"
+      }
+    },
+    "Validation": "Checks save integrity via hash. Migrates old versions. Fallback to auto-save slots on corruption"
+  },
+  "story_structure": {
+    "Acts": [
+      {
+        "Act 1: Departure": [
+          "Shire (Birthday party)",
+          "Old Forest (Old Man Willow)",
+          "Bree (Strider meeting)"
+        ]
+      },
+      {
+        "Act 2: Fellowship": [
+          "Rivendell (Council formation)",
+          "Moria (Balrog confrontation)",
+          "Lothl\u00f3rien (Galadriel's test)"
+        ]
+      },
+      {
+        "Act 3: Darkness": [
+          "Amon Hen (Boromir's fall)",
+          "Dead Marshes (Gollum guidance)",
+          "Minas Morgul (Witch-king encounter)"
+        ]
+      },
+      {
+        "Act 4: Destiny": [
+          "Mount Doom (Final confrontation)",
+          "Multiple Endings (Destruction/Corruption)"
+        ]
+      }
+    ],
+    "Branching": {
+      "MajorDivergencePoints": [
+        "Whether to go through Moria",
+        "Use of Ring in Nazg\u00fbl encounters",
+        "Treatment of Gollum",
+        "Fellowship preservation level"
+      ],
+      "Consequences": {
+        "ItemLoss": "Sting breaks if Balrog escapes",
+        "CharacterDeath": "Gandalf falls in Moria",
+        "EndingVariants": "4 possible endings based on corruption/companions"
+      }
+    }
+  },
+  "character_system": {
+    "Fellowship": {
+      "Implementation": "Character classes with loyalty meters. Dialog trees influence help probability",
+      "Traits": {
+        "Aragorn": "Combat helper, pathfinding boost",
+        "Sam": "Inventory capacity increase",
+        "Gollum": "Dual nature (guide/betrayer)"
+      }
+    },
+    "Enemies": {
+      "Types": [
+        "Nazg\u00fbl (Stealth checks)",
+        "Orcs (Combat sequences)",
+        "Corruption (Persuasion challenges)"
+      ],
+      "AI": {
+        "Nazg\u00fbl": "Track ring usage frequency",
+        "Gollum": "Remember player treatment history"
+      }
+    },
+    "Interaction": {
+      "Dialog": "Branching nodes with personality-based responses",
+      "Combat": "Turn-based text system with tactical retreat options",
+      "Persuasion": "Mini-game using inventory items for arguments"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "StateMachine": "GameEngine class with state transitions",
+      "50Choices": "StoryManager with decision tree validation",
+      "8Locations": "Story structure act breakdown",
+      "5Items": "InventorySystem with contextual usage",
+      "LocalStorage": "SaveSystem with schema versioning"
+    },
+    "P1": {
+      "Combat": "CombatSystem class with damage calculator",
+      "FellowshipDialogs": "Character system interaction trees",
+      "TextAnimations": "UI Manager transition methods",
+      "MobileUI": "Responsive behaviors in UI design",
+      "AutoSave": "SaveSystem triggers on scene change"
+    },
+    "P2": {
+      "Soundtrack": "AudioManager class integration",
+      "Endings": "Story structure consequence mapping",
+      "Achievements": "Flag tracking in save schema",
+      "NewGame+": "StateManager carries over items",
+      "LocationArt": "UI panel background swap system"
+    }
+  }
+}

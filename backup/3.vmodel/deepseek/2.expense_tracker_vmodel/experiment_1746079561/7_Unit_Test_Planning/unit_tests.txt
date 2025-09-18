@@ -1,0 +1,168 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-UI-01",
+      "description": "Test ExpenseList renders correctly with empty list",
+      "component": "UI.ExpenseList",
+      "steps": [
+        "Call renderExpenseList with empty array",
+        "Verify DOM shows 'No expenses' message"
+      ],
+      "expected": "Empty state message displayed"
+    },
+    {
+      "id": "TC-UI-02",
+      "description": "Test ExpenseList sorting by amount (ascending)",
+      "component": "UI.ExpenseList",
+      "steps": [
+        "Call renderExpenseList with 3 test expenses (unsorted amounts)",
+        "Set sortOptions to {field: 'amount', direction: 'asc'}",
+        "Verify expenses rendered in correct order"
+      ],
+      "expected": "Expenses ordered from smallest to largest amount"
+    },
+    {
+      "id": "TC-UI-03",
+      "description": "Test AddExpenseForm validation shows errors",
+      "component": "UI.Forms",
+      "steps": [
+        "Simulate form submission with invalid data (negative amount)",
+        "Verify error messages displayed for invalid fields"
+      ],
+      "expected": "Appropriate validation errors shown"
+    },
+    {
+      "id": "TC-UI-04",
+      "description": "Test StatisticsView renders pie chart with data",
+      "component": "UI.StatisticsView",
+      "steps": [
+        "Call renderCategoryStats with test statistics data",
+        "Verify pie chart SVG element exists with correct segments"
+      ],
+      "expected": "Pie chart visualization rendered correctly"
+    },
+    {
+      "id": "TC-EM-01",
+      "description": "Test ExpenseProcessor validates expense amount",
+      "component": "ExpenseManager.ExpenseProcessor",
+      "steps": [
+        "Call addExpense with negative amount",
+        "Verify returned error object"
+      ],
+      "expected": "Returns {success: false, errors: {amount: 'Must be positive'}}"
+    },
+    {
+      "id": "TC-EM-02",
+      "description": "Test ExpenseProcessor generates unique IDs",
+      "component": "ExpenseManager.ExpenseProcessor",
+      "steps": [
+        "Call addExpense twice with same data",
+        "Verify generated IDs are different"
+      ],
+      "expected": "Each expense has unique ID"
+    },
+    {
+      "id": "TC-EM-03",
+      "description": "Test CategoryManager validates categories",
+      "component": "ExpenseManager.CategoryManager",
+      "steps": [
+        "Attempt to add expense with invalid category",
+        "Verify validation fails"
+      ],
+      "expected": "Returns error for invalid category"
+    },
+    {
+      "id": "TC-EM-04",
+      "description": "Test StatisticsEngine calculates category percentages",
+      "component": "ExpenseManager.StatisticsEngine",
+      "steps": [
+        "Provide test expenses across 3 categories",
+        "Call getCategoryStats",
+        "Verify percentages sum to 100"
+      ],
+      "expected": "Category percentages calculated correctly"
+    },
+    {
+      "id": "TC-STORAGE-01",
+      "description": "Test StorageHandler saves and loads expenses",
+      "component": "Storage.StorageHandler",
+      "steps": [
+        "Call saveExpenses with test data",
+        "Call loadExpenses",
+        "Verify returned data matches input"
+      ],
+      "expected": "Data persists correctly"
+    },
+    {
+      "id": "TC-STORAGE-02",
+      "description": "Test Serializer handles date objects",
+      "component": "Storage.Serializer",
+      "steps": [
+        "Create expense with Date object",
+        "Serialize and deserialize",
+        "Verify date preserved"
+      ],
+      "expected": "Date objects serialize/deserialize correctly"
+    },
+    {
+      "id": "TC-STORAGE-03",
+      "description": "Test fallback to in-memory when localStorage fails",
+      "component": "Storage.StorageHandler",
+      "steps": [
+        "Simulate localStorage quota exceeded",
+        "Attempt to save data",
+        "Verify in-memory storage used"
+      ],
+      "expected": "Graceful fallback to in-memory storage"
+    }
+  ],
+  "component_coverage": {
+    "UI.ExpenseList": ["TC-UI-01", "TC-UI-02"],
+    "UI.Forms": ["TC-UI-03"],
+    "UI.StatisticsView": ["TC-UI-04"],
+    "ExpenseManager.ExpenseProcessor": ["TC-EM-01", "TC-EM-02"],
+    "ExpenseManager.CategoryManager": ["TC-EM-03"],
+    "ExpenseManager.StatisticsEngine": ["TC-EM-04"],
+    "Storage.StorageHandler": ["TC-STORAGE-01", "TC-STORAGE-03"],
+    "Storage.Serializer": ["TC-STORAGE-02"]
+  },
+  "pass_criteria": {
+    "minimum_coverage": "All components must have at least one test case",
+    "success_rate": "100% of test cases must pass",
+    "validation": "All data validation rules must be tested",
+    "error_handling": "All documented error cases must be tested",
+    "edge_cases": "Boundary conditions must be tested"
+  },
+  "test_environment": {
+    "runtime": "Node.js v16+ or browser environment",
+    "testing_frameworks": ["Jest", "Testing Library for UI components"],
+    "mocking": "LocalStorage mock required",
+    "dependencies": ["jest-date-mock for date testing"],
+    "dev_tools": ["Code coverage reporting"]
+  },
+  "test_data": {
+    "valid_expense": {
+      "amount": 25.99,
+      "date": "2023-06-15",
+      "category": "Food",
+      "description": "Test expense"
+    },
+    "invalid_expense": {
+      "amount": -10,
+      "date": "2050-01-01",
+      "category": "Invalid",
+      "description": "A".repeat(101)
+    },
+    "expenses_for_sorting": [
+      {"amount": 50, "date": "2023-06-01", "category": "Transport"},
+      {"amount": 20, "date": "2023-06-02", "category": "Food"},
+      {"amount": 100, "date": "2023-06-03", "category": "Housing"}
+    ],
+    "expenses_for_stats": [
+      {"amount": 50, "category": "Food"},
+      {"amount": 30, "category": "Food"},
+      {"amount": 100, "category": "Transport"},
+      {"amount": 20, "category": "Entertainment"}
+    ]
+  }
+}

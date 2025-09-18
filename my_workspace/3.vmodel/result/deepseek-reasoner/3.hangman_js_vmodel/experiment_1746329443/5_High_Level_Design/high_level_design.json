@@ -1,0 +1,47 @@
+{
+  "component_diagram": "componentDiagram\n    components: {\n        WordManager {\n            API fetch\n            Static fallback\n        }\n        GameManager {\n            State control\n            Validation\n        }\n        UIRenderer {\n            Canvas\n            Keyboard\n            Animations\n        }\n        ScoreManager {\n            LocalStorage\n            High scores\n        }\n        DifficultyManager {\n            Settings\n            Persistence\n        }\n        UserInputHandler {\n            Event listeners\n            Input validation\n        }\n    }\n    GameManager --> WordManager : Requests words\n    GameManager --> ScoreManager : Saves results\n    GameManager --> DifficultyManager : Gets settings\n    UIRenderer --> GameManager : Sends input events\n    UserInputHandler --> GameManager : Forwards interactions\n    DifficultyManager --> UIRenderer : Updates UI configuration",
+  "component_interactions": {
+    "Core Loop": "UserInputHandler captures letter -> GameManager validates -> UIRenderer updates display -> Repeat until win/lose",
+    "Initialization": "DifficultyManager loads settings -> WordManager provides word -> GameManager initializes state -> UIRenderer renders initial UI",
+    "Persistence": "ScoreManager auto-saves through localStorage on state changes, DifficultyManager persists user preferences",
+    "Error Handling": "WordManager falls back to static list on API failure, UIRenderer shows connection warning"
+  },
+  "data_flow": {
+    "1. Setup": "User selects difficulty -> DifficultyManager stores preference -> GameManager requests word -> WordManager returns encrypted string",
+    "2. Input Processing": "Physical/virtual keyboard -> UserInputHandler sanitizes -> GameManager checks against word -> Updates guessedLetters array",
+    "3. State Update": "GameManager calculates remaining attempts -> Triggers UIRenderer updates -> Broadcasts state change event",
+    "4. Resolution": "Win/lose condition met -> ScoreManager saves results -> UIRenderer shows game over -> Reset sequence initiated"
+  },
+  "algorithms": {
+    "Word Fetching": "1. Check cached API words\n2. If offline/unavailable: use difficulty-based static list\n3. Encrypt word using simple substitution cipher\n4. Return masked version to GameManager",
+    "Guess Processing": "Input: letter\n1. Validate ASCII character\n2. Check against guessedLetters\n3. Update incorrectCount if not in word\n4. Broadcast state update event\n5. Trigger win/lose check if threshold reached",
+    "Win Detection": "For each letter in word:\n   if letter not in guessedLetters \u2192 return false\nReturn true + trigger confetti animation",
+    "Hangman Drawing": "Map incorrectCount (0-6) to SVG path visibility:\n   stages = [gallows, head, body, left-arm, right-arm, legs, face]\n   Apply CSS class to nth path element",
+    "Score Calculation": "Base score = word.length * 10\nMultiplier: (6 - incorrectCount) * difficultyFactor\nTotal = Base * Multiplier"
+  },
+  "interfaces": {
+    "Public Methods": {
+      "WordManager": {
+        "fetchWord(difficulty)": "Returns Promise with encrypted word",
+        "getFallbackWord(difficulty)": "Synchronous static word return"
+      },
+      "GameManager": {
+        "startNewGame(difficulty)": "Full game reset",
+        "processGuess(letter)": "Returns {valid: bool, position: array|undefined}"
+      },
+      "UIRenderer": {
+        "registerHandler(event, callback)": "Binds UI events to game logic",
+        "updateState(state)": "Accepts GameState object for rendering"
+      }
+    },
+    "Events": {
+      "gameStateUpdate": "Contains {incorrectCount, guessedLetters, maskedWord}",
+      "scoreUpdated": "Broadcasts {totalScore, difficulty} to observers",
+      "apiStatusChange": "Emits {online: bool} for connection state"
+    },
+    "Storage Schema": {
+      "hangmanScores": "{difficulty: {wins: number, losses: number, highScore: number}}",
+      "gameState": "Encrypted auto-save with TTL of 1 hour"
+    }
+  }
+}

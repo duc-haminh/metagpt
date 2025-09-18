@@ -1,0 +1,192 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Orchestrates the game state and updates all other components.",
+      "functions": {
+        "update": "Calls update methods on all components.",
+        "render": "Triggers rendering of all game elements."
+      }
+    },
+    "BirdController": {
+      "description": "Handles user input and updates the bird's position.",
+      "functions": {
+        "handle_input": "Processes space bar presses to make the bird flap.",
+        "update_position": "Updates the bird's position using physics calculations."
+      }
+    },
+    "PipeGenerator": {
+      "description": "Generates and updates pipes.",
+      "functions": {
+        "generate_pipe": "Creates new pipe obstacles.",
+        "update_pipes": "Updates the position of existing pipes."
+      }
+    },
+    "CollisionDetector": {
+      "description": "Checks for collisions between the bird and pipes or ground.",
+      "functions": {
+        "check_collision": "Determines if a collision has occurred."
+      }
+    },
+    "ScoreManager": {
+      "description": "Manages the game score.",
+      "functions": {
+        "update_score": "Increments the score when a pipe is passed.",
+        "get_score": "Returns the current score."
+      }
+    },
+    "PhysicsEngine": {
+      "description": "Handles physics calculations.",
+      "functions": {
+        "apply_gravity": "Applies gravity to the bird.",
+        "apply_movement": "Updates the position of objects based on their velocity."
+      }
+    },
+    "UIRenderer": {
+      "description": "Renders the game and UI elements.",
+      "functions": {
+        "render_ui": "Draws UI elements like the score.",
+        "render_game_objects": "Draws game objects like the bird and pipes."
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "game_loop": {
+      "steps": [
+        "Process input (e.g., space bar press).",
+        "Update game state (bird position, pipe positions, score).",
+        "Check for collisions.",
+        "Render the game frame.",
+        "Repeat at 60 frames per second."
+      ]
+    },
+    "pipe_generation": {
+      "steps": [
+        "Every X seconds, generate a new pipe pair with a random gap.",
+        "Add the new pipes to the active pipes list.",
+        "Scroll all pipes to the left.",
+        "Remove pipes that are off-screen."
+      ]
+    },
+    "collision_detection": {
+      "steps": [
+        "Check if the bird has collided with the ground.",
+        "For each pipe, check if the bird has collided with the pipe body (rectangle collision).",
+        "Check if the bird has passed through the gap between pipes (score condition).",
+        "Return the first collision found."
+      ]
+    },
+    "score_calculation": {
+      "steps": [
+        "When the bird's x-position is greater than a pipe's x-position plus its width.",
+        "Increment the score.",
+        "Play a sound effect."
+      ]
+    },
+    "physics_calculation": {
+      "steps": [
+        "Apply gravity to the bird's y-velocity.",
+        "Apply a flap force when the space bar is pressed.",
+        "Update the bird's position based on its velocity and the time elapsed."
+      ]
+    }
+  },
+  "data_structures": {
+    "Bird": {
+      "position": "Vector2 (x, y)",
+      "velocity": "Vector2 (x, y)",
+      "size": "Tuple (width, height)"
+    },
+    "Pipe": {
+      "position": "Vector2 (x, y)",
+      "size": "Tuple (width, height)",
+      "gap": "Integer (height of the gap between pipes)"
+    },
+    "GameState": {
+      "score": "Integer",
+      "is_game_over": "Boolean",
+      "pipes": "List of Pipe objects",
+      "bird": "Bird object"
+    }
+  },
+  "detailed_interfaces": {
+    "GameLoop": {
+      "update": {
+        "description": "Updates all game components.",
+        "parameters": "None",
+        "returns": "None"
+      },
+      "render": {
+        "description": "Renders the game frame.",
+        "parameters": "None",
+        "returns": "None"
+      }
+    },
+    "BirdController": {
+      "handle_input": {
+        "description": "Handles keyboard input.",
+        "parameters": "key: Integer (key code)",
+        "returns": "None"
+      },
+      "get_position": {
+        "description": "Returns the bird's current position.",
+        "parameters": "None",
+        "returns": "Vector2 (x, y)"
+      }
+    },
+    "PipeGenerator": {
+      "generate_pipe": {
+        "description": "Generates a new pipe.",
+        "parameters": "None",
+        "returns": "Pipe object"
+      },
+      "get_pipes": {
+        "description": "Returns the list of active pipes.",
+        "parameters": "None",
+        "returns": "List of Pipe objects"
+      }
+    },
+    "CollisionDetector": {
+      "check_collision": {
+        "description": "Checks for collisions.",
+        "parameters": "bird: Bird object, pipes: List of Pipe objects, ground: Integer (y-coordinate)",
+        "returns": "Boolean (True if collision, False otherwise)"
+      }
+    },
+    "ScoreManager": {
+      "update_score": {
+        "description": "Increments the score.",
+        "parameters": "None",
+        "returns": "None"
+      },
+      "get_score": {
+        "description": "Returns the current score.",
+        "parameters": "None",
+        "returns": "Integer"
+      }
+    },
+    "PhysicsEngine": {
+      "apply_gravity": {
+        "description": "Applies gravity to an object.",
+        "parameters": "object: Object with velocity",
+        "returns": "None"
+      },
+      "apply_movement": {
+        "description": "Updates an object's position.",
+        "parameters": "object: Object with position and velocity",
+        "returns": "None"
+      }
+    },
+    "UIRenderer": {
+      "render_ui": {
+        "description": "Renders UI elements.",
+        "parameters": "score: Integer, game_state: GameState",
+        "returns": "None"
+      },
+      "render_game_objects": {
+        "description": "Renders game objects.",
+        "parameters": "bird: Bird object, pipes: List of Pipe objects",
+        "returns": "None"
+      }
+    }
+  }
+}

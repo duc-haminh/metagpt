@@ -1,0 +1,70 @@
+{
+  "architecture_description": "The Excel Processor is designed as a desktop application using Python, leveraging PySimpleGUI for the user interface and pandas for data manipulation. The architecture consists of a main application class that manages the UI and user interactions, along with dedicated classes for reading Excel files, merging them, and handling null values. The application will have a modular structure, allowing for easy maintenance and future enhancements. The UI will provide a user-friendly experience with buttons for file selection, previewing data, merging files, and handling null values, all while displaying the content of the selected Excel file in a scrollable table format.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(file_path)",
+        "get_sheet_names()",
+        "get_data(sheet_name)"
+      ]
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(file_list)",
+        "save_merged_file(output_path)"
+      ]
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(data, replacement_value)",
+        "skip_nulls(data)"
+      ]
+    },
+    "MainApp": {
+      "methods": [
+        "setup_ui()",
+        "handle_events()",
+        "update_display(data)",
+        "show_preview(file_path)",
+        "merge_files(file_list)",
+        "handle_nulls(option)"
+      ]
+    }
+  },
+  "data_flow": "The data flow begins when the user selects an Excel file using the UI. The MainApp class invokes the ExcelReader to read the file and retrieve its content. The data is then displayed in a scrollable table. When the user opts to merge files, the ExcelMerger class is called to combine the selected files, and the merged data is saved to a new file. If the user chooses to handle null values, the NullHandler class processes the data accordingly before displaying it. Throughout this process, the MainApp manages the UI updates and user interactions.",
+  "library_dependencies": [
+    "PySimpleGUI",
+    "pandas",
+    "openpyxl",
+    "xlrd"
+  ],
+  "main_loop": {
+    "structure": [
+      "Initialize MainApp",
+      "Setup UI components",
+      "Enter main event loop",
+      {
+        "event_handling": [
+          "On file selection: call ExcelReader to read file",
+          "On preview button click: display data using update_display",
+          "On merge button click: call ExcelMerger to merge files",
+          "On handle null values button click: call NullHandler to process data"
+        ]
+      },
+      "Update data display based on user actions",
+      "Handle application exit"
+    ]
+  },
+  "state_management": "The application state is managed within the MainApp class, which maintains references to the currently selected files, the displayed data, and the user's choices regarding null value handling. State changes are triggered by user interactions, and the UI is updated accordingly to reflect the current state. Temporary states for file selections and data previews are also managed to ensure a smooth user experience.",
+  "requirements_mapping": {
+    "Read and display Excel files": "Implemented in ExcelReader.read_file and MainApp.update_display",
+    "Basic UI with file selection": "Implemented in MainApp.setup_ui",
+    "Preview functionality": "Implemented in MainApp.show_preview",
+    "Merge functionality": "Implemented in ExcelMerger.merge_files and MainApp.merge_files",
+    "Scrollable data display": "Implemented in MainApp.update_display",
+    "Null value handling options": "Implemented in NullHandler.replace_nulls and MainApp.handle_nulls",
+    "Support for both .xlsx and .xls": "Handled by ExcelReader using pandas with appropriate engine"
+  },
+  "error_handling": "The application will implement try-except blocks around file operations to catch and handle exceptions such as file not found, unsupported file format, and read/write errors. User-friendly error messages will be displayed in the UI to inform the user of any issues encountered during file operations. Additionally, validation checks will be performed on user inputs to ensure that only valid files are processed.",
+  "deployment_strategy": "The application will be packaged using PyInstaller to create a standalone executable for Windows. The deployment package will include all necessary dependencies and a README file with instructions for installation and usage. The application will be tested on various Windows environments to ensure compatibility before distribution."
+}

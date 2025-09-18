@@ -1,0 +1,223 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify narrative progression through game engine",
+      "steps": [
+        "Initialize game with default state",
+        "Simulate player choice selection",
+        "Verify GameEngine updates GameState.storyProgress",
+        "Check NarrativeSystem provides correct next story segment",
+        "Validate UI displays updated narrative text"
+      ],
+      "expected_result": "Game progresses to correct next story node with matching text and choices"
+    },
+    {
+      "id": "IT-002",
+      "description": "Test character stats impact on combat resolution",
+      "steps": [
+        "Create character with known stats (attack=10, defense=5)",
+        "Initiate combat with enemy (health=20, defense=3)",
+        "Simulate attack action",
+        "Verify CombatSystem calculates correct damage",
+        "Check GameState updates enemy health correctly"
+      ],
+      "expected_result": "Damage calculation follows (attack - enemy defense) formula and updates state"
+    },
+    {
+      "id": "IT-003",
+      "description": "Validate inventory updates reflect in UI",
+      "steps": [
+        "Add test item to inventory via Inventory.addItem()",
+        "Trigger UI inventory refresh",
+        "Verify inventory_summary displays new item",
+        "Expand full inventory view",
+        "Check item appears in detailed grid"
+      ],
+      "expected_result": "UI accurately reflects inventory state changes in both summary and detailed views"
+    },
+    {
+      "id": "IT-004",
+      "description": "Test save/load functionality with game state",
+      "steps": [
+        "Modify GameState with known values",
+        "Execute GameEngine.saveGame()",
+        "Reset GameState to default",
+        "Execute GameEngine.loadGame()",
+        "Verify all GameState properties match saved values"
+      ],
+      "expected_result": "Loaded game state exactly matches saved state including character, inventory, and story progress"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify location changes trigger narrative updates",
+      "steps": [
+        "Move to new location via Location.moveTo()",
+        "Check GameState.location.current updates",
+        "Verify NarrativeSystem provides location-specific text",
+        "Validate UI displays new location description",
+        "Check available paths update correctly"
+      ],
+      "expected_result": "Location changes trigger appropriate narrative updates and UI reflects new location context"
+    },
+    {
+      "id": "IT-006",
+      "description": "Test combat flow integration",
+      "steps": [
+        "Trigger combat encounter via narrative choice",
+        "Verify CombatSystem initializes with correct enemy",
+        "Simulate combat actions through UI",
+        "Check CombatSystem resolves combat correctly",
+        "Validate GameState updates after combat resolution"
+      ],
+      "expected_result": "Combat flows from initiation to resolution with proper state updates and UI feedback"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify character creation persistence",
+      "steps": [
+        "Complete character creation modal with test data",
+        "Check Character object in GameState updates",
+        "Save game immediately after creation",
+        "Load saved game",
+        "Verify character attributes match creation inputs"
+      ],
+      "expected_result": "Created character persists through save/load cycle with all attributes intact"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "IT-001",
+      "IT-002",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "NarrativeSystem": [
+      "IT-001",
+      "IT-005"
+    ],
+    "Character": [
+      "IT-002",
+      "IT-007"
+    ],
+    "CombatSystem": [
+      "IT-002",
+      "IT-006"
+    ],
+    "Inventory": [
+      "IT-003"
+    ],
+    "Location": [
+      "IT-005"
+    ],
+    "UIController": [
+      "IT-001",
+      "IT-003",
+      "IT-005",
+      "IT-006"
+    ],
+    "GameState": [
+      "IT-001",
+      "IT-002",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases execute without errors and produce expected results",
+    "performance": "System responds to all interactions within 500ms",
+    "data_integrity": "Game state remains consistent across all operations",
+    "ui_consistency": "UI always reflects current game state",
+    "error_handling": "Invalid operations fail gracefully without state corruption"
+  },
+  "test_environment": {
+    "browser": "Chrome (latest) + Firefox (latest)",
+    "os": "Windows 10/macOS Monterey",
+    "memory": "Minimum 4GB available RAM",
+    "storage": "LocalStorage enabled with 5MB available",
+    "network": "Offline mode (verify local functionality)"
+  },
+  "test_data": {
+    "test_characters": [
+      {
+        "name": "TestHobbit",
+        "race": "Hobbit",
+        "stats": {
+          "attack": 8,
+          "defense": 12,
+          "health": 50
+        },
+        "skills": [
+          "Stealth"
+        ]
+      },
+      {
+        "name": "TestWarrior",
+        "race": "Human",
+        "stats": {
+          "attack": 15,
+          "defense": 10,
+          "health": 80
+        },
+        "skills": [
+          "Swordsmanship"
+        ]
+      }
+    ],
+    "test_items": [
+      {
+        "id": "item001",
+        "name": "Test Sword",
+        "type": "weapon",
+        "stats": {
+          "attack": 5
+        }
+      },
+      {
+        "id": "item002",
+        "name": "Test Armor",
+        "type": "armor",
+        "stats": {
+          "defense": 3
+        }
+      }
+    ],
+    "test_enemies": [
+      {
+        "id": "enemy001",
+        "name": "Test Orc",
+        "stats": {
+          "attack": 12,
+          "defense": 6,
+          "health": 40
+        }
+      }
+    ],
+    "test_locations": [
+      {
+        "id": "loc001",
+        "name": "Test Shire",
+        "description": "A peaceful test location",
+        "paths": [
+          "loc002"
+        ]
+      }
+    ],
+    "test_story_nodes": [
+      {
+        "id": "node001",
+        "text": "Test narrative text",
+        "choices": [
+          {
+            "text": "Test choice 1",
+            "nextNode": "node002"
+          }
+        ]
+      }
+    ]
+  }
+}

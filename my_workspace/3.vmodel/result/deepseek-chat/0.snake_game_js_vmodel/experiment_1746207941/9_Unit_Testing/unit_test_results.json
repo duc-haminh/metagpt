@@ -1,0 +1,123 @@
+{
+  "tests_executed": [
+    {
+      "id": "TC_SG_01",
+      "description": "Test SnakeGame initialization",
+      "result": "PASS",
+      "details": "All components initialized correctly, game state is READY"
+    },
+    {
+      "id": "TC_SG_02",
+      "description": "Test game start transition",
+      "result": "PASS",
+      "details": "Game state changes to PLAYING and game loop starts successfully"
+    },
+    {
+      "id": "TC_SG_03",
+      "description": "Test game pause/resume",
+      "result": "PASS",
+      "details": "Game properly toggles between PLAYING and PAUSED states"
+    },
+    {
+      "id": "TC_SG_04",
+      "description": "Test game restart",
+      "result": "PASS",
+      "details": "Game fully resets to initial state when restartGame() is called"
+    },
+    {
+      "id": "TC_GR_01",
+      "description": "Test grid position validation",
+      "result": "PASS",
+      "details": "isValidPosition() correctly identifies valid and invalid coordinates"
+    },
+    {
+      "id": "TC_GR_02",
+      "description": "Test food position generation",
+      "result": "PASS",
+      "details": "generateFoodPosition() generates valid positions not occupied by snake"
+    },
+    {
+      "id": "TC_SK_01",
+      "description": "Test snake movement",
+      "result": "PASS",
+      "details": "Snake moves correctly according to direction, tail updates properly"
+    },
+    {
+      "id": "TC_SK_02",
+      "description": "Test snake growth",
+      "result": "PASS",
+      "details": "Snake grows by one segment when growthPending is true"
+    },
+    {
+      "id": "TC_SK_03",
+      "description": "Test direction change validation",
+      "result": "PASS",
+      "details": "Rejects invalid opposite direction changes, accepts valid perpendicular changes"
+    },
+    {
+      "id": "TC_FD_01",
+      "description": "Test food position update",
+      "result": "PASS",
+      "details": "Food position updates correctly and collision detection works"
+    },
+    {
+      "id": "TC_GS_01",
+      "description": "Test game state transitions",
+      "result": "PASS",
+      "details": "Only valid state transitions are allowed"
+    },
+    {
+      "id": "TC_GS_02",
+      "description": "Test score management",
+      "result": "PASS",
+      "details": "Score increments and resets correctly"
+    },
+    {
+      "id": "TC_IH_01",
+      "description": "Test input handling",
+      "result": "FAIL",
+      "details": "Input debouncing not working properly - rapid direction changes allowed"
+    },
+    {
+      "id": "TC_UI_01",
+      "description": "Test UI rendering",
+      "result": "PASS",
+      "details": "All visual elements render correctly"
+    },
+    {
+      "id": "TC_UI_02",
+      "description": "Test game over display",
+      "result": "PASS",
+      "details": "Game over UI displays correctly with final score"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 15,
+    "passed": 14,
+    "failed": 1,
+    "success_rate": "93.33%"
+  },
+  "issues_found": [
+    {
+      "test_id": "TC_IH_01",
+      "description": "Input debouncing not implemented",
+      "severity": "Medium",
+      "impact": "Allows rapid direction changes that can cause snake self-collision",
+      "reproduction_steps": "Press opposite direction keys rapidly during gameplay"
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "Input debouncing not implemented",
+      "solution": "Implement input debouncing with timestamp checking to prevent rapid direction changes",
+      "priority": "Medium",
+      "estimated_effort": "2 hours"
+    },
+    {
+      "issue": "N/A",
+      "solution": "Consider adding additional edge case tests for high score scenarios",
+      "priority": "Low",
+      "estimated_effort": "4 hours"
+    }
+  ]
+}

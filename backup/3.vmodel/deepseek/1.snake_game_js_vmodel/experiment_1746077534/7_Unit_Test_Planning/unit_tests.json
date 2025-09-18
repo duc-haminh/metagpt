@@ -1,0 +1,238 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test Game.startGame initializes game state correctly",
+      "component": "Game",
+      "function": "startGame",
+      "steps": [
+        "Call startGame()",
+        "Verify gameState.isRunning is true",
+        "Verify gameState.score is 0",
+        "Verify gameState.gridSize is correctly initialized"
+      ],
+      "expected_result": "Game state is initialized correctly"
+    },
+    {
+      "id": "TC2",
+      "description": "Test Game.pauseGame toggles game state",
+      "component": "Game",
+      "function": "pauseGame",
+      "steps": [
+        "Call startGame()",
+        "Call pauseGame()",
+        "Verify gameState.isRunning is false"
+      ],
+      "expected_result": "Game is paused successfully"
+    },
+    {
+      "id": "TC3",
+      "description": "Test Game.endGame stops the game",
+      "component": "Game",
+      "function": "endGame",
+      "steps": [
+        "Call startGame()",
+        "Call endGame()",
+        "Verify gameState.isRunning is false",
+        "Verify UI.showGameOver was called"
+      ],
+      "expected_result": "Game is stopped and game over screen shown"
+    },
+    {
+      "id": "TC4",
+      "description": "Test Snake.move updates position correctly",
+      "component": "Snake",
+      "function": "move",
+      "steps": [
+        "Initialize snake with known position and direction",
+        "Call move()",
+        "Verify snake body positions are updated correctly"
+      ],
+      "expected_result": "Snake position is updated according to direction"
+    },
+    {
+      "id": "TC5",
+      "description": "Test Snake.changeDirection updates direction",
+      "component": "Snake",
+      "function": "changeDirection",
+      "steps": [
+        "Initialize snake with known direction",
+        "Call changeDirection() with new direction",
+        "Verify snake.direction is updated"
+      ],
+      "expected_result": "Snake direction is updated correctly"
+    },
+    {
+      "id": "TC6",
+      "description": "Test Snake.grow increases length",
+      "component": "Snake",
+      "function": "grow",
+      "steps": [
+        "Initialize snake with known body length",
+        "Call grow()",
+        "Verify snake body length increased by 1"
+      ],
+      "expected_result": "Snake length increases by 1"
+    },
+    {
+      "id": "TC7",
+      "description": "Test Snake.checkCollision detects boundary collision",
+      "component": "Snake",
+      "function": "checkCollision",
+      "steps": [
+        "Initialize snake at grid boundary",
+        "Call checkCollision()",
+        "Verify returns true"
+      ],
+      "expected_result": "Boundary collision detected"
+    },
+    {
+      "id": "TC8",
+      "description": "Test Snake.checkCollision detects body collision",
+      "component": "Snake",
+      "function": "checkCollision",
+      "steps": [
+        "Initialize snake with overlapping body segments",
+        "Call checkCollision()",
+        "Verify returns true"
+      ],
+      "expected_result": "Body collision detected"
+    },
+    {
+      "id": "TC9",
+      "description": "Test Food.generate creates food at valid position",
+      "component": "Food",
+      "function": "generate",
+      "steps": [
+        "Initialize snake with known body positions",
+        "Call generate()",
+        "Verify food position is within grid",
+        "Verify food position doesn't overlap with snake"
+      ],
+      "expected_result": "Food generated at valid position"
+    },
+    {
+      "id": "TC10",
+      "description": "Test UI.updateScore displays correct score",
+      "component": "UI",
+      "function": "updateScore",
+      "steps": [
+        "Call updateScore() with test value",
+        "Verify scoreDisplay is updated correctly"
+      ],
+      "expected_result": "Score display updated correctly"
+    },
+    {
+      "id": "TC11",
+      "description": "Test UI.showGameOver displays game over screen",
+      "component": "UI",
+      "function": "showGameOver",
+      "steps": [
+        "Call showGameOver()",
+        "Verify gameOverDisplay is visible"
+      ],
+      "expected_result": "Game over screen shown"
+    },
+    {
+      "id": "TC12",
+      "description": "Test UI.hideGameOver hides game over screen",
+      "component": "UI",
+      "function": "hideGameOver",
+      "steps": [
+        "Call showGameOver()",
+        "Call hideGameOver()",
+        "Verify gameOverDisplay is hidden"
+      ],
+      "expected_result": "Game over screen hidden"
+    },
+    {
+      "id": "TC13",
+      "description": "Test game loop updates game state correctly",
+      "component": "Game",
+      "function": "updateGame",
+      "steps": [
+        "Initialize game with known state",
+        "Call updateGame()",
+        "Verify snake position updated",
+        "Verify collision checks performed",
+        "Verify food eaten check performed",
+        "Verify render called"
+      ],
+      "expected_result": "Game state updated correctly in one loop iteration"
+    }
+  ],
+  "component_coverage": {
+    "Game": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC13"
+    ],
+    "Snake": [
+      "TC4",
+      "TC5",
+      "TC6",
+      "TC7",
+      "TC8"
+    ],
+    "Food": [
+      "TC9"
+    ],
+    "UI": [
+      "TC10",
+      "TC11",
+      "TC12"
+    ]
+  },
+  "pass_criteria": {
+    "all_tests_executed": "All test cases must be executed",
+    "all_assertions_pass": "All assertions in test cases must pass",
+    "coverage_achieved": "100% component coverage achieved",
+    "edge_cases_covered": "All edge cases in specifications must be tested"
+  },
+  "test_environment": {
+    "platform": "Node.js",
+    "testing_framework": "Jest",
+    "mock_framework": "Jest mock functions",
+    "browser": "Headless Chrome (for UI tests)",
+    "screen_resolution": "1920x1080"
+  },
+  "test_data": {
+    "grid_sizes": [
+      {
+        "width": 10,
+        "height": 10
+      },
+      {
+        "width": 20,
+        "height": 20
+      }
+    ],
+    "snake_positions": [
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 9,
+        "y": 9
+      }
+    ],
+    "snake_directions": [
+      "UP",
+      "DOWN",
+      "LEFT",
+      "RIGHT"
+    ],
+    "test_scores": [
+      0,
+      10,
+      100,
+      999
+    ]
+  }
+}

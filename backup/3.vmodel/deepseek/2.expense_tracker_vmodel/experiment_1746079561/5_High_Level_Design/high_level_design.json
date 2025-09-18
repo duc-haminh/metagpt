@@ -1,0 +1,169 @@
+{
+  "component_diagram": {
+    "description": "Component diagram for Expense Tracker",
+    "components": [
+      {
+        "name": "UI",
+        "description": "Handles user interactions and displays data"
+      },
+      {
+        "name": "ExpenseManager",
+        "description": "Manages expense operations and statistics"
+      },
+      {
+        "name": "Storage",
+        "description": "Handles data persistence using localStorage"
+      }
+    ],
+    "relationships": [
+      {
+        "from": "UI",
+        "to": "ExpenseManager",
+        "description": "Sends user actions and receives data updates"
+      },
+      {
+        "from": "ExpenseManager",
+        "to": "Storage",
+        "description": "Saves and loads expense data"
+      },
+      {
+        "from": "Storage",
+        "to": "UI",
+        "description": "Provides initial data load"
+      }
+    ]
+  },
+  "component_interaction": {
+    "UI_ExpenseManager": {
+      "description": "UI sends user actions (add, edit, delete) to ExpenseManager and receives updated data for display"
+    },
+    "ExpenseManager_Storage": {
+      "description": "ExpenseManager sends data to Storage for persistence and retrieves data for initial load"
+    },
+    "Storage_UI": {
+      "description": "Storage provides initial data to UI for rendering"
+    }
+  },
+  "data_flow": {
+    "add_expense": {
+      "steps": [
+        "User fills out form in UI",
+        "UI sends expense data to ExpenseManager",
+        "ExpenseManager validates and processes data",
+        "ExpenseManager sends data to Storage for persistence",
+        "Storage saves data to localStorage",
+        "ExpenseManager updates internal state",
+        "ExpenseManager sends updated data to UI",
+        "UI updates display"
+      ]
+    },
+    "edit_expense": {
+      "steps": [
+        "User selects expense to edit in UI",
+        "UI sends edit request to ExpenseManager",
+        "ExpenseManager retrieves expense data",
+        "UI displays edit form with current data",
+        "User submits updated data",
+        "UI sends updated data to ExpenseManager",
+        "ExpenseManager validates and processes update",
+        "ExpenseManager sends updated data to Storage",
+        "Storage updates localStorage",
+        "ExpenseManager updates internal state",
+        "ExpenseManager sends updated data to UI",
+        "UI updates display"
+      ]
+    },
+    "delete_expense": {
+      "steps": [
+        "User selects expense to delete in UI",
+        "UI sends delete request to ExpenseManager",
+        "ExpenseManager processes deletion",
+        "ExpenseManager sends update to Storage",
+        "Storage updates localStorage",
+        "ExpenseManager updates internal state",
+        "ExpenseManager sends updated data to UI",
+        "UI updates display"
+      ]
+    },
+    "statistics_calculation": {
+      "steps": [
+        "User requests statistics view",
+        "UI requests data from ExpenseManager",
+        "ExpenseManager retrieves all expenses",
+        "ExpenseManager calculates category statistics",
+        "ExpenseManager returns statistics to UI",
+        "UI renders statistics display"
+      ]
+    }
+  },
+  "algorithms": {
+    "add_expense": {
+      "steps": [
+        "Validate input fields",
+        "Generate unique ID for new expense",
+        "Create expense object",
+        "Add to internal expense array",
+        "Calculate updated statistics",
+        "Persist to storage",
+        "Return success/failure"
+      ]
+    },
+    "edit_expense": {
+      "steps": [
+        "Find expense by ID",
+        "Validate new data",
+        "Update expense fields",
+        "Calculate updated statistics",
+        "Persist to storage",
+        "Return success/failure"
+      ]
+    },
+    "delete_expense": {
+      "steps": [
+        "Find expense by ID",
+        "Remove from internal array",
+        "Calculate updated statistics",
+        "Persist to storage",
+        "Return success/failure"
+      ]
+    },
+    "calculate_statistics": {
+      "steps": [
+        "Group expenses by category",
+        "Calculate total for each category",
+        "Calculate percentage distribution",
+        "Sort categories by amount",
+        "Return structured statistics object"
+      ]
+    }
+  },
+  "interfaces": {
+    "UI": {
+      "methods": {
+        "renderExpenseList": "Displays list of expenses",
+        "renderCategoryStats": "Displays statistics",
+        "showAddForm": "Shows add expense form",
+        "showEditForm": "Shows edit form with current data",
+        "showError": "Displays error message",
+        "showSuccess": "Displays success message"
+      }
+    },
+    "ExpenseManager": {
+      "methods": {
+        "addExpense": "Adds new expense",
+        "editExpense": "Edits existing expense",
+        "deleteExpense": "Deletes expense",
+        "getAllExpenses": "Returns all expenses",
+        "getExpensesByCategory": "Returns expenses for category",
+        "getCategoryStats": "Returns statistics"
+      }
+    },
+    "Storage": {
+      "methods": {
+        "saveExpenses": "Persists expenses",
+        "loadExpenses": "Loads saved expenses",
+        "clearExpenses": "Clears all expenses"
+      }
+    }
+  }
+}

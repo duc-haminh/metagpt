@@ -1,0 +1,304 @@
+{
+  "component_specs": {
+    "GameLoop": {
+      "description": "Main game loop orchestrating all components at 60Hz.",
+      "functions": {
+        "process_input": "Handles keyboard events and delegates to BirdController.",
+        "update_physics": "Triggers PhysicsEngine calculations.",
+        "generate_pipes": "Manages PipeGenerator timing.",
+        "check_collisions": "Delegates to CollisionDetector and handles game state changes.",
+        "update_score": "Delegates to ScoreManager.",
+        "render_frame": "Triggers UIRenderer with current game state."
+      },
+      "dependencies": [
+        "pygame.time.Clock"
+      ]
+    },
+    "BirdController": {
+      "description": "Handles player input and bird movement logic.",
+      "functions": {
+        "handle_flap": "Applies -8px/frame upward velocity on space press.",
+        "limit_velocity": "Clamps vertical velocity between -8px/frame (max up) and 10px/frame (max down)."
+      },
+      "dependencies": [
+        "pygame.key.get_pressed"
+      ]
+    },
+    "PipeGenerator": {
+      "description": "Manages pipe pair generation and scrolling.",
+      "functions": {
+        "spawn_pipes": "Creates new pipe pairs every 150 frames with random vertical gap (150-300px) centered at random y-position.",
+        "scroll_pipes": "Moves all pipes left at speed (2 + 0.1*score) px/frame.",
+        "cull_pipes": "Removes pipes that exit left screen boundary."
+      },
+      "constants": {
+        "PIPE_SPAWN_INTERVAL": 150,
+        "PIPE_GAP_HEIGHT": [
+          150,
+          300
+        ],
+        "PIPE_WIDTH": 60
+      }
+    },
+    "CollisionDetector": {
+      "description": "Detects collisions between bird and pipes/ground.",
+      "methods": {
+        "check_pipe_collision": "Axis-aligned bounding box check between 32x32px bird and pipe rectangles.",
+        "check_ground_collision": "Returns true if bird y-position \u2265 500px (ground level)."
+      },
+      "hitbox_specs": {
+        "bird": {
+          "width": 32,
+          "height": 32
+        },
+        "pipe": {
+          "width": 60,
+          "height": 400
+        }
+      }
+    },
+    "ScoreManager": {
+      "description": "Tracks and manages scoring logic.",
+      "functions": {
+        "increment_score": "Adds 1 point when bird passes pipe center (x_bird > x_pipe + 30px).",
+        "reset_score": "Sets score to 0 on game-over."
+      },
+      "state_vars": {
+        "current_score": "Integer tracking passed pipes",
+        "high_score": "Persistent maximum score"
+      }
+    },
+    "PhysicsEngine": {
+      "description": "Handles physics calculations.",
+      "constants": {
+        "GRAVITY": 0.4,
+        "TERMINAL_VELOCITY": 10
+      },
+      "functions": {
+        "apply_gravity": "Adds GRAVITY to y-velocity each frame.",
+        "update_position": "Calculates new y-position: y += velocity.",
+        "enforce_bounds": "Prevents bird from moving above screen top (y < 0)."
+      }
+    },
+    "UIRenderer": {
+      "description": "Handles all visual rendering.",
+      "assets": {
+        "sprites": [
+          "bird.png",
+          "pipe_top.png",
+          "pipe_bottom.png",
+          "background.png"
+        ],
+        "fonts": {
+          "score": "Arial 32pt",
+          "game_over": "Arial 48pt"
+        }
+      },
+      "functions": {
+        "draw_background": "Renders scrolling background.",
+        "draw_pipes": "Renders all active pipes with correct y-positions.",
+        "draw_bird": "Renders bird at current PhysicsEngine position.",
+        "draw_ui": "Displays score and game-over message when applicable."
+      },
+      "dependencies": [
+        "pygame.Surface",
+        "pygame.font"
+      ]
+    }
+  },
+  "detailed_algorithms": {
+    "BirdController.handle_flap": {
+      "steps": [
+        "1. Check pygame.KEYDOWN event for space bar",
+        "2. If pressed and game state = PLAYING:",
+        "   a. Set bird.velocity = -8",
+        "   b. Play flap sound effect"
+      ],
+      "pseudocode": "if key_pressed[SPACE] and game_state == PLAYING: bird.velocity = -8"
+    },
+    "PipeGenerator.spawn_pipes": {
+      "steps": [
+        "1. Maintain frame counter modulo 150",
+        "2. On counter == 0:",
+        "   a. Calculate random gap_center_y between 100 and 400",
+        "   b. Create top pipe at (400, gap_center_y - gap_height/2 - 400)",
+        "   c. Create bottom pipe at (400, gap_center_y + gap_height/2)",
+        "3. Add pipes to active_pipes list"
+      ],
+      "randomization": "gap_center_y = randint(100, 400), gap_height = randint(150, 300)"
+    },
+    "CollisionDetector.check_pipe_collision": {
+      "method": "Axis-Aligned Bounding Box (AABB)",
+      "steps": [
+        "1. For each pipe pair in active_pipes:",
+        "   a. Check if bird.x + 32 > pipe.x and bird.x < pipe.x + 60",
+        "   b. For top pipe: check if bird.y < pipe.top_pipe.y + 400",
+        "   c. For bottom pipe: check if bird.y + 32 > pipe.bottom_pipe.y",
+        "2. Return true if any collision detected"
+      ],
+      "optimization": "Early exit on x-axis mismatch"
+    },
+    "ScoreManager.increment_score": {
+      "conditions": [
+        "1. For each pipe not yet scored:",
+        "   a. Check if bird.x > pipe.x + 30 (pipe center)",
+        "   b. If true:",
+        "      i. Increment current_score",
+        "      ii. Mark pipe as scored",
+        "      iii. Play point sound"
+      ],
+      "edge_cases": "Only score each pipe once, even if bird moves back"
+    },
+    "PhysicsEngine.update_position": {
+      "equations": [
+        "velocity += GRAVITY",
+        "velocity = clamp(velocity, -8, 10)",
+        "y_position += velocity"
+      ],
+      "frame_rate_adjustment": "All values are per-frame assuming 60FPS"
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "type": "Enum",
+      "values": [
+        "START_SCREEN",
+        "PLAYING",
+        "GAME_OVER"
+      ],
+      "transitions": {
+        "START_SCREEN \u2192 PLAYING": "On first space press",
+        "PLAYING \u2192 GAME_OVER": "On collision detection",
+        "GAME_OVER \u2192 START_SCREEN": "After 2-second delay + space press"
+      }
+    },
+    "Bird": {
+      "properties": {
+        "x": {
+          "type": "int",
+          "default": 100,
+          "constraint": "constant"
+        },
+        "y": {
+          "type": "int",
+          "default": 300,
+          "constraint": "0 \u2264 y \u2264 500"
+        },
+        "velocity": {
+          "type": "float",
+          "default": 0,
+          "constraint": "-8 \u2264 v \u2264 10"
+        },
+        "sprite": {
+          "type": "pygame.Surface",
+          "size": "32x32px"
+        }
+      }
+    },
+    "PipePair": {
+      "properties": {
+        "x": {
+          "type": "int",
+          "constraint": "0 \u2264 x \u2264 400"
+        },
+        "top_pipe": {
+          "y": {
+            "type": "int",
+            "constraint": "y \u2264 -50"
+          },
+          "height": {
+            "type": "int",
+            "constraint": "400px"
+          }
+        },
+        "bottom_pipe": {
+          "y": {
+            "type": "int",
+            "constraint": "y \u2265 150"
+          },
+          "height": {
+            "type": "int",
+            "constraint": "400px"
+          }
+        },
+        "scored": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "GameAssets": {
+      "textures": {
+        "bird": {
+          "size": "32x32px",
+          "color_key": "magenta"
+        },
+        "pipes": {
+          "size": "60x400px",
+          "color": "#00FF00"
+        }
+      },
+      "sounds": {
+        "flap": {
+          "file": "flap.wav",
+          "duration": "0.2s"
+        },
+        "point": {
+          "file": "point.wav",
+          "duration": "0.3s"
+        },
+        "hit": {
+          "file": "hit.wav",
+          "duration": "0.5s"
+        }
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameLoop": {
+      "public_methods": {
+        "run()": "Main game loop executing at 60FPS",
+        "handle_event(event)": "Processes pygame events"
+      },
+      "events_handled": {
+        "KEYDOWN": "Space bar \u2192 BirdController.handle_flap",
+        "QUIT": "Terminates game"
+      }
+    },
+    "PhysicsEngine": {
+      "methods": {
+        "update_bird(bird)": "Applies gravity and updates position",
+        "get_position()": "Returns current (x,y) of bird"
+      },
+      "constants_exported": [
+        "GRAVITY",
+        "TERMINAL_VELOCITY"
+      ]
+    },
+    "UIRenderer": {
+      "rendering_methods": {
+        "draw(game_state, bird, pipes, score)": "Main rendering method",
+        "load_assets()": "Loads all textures and fonts"
+      },
+      "display_properties": {
+        "resolution": "400x600px",
+        "color_depth": "32-bit RGB",
+        "frame_rate": "60Hz"
+      }
+    },
+    "CollisionDetector": {
+      "query_methods": {
+        "check_collisions(bird, pipes)": "Returns tuple (hit_pipe, hit_ground)",
+        "get_collision_areas()": "Debug method showing hitboxes"
+      }
+    },
+    "InputInterface": {
+      "keyboard_mapping": {
+        "SPACE": "Flap/jump",
+        "ESC": "Quit game",
+        "R": "Restart (game-over state)"
+      },
+      "mouse_events": "Not used"
+    }
+  }
+}

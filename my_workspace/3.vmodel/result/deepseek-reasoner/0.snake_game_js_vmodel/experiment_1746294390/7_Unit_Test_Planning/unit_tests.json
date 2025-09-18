@@ -1,0 +1,220 @@
+{
+  "test_cases": [
+    {
+      "id": "GE-01",
+      "component": "GameEngine",
+      "description": "Verify game initialization and resource allocation",
+      "steps": [
+        "Call startGame()",
+        "Check dependencies initialized",
+        "Verify game loop started"
+      ],
+      "expected": "All components initialized, gameState=RUNNING"
+    },
+    {
+      "id": "GE-02",
+      "component": "GameEngine",
+      "description": "Test game state transitions",
+      "steps": [
+        "Trigger PAUSE input",
+        "Trigger RESUME input",
+        "Force collision detection"
+      ],
+      "expected": "Proper emission of state_change events (RUNNING\u2192PAUSED\u2192RUNNING\u2192GAME_OVER)"
+    },
+    {
+      "id": "CR-01",
+      "component": "CanvasRenderer",
+      "description": "Validate grid rendering calculations",
+      "steps": [
+        "Set gridSize=20, canvas=400x400",
+        "Call drawGrid()"
+      ],
+      "expected": "20x20 grid with 20px cell size rendered"
+    },
+    {
+      "id": "CR-02",
+      "component": "CanvasRenderer",
+      "description": "Test snake rendering logic",
+      "steps": [
+        "Provide snake positions [(2,2), (2,3)]",
+        "Call drawSnake()"
+      ],
+      "expected": "Head at (2,2) with different color/style from body segment at (2,3)"
+    },
+    {
+      "id": "SN-01",
+      "component": "Snake",
+      "description": "Validate movement mechanics",
+      "steps": [
+        "Set initial position [(5,5), (5,6)] facing RIGHT",
+        "Call move()"
+      ],
+      "expected": "New head at (6,5), body at [(5,5), (6,5)]"
+    },
+    {
+      "id": "SN-02",
+      "component": "Snake",
+      "description": "Test invalid direction change prevention",
+      "steps": [
+        "Set current direction=RIGHT",
+        "Attempt to change direction=LEFT"
+      ],
+      "expected": "Direction remains RIGHT"
+    },
+    {
+      "id": "CS-01",
+      "component": "CollisionSystem",
+      "description": "Verify wall collision detection",
+      "steps": [
+        "Set head position at (0,5) with gridSize=20",
+        "Call checkWallCollision()"
+      ],
+      "expected": "CollisionResult=WALL"
+    },
+    {
+      "id": "CS-02",
+      "component": "CollisionSystem",
+      "description": "Test food collision priority",
+      "steps": [
+        "Set head=(5,5), food=(5,5), body=[(5,5), (5,6)]"
+      ],
+      "expected": "CollisionResult=FOOD takes precedence over SELF collision"
+    },
+    {
+      "id": "HS-01",
+      "component": "HighScoreManager",
+      "description": "Test score persistence",
+      "steps": [
+        "Save score=150",
+        "Reload manager",
+        "Load scores"
+      ],
+      "expected": "HighScoreEntry{score:150, timestamp: valid ISO string}"
+    },
+    {
+      "id": "HS-02",
+      "component": "HighScoreManager",
+      "description": "Verify score comparison logic",
+      "steps": [
+        "Existing high=100",
+        "Compare with current=150"
+      ],
+      "expected": "New high score detected"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "GE-01",
+      "GE-02"
+    ],
+    "CanvasRenderer": [
+      "CR-01",
+      "CR-02"
+    ],
+    "Snake": [
+      "SN-01",
+      "SN-02"
+    ],
+    "CollisionSystem": [
+      "CS-01",
+      "CS-02"
+    ],
+    "HighScoreManager": [
+      "HS-01",
+      "HS-02"
+    ]
+  },
+  "pass_criteria": {
+    "coverage": "100% component method coverage",
+    "success_rate": "All tests pass with 0 failures",
+    "state_consistency": "GameState remains valid through all transitions",
+    "event_validation": "All documented events emitted with correct payloads"
+  },
+  "test_environment": {
+    "runtime": "Node 16+ with JSDOM",
+    "testing_framework": "Jest 29+",
+    "dependencies": [
+      "jest-canvas-mock",
+      "localStorage polyfill"
+    ],
+    "hardware": {
+      "graphics": "Headless Chrome v100+",
+      "input_devices": "Virtual keyboard/touch simulation"
+    }
+  },
+  "test_data": {
+    "snake_positions": [
+      {
+        "id": "SP-01",
+        "data": [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "direction": "RIGHT"
+      },
+      {
+        "id": "SP-02",
+        "data": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            9,
+            9
+          ]
+        ],
+        "direction": "UP"
+      }
+    ],
+    "collision_scenarios": [
+      {
+        "id": "COL-01",
+        "head": [
+          0,
+          15
+        ],
+        "food": [
+          19,
+          15
+        ],
+        "body": [
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            14
+          ]
+        ]
+      }
+    ],
+    "highscore_entries": [
+      {
+        "id": "HS-01",
+        "scores": [
+          {
+            "score": 100,
+            "timestamp": "2024-01-01T12:00:00Z"
+          }
+        ]
+      }
+    ]
+  }
+}

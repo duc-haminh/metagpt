@@ -1,0 +1,332 @@
+{
+  "component_specs": {
+    "GameStateController": {
+      "description": "Manages the overall game state, including initialization, updates, and transitions between states (start, play, pause, game over, level transition).",
+      "states": [
+        "START",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "LEVEL_TRANSITION"
+      ],
+      "dependencies": [
+        "PlayerShipController",
+        "AlienFleetManager",
+        "BulletManager",
+        "CollisionDetectionSystem",
+        "ScoreTracker",
+        "LevelManager"
+      ],
+      "methods": {
+        "initializeGame": "Sets up initial game state, resets all components.",
+        "startGame": "Transitions from START to PLAY state.",
+        "pauseGame": "Toggles between PLAY and PAUSE states.",
+        "endGame": "Transitions to GAME_OVER state when player loses all lives.",
+        "transitionLevel": "Handles level transitions, invokes LevelManager methods."
+      }
+    },
+    "PlayerShipController": {
+      "description": "Handles player input and ship behavior including movement boundaries and shooting cooldown.",
+      "movement": {
+        "speed": 300,
+        "boundaries": {
+          "left": 0,
+          "right": "screen_width - ship_width"
+        },
+        "input_methods": [
+          "keyboard",
+          "touch"
+        ]
+      },
+      "shooting": {
+        "cooldown": 0.5,
+        "bullet_speed": -500,
+        "bullet_offset": {
+          "x": "ship_width/2",
+          "y": 0
+        }
+      },
+      "methods": {
+        "handleInput": "Processes input for movement and shooting.",
+        "updatePosition": "Updates ship position based on input, enforcing boundaries.",
+        "shoot": "Requests bullet creation from BulletManager when cooldown expires."
+      }
+    },
+    "AlienFleetManager": {
+      "description": "Manages alien fleet formation, movement patterns, and shooting behavior.",
+      "formation": {
+        "rows": 5,
+        "columns": 11,
+        "spacing": {
+          "x": 60,
+          "y": 50
+        },
+        "start_position": {
+          "x": 100,
+          "y": 100
+        }
+      },
+      "movement": {
+        "speed": {
+          "initial": 50,
+          "increment_per_level": 10
+        },
+        "direction": [
+          1,
+          -1
+        ],
+        "step_down_distance": 30,
+        "edge_margin": 20
+      },
+      "shooting": {
+        "frequency": 0.5,
+        "bullet_speed": 300,
+        "chance_per_alien": 0.001
+      },
+      "methods": {
+        "updateFleetPosition": "Calculates and updates fleet position based on movement rules.",
+        "checkEdgeCollision": "Determines when fleet should reverse direction and step down.",
+        "alienShoot": "Randomly selects aliens to shoot based on frequency."
+      }
+    },
+    "BulletManager": {
+      "description": "Manages all bullet instances for both player and aliens.",
+      "bullet_types": {
+        "player": {
+          "speed": -500,
+          "size": {
+            "width": 3,
+            "height": 15
+          },
+          "color": "green"
+        },
+        "alien": {
+          "speed": 300,
+          "size": {
+            "width": 3,
+            "height": 15
+          },
+          "color": "red"
+        }
+      },
+      "methods": {
+        "createBullet": "Instantiates new bullet with given parameters.",
+        "updateBullets": "Moves all active bullets, checks for off-screen bullets.",
+        "removeBullet": "Destroys bullet instance and removes from active list."
+      }
+    },
+    "CollisionDetectionSystem": {
+      "description": "Handles all collision checks between game objects using AABB (Axis-Aligned Bounding Box) detection.",
+      "collision_types": [
+        "player_bullet->alien",
+        "alien_bullet->player",
+        "alien->player",
+        "bullet->bullet"
+      ],
+      "methods": {
+        "checkCollisions": "Performs AABB checks between all relevant objects.",
+        "handleCollision": "Processes collision events and notifies affected components."
+      }
+    },
+    "ScoreTracker": {
+      "description": "Manages player score and lives, handles UI updates.",
+      "scoring": {
+        "alien_points": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "level_bonus": 1000
+      },
+      "lives": {
+        "initial": 3,
+        "max": 5
+      },
+      "methods": {
+        "addScore": "Increments score based on alien type/level.",
+        "loseLife": "Decrements life count, checks for game over.",
+        "gainLife": "Awards extra life at score intervals."
+      }
+    },
+    "LevelManager": {
+      "description": "Handles level progression and difficulty scaling.",
+      "difficulty_curve": {
+        "speed_increase": 1.1,
+        "shooting_frequency_increase": 1.2,
+        "alien_count_decrease": 1
+      },
+      "methods": {
+        "checkLevelComplete": "Determines if all aliens are destroyed.",
+        "increaseDifficulty": "Adjusts game parameters for next level.",
+        "resetLevel": "Prepares new level with updated parameters."
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "PlayerMovement": {
+      "steps": [
+        "1. Poll input devices for left/right movement commands",
+        "2. Calculate new position: position += (input_direction * speed * delta_time)",
+        "3. Apply boundaries: position.x = clamp(position.x, left_boundary, right_boundary)",
+        "4. Update ship sprite position"
+      ],
+      "pseudocode": "function updatePlayerPosition(deltaTime):\n    direction = getInputDirection()\n    newX = currentX + (direction * speed * deltaTime)\n    newX = max(leftBound, min(rightBound, newX))\n    setPosition(newX, currentY)"
+    },
+    "AlienMovement": {
+      "steps": [
+        "1. Move fleet in current direction: position.x += (direction * speed * delta_time)",
+        "2. Check if any alien reaches screen edge (consider fleet width)",
+        "3. If edge reached:\n   a. Reverse direction\n   b. Move fleet down by step_down_distance\n   c. Check if fleet reaches bottom (game over)",
+        "4. Update all alien positions"
+      ],
+      "edge_check": "rightmost_alien_x = max(alien.x + alien.width for alien in fleet)\nleftmost_alien_x = min(alien.x for alien in fleet)\nif (rightmost_alien_x > screen_width - edge_margin) or (leftmost_alien_x < edge_margin):\n    reverse_direction()\n    step_down()"
+    },
+    "AlienShooting": {
+      "steps": [
+        "1. For each alive alien:\n   a. Generate random number between 0-1\n   b. If number < (base_chance * frequency_multiplier):\n      i. Create bullet at alien position\n      ii. Apply cooldown to prevent rapid firing",
+        "2. Limit maximum concurrent alien bullets"
+      ]
+    },
+    "BulletManagement": {
+      "creation": "function createBullet(type, x, y):\n    bullet = new Bullet()\n    bullet.type = type\n    bullet.position = (x - bullet.width/2, y)\n    bullet.speed = type == 'player' ? player_bullet_speed : alien_bullet_speed\n    active_bullets.append(bullet)",
+      "movement": "function updateBullets(deltaTime):\n    for bullet in active_bullets:\n        bullet.y += bullet.speed * deltaTime\n        if bullet.y < 0 or bullet.y > screen_height:\n            removeBullet(bullet)",
+      "cleanup": "function removeBullet(bullet):\n    active_bullets.remove(bullet)\n    destroy(bullet)"
+    },
+    "CollisionDetection": {
+      "AABB_algorithm": "function checkCollision(obj1, obj2):\n    return (obj1.x < obj2.x + obj2.width and\n            obj1.x + obj1.width > obj2.x and\n            obj1.y < obj2.y + obj2.height and\n            obj1.y + obj1.height > obj2.y)",
+      "handling": "function handleCollisions():\n    for bullet in bullets:\n        if bullet.type == 'player':\n            for alien in aliens:\n                if checkCollision(bullet, alien):\n                    destroyAlien(alien)\n                    removeBullet(bullet)\n                    addScore(alien.points)\n                    break\n        else:\n            if checkCollision(bullet, player):\n                damagePlayer()\n                removeBullet(bullet)"
+    },
+    "LevelProgression": {
+      "steps": [
+        "1. When last alien is destroyed:\n   a. Increment level counter\n   b. Calculate new alien speed: speed *= speed_increase\n   c. Increase shooting frequency: frequency *= frequency_increase\n   d. Reduce alien count if applicable\n   e. Award level bonus points\n   f. Reset fleet formation\n   g. Transition to next level"
+      ]
+    }
+  },
+  "data_structures": {
+    "GameState": {
+      "type": "enum",
+      "values": [
+        "START",
+        "PLAY",
+        "PAUSE",
+        "GAME_OVER",
+        "LEVEL_TRANSITION"
+      ]
+    },
+    "Player": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "size": {
+          "width": "int",
+          "height": "int"
+        },
+        "lives": "int",
+        "shoot_cooldown": "float"
+      }
+    },
+    "Alien": {
+      "properties": {
+        "type": "enum['small', 'medium', 'large']",
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "size": {
+          "width": "int",
+          "height": "int"
+        },
+        "points": "int",
+        "alive": "bool"
+      }
+    },
+    "Bullet": {
+      "properties": {
+        "type": "enum['player', 'alien']",
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "size": {
+          "width": "int",
+          "height": "int"
+        },
+        "speed": "float"
+      }
+    },
+    "FleetState": {
+      "properties": {
+        "direction": "int",
+        "speed": "float",
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "aliens": "Alien[][]"
+      }
+    },
+    "GameData": {
+      "properties": {
+        "score": "int",
+        "level": "int",
+        "high_score": "int",
+        "difficulty": "float"
+      }
+    }
+  },
+  "detailed_interfaces": {
+    "GameStateController": {
+      "methods": {
+        "changeState(newState)": "Transitions game to specified state (START, PLAY, etc.)",
+        "isPaused()": "Returns boolean indicating pause state",
+        "getCurrentState()": "Returns current game state enum"
+      }
+    },
+    "PlayerShipController": {
+      "methods": {
+        "getPosition()": "Returns current ship position {x, y}",
+        "setPosition(x, y)": "Sets ship position (clamped to boundaries)",
+        "shoot()": "Requests bullet creation from BulletManager"
+      }
+    },
+    "AlienFleetManager": {
+      "methods": {
+        "getFleet()": "Returns 2D array of alien objects",
+        "getFleetPosition()": "Returns base position of fleet",
+        "updateFleet(deltaTime)": "Updates fleet position and handles edge cases"
+      }
+    },
+    "BulletManager": {
+      "methods": {
+        "createBullet(type, x, y)": "Creates new bullet of specified type at position",
+        "getBullets()": "Returns list of active bullets",
+        "clearBullets()": "Removes all active bullets"
+      }
+    },
+    "CollisionDetectionSystem": {
+      "methods": {
+        "checkAllCollisions()": "Performs collision checks between all relevant objects",
+        "registerCollisionCallback(type, callback)": "Allows components to register for specific collision events"
+      }
+    },
+    "ScoreTracker": {
+      "methods": {
+        "addPoints(amount)": "Increments score by specified amount",
+        "getScore()": "Returns current score",
+        "getLives()": "Returns remaining lives",
+        "reset()": "Resets score and lives to initial values"
+      }
+    },
+    "LevelManager": {
+      "methods": {
+        "nextLevel()": "Advances to next level with increased difficulty",
+        "getCurrentLevel()": "Returns current level number",
+        "getDifficultyMultiplier()": "Returns current difficulty scaling factor"
+      }
+    }
+  }
+}

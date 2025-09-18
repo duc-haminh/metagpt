@@ -1,0 +1,50 @@
+{
+  "architecture_description": "The system architecture for Expense Tracker Pro's dashboard and reporting features is designed to be client-side only, leveraging HTML, CSS, and JavaScript with localStorage for data persistence. The dashboard dynamically visualizes expense data through charts and graphs, while the reporting feature generates summaries of spending patterns. The architecture is modular, separating concerns between data management, visualization, and UI rendering to ensure maintainability and scalability.",
+  "class_diagram": "classDiagram\n    class ExpenseManager {\n        +addExpense(expense)\n        +getExpenses()\n        +updateExpense(id, updates)\n        +deleteExpense(id)\n        +getExpensesByCategory()\n        +getExpensesByTimeRange()\n    }\n    class Dashboard {\n        -expenseManager: ExpenseManager\n        +renderSummaryCards()\n        +renderCharts()\n        +updateDashboard()\n    }\n    class ReportGenerator {\n        -expenseManager: ExpenseManager\n        +generateMonthlyReport()\n        +generateWeeklyReport()\n        +exportReport(format)\n    }\n    class ChartRenderer {\n        +renderPieChart(data)\n        +renderBarChart(data)\n        +renderLineChart(data)\n    }\n    ExpenseManager -- Dashboard\n    ExpenseManager -- ReportGenerator\n    Dashboard -- ChartRenderer",
+  "data_flow": "1. User interactions with the UI (e.g., filtering data, changing time ranges) trigger events that update the dashboard and reports.\n2. The Dashboard and ReportGenerator components request expense data from the ExpenseManager, which retrieves it from localStorage.\n3. The ExpenseManager processes the data (e.g., aggregating by category or time period) and returns it to the requesting component.\n4. The Dashboard uses the ChartRenderer to transform the data into visualizations (e.g., pie charts for category distribution, bar charts for monthly spending).\n5. The ReportGenerator formats the data into readable reports (e.g., tables with monthly summaries) and provides export functionality.\n6. Any changes to expense data (CRUD operations) trigger updates to the dashboard and reports to ensure consistency.",
+  "ui_design": {
+    "summary_cards": {
+      "description": "Display key metrics like total spending, budget status, and top categories.",
+      "behavior": "Auto-updates when expense data changes. Clicking a card may filter the dashboard."
+    },
+    "time_range_selector": {
+      "description": "Dropdown or buttons to select report periods (week, month, custom).",
+      "behavior": "Updates charts and reports to reflect the selected range."
+    },
+    "charts_section": {
+      "description": "Container for dynamic charts (pie, bar, line).",
+      "behavior": "Responsive resizing. Tooltips on hover for details. Toggle between chart types."
+    },
+    "report_preview": {
+      "description": "Collapsible section showing summarized report data.",
+      "behavior": "Expands to show detailed tables. Includes export buttons (PDF, CSV)."
+    },
+    "category_filters": {
+      "description": "Checkboxes or tags to filter data by category.",
+      "behavior": "Live-updates charts and reports to include only selected categories."
+    }
+  },
+  "state_management": {
+    "data_state": "Managed by ExpenseManager, which syncs with localStorage. All components read from this single source of truth.",
+    "ui_state": {
+      "active_filters": "Stores current category filters and time range selections. Persisted in localStorage for user convenience.",
+      "chart_preferences": "Remembers user-selected chart types and layouts.",
+      "report_settings": "Stores user preferences for report formats and default export options."
+    },
+    "update_mechanism": "Event-driven updates: CRUD operations and filter changes emit events that the Dashboard and ReportGenerator listen to, triggering re-renders as needed."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Basic dashboard": "Implemented by the Dashboard class and ChartRenderer, showing summary cards and basic charts.",
+      "localStorage integration": "ExpenseManager handles all data persistence, ensuring dashboard and reports reflect current data."
+    },
+    "P1": {
+      "Reports generation": "ReportGenerator provides monthly/weekly reports with export functionality.",
+      "Categories and tags": "Integrated into filtering for both dashboard visualizations and reports."
+    },
+    "P2": {
+      "Advanced visualizations": "ChartRenderer supports multiple chart types with interactive features.",
+      "Budget tracking": "Summary cards include budget status, with visual indicators in charts when nearing limits."
+    }
+  }
+}

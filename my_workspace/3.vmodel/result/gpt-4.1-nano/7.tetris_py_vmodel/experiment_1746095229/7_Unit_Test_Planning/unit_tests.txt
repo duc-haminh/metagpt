@@ -1,0 +1,147 @@
+{
+  "test_cases": [
+    {
+      "name": "Test_TetriminoGenerator_generateNext_ReturnsValidShape",
+      "description": "Verify that generateNext() returns a Tetrimino with a valid shape from the shape list.",
+      "component": "TetriminoGenerator",
+      "input": {},
+      "expected_output": {
+        "shape": ["I", "O", "T", "S", "Z", "J", "L"]
+      },
+      "assertions": [
+        "Returned shape is one of the predefined shapes",
+        "Initial position is at spawn point (top center)"
+      ]
+    },
+    {
+      "name": "Test_RotationAlgorithm_Correctness",
+      "description": "Verify that rotation of a Tetrimino updates its shape matrix correctly for clockwise and counter-clockwise rotations.",
+      "component": "MovementController",
+      "input": {
+        "initialShape": "T",
+        "rotationDirection": "clockwise"
+      },
+      "expected_output": "Shape matrix rotated 90 degrees clockwise",
+      "assertions": [
+        "Rotation results in valid shape matrix",
+        "No shape data is lost or corrupted"
+      ]
+    },
+    {
+      "name": "Test_MovementController_MoveLeft_Right_Down",
+      "description": "Test moveLeft, moveRight, and moveDown functions attempt to move the active piece within grid bounds.",
+      "component": "MovementController",
+      "input": {
+        "move": "left",
+        "initialPosition": {"row": 0, "col": 4}
+      },
+      "expected_output": {
+        "newPosition": {"row": 0, "col": 3}
+      },
+      "assertions": [
+        "Move is successful if within bounds and no collision",
+        "Position updates correctly"
+      ]
+    },
+    {
+      "name": "Test_CollisionDetector_DetectCollision",
+      "description": "Check collision detection when active piece overlaps occupied cells or boundaries.",
+      "component": "CollisionDetector",
+      "input": {
+        "grid": "test grid with occupied cells",
+        "activePiece": "test Tetrimino at specific position"
+      },
+      "expected_output": "Boolean indicating collision presence",
+      "assertions": [
+        "Returns true if collision detected",
+        "Returns false if no collision"
+      ]
+    },
+    {
+      "name": "Test_LineClearer_CheckAndClearLines",
+      "description": "Verify that full lines are correctly identified and cleared, and above lines shift downward.",
+      "component": "LineClearer",
+      "input": {
+        "grid": "grid with some full lines"
+      },
+      "expected_output": {
+        "clearedLines": "number of lines cleared",
+        "updatedGrid": "grid with lines removed and above shifted down"
+      },
+      "assertions": [
+        "All full lines are cleared",
+        "Remaining grid is correctly shifted"
+      ]
+    },
+    {
+      "name": "Test_ScoreManager_CalculateScore",
+      "description": "Verify score calculation based on number of lines cleared simultaneously.",
+      "component": "ScoreManager",
+      "input": {
+        "linesCleared": 4
+      },
+      "expected_output": "scoreIncrement",
+      "assertions": [
+        "Score increases appropriately with lines cleared",
+        "Multipliers for multiple lines are applied correctly"
+      ]
+    },
+    {
+      "name": "Test_LevelManager_UpdateLevel",
+      "description": "Test that level increases appropriately based on total score or lines cleared.",
+      "component": "LevelManager",
+      "input": {
+        "currentScore": 1500,
+        "linesCleared": 10
+      },
+      "expected_output": "newLevel",
+      "assertions": [
+        "Level increases when thresholds are crossed",
+        "Difficulty parameters are adjusted accordingly"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "GameLoop": ["Test_ScoreManager_CalculateScore", "Test_LevelManager_UpdateLevel"],
+    "TetriminoGenerator": ["Test_TetriminoGenerator_generateNext_ReturnsValidShape"],
+    "MovementController": ["Test_MovementController_MoveLeft_Right_Down", "Test_RotationAlgorithm_Correctness"],
+    "CollisionDetector": ["Test_CollisionDetector_DetectCollision"],
+    "LineClearer": ["Test_LineClearer_CheckAndClearLines"],
+    "ScoreManager": ["Test_ScoreManager_CalculateScore"],
+    "LevelManager": ["Test_LevelManager_UpdateLevel"]
+  },
+  "pass_criteria": "All test cases pass without errors, with assertions confirming correct behavior of each component. No unexpected exceptions or invalid states occur during tests.",
+  "test_environment": {
+    "programming_language": "Python (or relevant language)",
+    "testing_framework": "unittest or pytest",
+    "mocking_tools": "Mock objects for grid, Tetrimino, and external systems",
+    "dependencies": "All component modules and their interfaces",
+    "hardware": "Standard development machine with sufficient resources",
+    "software": "Latest stable versions of dependencies and environment setup"
+  },
+  "test_data": {
+    "initialGrid": [
+      [null, null, null, null, null, null, null, null, null, null],
+      ... (total 20 rows)
+    ],
+    "occupiedCells": [
+      {"row": 19, "col": 0, "value": "red"},
+      {"row": 19, "col": 1, "value": "red"},
+      ... (additional occupied cells for collision tests)
+    ],
+    "testTetrimino": {
+      "shape": "T",
+      "rotationStates": [
+        [[0,1,0,0],
+          [1,1,1,0],
+          [0,0,0,0],
+          [0,0,0,0]],
+        ... (other rotation matrices)
+      ],
+      "position": {"row": 0, "col": 4}
+    },
+    "scoreThresholds": {
+      "levelUp": 1000
+    }
+  }
+}

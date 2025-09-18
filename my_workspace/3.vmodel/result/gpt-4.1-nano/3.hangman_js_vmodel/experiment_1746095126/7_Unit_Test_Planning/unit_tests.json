@@ -1,0 +1,243 @@
+{
+  "test_cases": [
+    {
+      "name": "Test Word Selection Algorithm with Easy Difficulty",
+      "description": "Verify that selectWord() returns a word from the easy list.",
+      "component": "WordManager",
+      "input": {
+        "difficulty": "easy"
+      },
+      "expected_output": "A word from the easy word list",
+      "assertions": [
+        "Returned word is in WordManager.wordLists.easy",
+        "Returned word is a string",
+        "Word length is appropriate for easy difficulty"
+      ]
+    },
+    {
+      "name": "Test Word Selection Algorithm with Hard Difficulty",
+      "description": "Verify that selectWord() returns a word from the hard list.",
+      "component": "WordManager",
+      "input": {
+        "difficulty": "hard"
+      },
+      "expected_output": "A word from the hard word list",
+      "assertions": [
+        "Returned word is in WordManager.wordLists.hard",
+        "Returned word is a string",
+        "Word length is appropriate for hard difficulty"
+      ]
+    },
+    {
+      "name": "Test Letter Validation with Valid Input",
+      "description": "Validate that a single alphabetic character not guessed before passes validation.",
+      "component": "LetterValidation",
+      "input": {
+        "letter": "a",
+        "guessedLetters": []
+      },
+      "expected_output": true,
+      "assertions": [
+        "Input is a single alphabetic character",
+        "Letter has not been guessed before"
+      ]
+    },
+    {
+      "name": "Test Letter Validation with Non-Alphabetic Input",
+      "description": "Validate that non-alphabetic input fails validation.",
+      "component": "LetterValidation",
+      "input": {
+        "letter": "1",
+        "guessedLetters": []
+      },
+      "expected_output": false,
+      "assertions": [
+        "Input is not a single alphabetic character"
+      ]
+    },
+    {
+      "name": "Test Letter Validation with Already Guessed Letter",
+      "description": "Validate that a letter already guessed fails validation.",
+      "component": "LetterValidation",
+      "input": {
+        "letter": "b",
+        "guessedLetters": [
+          "b"
+        ]
+      },
+      "expected_output": false,
+      "assertions": [
+        "Letter has already been guessed"
+      ]
+    },
+    {
+      "name": "Test Hangman Visual Stage Update",
+      "description": "Verify that setStage() updates the visual to the correct stage.",
+      "component": "HangmanVisual",
+      "input": {
+        "stageNumber": 3
+      },
+      "expected_output": "Hangman drawing reflects stage 3 (e.g., head, body, left arm)",
+      "assertions": [
+        "SVG or Canvas contains parts corresponding to stage 3",
+        "No errors during rendering"
+      ]
+    },
+    {
+      "name": "Test Game State Transition on Win",
+      "description": "Verify that game transitions to 'Won' when all letters guessed.",
+      "component": "Game",
+      "input": {
+        "currentWord": "dog",
+        "guessedLetters": [
+          "d",
+          "o",
+          "g"
+        ],
+        "incorrectLetters": [],
+        "remainingAttempts": 3,
+        "maxAttempts": 6,
+        "gameStatus": "Playing"
+      },
+      "expected_output": "gameStatus == 'Won'",
+      "assertions": [
+        "checkWin() returns true",
+        "gameStatus is set to 'Won'",
+        "Status message displays 'You Win!'"
+      ]
+    },
+    {
+      "name": "Test Game State Transition on Loss",
+      "description": "Verify that game transitions to 'Lost' when attempts reach zero.",
+      "component": "Game",
+      "input": {
+        "currentWord": "cat",
+        "guessedLetters": [
+          "c"
+        ],
+        "incorrectLetters": [
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i"
+        ],
+        "remainingAttempts": 0,
+        "maxAttempts": 6,
+        "gameStatus": "Playing"
+      },
+      "expected_output": "gameStatus == 'Lost'",
+      "assertions": [
+        "checkLoss() returns true",
+        "gameStatus is set to 'Lost'",
+        "Status message displays 'Game Over'"
+      ]
+    },
+    {
+      "name": "Test Score Calculation on Win",
+      "description": "Verify score updates correctly after a win.",
+      "component": "ScoreManager",
+      "input": {
+        "won": true,
+        "remainingAttempts": 4
+      },
+      "expected_output": "score increased appropriately",
+      "assertions": [
+        "Score increases by (remainingAttempts * 10) + 50",
+        "Score persists correctly"
+      ]
+    },
+    {
+      "name": "Test Score Calculation on Loss",
+      "description": "Verify score remains unchanged or decreases after a loss.",
+      "component": "ScoreManager",
+      "input": {
+        "won": false,
+        "remainingAttempts": 0
+      },
+      "expected_output": "score unchanged or decreased",
+      "assertions": [
+        "Score does not increase",
+        "Score persists correctly"
+      ]
+    },
+    {
+      "name": "Test Difficulty Adjustment",
+      "description": "Verify that setting difficulty updates the current difficulty and affects word selection.",
+      "component": "DifficultyManager",
+      "input": {
+        "level": "medium"
+      },
+      "expected_output": "currentDifficulty == 'medium'",
+      "assertions": [
+        "getDifficulty() returns 'medium'",
+        "WordManager uses 'medium' list for new words"
+      ]
+    }
+  ],
+  "component_coverage": {
+    "WordManager": [
+      "Test Word Selection Algorithm with Easy Difficulty",
+      "Test Word Selection Algorithm with Hard Difficulty"
+    ],
+    "LetterValidation": [
+      "Test Letter Validation with Valid Input",
+      "Test Letter Validation with Non-Alphabetic Input",
+      "Test Letter Validation with Already Guessed Letter"
+    ],
+    "HangmanVisual": [
+      "Test Hangman Visual Stage Update"
+    ],
+    "Game": [
+      "Test Game State Transition on Win",
+      "Test Game State Transition on Loss"
+    ],
+    "ScoreManager": [
+      "Test Score Calculation on Win",
+      "Test Score Calculation on Loss"
+    ],
+    "DifficultyManager": [
+      "Test Difficulty Adjustment"
+    ]
+  },
+  "pass_criteria": "All unit tests pass without errors, assertions are met, and components behave as expected in isolation.",
+  "test_environment": {
+    "language": "JavaScript",
+    "testing_framework": "Jest or Mocha",
+    "mock_objects": "Mock DOM elements for UI components, mock random functions for word selection",
+    "dependencies": "All components imported or stubbed appropriately",
+    "isolated_tests": "Each component tested independently with controlled inputs"
+  },
+  "test_data": {
+    "word_lists": {
+      "easy": [
+        "cat",
+        "dog",
+        "ball"
+      ],
+      "medium": [
+        "planet",
+        "garden",
+        "window"
+      ],
+      "hard": [
+        "xylophone",
+        "quizzical",
+        "juxtapose"
+      ]
+    },
+    "sample_word": "dog",
+    "sample_letters": [
+      "a",
+      "b",
+      "c"
+    ],
+    "initial_score": 0,
+    "difficulty_levels": [
+      "easy",
+      "medium",
+      "hard"
+    ]
+  }
+}

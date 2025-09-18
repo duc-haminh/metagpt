@@ -1,0 +1,83 @@
+{
+  "architecture_description": "Three-layer architecture with UI, business logic, and data processing layers. Null handling is implemented as a dedicated processing component with configurable strategies. Polish is achieved through state-aware UI updates, responsive table rendering, and comprehensive error handling in all user interactions.",
+  "class_diagram": {
+    "ExcelReader": {
+      "methods": [
+        "read_file(path: str) -> DataFrame",
+        "get_sheet_names() -> List[str]",
+        "get_data(sheet_name: str) -> DataFrame"
+      ],
+      "null_handling_relevance": "Identifies null values during data loading"
+    },
+    "ExcelMerger": {
+      "methods": [
+        "merge_files(files: List[DataFrame]) -> DataFrame",
+        "save_merged_file(path: str)"
+      ],
+      "null_handling_relevance": "Preserves null values for downstream processing"
+    },
+    "NullHandler": {
+      "methods": [
+        "replace_nulls(df: DataFrame) -> DataFrame",
+        "skip_nulls(df: DataFrame) -> DataFrame"
+      ],
+      "polish_features": "Maintains original index after operations for data consistency"
+    },
+    "MainApp": {
+      "methods": [
+        "_setup_ui()",
+        "_handle_file_selection()",
+        "_update_preview()",
+        "_execute_null_handling()"
+      ],
+      "null_handling_relevance": "Manages UI state for null handling strategy selection"
+    }
+  },
+  "data_flow": {
+    "steps": [
+      "User selects files -> ExcelReader loads data into application state",
+      "Preview request -> Raw data displayed with null markers",
+      "Null handling triggered -> Selected strategy applied through NullHandler",
+      "Processed data -> Updated in UI table with visual confirmation of changes",
+      "Merging operation -> Applies current null handling state before concatenation"
+    ],
+    "null_specifics": "Null handling can be applied pre-merge (proactive) or post-preview (reactive) based on user workflow"
+  },
+  "library_dependencies": {
+    "PySimpleGUI": "Handles UI rendering and event loop (v4.60+)",
+    "pandas": "Data manipulation core (v1.3.5+)",
+    "openpyxl": ".xlsx file format support (v3.0.9+)",
+    "xlrd": "Legacy .xls support (v2.0.1+)"
+  },
+  "main_loop": {
+    "structure": [
+      "Event loop polls for UI interactions",
+      "File operations trigger ExcelReader and update state",
+      "Null handling button calls NullHandler with current strategy",
+      "Preview updates show before/after null handling states",
+      "Status bar messages confirm null replacement counts"
+    ],
+    "null_sequence": "Handle Null Values button -> Validate selection -> Apply strategy -> Update preview -> Store cleaned data"
+  },
+  "state_management": {
+    "components": {
+      "loaded_files": "Dictionary {filename: (raw_df, processed_df)}",
+      "current_preview": "Reference to displayed DataFrame",
+      "null_strategy": "Active handling method (store/replace)",
+      "merge_state": "Aggregated data before saving"
+    },
+    "polish_features": "Auto-clear null strategy selection after successful processing, persistent file list between operations"
+  },
+  "requirements_mapping": {
+    "Null Value Handling": {
+      "PRD_Requirement": "Handle null values via replacement with 'N/A' or skipping",
+      "Implementation": "NullHandler class with strategy methods, dedicated UI button and dropdown",
+      "Polish": "Visual feedback in table (red->N/A), status bar shows affected rows count"
+    },
+    "Polish": {
+      "PRD_Requirement": "User-friendly UI with preview and status",
+      "Implementation": "Two-stage preview (raw/processed), responsive table with auto-scroll, color-coded status messages",
+      "Details": "Maintain column widths during preview updates, preserve sort order after null operations"
+    }
+  }
+}

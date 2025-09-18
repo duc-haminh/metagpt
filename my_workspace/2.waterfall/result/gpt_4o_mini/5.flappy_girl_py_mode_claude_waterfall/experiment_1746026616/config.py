@@ -1,0 +1,17 @@
+class Config:
+    WIDTH = 400
+    HEIGHT = 600
+    GROUND_HEIGHT = 100
+    BACKGROUND_COLOR = (135, 206, 235)  # Sky blue
+    TEXT_COLOR = (255, 255, 255)  # White
+    FPS = 60
+    GRAVITY = 0.5
+    BIRD_X = 50
+    BIRD_Y = 300
+    BIRD_VELOCITY = 0
+    FLAP_VELOCITY = -10
+    PIPE_SPEED = 3
+    PIPE_FREQUENCY = 30
+    PIPE_MIN_HEIGHT = 100
+    PIPE_MAX_HEIGHT = 400
+    PIPE_GAP = 150

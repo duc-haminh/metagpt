@@ -1,0 +1,225 @@
+{
+  "component_specs": {
+    "Game Loop": {
+      "description": "Manages the game state and coordinates the interaction between all components. It triggers updates and renders at 60 FPS.",
+      "properties": {
+        "screen_width": "int",
+        "screen_height": "int",
+        "clock": "pygame.time.Clock",
+        "running": "bool",
+        "current_state": "str",
+        "bird": "BirdController",
+        "pipe_manager": "PipeGenerator",
+        "ui_manager": "UIRenderer",
+        "collision_system": "CollisionDetector",
+        "score": "ScoreManager"
+      }
+    },
+    "Bird Controller": {
+      "description": "Handles player input (space bar press) to make the bird flap. It updates the bird's position based on input and physics.",
+      "properties": {
+        "x": "int",
+        "y": "int",
+        "velocity": "float",
+        "gravity": "float",
+        "flap_strength": "float",
+        "animation_frames": "list",
+        "current_frame": "int"
+      }
+    },
+    "Pipe Generator": {
+      "description": "Generates pipe at intervals and scrolls them from right to left. It increases difficulty as the game progresses.",
+      "properties": {
+        "pipes": "list",
+        "pipe_gap": "int",
+        "scroll_speed": "float",
+        "last_pipe": "int",
+        "spawn_timer": "int"
+      }
+    },
+    "Collision Detector": {
+      "description": "Checks for collision between the bird and pipes or the ground. Triggers game over if a collision is detected.",
+      "properties": {}
+    },
+    "Score Manager": {
+      "description": "Tracks the score based on the number of pipes passed. Updates the score display via the UI Renderer.",
+      "properties": {
+        "score": "int",
+        "high_score": "int"
+      }
+    },
+    "Physics Engine": {
+      "description": "Applies gravity and calculates the bird's velocity and position. Ensures smooth movement and realistic physics.",
+      "properties": {
+        "gravity": "float",
+        "max_velocity": "float"
+      }
+    },
+    "UI Renderer": {
+      "description": "Renders all visual elements including the bird, pipes, score, and game over screen. Handles different game states (start, playing, game over).",
+      "properties": {
+        "font": "pygame.font.Font",
+        "start_screen_img": "pygame.Surface",
+        "game_over_img": "pygame.Surface"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "Game Loop": {
+      "run": "1. Initialize game state. 2. While game is running: a. Handle input. b. Update physics. c. Generate pipes. d. Check collision. e. Update score. f. Render UI. 3. End game if collision detected.",
+      "handle_events": "1. Check for pygame.QUIT event. 2. Check for KEYDOWN event (space bar). 3. Call bird.flap() if space bar pressed.",
+      "update": "1. Call bird.update(). 2. Call pipe_manager.update(). 3. Call collision_system.check_collision(). 4. Call score_manager.increment_score().",
+      "render": "1. Call ui_manager.render(). 2. Call ui_manager.draw_score(). 3. Call ui_manager.draw_start_screen() if game state is 'start'. 4. Call ui_manager.draw_game_over() if game state is 'game_over'.",
+      "change_state": "1. Set current_state to new state. 2. Reset game components if state is 'start'."
+    },
+    "Bird Controller": {
+      "update": "1. Apply gravity to velocity. 2. Update y position based on velocity. 3. Limit velocity to max_velocity. 4. Call animate().",
+      "flap": "1. Set velocity to flap_strength. 2. Play flap sound.",
+      "animate": "1. Increment current_frame. 2. Wrap around if current_frame exceeds animation_frames length. 3. Set bird image to current_frame.",
+      "get_mask": "1. Return pygame.mask.from_surface(bird image)."
+    },
+    "Pipe Generator": {
+      "update": "1. Increment spawn_timer. 2. If spawn_timer >= spawn_interval, call generate_pipe(). 3. Move all pipes left by scroll_speed. 4. Remove pipes that are off screen. 5. Call increase_difficulty().",
+      "generate_pipe": "1. Create new pipe at random height. 2. Add pipe to pipes list. 3. Reset spawn_timer.",
+      "increase_difficulty": "1. Increase scroll_speed based on score. 2. Decrease pipe_gap based on score.",
+      "reset": "1. Clear pipes list. 2. Reset scroll_speed and pipe_gap to initial values. 3. Reset spawn_timer."
+    },
+    "Collision Detector": {
+      "check_collision": "1. Check if bird collides with any pipe using pixel_perfect_collision(). 2. Check if bird collides with ground. 3. Return True if collision detected, else False.",
+      "pixel_perfect_collision": "1. Get masks for bird and pipe. 2. Check for overlap between masks. 3. Return True if overlap, else False."
+    },
+    "Score Manager": {
+      "increment_score": "1. Increment score. 2. Call update_high_score().",
+      "update_high_score": "1. If score > high_score, set high_score to score."
+    },
+    "Physics Engine": {
+      "apply_gravity": "1. Add gravity to velocity.",
+      "update_position": "1. Update y position based on velocity. 2. Limit velocity to max_velocity."
+    },
+    "UI Renderer": {
+      "render": "1. Draw background. 2. Draw bird. 3. Draw pipes. 4. Call draw_score(). 5. Call draw_start_screen() if game state is 'start'. 6. Call draw_game_over() if game state is 'game_over'.",
+      "draw_score": "1. Render score text. 2. Blit text to screen.",
+      "draw_start_screen": "1. Blit start_screen_img to screen.",
+      "draw_game_over": "1. Blit game_over_img to screen. 2. Render high score text. 3. Blit text to screen."
+    }
+  },
+  "data_structures": {
+    "Bird": {
+      "x": "int",
+      "y": "int",
+      "velocity": "float",
+      "gravity": "float",
+      "flap_strength": "float",
+      "animation_frames": "list[pygame.Surface]",
+      "current_frame": "int"
+    },
+    "Pipe": {
+      "x": "int",
+      "height": "int",
+      "width": "int",
+      "top_pipe": "pygame.Surface",
+      "bottom_pipe": "pygame.Surface",
+      "passed": "bool"
+    },
+    "GameState": {
+      "current_state": "str",
+      "score": "int",
+      "high_score": "int"
+    }
+  },
+  "detailed_interfaces": {
+    "Game Loop": {
+      "methods": {
+        "run": "Runs the game loop.",
+        "handle_events": "Handles pygame events.",
+        "update": "Updates game components.",
+        "render": "Renders game components.",
+        "change_state": "Changes the game state."
+      },
+      "properties": {
+        "screen_width": "Width of the game screen.",
+        "screen_height": "Height of the game screen.",
+        "clock": "Controls the game's frame rate.",
+        "running": "Whether the game is running.",
+        "current_state": "Current game state.",
+        "bird": "Bird controller instance.",
+        "pipe_manager": "Pipe generator instance.",
+        "ui_manager": "UI renderer instance.",
+        "collision_system": "Collision detector instance.",
+        "score": "Score manager instance."
+      }
+    },
+    "Bird Controller": {
+      "methods": {
+        "update": "Updates the bird's position.",
+        "flap": "Makes the bird flap.",
+        "animate": "Animates the bird.",
+        "get_mask": "Gets the bird's mask for collision detection."
+      },
+      "properties": {
+        "x": "Bird's x position.",
+        "y": "Bird's y position.",
+        "velocity": "Bird's current velocity.",
+        "gravity": "Gravity applied to the bird.",
+        "flap_strength": "Strength of the flap.",
+        "animation_frames": "List of animation frames.",
+        "current_frame": "Current animation frame."
+      }
+    },
+    "Pipe Generator": {
+      "methods": {
+        "update": "Updates the pipes.",
+        "generate_pipe": "Generates a new pipe.",
+        "increase_difficulty": "Increases the game difficulty.",
+        "reset": "Resets the pipe generator."
+      },
+      "properties": {
+        "pipes": "List of pipes.",
+        "pipe_gap": "Gap between pipes.",
+        "scroll_speed": "Speed at which pipes scroll.",
+        "last_pipe": "Time since last pipe was generated.",
+        "spawn_timer": "Timer for pipe generation."
+      }
+    },
+    "Collision Detector": {
+      "methods": {
+        "check_collision": "Checks for collisions.",
+        "pixel_perfect_collision": "Performs pixel-perfect collision detection."
+      },
+      "properties": {}
+    },
+    "Score Manager": {
+      "methods": {
+        "increment_score": "Increments the score.",
+        "update_high_score": "Updates the high score."
+      },
+      "properties": {
+        "score": "Current score.",
+        "high_score": "High score."
+      }
+    },
+    "Physics Engine": {
+      "methods": {
+        "apply_gravity": "Applies gravity to the bird.",
+        "update_position": "Updates the bird's position."
+      },
+      "properties": {
+        "gravity": "Gravity value.",
+        "max_velocity": "Maximum velocity."
+      }
+    },
+    "UI Renderer": {
+      "methods": {
+        "render": "Renders the game.",
+        "draw_score": "Draws the score.",
+        "draw_start_screen": "Draws the start screen.",
+        "draw_game_over": "Draws the game over screen."
+      },
+      "properties": {
+        "font": "Font used for text.",
+        "start_screen_img": "Start screen image.",
+        "game_over_img": "Game over image."
+      }
+    }
+  }
+}

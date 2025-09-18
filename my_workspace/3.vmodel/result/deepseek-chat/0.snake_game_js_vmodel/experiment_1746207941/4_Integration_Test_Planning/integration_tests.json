@@ -1,0 +1,231 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify game initialization and start sequence",
+      "steps": [
+        "Load the game in a browser",
+        "Verify all UI components are present (game grid, score display, start button)",
+        "Click the start button",
+        "Verify game state transitions to PLAYING",
+        "Verify snake appears on the grid",
+        "Verify food appears on the grid",
+        "Verify score is initialized to 0"
+      ],
+      "expected_result": "Game initializes correctly and transitions to PLAYING state with snake, food, and score properly initialized"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify snake movement and direction change",
+      "steps": [
+        "Start the game",
+        "Verify snake moves in default direction (right)",
+        "Press up arrow key",
+        "Verify snake changes direction to up",
+        "Press left arrow key",
+        "Verify snake changes direction to left",
+        "Press down arrow key",
+        "Verify snake changes direction to down",
+        "Press right arrow key",
+        "Verify snake changes direction to right"
+      ],
+      "expected_result": "Snake moves continuously and responds correctly to all direction change inputs"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify food consumption and score update",
+      "steps": [
+        "Start the game",
+        "Note initial food position",
+        "Move snake to consume food",
+        "Verify new food appears at different position",
+        "Verify score increases by 1",
+        "Verify snake length increases by 1 segment"
+      ],
+      "expected_result": "When snake consumes food, score increments, snake grows, and new food appears at valid position"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify wall collision detection",
+      "steps": [
+        "Start the game",
+        "Move snake to left edge of grid",
+        "Continue moving left into wall",
+        "Verify game state transitions to GAME_OVER",
+        "Verify game over message appears with final score"
+      ],
+      "expected_result": "Game correctly detects wall collision and transitions to GAME_OVER state"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify self collision detection",
+      "steps": [
+        "Start the game",
+        "Grow snake to at least 4 segments",
+        "Make snake turn to collide with its own body",
+        "Verify game state transitions to GAME_OVER",
+        "Verify game over message appears with final score"
+      ],
+      "expected_result": "Game correctly detects self collision and transitions to GAME_OVER state"
+    },
+    {
+      "id": "IT-006",
+      "description": "Verify pause/resume functionality",
+      "steps": [
+        "Start the game",
+        "Click pause button",
+        "Verify game state transitions to PAUSED",
+        "Verify snake stops moving",
+        "Click pause button again",
+        "Verify game state transitions back to PLAYING",
+        "Verify snake resumes movement"
+      ],
+      "expected_result": "Game correctly pauses and resumes with all components maintaining their state"
+    },
+    {
+      "id": "IT-007",
+      "description": "Verify game restart functionality",
+      "steps": [
+        "Start the game",
+        "Grow snake by eating some food",
+        "Trigger game over (either collision)",
+        "Click restart button",
+        "Verify game state transitions to START",
+        "Click start button",
+        "Verify game initializes with default settings (score 0, snake length 1)"
+      ],
+      "expected_result": "Game properly resets all components to initial state when restarted"
+    },
+    {
+      "id": "IT-008",
+      "description": "Verify difficulty progression",
+      "steps": [
+        "Start the game",
+        "Note initial snake speed",
+        "Consume multiple food items to increase score",
+        "Verify snake movement speed increases with score"
+      ],
+      "expected_result": "Game difficulty increases (snake moves faster) as score increases"
+    },
+    {
+      "id": "IT-009",
+      "description": "Verify touch controls (mobile)",
+      "steps": [
+        "Load game on mobile device or emulator",
+        "Start the game",
+        "Tap on-screen directional buttons",
+        "Verify snake changes direction accordingly"
+      ],
+      "expected_result": "Touch controls work equivalently to keyboard controls on mobile devices"
+    }
+  ],
+  "component_coverage": {
+    "SnakeGame": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007",
+      "IT-008",
+      "IT-009"
+    ],
+    "Grid": [
+      "IT-001",
+      "IT-003",
+      "IT-004"
+    ],
+    "Snake": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007",
+      "IT-008"
+    ],
+    "Food": [
+      "IT-001",
+      "IT-003"
+    ],
+    "GameState": [
+      "IT-001",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007"
+    ],
+    "UI Components": [
+      "IT-001",
+      "IT-002",
+      "IT-003",
+      "IT-004",
+      "IT-005",
+      "IT-006",
+      "IT-007",
+      "IT-008",
+      "IT-009"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without errors",
+      "All UI components behave as specified",
+      "All game state transitions work correctly",
+      "All collision detection works as expected",
+      "Score system functions properly",
+      "Difficulty progression works as designed"
+    ],
+    "non-functional": [
+      "Game responds to inputs within 100ms",
+      "Animation runs smoothly (minimum 30fps)",
+      "UI adapts to different screen sizes",
+      "Game is stable after prolonged play"
+    ]
+  },
+  "test_environment": {
+    "hardware": [
+      "Desktop computer with keyboard",
+      "Mobile device or emulator with touch screen"
+    ],
+    "software": [
+      "Modern web browser (Chrome, Firefox, Safari latest versions)",
+      "Mobile browser (Chrome, Safari latest versions)",
+      "Screen size testing tools (optional)"
+    ],
+    "network": "None required (client-side only application)"
+  },
+  "test_data": {
+    "game_states": [
+      "START",
+      "PLAYING",
+      "PAUSED",
+      "GAME_OVER"
+    ],
+    "snake_directions": [
+      "UP",
+      "DOWN",
+      "LEFT",
+      "RIGHT"
+    ],
+    "grid_sizes": [
+      "10x10",
+      "15x15",
+      "20x20"
+    ],
+    "score_values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "snake_lengths": [
+      1,
+      3,
+      5,
+      10
+    ]
+  }
+}

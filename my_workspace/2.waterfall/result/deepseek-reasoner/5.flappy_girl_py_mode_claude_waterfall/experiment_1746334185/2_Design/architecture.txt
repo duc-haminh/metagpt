@@ -1,0 +1,9 @@
+The system uses a component-based architecture with Pygame's event loop driving game states. Core components include:
+1. Game Engine: Manages the game loop, state transitions, and component coordination
+2. Physics System: Handles gravity, velocity, and collision detection using AABB (Axis-Aligned Bounding Box)
+3. Procedural Pipeline: Generates and manages moving pipes with dynamic spacing
+4. UI Controller: Manages screen transitions, score display, and input handling
+5. Audio System: Central sound manager with channel allocation for concurrent effects
+6. Difficulty Manager: Adjusts scroll speed and gap sizes based on score progression
+
+All components communicate through the main Game class which orchestrates frame updates, event processing, and rendering order.

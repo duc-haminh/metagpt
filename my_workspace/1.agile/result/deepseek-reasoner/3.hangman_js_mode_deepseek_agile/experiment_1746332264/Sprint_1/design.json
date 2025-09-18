@@ -1,0 +1,42 @@
+{
+  "architecture_description": "The system employs a component-based architecture focused on core game mechanics and word selection. The WordSelector handles random word selection from a predefined bank, while the GameManager maintains game state including guessed letters, remaining attempts, and score. UI components render game state through DOM manipulation and handle user interactions. All components communicate through well-defined interfaces with unidirectional data flow.",
+  "class_diagram": "classDiagram\n    class WordSelector {\n        +wordBank: string[]\n        +selectWord(): string\n    }\n    class GameManager {\n        -selectedWord: string\n        -guessedLetters: Set<string>\n        -remainingAttempts: number\n        -score: number\n        +processGuess(letter: string): void\n        +checkWin(): boolean\n        +checkLoss(): boolean\n        +resetGame(): void\n    }\n    class GameDisplay {\n        +updateWordDisplay(maskedWord: string): void\n        +updateAttemptsDisplay(remaining: number): void\n        +updateScoreDisplay(score: number): void\n    }\n    class Keyboard {\n        +disableLetter(letter: string): void\n        +resetKeyboard(): void\n    }\n    class ResetButton {\n        +handleClick(): void\n    }\n    WordSelector -- GameManager: provides\n    GameManager -- GameDisplay: notifies\n    GameManager -- Keyboard: updates\n    GameManager -- ResetButton: resets",
+  "data_flow": "1. User input from Keyboard/ResetButton triggers GameManager methods\n2. GameManager processes input and updates internal state\n3. WordSelector provides new word on game reset\n4. GameManager pushes state updates to GameDisplay and Keyboard\n5. UI components render updated state to DOM\n6. State transitions (win/loss) trigger modal displays",
+  "ui_design": {
+    "WordDisplay": "Dynamic element showing underscores for unguessed letters and revealed characters. Updates after each guess.",
+    "AttemptsCounter": "Numerical display decreasing from 6 to 0. Highlights when low attempts remain.",
+    "ScoreDisplay": "Persistent counter incrementing by word length on successful completion.",
+    "Keyboard": "Grid of letter buttons that disable after use. Visual feedback for correct/incorrect guesses through color coding.",
+    "ResetButton": "Prominent button that resets all game state and UI elements. Changes label to 'New Game' during active session."
+  },
+  "state_management": {
+    "PlayingState": {
+      "Conditions": "Active when remainingAttempts > 0 && !allLettersGuessed",
+      "Actions": "Accepts letter inputs, updates displays"
+    },
+    "WonState": {
+      "Triggers": "All letters in word guessed",
+      "Actions": "Show victory message, increment score, disable input"
+    },
+    "LostState": {
+      "Triggers": "Remaining attempts reach 0",
+      "Actions": "Reveal hidden word, show loss message"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Core mechanics": "Implemented in GameManager.processGuess() with state validation",
+      "Word selection": "Handled by WordSelector.selectWord() with 50+ word bank"
+    },
+    "P1": {
+      "On-screen keyboard": "Keyboard class with dynamic button states",
+      "Score tracking": "GameManager.score with GameDisplay integration"
+    },
+    "UserStories": {
+      "Guessed letters display": "GameDisplay.showGuessedLetters()",
+      "Attempts tracking": "GameManager.remainingAttempts",
+      "Visual feedback": "Keyboard button coloring system",
+      "New game reset": "ResetButton handler"
+    }
+  }
+}

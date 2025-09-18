@@ -1,0 +1,165 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-01",
+      "objective": "Verify Bird-Physics interaction during flap and gravity application",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Record initial bird Y-position and velocity",
+        "Trigger flap input (space key)",
+        "Advance simulation by 200ms",
+        "Check new velocity and position values"
+      ],
+      "expected": "Velocity decreases by flap_strength then increases with gravity. Position changes match dt-based calculation"
+    },
+    {
+      "id": "IT-02",
+      "objective": "Validate pipe generation and collision detection integration",
+      "steps": [
+        "Reset game and force pipe spawn at known position",
+        "Position bird at pipe gap center (no collision)",
+        "Move bird to pipe body coordinates",
+        "Poll collision detection system"
+      ],
+      "expected": "Collision detected only when bird rect intersects pipe/ground. Score increments when passing valid pipe gap"
+    },
+    {
+      "id": "IT-03",
+      "objective": "Test game state transitions and UI rendering coordination",
+      "steps": [
+        "Start in START state - verify title screen elements",
+        "Press space - check transition to PLAYING state",
+        "Force collision - confirm GAME_OVER overlay appears",
+        "Wait 2s - validate auto-return to START state"
+      ],
+      "expected": "UI elements match active state. Transitions occur within 1 frame of trigger events"
+    },
+    {
+      "id": "IT-04",
+      "objective": "Verify score tracking through pipe passages",
+      "steps": [
+        "Configure 3 pipe pairs with known spacing",
+        "Simulate bird passing through all gaps",
+        "Force score save/load cycle"
+      ],
+      "expected": "Score increments by 3. High score persists between sessions. Game Over screen shows correct medal"
+    },
+    {
+      "id": "IT-05",
+      "objective": "Validate frame-rate independent movement",
+      "steps": [
+        "Run simulation at 30 FPS for 5s",
+        "Repeat at 60 FPS for 5s",
+        "Compare total pipe distance traveled"
+      ],
+      "expected": "<2% variation in movement distances between frame rates"
+    },
+    {
+      "id": "IT-06",
+      "objective": "Test input event propagation across states",
+      "steps": [
+        "In START state: press space, click retry button",
+        "In PLAYING state: rapid space key spam",
+        "In GAME_OVER: test mouse/keyboard restart triggers"
+      ],
+      "expected": "Valid inputs only affect current state. No input queue overflows"
+    }
+  ],
+  "component_coverage": {
+    "GameEngine": [
+      "IT-01",
+      "IT-03",
+      "IT-05",
+      "IT-06"
+    ],
+    "PhysicsSystem": [
+      "IT-01",
+      "IT-02",
+      "IT-04"
+    ],
+    "Bird": [
+      "IT-01",
+      "IT-02"
+    ],
+    "PipeSystem": [
+      "IT-02",
+      "IT-04"
+    ],
+    "GameStateManager": [
+      "IT-03",
+      "IT-06"
+    ],
+    "UIManager": [
+      "IT-03",
+      "IT-04",
+      "IT-06"
+    ],
+    "ScoreManager": [
+      "IT-04"
+    ],
+    "CollisionSystem": [
+      "IT-02",
+      "IT-04"
+    ]
+  },
+  "pass_criteria": {
+    "functional": "All test cases achieve expected results",
+    "performance": "No frame drops below 30 FPS during peak load (pipe spawn + collision check)",
+    "data_integrity": "High score persists across 5 save/load cycles",
+    "error_handling": "No crashes on simultaneous UI render + state transition"
+  },
+  "test_environment": {
+    "pygame_version": "2.0.1",
+    "python_version": "3.8+",
+    "display": "640x480 window mode",
+    "controls": "Keyboard + mouse input simulated via pygame.event.post"
+  },
+  "test_data": {
+    "collision_coordinates": [
+      {
+        "bird_rect": [
+          100,
+          300,
+          34,
+          24
+        ],
+        "pipe_rect": [
+          100,
+          320,
+          52,
+          400
+        ],
+        "expected": true
+      },
+      {
+        "bird_rect": [
+          200,
+          200,
+          34,
+          24
+        ],
+        "pipe_rect": [
+          300,
+          150,
+          52,
+          400
+        ],
+        "expected": false
+      }
+    ],
+    "score_thresholds": [
+      {
+        "score": 4,
+        "expected_medal": "bronze"
+      },
+      {
+        "score": 9,
+        "expected_medal": "silver"
+      },
+      {
+        "score": 15,
+        "expected_medal": "gold"
+      }
+    ]
+  }
+}

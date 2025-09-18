@@ -1,0 +1,134 @@
+{
+  "test_cases": [
+    {
+      "test_case_id": "TC_Files_Load_SupportsFormat_Valid",
+      "description": "Verify that FileReader.supportsFormat correctly identifies supported file formats (.xlsx, .xls).",
+      "component": "FileReader.supportsFormat",
+      "input": [".xlsx", ".xls", ".txt", ".csv"],
+      "expected_output": [true, true, false, false]
+    },
+    {
+      "test_case_id": "TC_Files_Load_SupportsFormat_Invalid",
+      "description": "Verify that unsupported formats are correctly rejected.",
+      "component": "FileReader.supportsFormat",
+      "input": [".csv", ".txt"],
+      "expected_output": [false, false]
+    },
+    {
+      "test_case_id": "TC_LoadFiles_ValidExcel",
+      "description": "Test loading a valid Excel file with supported format.",
+      "component": "FileReader.loadFiles",
+      "input": ["test_valid.xlsx"],
+      "expected_result": "DataFrame loaded successfully",
+      "mock": {
+        "pandas.read_excel": "returns a sample DataFrame"
+      }
+    },
+    {
+      "test_case_id": "TC_LoadFiles_InvalidExcel",
+      "description": "Test handling of invalid or corrupted Excel files.",
+      "component": "FileReader.loadFiles",
+      "input": ["corrupted.xlsx"],
+      "expected_result": "ErrorHandler.notifyError invoked",
+      "mock": {
+        "pandas.read_excel": "raises an exception"
+      }
+    },
+    {
+      "test_case_id": "TC_MergeDataframes_Valid",
+      "description": "Verify merging multiple DataFrames with matching columns.",
+      "component": "DataMerger.mergeDataframes",
+      "input": ["list_of_valid_DataFrames"],
+      "expected_result": "Concatenated DataFrame with combined rows",
+      "mock": {
+        "pandas.concat": "returns combined DataFrame"
+      }
+    },
+    {
+      "test_case_id": "TC_MergeDataframes_MismatchedColumns",
+      "description": "Test merging DataFrames with mismatched columns to verify error handling.",
+      "component": "DataMerger.mergeDataframes",
+      "input": ["DataFrame1", "DataFrame2_with_mismatched_columns"],
+      "expected_result": "ErrorHandler.notifyError invoked",
+      "mock": {
+        "pandas.concat": "raises ValueError"
+      }
+    },
+    {
+      "test_case_id": "TC_HandleNulls_Fill",
+      "description": "Test null handling by filling nulls with 'N/A'.",
+      "component": "DataMerger.handleNulls",
+      "input": ["DataFrame_with_nulls", "fill"],
+      "expected_result": "DataFrame with nulls replaced by 'N/A'",
+      "mock": {
+        "DataFrame.fillna": "called with 'N/A'"
+      }
+    },
+    {
+      "test_case_id": "TC_HandleNulls_Drop",
+      "description": "Test null handling by dropping nulls.",
+      "component": "DataMerger.handleNulls",
+      "input": ["DataFrame_with_nulls", "drop"],
+      "expected_result": "DataFrame with nulls dropped",
+      "mock": {
+        "DataFrame.dropna": "called"
+      }
+    },
+    {
+      "test_case_id": "TC_DisplayData_ShowData",
+      "description": "Verify that DataDisplay.showData correctly populates the GUI table.",
+      "component": "DataDisplay.showData",
+      "input": ["Sample DataFrame"],
+      "expected_result": "GUI table populated with DataFrame data",
+      "mock": {
+        "GUI_Table.setData": "called with DataFrame values"
+      }
+    },
+    {
+      "test_case_id": "TC_DisplayData_Scroll",
+      "description": "Verify scrolling functionality in DataDisplay.",
+      "component": "DataDisplay.scroll",
+      "input": ["Large DataFrame"],
+      "expected_result": "Scroll enabled and functional within GUI component",
+      "mock": {}
+    },
+    {
+      "test_case_id": "TC_ErrorHandler_NotifyError",
+      "description": "Verify that ErrorHandler.notifyError displays error messages.",
+      "component": "ErrorHandler.notifyError",
+      "input": ["Sample error message"],
+      "expected_result": "Error dialog shown with message",
+      "mock": {
+        "GUI_Dialog.showError": "called with message"
+      }
+    }
+  ],
+  "component_coverage": {
+    "MainSystem": ["TC_LoadFiles_ValidExcel", "TC_LoadFiles_InvalidExcel"],
+    "UIController": ["TC_DisplayData_ShowData", "TC_DisplayData_Scroll", "TC_ErrorHandler_NotifyError"],
+    "FileReader": ["TC_Files_Load_SupportsFormat_Valid", "TC_Files_Load_SupportsFormat_Invalid", "TC_LoadFiles_ValidExcel", "TC_LoadFiles_InvalidExcel"],
+    "DataMerger": ["TC_MergeDataframes_Valid", "TC_MergeDataframes_MismatchedColumns"],
+    "DataDisplay": ["TC_DisplayData_ShowData", "TC_DisplayData_Scroll"],
+    "ErrorHandler": ["TC_ErrorHandler_NotifyError"]
+  },
+  "pass_criteria": {
+    "All test cases pass without unhandled exceptions.",
+    "Expected outputs match actual outputs for each test case.",
+    "Error handling functions are invoked appropriately on errors.",
+    "UI components render and update correctly based on test inputs."
+  },
+  "test_environment": {
+    "Programming language": "Python 3.8+",
+    "Testing framework": "unittest or pytest",
+    "Mocking library": "unittest.mock",
+    "Dependencies": "pandas, PySimpleGUI (for GUI components), openpyxl, xlrd",
+    "Operating system": "Any supporting Python and dependencies"
+  },
+  "test_data": {
+    "Valid DataFrame": "Sample DataFrame with multiple rows and columns",
+    "Mismatched DataFrames": "Two DataFrames with different column sets",
+    "Null DataFrame": "DataFrame containing null values in various cells",
+    "Corrupted Excel file": "Simulated file that raises read errors",
+    "Large DataFrame": "DataFrame with thousands of rows for scrolling tests"
+  }
+}

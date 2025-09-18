@@ -1,0 +1,110 @@
+{
+  "architecture_description": "The Excel Processor is designed as a single-tier application with a user interface built using PySimpleGUI and a backend powered by pandas for Excel file processing. The architecture follows a Model-View-Controller (MVC) pattern where the UI components (View) interact with the backend logic (Controller) to manipulate the data (Model). The application handles file selection, data preview, null value processing, and file merging through a series of coordinated components. The system ensures compatibility with both .xlsx and .xls formats and provides robust error handling for file operations.",
+  "class_diagram": "classDiagram\n    class ExcelProcessor {\n        +list loaded_files\n        +dataframe merged_data\n        +load_files(file_paths)\n        +preview_file(file_index)\n        +handle_null_values(strategy)\n        +merge_files()\n        +save_merged_file(output_path)\n    }\n    class ExcelFile {\n        +str file_path\n        +str file_type\n        +dataframe data\n        +load()\n        +get_data()\n    }\n    class UI {\n        +window main_window\n        +list file_list\n        +table preview_table\n        +create_window()\n        +update_preview(data)\n        +show_status(message)\n    }\n    ExcelProcessor --> ExcelFile\n    UI --> ExcelProcessor",
+  "data_flow": "1. User selects files via the UI, which sends file paths to the ExcelProcessor. 2. ExcelProcessor loads each file into an ExcelFile object, which reads the data into a pandas DataFrame. 3. When preview is requested, the ExcelProcessor sends the DataFrame to the UI for display in the scrollable table. 4. For null value handling, the UI sends the selected strategy to ExcelProcessor, which processes the data and updates the preview. 5. During merging, ExcelProcessor combines all loaded DataFrames and makes the result available for saving. 6. The UI handles all user interactions and displays status messages throughout the process.",
+  "ui_design": {
+    "main_window": {
+      "description": "Primary application window containing all controls and displays",
+      "components": [
+        {
+          "name": "file_browser",
+          "type": "file_browse_button",
+          "behavior": "Opens system file dialog to select .xlsx/.xls files, adds selected files to file_list"
+        },
+        {
+          "name": "file_list",
+          "type": "listbox",
+          "behavior": "Displays all selected files, allows selection for preview"
+        },
+        {
+          "name": "preview_table",
+          "type": "table",
+          "behavior": "Scrollable display of Excel data with headers, updates when files are selected/previewed"
+        },
+        {
+          "name": "preview_button",
+          "type": "button",
+          "behavior": "Triggers display of selected file's content in preview_table"
+        },
+        {
+          "name": "null_handling_dropdown",
+          "type": "combo",
+          "behavior": "Offers 'Skip nulls' or 'Replace with N/A' options for null value processing"
+        },
+        {
+          "name": "process_nulls_button",
+          "type": "button",
+          "behavior": "Applies selected null handling strategy to current preview"
+        },
+        {
+          "name": "merge_button",
+          "type": "button",
+          "behavior": "Combines all loaded files into single DataFrame"
+        },
+        {
+          "name": "save_button",
+          "type": "button",
+          "behavior": "Saves merged data to user-specified location"
+        },
+        {
+          "name": "status_bar",
+          "type": "text",
+          "behavior": "Displays operation progress and error messages"
+        }
+      ]
+    }
+  },
+  "state_management": {
+    "application_states": {
+      "file_loaded": "Tracks which files are loaded and available for processing",
+      "current_preview": "Maintains reference to currently displayed DataFrame",
+      "merge_ready": "Flag indicating if files have been successfully merged",
+      "null_handling_strategy": "Stores user's preferred null handling method"
+    },
+    "state_transitions": {
+      "file_selection": "Updates file_loaded state, resets merge_ready",
+      "preview_request": "Updates current_preview state",
+      "null_processing": "Modifies current_preview based on strategy",
+      "merge_operation": "Sets merge_ready if successful",
+      "save_operation": "Resets states after successful save"
+    }
+  },
+  "requirements_mapping": {
+    "P0": [
+      {
+        "requirement": "Read and display Excel files (.xlsx and .xls)",
+        "implementation": "ExcelFile class handles format detection and loading, UI provides file selection and preview"
+      },
+      {
+        "requirement": "Merge multiple Excel files into a single file",
+        "implementation": "ExcelProcessor.merge_files() combines DataFrames, save button triggers output"
+      },
+      {
+        "requirement": "Support both .xlsx and .xls file formats",
+        "implementation": "pandas read_excel with engine detection in ExcelFile.load()"
+      },
+      {
+        "requirement": "User-friendly UI for file selection, merging, and previewing data",
+        "implementation": "Main window with all controls and visual feedback as described in UI design"
+      }
+    ],
+    "P1": [
+      {
+        "requirement": "Display full content of Excel files with scrollable view",
+        "implementation": "preview_table component with scrollbars in UI"
+      },
+      {
+        "requirement": "Handle null values (replace with 'N/A' or skip them)",
+        "implementation": "null_handling_dropdown and process_nulls_button with backend processing"
+      },
+      {
+        "requirement": "Include 'Preview' button to show content of selected files",
+        "implementation": "preview_button triggering ExcelProcessor.preview_file()"
+      },
+      {
+        "requirement": "Include 'Handle Null Values' button to process null values",
+        "implementation": "process_nulls_button applying selected strategy to current data"
+      }
+    ]
+  }
+}

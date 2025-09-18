@@ -1,0 +1,195 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test bird physics integration with game loop",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Simulate SPACE key press to trigger bird flap",
+        "Let game run for 100 frames without input",
+        "Measure bird position changes over time"
+      ],
+      "expected_result": "Bird rises on flap, then falls with increasing velocity due to gravity, following a parabolic trajectory"
+    },
+    {
+      "id": "TC2",
+      "description": "Test pipe generation and movement integration",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Run game for 3000ms",
+        "Record pipe positions and spawn times"
+      ],
+      "expected_result": "New pipes spawn every 1500ms, move left at constant speed, and are removed when off-screen"
+    },
+    {
+      "id": "TC3",
+      "description": "Test collision detection between bird and pipes",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Position bird at known pipe gap location",
+        "Simulate pipe movement toward bird",
+        "Trigger collision detection"
+      ],
+      "expected_result": "Collision detected when bird mask overlaps pipe mask, transitions to GAME_OVER state"
+    },
+    {
+      "id": "TC4",
+      "description": "Test scoring system integration with pipe movement",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Position bird between pipes",
+        "Move pipes completely past bird",
+        "Check score value"
+      ],
+      "expected_result": "Score increments by 1 when pipe pair fully passes left screen edge"
+    },
+    {
+      "id": "TC5",
+      "description": "Test difficulty progression integration with scoring",
+      "steps": [
+        "Initialize game in PLAYING state",
+        "Simulate scoring 5 points",
+        "Measure pipe speed and gap size"
+      ],
+      "expected_result": "Pipe speed increases and gap size decreases after each score threshold"
+    },
+    {
+      "id": "TC6",
+      "description": "Test game state transitions integration",
+      "steps": [
+        "Initialize game in START state",
+        "Simulate SPACE press",
+        "Simulate collision",
+        "Simulate SPACE press"
+      ],
+      "expected_result": "State transitions: START \u2192 PLAYING \u2192 GAME_OVER \u2192 START with proper reset"
+    },
+    {
+      "id": "TC7",
+      "description": "Test UI rendering integration with game states",
+      "steps": [
+        "Initialize game in START state",
+        "Capture screen output",
+        "Transition to PLAYING state",
+        "Capture screen output",
+        "Trigger GAME_OVER",
+        "Capture screen output"
+      ],
+      "expected_result": "Correct UI elements visible in each state: title screen \u2192 gameplay \u2192 game over screen"
+    }
+  ],
+  "component_coverage": {
+    "Bird": [
+      "TC1",
+      "TC3"
+    ],
+    "Pipe": [
+      "TC2",
+      "TC3",
+      "TC4"
+    ],
+    "Game": [
+      "TC1",
+      "TC2",
+      "TC3",
+      "TC4",
+      "TC5",
+      "TC6"
+    ],
+    "UI Renderer": [
+      "TC7"
+    ],
+    "Score Manager": [
+      "TC4",
+      "TC5"
+    ],
+    "Collision Detector": [
+      "TC3"
+    ],
+    "State Manager": [
+      "TC6"
+    ]
+  },
+  "pass_criteria": {
+    "functional": [
+      "All test cases execute without crashes",
+      "Component interactions produce expected results in 95% of test runs",
+      "No deadlocks or race conditions observed during concurrent operations"
+    ],
+    "performance": [
+      "Game maintains 60 FPS during all test cases",
+      "Input latency < 100ms",
+      "State transitions complete within 1 frame"
+    ],
+    "accuracy": [
+      "Physics calculations match expected values within 1% margin",
+      "Collision detection accuracy > 99%",
+      "Score increments exactly when pipes pass screen edge"
+    ]
+  },
+  "test_environment": {
+    "hardware": {
+      "cpu": "2GHz dual-core minimum",
+      "gpu": "Integrated graphics sufficient",
+      "memory": "2GB RAM minimum",
+      "input": "Keyboard required"
+    },
+    "software": {
+      "os": "Windows 10/11, macOS 10.15+, Linux",
+      "dependencies": "Python 3.8+, Pygame 2.0+",
+      "test_tools": "Automated test framework, screen capture tool"
+    },
+    "settings": {
+      "screen_resolution": "400x600 windowed",
+      "frame_rate": "60 FPS locked",
+      "input_sampling": "Polling at 60Hz"
+    }
+  },
+  "test_data": {
+    "bird_positions": [
+      {
+        "x": 100,
+        "y": 300,
+        "velocity": 0
+      },
+      {
+        "x": 100,
+        "y": 250,
+        "velocity": -5
+      },
+      {
+        "x": 100,
+        "y": 400,
+        "velocity": 5
+      }
+    ],
+    "pipe_configurations": [
+      {
+        "x": 400,
+        "height": 200,
+        "gap": 150
+      },
+      {
+        "x": 400,
+        "height": 300,
+        "gap": 120
+      },
+      {
+        "x": 400,
+        "height": 150,
+        "gap": 180
+      }
+    ],
+    "game_states": [
+      "START",
+      "PLAYING",
+      "GAME_OVER"
+    ],
+    "score_thresholds": [
+      0,
+      5,
+      10,
+      15
+    ]
+  }
+}

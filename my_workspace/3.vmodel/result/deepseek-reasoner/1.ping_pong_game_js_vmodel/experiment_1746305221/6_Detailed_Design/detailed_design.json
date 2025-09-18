@@ -1,0 +1,235 @@
+{
+  "component_specs": {
+    "GameEngine": {
+      "responsibilities": "Manages game loop at 60 FPS using requestAnimationFrame, coordinates component communication, enforces game rules",
+      "dependencies": [
+        "PhysicsEngine",
+        "InputHandler",
+        "SoundManager",
+        "GameStateManager"
+      ],
+      "config_params": {
+        "max_score": 11,
+        "initial_ball_speed": 8,
+        "score_reset_delay": 2000
+      },
+      "internal_methods": {
+        "_processFrame()": "Calls PhysicsEngine.calculateFrame(), dispatches events, updates game state",
+        "_handleCollisions()": "Processes collision events from PhysicsEngine"
+      }
+    },
+    "PhysicsEngine": {
+      "responsibilities": "Handles continuous collision detection and trajectory prediction",
+      "dependencies": [
+        "Ball",
+        "Paddle"
+      ],
+      "config_params": {
+        "ball_speed_increment": 0.2,
+        "max_ball_speed": 15,
+        "paddle_bounce_angle": 45
+      },
+      "internal_methods": {
+        "_detectPaddleCollision()": "Performs AABB test with paddle hit zone segmentation",
+        "_calculateReflection()": "Computes new ball vector based on collision position"
+      }
+    },
+    "InputHandler": {
+      "responsibilities": "Handles raw input processing and movement normalization",
+      "dependencies": [
+        "Paddle"
+      ],
+      "config_params": {
+        "key_repeat_delay": 100,
+        "paddle_speed": 10,
+        "input_smoothing": 0.2
+      },
+      "internal_methods": {
+        "_normalizeInput()": "Converts key states to [-1, 0, +1] values",
+        "_applyDeadzone()": "Filters small input values below threshold"
+      }
+    },
+    "UIController": {
+      "responsibilities": "Manages visual rendering and DOM updates",
+      "dependencies": [
+        "GameCanvas",
+        "DOMElements"
+      ],
+      "config_params": {
+        "canvas_width": 800,
+        "canvas_height": 600,
+        "score_flash_duration": 500
+      },
+      "internal_methods": {
+        "_clearCanvas()": "Resets canvas context before redraw",
+        "_drawNet()": "Renders center dashed line"
+      }
+    },
+    "SoundManager": {
+      "responsibilities": "Handles audio feedback and priority management",
+      "dependencies": [
+        "WebAudioAPI"
+      ],
+      "config_params": {
+        "max_concurrent_sounds": 4,
+        "spatial_pan_range": 0.8
+      },
+      "internal_methods": {
+        "_loadBuffers()": "Preloads audio files into memory",
+        "_calculatePan()": "Determines stereo balance based on collision X position"
+      }
+    }
+  },
+  "detailed_algorithms": {
+    "paddle_movement": [
+      "1. Read raw input state (keydown/keyup)",
+      "2. Normalize to [-1, 0, +1] using deadzone filtering",
+      "3. Multiply by paddle_speed * deltaTime",
+      "4. Apply easing: newY = lerp(currentY, targetY, 0.2)",
+      "5. Clamp between canvas boundaries: Math.max(0, Math.min(newY, canvas_height - paddle_height))"
+    ],
+    "ball_collision": [
+      "1. Predict next ball position using current velocity",
+      "2. Check canvas boundaries: invert Y on top/bottom collisions",
+      "3. For paddle collisions:",
+      "   a. Calculate overlap percentage: (ballY - paddleY) / paddleHeight",
+      "   b. Map to bounce angle: -paddle_bounce_angle + (overlap * 2 * paddle_bounce_angle)",
+      "   c. Convert angle to direction vector using Math.cos/Math.sin",
+      "   d. Apply speed multiplier: currentSpeed * (1 + ball_speed_increment)",
+      "4. Clamp speed to max_ball_speed"
+    ],
+    "score_handling": [
+      "1. Detect ball X position beyond paddle boundaries",
+      "2. Increment opponent's score",
+      "3. If score >= max_score:",
+      "   a. Trigger GameStateManager.setGameOver()",
+      "   b. Show victory overlay",
+      "4. Else:",
+      "   a. Reset ball position after delay",
+      "   b. Update score display with animation"
+    ],
+    "state_transitions": [
+      "1. START \u2192 PLAYING: on spacebar press",
+      "2. PLAYING \u2194 PAUSED: on escape key",
+      "3. PLAYING \u2192 GAME_OVER: when score reaches 11",
+      "4. GAME_OVER \u2192 START: on reset command",
+      "5. All states \u2192 PAUSED: on window blur event"
+    ],
+    "sound_triggering": [
+      "1. On collision event:",
+      "   a. Determine collision type (paddle/wall)",
+      "   b. Select sound profile from mapping table",
+      "   c. Calculate pan based on collision X position",
+      "   d. Add to priority queue sorted by event importance",
+      "2. Process queue: play sounds up to max_concurrent_sounds"
+    ]
+  },
+  "data_structures": {
+    "BallState": {
+      "position": {
+        "x": "number",
+        "y": "number"
+      },
+      "speed": {
+        "dx": "number",
+        "dy": "number"
+      },
+      "acceleration": "number"
+    },
+    "PaddleState": {
+      "y": "number",
+      "height": "number",
+      "last_hit_time": "number"
+    },
+    "GameState": {
+      "scores": {
+        "player1": "number",
+        "player2": "number"
+      },
+      "current_state": "enum[START, PLAYING, PAUSED, GAME_OVER]",
+      "session_stats": {
+        "total_hits": "number",
+        "longest_rally": "number"
+      }
+    },
+    "SoundProfile": {
+      "type": "enum[PADDLE, WALL, SCORE, VICTORY]",
+      "buffer": "AudioBuffer",
+      "base_volume": "number"
+    }
+  },
+  "detailed_interfaces": {
+    "GameEngine": {
+      "public_methods": {
+        "startGame()": {
+          "params": [],
+          "returns": "void",
+          "description": "Initializes game session and starts main loop"
+        },
+        "resetPhysics()": {
+          "params": [
+            "resetSpeed: boolean"
+          ],
+          "returns": "void",
+          "description": "Resets ball position and optionally speed"
+        }
+      },
+      "events": {
+        "scoreChanged": {
+          "data": {
+            "player": "1|2",
+            "newScore": "number",
+            "isWinningPoint": "boolean"
+          }
+        }
+      }
+    },
+    "PhysicsEngine": {
+      "public_methods": {
+        "calculateFrame()": {
+          "params": [
+            "deltaTime: number"
+          ],
+          "returns": "CollisionReport[]",
+          "description": "Returns array of collision events for the frame"
+        }
+      }
+    },
+    "InputHandler": {
+      "public_methods": {
+        "bindKeys()": {
+          "params": [
+            "player1Up: string",
+            "player1Down: string",
+            "player2Up: string",
+            "player2Down: string"
+          ],
+          "returns": "void"
+        }
+      }
+    },
+    "UIController": {
+      "public_methods": {
+        "renderFrame()": {
+          "params": [
+            "state: GameState",
+            "ball: BallState",
+            "paddles: PaddleState[]"
+          ],
+          "returns": "void"
+        }
+      }
+    },
+    "SoundManager": {
+      "public_methods": {
+        "playEffect()": {
+          "params": [
+            "type: SoundType",
+            "positionX: number"
+          ],
+          "returns": "void"
+        }
+      }
+    }
+  }
+}

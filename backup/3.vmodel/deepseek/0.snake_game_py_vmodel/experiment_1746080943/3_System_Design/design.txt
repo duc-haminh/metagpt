@@ -1,0 +1,98 @@
+**JSON Content for "Snake Game" Design Document:**
+
+
+{
+  "architecture_description": "The Snake Game is built using Pygame, a Python library for game development. The architecture follows a modular design with clear separation of concerns. The main components include the Game class (managing game state and loop), Snake class (handling snake movement and growth), Food class (managing food placement), and UI components (rendering game elements and text). The game loop runs at 60 FPS, updating game state and rendering the UI. Input is handled via Pygame's event system, and collision detection is performed using simple bounding box checks. The game difficulty increases by speeding up the snake's movement as the score rises.",
+  "class_diagram": {
+    "classes": [
+      {
+        "name": "Game",
+        "attributes": ["screen", "clock", "snake", "food", "score", "game_over", "paused"],
+        "methods": ["__init__", "run", "handle_events", "update", "draw", "reset"]
+      },
+      {
+        "name": "Snake",
+        "attributes": ["body", "direction", "block_size", "color"],
+        "methods": ["__init__", "move", "grow", "draw", "check_collision"]
+      },
+      {
+        "name": "Food",
+        "attributes": ["position", "block_size", "color"],
+        "methods": ["__init__", "spawn", "draw"]
+      }
+    ],
+    "relationships": [
+      "Game contains 1 Snake",
+      "Game contains 1 Food",
+      "Game uses Pygame for rendering and input"
+    ]
+  },
+  "data_flow": {
+    "input": "Keyboard events are captured by Pygame and processed by the Game class",
+    "game_logic": "Game updates Snake position and checks for collisions with Food or boundaries",
+    "rendering": "Game calls draw methods on Snake, Food, and UI components which render to Pygame surface",
+    "output": "Pygame updates the display with the rendered frame"
+  },
+  "ui_design": {
+    "game_screen": {
+      "dimensions": "800x600 pixels",
+      "background": "Black",
+      "border": "White rectangle outline (20px padding from edges)"
+    },
+    "snake": {
+      "appearance": "Green squares (20x20px each)",
+      "behavior": "Grows by adding segments when eating food"
+    },
+    "food": {
+      "appearance": "Red square (20x20px)",
+      "behavior": "Randomly respawns when eaten, avoiding snake body"
+    },
+    "ui_elements": {
+      "score": {
+        "position": "Top center (20px from top)",
+        "appearance": "White text, 24px font",
+        "content": "Score: [current_score]"
+      },
+      "game_state_text": {
+        "start_screen": "Centered 'Press SPACE to Start' text",
+        "pause_screen": "Centered 'PAUSED' text",
+        "game_over": "Centered 'GAME OVER - Score: [score]' with 'Press SPACE to Restart'"
+      }
+    }
+  },
+  "state_management": {
+    "states": {
+      "START": "Initial state showing start screen",
+      "PLAYING": "Game is active, snake moves continuously",
+      "PAUSED": "Game is paused, snake stops moving",
+      "GAME_OVER": "End state showing final score"
+    },
+    "transitions": {
+      "START to PLAYING": "SPACE key press",
+      "PLAYING to PAUSED": "ESC key press",
+      "PAUSED to PLAYING": "ESC key press",
+      "PLAYING to GAME_OVER": "Collision detected",
+      "GAME_OVER to START": "SPACE key press"
+    }
+  },
+  "requirement_mapping": {
+    "PRD_requirements": {
+      "Snake movement": "Implemented in Snake class move() method",
+      "Food spawning": "Implemented in Food class spawn() method",
+      "Snake growth": "Implemented in Snake class grow() method",
+      "Collision detection": "Implemented in Snake class check_collision()",
+      "Score tracking": "Managed by Game class score attribute",
+      "Game states": "Handled by Game class state machine",
+      "Difficulty scaling": "Game speed increases with score in update()",
+      "UI elements": "Implemented in Game class draw() method"
+    }
+  },
+  "implementation_details": {
+    "game_loop": "60 FPS update cycle",
+    "movement_system": "Snake moves 1 block per frame in current direction",
+    "food_placement": "Random position aligned to grid, validated to avoid snake",
+    "collision": "Boundary checks and body segment position checks",
+    "scaling": "Speed increases by 0.5% per point scored",
+    "controls": "Arrow keys for direction, ESC to pause, SPACE for state transitions"
+  }
+}

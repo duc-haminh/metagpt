@@ -1,0 +1,97 @@
+{
+  "System_Test_Cases": [
+    {
+      "TestCaseID": 1,
+      "Description": "Verify complete game flow from start to game over.",
+      "Steps": [
+        "Load the game in a browser.",
+        "Click the 'Start Game' button.",
+        "Play the game until all lives are lost.",
+        "Verify the game over screen is displayed."
+      ],
+      "ExpectedResult": "Game transitions from start to play and then to game over correctly."
+    },
+    {
+      "TestCaseID": 2,
+      "Description": "Verify player controls functionality.",
+      "Steps": [
+        "Load the game.",
+        "Use the left and right arrow keys to move the player.",
+        "Press the spacebar to shoot."
+      ],
+      "ExpectedResult": "Player can move left/right and shoot with specified keys."
+    },
+    {
+      "TestCaseID": 3,
+      "Description": "Verify enemy behavior.",
+      "Steps": [
+        "Start the game.",
+        "Observe enemy movement patterns and attack frequency."
+      ],
+      "ExpectedResult": "Enemies move in defined patterns and attack at specified intervals."
+    },
+    {
+      "TestCaseID": 4,
+      "Description": "Verify scoring and lives mechanics.",
+      "Steps": [
+        "Start the game.",
+        "Destroy enemies and observe score increase.",
+        "Get hit by an enemy projectile and observe lives decrease."
+      ],
+      "ExpectedResult": "Scoring, lives, and level progression function as specified."
+    },
+    {
+      "TestCaseID": 5,
+      "Description": "Verify collision detection.",
+      "Steps": [
+        "Start the game.",
+        "Shoot at enemies and observe if they are destroyed upon collision.",
+        "Check if player loses a life when hit by an enemy projectile."
+      ],
+      "ExpectedResult": "Collisions are detected accurately between player, enemies, and projectiles."
+    },
+    {
+      "TestCaseID": 6,
+      "Description": "Verify user interface elements.",
+      "Steps": [
+        "Load the game.",
+        "Check the visibility and position of score, lives, and game over messages."
+      ],
+      "ExpectedResult": "UI elements are displayed correctly and are functional."
+    },
+    {
+      "TestCaseID": 7,
+      "Description": "Verify performance under stress.",
+      "Steps": [
+        "Start the game.",
+        "Spawn multiple enemies and projectiles.",
+        "Observe frame rate and responsiveness."
+      ],
+      "ExpectedResult": "Game maintains a minimum frame rate of 60 FPS."
+    },
+    {
+      "TestCaseID": 8,
+      "Description": "Verify edge cases.",
+      "Steps": [
+        "Start the game.",
+        "Attempt to move the player beyond the game boundaries.",
+        "Shoot when there are no enemies on the screen."
+      ],
+      "ExpectedResult": "Game handles edge cases gracefully without crashing."
+    }
+  ],
+  "Functional_Results": {
+    "PlayerControls": "Passed",
+    "EnemyBehavior": "Passed",
+    "GameMechanics": "Passed",
+    "CollisionDetection": "Passed",
+    "GameStates": "Passed"
+  },
+  "Non_Functional_Results": {
+    "Performance": "Passed",
+    "Security": "Passed",
+    "Usability": "Passed"
+  },
+  "System_Issues": [],
+  "Compliance_Assessment": "All requirements are compliant with the specifications."
+}

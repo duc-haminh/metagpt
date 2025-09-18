@@ -1,0 +1,93 @@
+{
+  "architecture_description": "The Expense Tracker application follows a client-side architecture built with HTML, CSS, and JavaScript. The architecture is divided into three main layers: Presentation Layer (UI components), Business Logic Layer (expense management and statistics calculation), and Data Layer (localStorage for data persistence). The application uses a modular approach with clear separation of concerns between components. The UI is fully responsive and interacts with the business logic through event handlers. All expense data is stored in the browser's localStorage for persistence between sessions.",
+  "class_diagram": "classDiagram\n    class Expense {\n        +String id\n        +Number amount\n        +String category\n        +Date date\n        +String description\n        +constructor(amount, category, date, description)\n    }\n    \n    class ExpenseManager {\n        +Expense[] expenses\n        +addExpense(expense)\n        +editExpense(id, newData)\n        +deleteExpense(id)\n        +getAllExpenses()\n        +getExpensesByCategory(category)\n        +getCategoryStatistics()\n    }\n    \n    class UI {\n        +renderExpenseList(expenses)\n        +renderCategoryStats(stats)\n        +showAddExpenseForm()\n        +showEditExpenseForm(expense)\n        +showError(message)\n        +showSuccess(message)\n    }\n    \n    class Storage {\n        +saveExpenses(expenses)\n        +loadExpenses()\n        +clearExpenses()\n    }\n    \n    ExpenseManager --> Storage : uses\n    UI --> ExpenseManager : interacts with\n    UI --> Storage : reads initial data",
+  "data_flow": "1. User interacts with UI components (clicks buttons, submits forms)\n2. UI event handlers capture user actions and call appropriate ExpenseManager methods\n3. ExpenseManager processes the request (CRUD operations or statistics calculation)\n4. For data persistence, ExpenseManager interacts with Storage to save/load data\n5. Storage reads/writes to localStorage\n6. ExpenseManager returns results to UI\n7. UI updates the display based on the results\n8. For statistics, ExpenseManager calculates category summaries and returns to UI\n9. UI renders charts/tables based on the statistics data",
+  "ui_design": {
+    "header": {
+      "description": "App title and summary section showing total expenses",
+      "behavior": "Static display that updates when expenses change"
+    },
+    "add_expense_form": {
+      "fields": [
+        "amount (number input)",
+        "category (dropdown: Food, Transportation, Hotel)",
+        "date (date picker)",
+        "description (text input)"
+      ],
+      "submit_button": {
+        "behavior": "Validates inputs, calls ExpenseManager.addExpense(), shows success/error message"
+      }
+    },
+    "expense_table": {
+      "columns": [
+        "Amount",
+        "Category",
+        "Date",
+        "Description",
+        "Actions"
+      ],
+      "behavior": "Displays all expenses in chronological order. Each row has edit and delete buttons that trigger respective operations"
+    },
+    "statistics_section": {
+      "components": [
+        "Pie chart showing category distribution",
+        "Summary table with totals per category"
+      ],
+      "behavior": "Automatically updates when expenses change. Responsive layout changes chart size on mobile"
+    },
+    "edit_modal": {
+      "description": "Popup form pre-filled with expense data",
+      "behavior": "Appears when edit button is clicked. Saves changes on submit or closes on cancel"
+    },
+    "responsive_behavior": {
+      "desktop": "Form and table display side-by-side in columns",
+      "mobile": "Form and table stack vertically. Chart simplifies to percentage list"
+    }
+  },
+  "state_management": {
+    "expense_data": {
+      "storage": "Maintained in ExpenseManager and persisted to localStorage",
+      "update_triggers": [
+        "Add expense",
+        "Edit expense",
+        "Delete expense"
+      ]
+    },
+    "ui_state": {
+      "form_state": "Tracks input validation and submission status",
+      "edit_state": "Tracks which expense is being edited",
+      "view_state": "Toggles between list view and statistics view on mobile"
+    },
+    "statistics": {
+      "calculation": "Recomputed whenever expense data changes",
+      "caching": "Stored in ExpenseManager until next data change"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Add new expenses": "Implemented in add_expense_form and ExpenseManager.addExpense()",
+      "Display expense history": "Implemented in expense_table component",
+      "Edit/delete expenses": "Implemented via action buttons in table and ExpenseManager methods",
+      "Interactive UI": "All buttons have click handlers, forms have submit handlers",
+      "Responsive design": "Implemented via responsive_behavior in UI design"
+    },
+    "P1": {
+      "Summary statistics": "Implemented in statistics_section with pie chart and table",
+      "Input validation": "Form fields validate before submission, showError() displays issues",
+      "Search/filter": "Can be added to expense_table component (stretch goal)"
+    },
+    "P2": {
+      "User authentication": "Not implemented in current architecture",
+      "Data export": "Could be added as Storage module extension",
+      "Dark mode": "Could be added as UI theme option"
+    },
+    "User Stories": {
+      "Add expense": "Covered by add_expense_form",
+      "View history": "Covered by expense_table",
+      "See statistics": "Covered by statistics_section",
+      "Edit expense": "Covered by edit_modal",
+      "Delete expense": "Covered by table action buttons",
+      "Mobile support": "Covered by responsive_behavior"
+    }
+  }
+}

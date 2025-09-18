@@ -1,0 +1,28 @@
+{
+  "architecture_description": "The architecture focuses on decoupled systems for food generation and collision detection. Food generation uses a grid-aligned randomized spawn system that avoids snake body positions. Collision detection employs spatial checks against wall boundaries and snake segment coordinates. Both systems are managed by a central game loop that coordinates state updates.",
+  "class_diagram": "classDiagram\n  class GameManager {\n    +gameSpeed: number\n    +startGame()\n    +endGame()\n    +handleInput()\n  }\n  class Snake {\n    -segments: Array\n    +direction: Vector2\n    +move()\n    +grow()\n  }\n  class Food {\n    -position: Vector2\n    +generateNewPosition(snakeSegments)\n  }\n  class CollisionDetector {\n    +checkWallCollision(position, gridSize)\n    +checkSelfCollision(snake)\n    +checkFoodCollision(snakeHead, foodPosition)\n  }\n  GameManager o-- Snake\n  GameManager o-- Food\n  GameManager o-- CollisionDetector\n  Food --> CollisionDetector : position data\n  Snake --> CollisionDetector : segment positions",
+  "data_flow": "1. GameLoop triggers position update -> 2. Snake moves head first -> 3. CollisionDetector checks new head position against Food.position -> 4a. If food collision: Snake.grow() and Food.generateNewPosition() -> 4b. Simultaneously check head vs walls/snake segments -> 5. GameManager updates score/state based on results",
+  "ui_design": {
+    "food_rendering": "Red circular food pellet drawn at Food.position coordinates on canvas. Blink animation triggers when respawning.",
+    "collision_feedback": {
+      "food_consumption": "Score display increments immediately with particle burst animation at food location",
+      "game_over": "Canvas overlay appears with collision type indicated (wall/self) and restart button"
+    }
+  },
+  "state_management": {
+    "food_state": "Food.position stored as (x,y) grid coordinates. Regenerated only when: 1) Initial game start 2) Snake consumes food 3) Restart after game-over",
+    "collision_state": {
+      "active_checks": "Performed every frame before rendering: Wall check (head.x/y vs 0/gridSize), Self check (head vs segments[1..n])",
+      "failure_handling": "Collision flags immediately pause game loop and trigger game-over sequence"
+    }
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Food Spawning": "Food.generateNewPosition() uses while-loop to find empty grid cell not in snake.segments",
+      "Collision Detection": "CollisionDetector methods implement axis-aligned bounding box checks for walls and coordinate equality checks for self/food"
+    },
+    "P1": {
+      "Difficulty Levels": "GameManager.gameSpeed modifies collision check frequency (tied to frame rate)"
+    }
+  }
+}

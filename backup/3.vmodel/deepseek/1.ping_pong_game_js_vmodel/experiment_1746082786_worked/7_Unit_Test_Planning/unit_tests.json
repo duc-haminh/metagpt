@@ -1,0 +1,273 @@
+{
+  "test_cases": [
+    {
+      "id": "TC1",
+      "description": "Test PaddleController.movePaddle() with upward movement",
+      "steps": [
+        "Initialize paddle with y=300",
+        "Call movePaddle('up')",
+        "Verify paddle y position decreases by speed value"
+      ],
+      "expected_result": "Paddle moves upward by its speed value"
+    },
+    {
+      "id": "TC2",
+      "description": "Test PaddleController.movePaddle() with downward movement",
+      "steps": [
+        "Initialize paddle with y=300",
+        "Call movePaddle('down')",
+        "Verify paddle y position increases by speed value"
+      ],
+      "expected_result": "Paddle moves downward by its speed value"
+    },
+    {
+      "id": "TC3",
+      "description": "Test PaddleController.getPosition()",
+      "steps": [
+        "Initialize paddle with known position (x=50, y=300)",
+        "Call getPosition()",
+        "Verify returned position matches initialized values"
+      ],
+      "expected_result": "Returns correct paddle position"
+    },
+    {
+      "id": "TC4",
+      "description": "Test BallPhysics.moveBall() with positive velocities",
+      "steps": [
+        "Initialize ball with x=400, y=300, speedX=5, speedY=3",
+        "Call moveBall()",
+        "Verify new position is x=405, y=303"
+      ],
+      "expected_result": "Ball position updates correctly based on velocities"
+    },
+    {
+      "id": "TC5",
+      "description": "Test BallPhysics.resetBall()",
+      "steps": [
+        "Initialize ball with random position and velocities",
+        "Call resetBall()",
+        "Verify ball is centered with default velocities"
+      ],
+      "expected_result": "Ball resets to center with default velocities"
+    },
+    {
+      "id": "TC6",
+      "description": "Test CollisionDetection.checkWallCollision() with top wall",
+      "steps": [
+        "Initialize ball at y=5 (radius=10) with speedY=-5",
+        "Call checkWallCollision()",
+        "Verify speedY is inverted"
+      ],
+      "expected_result": "Ball reverses vertical direction when hitting top wall"
+    },
+    {
+      "id": "TC7",
+      "description": "Test CollisionDetection.checkPaddleCollision() with left paddle",
+      "steps": [
+        "Initialize ball at x=30 (radius=10) and left paddle at x=20",
+        "Position ball vertically aligned with paddle",
+        "Call checkPaddleCollision()",
+        "Verify speedX is inverted"
+      ],
+      "expected_result": "Ball reverses horizontal direction when hitting paddle"
+    },
+    {
+      "id": "TC8",
+      "description": "Test ScoreManager.updateScore() on right wall collision",
+      "steps": [
+        "Initialize scores at 0-0",
+        "Simulate ball collision with right wall",
+        "Call updateScore()",
+        "Verify player1 score increments by 1"
+      ],
+      "expected_result": "Player1 score increases by 1 when ball hits right wall"
+    },
+    {
+      "id": "TC9",
+      "description": "Test GameEngine state transition from START to PLAYING",
+      "steps": [
+        "Initialize game in START state",
+        "Simulate ENTER key press",
+        "Verify state changes to PLAYING"
+      ],
+      "expected_result": "Game transitions to PLAYING state on ENTER press"
+    },
+    {
+      "id": "TC10",
+      "description": "Test GameEngine state transition from PLAYING to GAME_OVER",
+      "steps": [
+        "Initialize game in PLAYING state with player1 score at winningScore-1",
+        "Simulate player1 scoring a point",
+        "Verify state changes to GAME_OVER"
+      ],
+      "expected_result": "Game transitions to GAME_OVER when winning score reached"
+    },
+    {
+      "id": "TC11",
+      "description": "Test SoundManager.playCollisionSound() on paddle hit",
+      "steps": [
+        "Initialize sound system",
+        "Simulate paddle collision",
+        "Verify collision sound is played"
+      ],
+      "expected_result": "Correct sound plays on paddle collision"
+    },
+    {
+      "id": "TC12",
+      "description": "Test ball speed increase after multiple paddle hits",
+      "steps": [
+        "Initialize ball with base speed",
+        "Simulate 5 consecutive paddle hits",
+        "Verify speed increases appropriately",
+        "Verify speed doesn't exceed maximum cap"
+      ],
+      "expected_result": "Ball speed increases with hits but stays below max cap"
+    }
+  ],
+  "component_coverage": {
+    "PaddleController": [
+      "TC1",
+      "TC2",
+      "TC3"
+    ],
+    "BallPhysics": [
+      "TC4",
+      "TC5",
+      "TC12"
+    ],
+    "CollisionDetection": [
+      "TC6",
+      "TC7"
+    ],
+    "ScoreManager": [
+      "TC8"
+    ],
+    "GameEngine": [
+      "TC9",
+      "TC10"
+    ],
+    "SoundManager": [
+      "TC11"
+    ]
+  },
+  "pass_criteria": {
+    "requirements": [
+      "All test cases execute without errors",
+      "Actual results match expected results for all test cases",
+      "100% component coverage achieved",
+      "All edge cases are handled properly"
+    ],
+    "metrics": [
+      "Minimum 90% code coverage for each component",
+      "All critical functionality verified",
+      "No memory leaks detected"
+    ]
+  },
+  "test_environment": {
+    "hardware": "Standard development machine",
+    "software": [
+      "JavaScript testing framework (Jest/Mocha)",
+      "Headless browser environment (if testing rendering)",
+      "Mocking libraries for isolated component testing"
+    ],
+    "dependencies": [
+      "Game engine initialized with mock dependencies",
+      "Clean state for each test case",
+      "Controlled time intervals for physics tests"
+    ]
+  },
+  "test_data": {
+    "paddle_data": {
+      "initial_positions": [
+        {
+          "x": 20,
+          "y": 300,
+          "width": 20,
+          "height": 100,
+          "speed": 10
+        },
+        {
+          "x": 760,
+          "y": 300,
+          "width": 20,
+          "height": 100,
+          "speed": 10
+        }
+      ],
+      "movement_test_cases": [
+        {
+          "direction": "up",
+          "expected_delta": -10
+        },
+        {
+          "direction": "down",
+          "expected_delta": 10
+        }
+      ]
+    },
+    "ball_data": {
+      "initial_states": [
+        {
+          "x": 400,
+          "y": 300,
+          "radius": 10,
+          "speedX": 5,
+          "speedY": 5
+        },
+        {
+          "x": 400,
+          "y": 10,
+          "radius": 10,
+          "speedX": 5,
+          "speedY": -5
+        },
+        {
+          "x": 790,
+          "y": 300,
+          "radius": 10,
+          "speedX": 5,
+          "speedY": 5
+        }
+      ],
+      "reset_values": {
+        "x": 400,
+        "y": 300,
+        "speedX": 5,
+        "speedY": 5
+      }
+    },
+    "score_data": {
+      "initial_scores": [
+        {
+          "player1": 0,
+          "player2": 0,
+          "winningScore": 11
+        },
+        {
+          "player1": 10,
+          "player2": 10,
+          "winningScore": 11
+        }
+      ]
+    },
+    "state_data": {
+      "transitions": [
+        {
+          "from": "START",
+          "input": "ENTER",
+          "to": "PLAYING"
+        },
+        {
+          "from": "PLAYING",
+          "input": "SPACE",
+          "to": "PAUSED"
+        },
+        {
+          "from": "PLAYING",
+          "condition": "winningScore",
+          "to": "GAME_OVER"
+        }
+      ]
+    }
+  }
+}

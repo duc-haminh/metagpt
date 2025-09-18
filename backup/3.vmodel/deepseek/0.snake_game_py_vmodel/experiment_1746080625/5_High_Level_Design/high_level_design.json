@@ -1,0 +1,67 @@
+{
+  "component_diagram": "componentDiagram\n    component GameEngine {\n        component SnakeController\n        component FoodGenerator\n        component CollisionDetector\n        component ScoreManager\n        component UIRenderer\n    }\n    GameEngine --> SnakeController: Controls movement/direction\n    GameEngine --> FoodGenerator: Requests new food\n    GameEngine --> CollisionDetector: Checks collisions\n    GameEngine --> ScoreManager: Updates/retrieves score\n    GameEngine --> UIRenderer: Sends render commands\n    SnakeController --> CollisionDetector: Verifies valid moves\n    FoodGenerator --> CollisionDetector: Checks food placement",
+  "component_interactions": {
+    "GameEngine": "Orchestrates all components. Manages game state transitions and the main game loop. Coordinates between user input, game logic, and rendering.",
+    "SnakeController": "Receives direction inputs from GameEngine. Updates snake position and length. Interacts with CollisionDetector to validate moves.",
+    "FoodGenerator": "Generates food at random positions when requested by GameEngine. Verifies food placement doesn't overlap with snake via CollisionDetector.",
+    "CollisionDetector": "Provides collision checking services to GameEngine, SnakeController and FoodGenerator. Detects wall/self/food collisions.",
+    "ScoreManager": "Maintains and updates score when notified by GameEngine. Provides score data to GameEngine and UIRenderer.",
+    "UIRenderer": "Receives rendering commands from GameEngine. Displays all visual elements including game objects, UI elements and state screens."
+  },
+  "data_flow": {
+    "initialization": "GameEngine initializes all components. UIRenderer displays start screen.",
+    "game_loop": [
+      "1. GameEngine polls for user input (direction changes/pause)",
+      "2. SnakeController updates snake position based on current direction",
+      "3. CollisionDetector checks new position against walls/self/food",
+      "4. If food collision: ScoreManager increments score, SnakeController grows snake, FoodGenerator creates new food",
+      "5. If wall/self collision: GameEngine transitions to game over state",
+      "6. GameEngine updates difficulty based on score if needed",
+      "7. UIRenderer renders current game state with updated positions/score"
+    ],
+    "state_transitions": {
+      "start_to_play": "User input triggers GameEngine to initialize game objects",
+      "play_to_pause": "Pause key press freezes game loop, shows pause screen",
+      "pause_to_play": "Resume command continues game loop",
+      "play_to_game_over": "Collision detected transitions to game over screen",
+      "game_over_to_start": "Reset command reinitializes all components"
+    }
+  },
+  "algorithms": {
+    "game_loop": "while running:\n    handle_events()\n    if state == PLAY:\n        update_snake_position()\n        check_collisions()\n        update_score_if_needed()\n        adjust_difficulty()\n    render_frame()\n    control_framerate()",
+    "snake_movement": "def move():\n    head = body[0]\n    new_head = (head[0]+direction[0], head[1]+direction[1])\n    body.insert(0, new_head)\n    if not food_collision:\n        body.pop()",
+    "food_generation": "def generate_food():\n    while True:\n        pos = (random(0,width), random(0,height))\n        if not collision_with_snake(pos):\n            return pos",
+    "collision_detection": {
+      "wall": "if head_x < 0 or head_x >= width or head_y < 0 or head_y >= height",
+      "self": "if (head_x,head_y) in body[1:]",
+      "food": "if (head_x,head_y) == food_position"
+    },
+    "score_update": "score += food_value * difficulty_multiplier"
+  },
+  "interfaces": {
+    "GameEngine": {
+      "inputs": "Keyboard events (direction changes, pause, quit)",
+      "outputs": "Game state changes, render commands to UIRenderer"
+    },
+    "SnakeController": {
+      "inputs": "Direction changes from GameEngine",
+      "outputs": "Updated snake position/body to GameEngine and CollisionDetector"
+    },
+    "FoodGenerator": {
+      "inputs": "Generate requests from GameEngine",
+      "outputs": "Valid food positions to GameEngine and CollisionDetector"
+    },
+    "CollisionDetector": {
+      "inputs": "Object positions from GameEngine/SnakeController/FoodGenerator",
+      "outputs": "Collision status to GameEngine"
+    },
+    "ScoreManager": {
+      "inputs": "Score update events from GameEngine",
+      "outputs": "Current score to GameEngine and UIRenderer"
+    },
+    "UIRenderer": {
+      "inputs": "Render commands and game state from GameEngine",
+      "outputs": "Visual display to screen"
+    }
+  }
+}

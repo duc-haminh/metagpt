@@ -1,0 +1,175 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "description": "Character creation with race selection and skill modifiers",
+      "steps": [
+        "Start new game",
+        "Select each available race",
+        "Verify starting stats and skill modifiers"
+      ],
+      "expected_result": "Each race shows correct base stats (+2 Stealth for Hobbits, +2 Strength for Dwarves, etc.) and starting inventory",
+      "requirement_ids": [
+        "P1-Character creation",
+        "Key Feature-Race selection"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "description": "Location navigation between Shire and Bree",
+      "steps": [
+        "Start in Shire",
+        "Move east to Bree",
+        "Attempt invalid movement directions"
+      ],
+      "expected_result": "Correct location description transitions with color-coded text (green for locations). Invalid directions show proper error message",
+      "requirement_ids": [
+        "P0-Key location implementations",
+        "Key Feature-Text-based navigation"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "description": "Inventory weight management system",
+      "steps": [
+        "Collect items up to weight limit",
+        "Attempt to pick up additional item",
+        "Try to use 'Drop' functionality"
+      ],
+      "expected_result": "System prevents over-encumbrance with proper warning. Dropping items frees capacity correctly",
+      "requirement_ids": [
+        "P0-Inventory management",
+        "Key Feature-Inventory system"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "description": "Combat system with D20 mechanics",
+      "steps": [
+        "Initiate combat with Orc enemy",
+        "Use basic attack and class ability",
+        "Flee from combat"
+      ],
+      "expected_result": "Turn-based combat resolves correctly with hit/miss calculations. Ability costs are deducted properly. Flee success chance calculated",
+      "requirement_ids": [
+        "P0-Basic combat system",
+        "Key Feature-D20 combat"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "description": "Ring corruption progression",
+      "steps": [
+        "Use One Ring 3 times",
+        "Make morally questionable choices",
+        "Check corruption meter"
+      ],
+      "expected_result": "Corruption increases with each ring use and bad decision. UI meter updates. Dialogue options change at 50% threshold",
+      "requirement_ids": [
+        "P1-Ring corruption",
+        "Key Feature-Corruption mechanics"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "description": "JSON save/load functionality",
+      "steps": [
+        "Save game in multiple slots",
+        "Load from each slot",
+        "Verify after restart"
+      ],
+      "expected_result": "Loaded game maintains exact state including location, inventory, and corruption level. Slot management works properly",
+      "requirement_ids": [
+        "P0-Save/load",
+        "Key Feature-JSON saves"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "description": "Moria door puzzle resolution",
+      "steps": [
+        "Reach Moria gate",
+        "Attempt incorrect solutions",
+        "Use 'Mellon' solution"
+      ],
+      "expected_result": "Incorrect attempts increase danger level. Correct solution opens gate with proper narrative feedback",
+      "requirement_ids": [
+        "P1-Puzzle system",
+        "Key Feature-Environmental puzzles"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "description": "Fellowship morale impact on combat",
+      "steps": [
+        "Lower morale through poor choices",
+        "Enter combat",
+        "Check combat modifiers"
+      ],
+      "expected_result": "Low morale reduces attack accuracy by 25%. Morale warnings appear in UI before combat",
+      "requirement_ids": [
+        "P2-Fellowship morale",
+        "Key Feature-Fellowship system"
+      ]
+    }
+  ],
+  "requirements_coverage": {
+    "P0-Core game loop": [
+      "TC-002",
+      "TC-004",
+      "TC-006"
+    ],
+    "P1-Character creation": [
+      "TC-001"
+    ],
+    "Key Feature-Multiple endings": [
+      "TC-005"
+    ],
+    "Key Feature-Branching dialogues": [
+      "TC-005"
+    ],
+    "UI Design-Color scheme": [
+      "TC-002",
+      "TC-005"
+    ],
+    "P2-Multiple endings": [
+      "TC-005"
+    ]
+  },
+  "pass_criteria": {
+    "mandatory": "All P0 test cases must pass with no critical defects",
+    "success_threshold": "90% of all test cases passed",
+    "critical_areas": [
+      "Game state persistence (save/load)",
+      "Corruption progression system",
+      "Core combat resolution"
+    ]
+  },
+  "test_environment": {
+    "os": [
+      "Windows 10",
+      "macOS Monterey",
+      "Ubuntu 22.04 LTS"
+    ],
+    "python_version": "3.9+",
+    "dependencies": [
+      "colorama==0.4.6"
+    ],
+    "terminal": "80x24 minimum terminal size with ANSI color support"
+  },
+  "test_data": {
+    "prebuilt_characters": [
+      "Hobbit with max corruption",
+      "Elf with full inventory"
+    ],
+    "saved_games": [
+      "Slot1: Pre-Moria save",
+      "Slot2: Mount Doom climax"
+    ],
+    "item_library": [
+      "Sting",
+      "Lembas Bread",
+      "Phial of Galadriel"
+    ]
+  }
+}

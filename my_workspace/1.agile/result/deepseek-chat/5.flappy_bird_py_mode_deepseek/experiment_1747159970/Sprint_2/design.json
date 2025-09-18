@@ -1,0 +1,147 @@
+{
+  "architecture_description": "The architecture for the Flappy Bird Clone is designed to be modular, with clear separation of concerns between the bird, pipes, and game management. The system uses Pygame for rendering and event handling, with a focus on smooth physics for bird movement and efficient collision detection between the bird and pipes/ground. Tetrimino rotation is not a core requirement for Flappy Bird, but collision detection is critical and implemented using bounding box checks between the bird and pipes, as well as the ground.",
+  "class_diagram": {
+    "Bird": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "velocity": {
+          "x": "float",
+          "y": "float"
+        },
+        "acceleration": {
+          "x": "float",
+          "y": "float"
+        },
+        "image": "Pygame.Surface",
+        "rect": "Pygame.Rect (for collision detection)"
+      },
+      "methods": {
+        "update": "Applies gravity and updates position",
+        "flap": "Sets upward velocity when player presses the flap key",
+        "draw": "Renders the bird on the screen"
+      }
+    },
+    "Pipe": {
+      "properties": {
+        "position": {
+          "x": "float",
+          "y": "float"
+        },
+        "gap_size": "int",
+        "speed": "float",
+        "image_top": "Pygame.Surface (top pipe)",
+        "image_bottom": "Pygame.Surface (bottom pipe)",
+        "rect_top": "Pygame.Rect (for collision detection)",
+        "rect_bottom": "Pygame.Rect (for collision detection)"
+      },
+      "methods": {
+        "update": "Moves pipe to the left",
+        "draw": "Renders the pipes on the screen",
+        "is_off_screen": "Checks if pipe is off the left edge of the screen"
+      }
+    },
+    "GameManager": {
+      "properties": {
+        "score": "int",
+        "game_state": "str (menu, playing, paused, game_over)",
+        "pipes": "list[Pipe]",
+        "last_pipe_time": "float (time since last pipe generation)"
+      },
+      "methods": {
+        "generate_pipe": "Creates a new pipe with random gap position",
+        "check_collisions": "Checks for collisions between bird and pipes/ground",
+        "update_score": "Increments score when bird passes a pipe",
+        "reset_game": "Resets game state for a new game"
+      }
+    }
+  },
+  "data_flow": {
+    "input_handling": "Pygame event loop captures key presses (e.g., spacebar for flap, ESC for pause) and passes them to the GameManager.",
+    "bird_movement": "Bird's position is updated based on velocity and acceleration (gravity). Player input triggers the flap method, modifying velocity.",
+    "pipe_management": "GameManager generates pipes at intervals, updates their positions, and removes off-screen pipes.",
+    "collision_detection": "GameManager checks for collisions between the bird's rect and pipe rects or ground. If detected, game state changes to game_over.",
+    "scoring": "GameManager checks if the bird's x position passes a pipe's x position, incrementing the score.",
+    "rendering": "All entities (bird, pipes, score, UI elements) are drawn to the screen based on current game state."
+  },
+  "pygame_setup": {
+    "window_size": {
+      "width": 800,
+      "height": 600
+    },
+    "frame_rate": 60,
+    "event_handling": {
+      "keyboard_events": {
+        "space": "Triggers bird flap",
+        "escape": "Pauses/resumes game",
+        "r": "Resets game from game_over state"
+      },
+      "mouse_events": {
+        "left_click": "Handles menu/button interactions"
+      }
+    },
+    "initialization": [
+      "Initialize Pygame",
+      "Create game window",
+      "Load assets (images, fonts)",
+      "Initialize game objects (Bird, GameManager)"
+    ]
+  },
+  "game_loop": {
+    "steps": [
+      "Handle events (input, quit)",
+      "If game_state is 'playing':",
+      "  Update bird position (apply gravity, handle flap)",
+      "  Update pipe positions",
+      "  Generate new pipes if needed",
+      "  Check for collisions",
+      "  Update score if bird passes a pipe",
+      "Render all game objects based on game_state",
+      "Cap frame rate to 60 FPS"
+    ]
+  },
+  "state_management": {
+    "states": {
+      "menu": "Displays start button and instructions. Waits for player input to start game.",
+      "playing": "Active game state where bird and pipes are moving, and score is updating.",
+      "paused": "Freezes game state. Displays pause menu with resume option.",
+      "game_over": "Stops game. Shows final score and reset option."
+    },
+    "transitions": {
+      "menu -> playing": "Player presses start or spacebar.",
+      "playing -> paused": "Player presses ESC.",
+      "paused -> playing": "Player presses ESC or resume button.",
+      "playing -> game_over": "Collision detected.",
+      "game_over -> menu": "Player presses reset or 'R'."
+    }
+  },
+  "requirements_mapping": {
+    "Bird movement and gravity": "Handled by Bird class properties and update method.",
+    "Pipe generation and movement": "Handled by Pipe class and GameManager's generate_pipe and update methods.",
+    "Collision detection": "Handled by GameManager's check_collisions method using rect collisions.",
+    "Scoring system": "Handled by GameManager's update_score method.",
+    "Game states": "Handled by GameManager's game_state property and state transitions.",
+    "Visual feedback": "Implemented via rendering methods in all classes and UI elements."
+  },
+  "bird_details": {
+    "movement": {
+      "gravity": "Constant acceleration downward (e.g., 0.5 pixels/frame^2).",
+      "flap_force": "Upward velocity set on flap (e.g., -8 pixels/frame).",
+      "max_velocity": "Terminal velocity (e.g., 10 pixels/frame downward)."
+    },
+    "collision": {
+      "bounding_box": "Bird's rect is slightly smaller than visual representation for fair play.",
+      "ground_collision": "Triggered if bird's y-position >= ground level.",
+      "pipe_collision": "Triggered if bird's rect intersects any pipe's rect."
+    }
+  },
+  "scoring_system": {
+    "rules": {
+      "pipe_passed": "Score increments when bird's x-position > pipe's x-position + pipe width.",
+      "scoring_pipe": "Only the next pipe in sequence can trigger a score increase (prevents multiple counts for same pipe).",
+      "visual_feedback": "Score display updates immediately with animation."
+    }
+  }
+}

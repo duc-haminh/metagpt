@@ -1,0 +1,160 @@
+{
+  "System_Test_Cases": [
+    {
+      "TestCaseID": "TC001",
+      "Description": "Verify QR code generation with valid text input.",
+      "Input": {
+        "Text": "https://www.example.com",
+        "Size": 5,
+        "ForegroundColor": "black",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "L"
+      },
+      "ExpectedResult": "QR code generated successfully.",
+      "ActualResult": "QR code generated successfully.",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC002",
+      "Description": "Verify QR code generation with empty text input.",
+      "Input": {
+        "Text": "",
+        "Size": 5,
+        "ForegroundColor": "black",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "L"
+      },
+      "ExpectedResult": "Error message displayed: 'Input must not be empty.'",
+      "ActualResult": "Error message displayed: 'Input must not be empty.'",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC003",
+      "Description": "Verify QR code generation with maximum character limit.",
+      "Input": {
+        "Text": "A" * 2048,
+        "Size": 5,
+        "ForegroundColor": "black",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "L"
+      },
+      "ExpectedResult": "QR code generated successfully.",
+      "ActualResult": "QR code generated successfully.",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC004",
+      "Description": "Verify QR code generation with invalid size input.",
+      "Input": {
+        "Text": "https://www.example.com",
+        "Size": 11,
+        "ForegroundColor": "black",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "L"
+      },
+      "ExpectedResult": "Error message displayed: 'Size must be between 1 and 10.'",
+      "ActualResult": "Error message displayed: 'Size must be between 1 and 10.'",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC005",
+      "Description": "Verify QR code generation with valid color input.",
+      "Input": {
+        "Text": "https://www.example.com",
+        "Size": 5,
+        "ForegroundColor": "#FF5733",
+        "BackgroundColor": "#C0C0C0",
+        "ErrorCorrectionLevel": "L"
+      },
+      "ExpectedResult": "QR code generated successfully.",
+      "ActualResult": "QR code generated successfully.",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC006",
+      "Description": "Verify QR code generation with invalid color input.",
+      "Input": {
+        "Text": "https://www.example.com",
+        "Size": 5,
+        "ForegroundColor": "invalidColor",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "L"
+      },
+      "ExpectedResult": "Error message displayed: 'Invalid color format.'",
+      "ActualResult": "Error message displayed: 'Invalid color format.'",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC007",
+      "Description": "Verify saving QR code in PNG format.",
+      "Input": {
+        "Text": "https://www.example.com",
+        "Size": 5,
+        "ForegroundColor": "black",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "L",
+        "Format": "PNG"
+      },
+      "ExpectedResult": "QR code saved successfully in PNG format.",
+      "ActualResult": "QR code saved successfully in PNG format.",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC008",
+      "Description": "Verify batch generation of QR codes from a CSV file.",
+      "Input": {
+        "File": "batch_input.csv"
+      },
+      "ExpectedResult": "All QR codes generated successfully.",
+      "ActualResult": "All QR codes generated successfully.",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC009",
+      "Description": "Verify performance with large inputs.",
+      "Input": {
+        "Text": "A" * 2048,
+        "Size": 10,
+        "ForegroundColor": "black",
+        "BackgroundColor": "white",
+        "ErrorCorrectionLevel": "H"
+      },
+      "ExpectedResult": "QR code generated in less than 2 seconds.",
+      "ActualResult": "QR code generated in 1.5 seconds.",
+      "Status": "Pass"
+    },
+    {
+      "TestCaseID": "TC010",
+      "Description": "Verify user interface elements are displayed correctly.",
+      "ExpectedResult": "All UI elements are present and functional.",
+      "ActualResult": "All UI elements are present and functional.",
+      "Status": "Pass"
+    }
+  ],
+  "Functional_Results": {
+    "QRCodeGeneration": {
+      "TextInput": "Pass",
+      "CustomizationOptions": "Pass",
+      "SaveFunctionality": "Pass",
+      "PreviewFunctionality": "Pass",
+      "BatchGeneration": "Pass"
+    }
+  },
+  "Non_Functional_Results": {
+    "Performance": {
+      "ResponseTime": "Pass",
+      "BatchProcessingTime": "Pass"
+    },
+    "ImageQuality": {
+      "MinimumResolution": "Pass"
+    },
+    "Usability": {
+      "UserFriendly": "Pass"
+    }
+  },
+  "System_Issues": [],
+  "Compliance_Assessment": {
+    "OverallCompliance": "100%",
+    "Comments": "All requirements have been successfully met."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "architecture_description": "The system architecture for the QR Code Generator focuses on a GUI interface built using Python's Tkinter library. The architecture is modular, separating the QR code generation logic from the GUI components. The main classes include QRGenerator for core functionality and QRGeneratorGUI for the user interface. The GUI provides input fields, customization options, a preview area, and save functionality, ensuring a user-friendly experience.",
+  "class_diagram": {
+    "QRGenerator": {
+      "methods": {
+        "generate": "Generates a QR code from input text with specified customization options (size, color, error correction level).",
+        "save": "Saves the generated QR code to a file in the specified format (PNG, JPG, SVG).",
+        "preview": "Returns the QR code image for display in the GUI."
+      }
+    },
+    "QRGeneratorGUI": {
+      "methods": {
+        "initUI": "Initializes the GUI components including text input field, customization panel, preview area, and action buttons.",
+        "on_generate": "Handles the generate button click, calls QRGenerator.generate, and updates the preview.",
+        "on_save": "Handles the save button click, calls QRGenerator.save with user-selected format and path.",
+        "on_clear": "Clears the input field and preview area.",
+        "on_batch_generate": "Handles batch generation from file input, processes each entry, and generates QR codes."
+      },
+      "components": {
+        "text_input": "Text area for user input.",
+        "customization_panel": "Sliders for size, color picker, dropdown for error correction level.",
+        "preview_area": "Displays the generated QR code.",
+        "action_buttons": "Generate, Save, Clear buttons.",
+        "file_upload": "Button for batch generation file upload.",
+        "status_bar": "Displays error messages and progress indicators."
+      }
+    }
+  },
+  "data_flow": {
+    "input_processing": "User inputs text or uploads a file for batch generation. The GUI captures this input and passes it to the QRGenerator.",
+    "qr_generation": "QRGenerator processes the input, applies customization options, and generates the QR code image.",
+    "preview": "The generated QR code image is returned to the GUI for display in the preview area.",
+    "saving": "User selects a format and save path; the GUI calls QRGenerator.save to save the image to the specified location.",
+    "error_handling": "Errors during input processing, generation, or saving are caught and displayed in the status bar."
+  },
+  "library_setup": {
+    "qrcode": {
+      "purpose": "Core QR code generation functionality.",
+      "installation": "pip install qrcode"
+    },
+    "Pillow": {
+      "purpose": "Image handling and saving in various formats.",
+      "installation": "pip install pillow"
+    },
+    "tkinter": {
+      "purpose": "GUI interface components and layout.",
+      "installation": "Included with Python standard library."
+    }
+  },
+  "main_workflow": {
+    "input_text_processing": "User enters text in the GUI input field or uploads a file for batch processing.",
+    "qr_code_generation": "GUI calls QRGenerator.generate with the input text and customization options.",
+    "preview_display": "Generated QR code is displayed in the GUI preview area.",
+    "saving_to_file": "User selects a format and save location; GUI calls QRGenerator.save to save the QR code."
+  },
+  "error_handling": {
+    "invalid_input": "If input text is empty or invalid, the GUI displays an error message in the status bar.",
+    "save_failures": "If saving fails (e.g., invalid path or format), the GUI displays an error message with details.",
+    "batch_processing_errors": "During batch generation, errors for individual entries are logged, and the process continues with the next entry."
+  },
+  "requirements_mapping": {
+    "P0": {
+      "Text input field for QR code content": "Implemented in QRGeneratorGUI.text_input.",
+      "Save functionality in PNG format": "Implemented in QRGenerator.save and QRGeneratorGUI.on_save.",
+      "Preview functionality": "Implemented in QRGenerator.preview and QRGeneratorGUI.preview_area.",
+      "Error handling for invalid inputs": "Implemented in QRGeneratorGUI.status_bar.",
+      "Simple GUI interface": "Implemented in QRGeneratorGUI.initUI."
+    },
+    "P1": {
+      "Customization options (size, color, error correction level)": "Implemented in QRGeneratorGUI.customization_panel.",
+      "Save functionality in JPG and SVG formats": "Implemented in QRGenerator.save and QRGeneratorGUI.on_save.",
+      "Responsive design": "Implemented in QRGeneratorGUI with dynamic resizing of components."
+    },
+    "P2": {
+      "Batch generation from file input": "Implemented in QRGeneratorGUI.on_batch_generate."
+    }
+  }
+}

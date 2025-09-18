@@ -1,0 +1,123 @@
+{
+  "test_cases": [
+    {
+      "id": "IT-001",
+      "description": "Verify bird controller and physics engine integration",
+      "steps": [
+        "Initialize the game and enter the playing state",
+        "Press the space bar to make the bird flap",
+        "Observe the bird's vertical movement",
+        "Do not press any keys and observe the bird's descent due to gravity"
+      ],
+      "expected_result": "The bird moves upward when the space bar is pressed and descends due to gravity when no input is given"
+    },
+    {
+      "id": "IT-002",
+      "description": "Verify pipe generator and collision detector integration",
+      "steps": [
+        "Initialize the game and enter the playing state",
+        "Allow pipes to generate and scroll towards the bird",
+        "Position the bird to collide with a pipe and with the ground"
+      ],
+      "expected_result": "Collision detector correctly identifies collisions with pipes and ground, triggering game over state"
+    },
+    {
+      "id": "IT-003",
+      "description": "Verify game loop and UI renderer integration",
+      "steps": [
+        "Initialize the game and verify start screen is displayed",
+        "Start the game and verify game screen is displayed with score",
+        "Trigger game over and verify game over screen is displayed with final score"
+      ],
+      "expected_result": "UI correctly renders all screens and updates based on game state transitions"
+    },
+    {
+      "id": "IT-004",
+      "description": "Verify score manager and collision detector integration",
+      "steps": [
+        "Initialize the game and enter the playing state",
+        "Navigate the bird through multiple pipe pairs",
+        "Trigger collision before passing some pipes"
+      ],
+      "expected_result": "Score increments only when bird successfully passes through pipe pairs, final score is correct at game over"
+    },
+    {
+      "id": "IT-005",
+      "description": "Verify difficulty progression with score increase",
+      "steps": [
+        "Initialize the game and enter the playing state",
+        "Navigate the bird through multiple pipe pairs to increase score",
+        "Observe pipe speed and gravity changes"
+      ],
+      "expected_result": "Pipe scrolling speed and gravity effect increase as score increases"
+    }
+  ],
+  "component_coverage": {
+    "BirdController": [
+      "IT-001"
+    ],
+    "PhysicsEngine": [
+      "IT-001"
+    ],
+    "PipeGenerator": [
+      "IT-002",
+      "IT-005"
+    ],
+    "CollisionDetector": [
+      "IT-002",
+      "IT-004"
+    ],
+    "GameLoop": [
+      "IT-003"
+    ],
+    "UIManager": [
+      "IT-003"
+    ],
+    "ScoreTracker": [
+      "IT-004",
+      "IT-005"
+    ]
+  },
+  "pass_criteria": {
+    "overall": "All test cases must pass with expected results",
+    "specific": [
+      "Bird responds correctly to user input and gravity",
+      "Collisions are detected accurately",
+      "UI renders correctly for all game states",
+      "Score updates correctly and affects difficulty",
+      "Game state transitions occur as expected"
+    ]
+  },
+  "test_environment": {
+    "hardware": "Standard PC with keyboard input",
+    "software": "Python 3.x, Pygame library",
+    "os": "Windows/Linux/macOS",
+    "display": "Minimum 800x600 resolution"
+  },
+  "test_data": {
+    "bird_properties": {
+      "initial_position": [
+        100,
+        250
+      ],
+      "flap_force": -10,
+      "gravity": 0.5
+    },
+    "pipe_properties": {
+      "gap_size": 150,
+      "scroll_speed": 3,
+      "generation_interval": 1500
+    },
+    "score_thresholds": {
+      "speed_increase": [
+        10,
+        20,
+        30
+      ],
+      "gravity_increase": [
+        15,
+        25
+      ]
+    }
+  }
+}

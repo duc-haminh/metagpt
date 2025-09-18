@@ -1,0 +1,59 @@
+{
+  "component_diagram": "graph TD\n    A[Game Loop] --> B[Bird Controller]\n    A --> C[Pipe Generator]\n    A --> D[Collision Detector]\n    A --> E[Score Manager]\n    A --> F[Physics Engine]\n    A --> G[UI Renderer]\n    B --> F\n    C --> D\n    D --> E\n    E --> G\n    F --> D",
+  "component_interactions": {
+    "Game Loop": "Manages the game state and coordinates the interaction between all components. It triggers updates and renders at 60 FPS.",
+    "Bird Controller": "Handles player input (space bar press) to make the bird flap. It updates the bird's position based on input and physics.",
+    "Pipe Generator": "Generates pipes at intervals and scrolls them from right to left. It increases difficulty as the game progresses.",
+    "Collision Detector": "Checks for collisions between the bird and pipes or the ground. Triggers game over if a collision is detected.",
+    "Score Manager": "Tracks the score based on the number of pipes passed. Updates the score display via the UI Renderer.",
+    "Physics Engine": "Applies gravity and calculates the bird's velocity and position. Ensures smooth movement and realistic physics.",
+    "UI Renderer": "Renders all visual elements including the bird, pipes, score, and game over screen. Handles different game states (start, playing, game over)."
+  },
+  "data_flow": {
+    "Input Handling": "Player input (space bar press) is captured by the Game Loop and passed to the Bird Controller to trigger a flap.",
+    "Physics Update": "The Physics Engine updates the bird's position based on gravity and velocity. The updated position is sent to the Collision Detector.",
+    "Pipe Generation": "The Pipe Generator creates new pipes at intervals and scrolls existing pipes. Pipe positions are sent to the Collision Detector and UI Renderer.",
+    "Collision Detection": "The Collision Detector checks for collisions between the bird and pipes or ground. If a collision is detected, it triggers the game over state via the Game Loop.",
+    "Score Update": "The Score Manager increments the score when the bird passes a pipe. The updated score is sent to the UI Renderer for display.",
+    "UI Rendering": "The UI Renderer updates the display based on the current game state, including the bird, pipes, score, and game over screen."
+  },
+  "algorithm": {
+    "Game Loop": "1. Initialize game state. 2. While game is running: a. Handle input. b. Update physics. c. Generate pipes. d. Check collisions. e. Update score. f. Render UI. 3. End game if collision detected.",
+    "Bird Controller": "1. On space bar press: a. Apply upward velocity. b. Trigger flap animation. 2. Update position based on gravity and velocity.",
+    "Pipe Generator": "1. Generate new pipe at intervals. 2. Scroll pipes left. 3. Remove off-screen pipes. 4. Increase scroll speed and gap size based on score.",
+    "Collision Detector": "1. Check if bird collides with pipes or ground. 2. Use pixel-perfect collision detection. 3. Trigger game over if collision detected.",
+    "Score Manager": "1. Increment score when bird passes a pipe. 2. Update high score if current score exceeds it. 3. Send score to UI Renderer.",
+    "Physics Engine": "1. Apply gravity to bird's velocity. 2. Update bird's position based on velocity. 3. Limit maximum velocity.",
+    "UI Renderer": "1. Render background. 2. Render bird and pipes. 3. Render score. 4. Render game over screen if applicable."
+  },
+  "interface": {
+    "Game Loop": {
+      "Methods": "run(), handle_events(), update(), render(), change_state()",
+      "Properties": "screen_width, screen_height, clock, running, current_state, bird, pipe_manager, ui_manager, collision_system, score"
+    },
+    "Bird Controller": {
+      "Methods": "update(), flap(), animate(), get_mask()",
+      "Properties": "x, y, velocity, gravity, flap_strength, animation_frames, current_frame"
+    },
+    "Pipe Generator": {
+      "Methods": "update(), generate_pipe(), increase_difficulty(), reset()",
+      "Properties": "pipes, pipe_gap, scroll_speed, last_pipe, spawn_timer"
+    },
+    "Collision Detector": {
+      "Methods": "check_collision(), pixel_perfect_collision()",
+      "Properties": "None"
+    },
+    "Score Manager": {
+      "Methods": "increment_score(), update_high_score()",
+      "Properties": "score, high_score"
+    },
+    "Physics Engine": {
+      "Methods": "apply_gravity(), update_position()",
+      "Properties": "gravity, max_velocity"
+    },
+    "UI Renderer": {
+      "Methods": "render(), draw_score(), draw_start_screen(), draw_game_over()",
+      "Properties": "font, start_screen_img, game_over_img"
+    }
+  }
+}

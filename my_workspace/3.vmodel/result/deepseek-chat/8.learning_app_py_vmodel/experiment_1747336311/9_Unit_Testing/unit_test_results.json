@@ -1,0 +1,111 @@
+{
+  "tests_executed": [
+    {
+      "id": "AUTH-001",
+      "description": "Verify successful login with correct credentials",
+      "result": "PASS",
+      "details": "JWT token returned and Redis session created successfully"
+    },
+    {
+      "id": "AUTH-002",
+      "description": "Reject login with incorrect password",
+      "result": "PASS",
+      "details": "401 Unauthorized returned as expected, no Redis session created"
+    },
+    {
+      "id": "VOCAB-001",
+      "description": "Test spaced repetition interval calculation",
+      "result": "FAIL",
+      "details": "Interval calculation was 1.3x instead of expected 1.25x multiplier"
+    },
+    {
+      "id": "GRAMMAR-001",
+      "description": "Generate gap-fill exercise for B1 level",
+      "result": "PASS",
+      "details": "Generated valid B1-level exercise with 10 words and 1 subordinate clause"
+    },
+    {
+      "id": "SPEECH-001",
+      "description": "Test phoneme accuracy scoring",
+      "result": "PASS",
+      "details": "Score was within 3% of reference (DTW distance 0.97)"
+    },
+    {
+      "id": "AI-001",
+      "description": "Verify A1-level response generation",
+      "result": "PASS",
+      "details": "Simple template response generated with Flesch-Kincaid score of 55"
+    },
+    {
+      "id": "PROGRESS-001",
+      "description": "Calculate vocabulary progress",
+      "result": "FAIL",
+      "details": "Decay calculation was off by 12% compared to manual calculation"
+    },
+    {
+      "id": "GAME-001",
+      "description": "Test streak achievement unlocking",
+      "result": "PASS",
+      "details": "Silver streak badge correctly awarded after 7 days"
+    },
+    {
+      "id": "DB-001",
+      "description": "Verify vocabulary progress upsert",
+      "result": "PASS",
+      "details": "DB state correct with proper next_review calculation"
+    },
+    {
+      "id": "API-001",
+      "description": "Test vocabulary endpoint caching",
+      "result": "PASS",
+      "details": "Second call was 60% faster with proper Cache-Control headers"
+    }
+  ],
+  "pass_fail_summary": {
+    "total_tests": 10,
+    "passed": 8,
+    "failed": 2,
+    "pass_percentage": 80.0,
+    "component_breakdown": {
+      "User_Management": 2,
+      "Exercise_Generator": 1,
+      "Speech_Processing": 1,
+      "Conversation_AI": 1,
+      "Analytics": 0,
+      "Gamification": 1,
+      "Content_Delivery": 1,
+      "API_Gateway": 1
+    }
+  },
+  "issues_found": [
+    {
+      "test_id": "VOCAB-001",
+      "issue": "Incorrect interval calculation in spaced repetition algorithm",
+      "severity": "High",
+      "impact": "Affects core learning effectiveness"
+    },
+    {
+      "test_id": "PROGRESS-001",
+      "issue": "Inaccurate vocabulary decay calculation",
+      "severity": "Medium",
+      "impact": "Progress tracking may show incorrect values"
+    }
+  ],
+  "recommendations": [
+    {
+      "issue": "Spaced repetition interval calculation",
+      "action": "Review algorithm implementation and verify against reference paper formulas",
+      "priority": "P0"
+    },
+    {
+      "issue": "Vocabulary decay calculation",
+      "action": "Check time decay constants and floating point precision in calculations",
+      "priority": "P1"
+    },
+    {
+      "issue": "General recommendations",
+      "action": "Add more test cases for edge conditions in algorithm tests",
+      "priority": "P2"
+    }
+  ]
+}

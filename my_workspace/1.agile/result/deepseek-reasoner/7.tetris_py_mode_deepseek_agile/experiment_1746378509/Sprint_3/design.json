@@ -1,0 +1,238 @@
+{
+  "architecture_description": "Component-based architecture focused on grid management and scoring. Core elements: Tetrimino (falling pieces), GameBoard (grid state and line checks), GameManager (score/level tracking). Line clearing handled through grid row analysis in GameBoard, with scoring updates triggered via GameManager. Separation between visual representation (Pygame) and game logic ensures efficient state management.",
+  "class_diagram": {
+    "Tetrimino": {
+      "properties": {
+        "shape": "2D array representing piece structure",
+        "color": "RGB tuple from predefined palette",
+        "position": "(x,y) grid coordinates",
+        "rotation": "Current orientation index (0-3)"
+      },
+      "methods": [
+        "rotate()",
+        "get_rotated_shape()"
+      ]
+    },
+    "GameBoard": {
+      "properties": {
+        "grid": "2D array tracking occupied cells and colors",
+        "width": 10,
+        "height": 20,
+        "current_piece": "Active Tetrimino instance"
+      },
+      "methods": [
+        "add_piece()",
+        "check_collision()",
+        "check_completed_lines()",
+        "clear_lines()"
+      ]
+    },
+    "GameManager": {
+      "properties": {
+        "score": "Current player score",
+        "level": "Speed multiplier based on progress",
+        "game_state": "Enum (playing, paused, game_over)",
+        "next_piece": "Pre-generated Tetrimino"
+      },
+      "methods": [
+        "update_score()",
+        "increase_level()",
+        "generate_new_piece()"
+      ]
+    }
+  },
+  "data_flow": "1. Player actions modify Tetrimino position 2. GameBoard validates moves via collision detection 3. Locked pieces update grid state 4. GameBoard scans for complete lines 5. Cleared lines trigger GameManager score updates 6. Score changes update UI display 7. Level increases based on accumulated lines",
+  "pygame_setup": {
+    "window_size": [
+      800,
+      600
+    ],
+    "frame_rate": 60,
+    "event_handling": [
+      "KEYDOWN: Left/Right arrows (movement)",
+      "KEYDOWN: Up arrow (rotation)",
+      "KEYDOWN: Space (hard drop)",
+      "KEYDOWN: P (pause toggle)"
+    ]
+  },
+  "game_loop": {
+    "structure": [
+      "1. Process input events",
+      "2. Handle movement/rotation with collision checks",
+      "3. Auto-drop current piece based on level speed",
+      "4. When piece locks:",
+      "   a. Add to GameBoard grid",
+      "   b. Check for completed lines",
+      "   c. Update score via GameManager",
+      "   d. Generate new Tetrimino",
+      "5. Draw updated game state"
+    ]
+  },
+  "state_management": {
+    "states": [
+      "menu",
+      "playing",
+      "paused",
+      "game_over"
+    ],
+    "transitions": {
+      "start_game": "menu -> playing",
+      "pause": "playing <-> paused",
+      "game_over": "playing -> game_over",
+      "reset": "game_over -> playing"
+    },
+    "implementation": "GameManager.game_state drives UI rendering and input handling"
+  },
+  "requirements_mapping": {
+    "line_clearing": "P0: Implemented via GameBoard.check_completed_lines()",
+    "scoring": "P0: GameManager.update_score() with level multipliers",
+    "progression": "P0: Level increases every 10 cleared lines via increase_level()"
+  },
+  "tetrimino_details": {
+    "I": {
+      "color": [
+        0,
+        255,
+        255
+      ],
+      "shape": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "O": {
+      "color": [
+        255,
+        255,
+        0
+      ],
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "T": {
+      "color": [
+        128,
+        0,
+        128
+      ],
+      "shape": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "L": {
+      "color": [
+        255,
+        165,
+        0
+      ],
+      "shape": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "J": {
+      "color": [
+        0,
+        0,
+        255
+      ],
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "S": {
+      "color": [
+        0,
+        255,
+        0
+      ],
+      "shape": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "Z": {
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "shape": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "scoring_system": {
+    "base_scores": {
+      "1": 100,
+      "2": 300,
+      "3": 500,
+      "4": 800
+    },
+    "level_multiplier": "Current level value (1x, 2x, etc)",
+    "scoring_rules": [
+      "Score += base_score * level_multiplier",
+      "Level increases every 10 cleared lines",
+      "Consecutive line bonuses not implemented (classic NES rules)"
+    ]
+  }
+}
